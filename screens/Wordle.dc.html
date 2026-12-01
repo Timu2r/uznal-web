@@ -14,6 +14,7 @@ body{margin:0;background:#07090A}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button{font-family:inherit}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes uzpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
@@ -36,7 +37,21 @@ button{font-family:inherit}
 <div style="width:58px;height:58px;box-sizing:border-box;border-radius:12px;background:{{c.bg}};border:2px solid {{c.border}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{c.color}};transition:background .25s,border-color .25s">{{c.ch}}</div>
 </sc-for>
 </div>
+<sc-if value="{{lost}}" hint-placeholder-val="{{false}}">
+<div style="margin:10px auto 0;width:314px;display:grid;grid-template-columns:repeat(5,58px);gap:6px">
+<sc-for list="{{answerCells}}" as="c" hint-placeholder-count="5">
+<div style="width:58px;height:58px;box-sizing:border-box;border-radius:12px;background:#2A1214;border:2px solid #F43F5E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#FDA4AF;animation:uzpop .35s ease {{c.d}}s both">{{c.ch}}</div>
+</sc-for>
+</div>
+</sc-if>
 <div style="margin-top:14px;min-height:22px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;color:{{msgColor}}">{{msg}}</div>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#8C9698">
+<span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:2px;color:#F0F3F3;text-transform:uppercase">{{word}}</span>
+<span style="width:4px;height:4px;border-radius:50%;background:#3A4447"></span>
+<span style="display:flex;align-items:center;gap:5px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14l3-3M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>{{timeText}}</span>
+</div>
+</sc-if>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
 <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{kb}}" as="row" hint-placeholder-count="3">
@@ -87,7 +102,8 @@ const W = UZ.C.WORDS;
 const day = Math.floor(Date.now() / 86400000);
 this.daily = UZ.s.wordleDone !== new Date().toISOString().slice(0, 10);
 this.secret = this.daily ? W[day % W.length] : UZ.C.pick(W);
-this.state = { guesses: [], cur: '', msg: '', done: false };
+this.state = { guesses: [], cur: '', msg: '', done: false, secs: 0 };
+this.t0 = Date.now();
 }
 componentDidMount() {
 this.onKey = (e) => {
@@ -115,7 +131,7 @@ if (s.cur.length < 5) { this.setState({ msg: 'Нужно слово из 5 бу�
 const guesses = s.guesses.concat([s.cur]);
 const win = s.cur === this.secret;
 const lose = !win && guesses.length >= 6;
-this.setState({ guesses, cur: '', done: win || lose, msg: win ? 'Узнал с ' + guesses.length + '-й попытки!' : (lose ? 'Это было слово ' + this.secret : '') });
+this.setState({ guesses, cur: '', done: win || lose, secs: Math.round((Date.now() - this.t0) / 1000), msg: win ? 'Узнал с ' + guesses.length + '-й попытки!' : (lose ? 'Не угадал' : '') });
 if (win || lose) { if (this.daily) { UZ.s.wordleDone = new Date().toISOString().slice(0, 10); } const pts = win ? 7 - guesses.length : 0; UZ.roundDone({ ok: win, pts, answer: this.secret, mode: 'Слово дня', game: 'Вордли' }); }
 } else if (key === 'BACK') this.setState({ cur: s.cur.slice(0, -1), msg: '' });
 else if (s.cur.length < 5) this.setState({ cur: s.cur + key, msg: '' });
@@ -170,7 +186,9 @@ keys.push({ label: '⌫', aria: 'Стереть букву', w: 38, fs: 16, bg: 
 return keys;
 });
 const good = s.done && s.guesses[s.guesses.length - 1] === this.secret;
-return { isDone: s.done, notDone: !s.done, again: () => UZ.next('Wordle'),
+const lost = s.done && !good;
+return { isDone: s.done, notDone: !s.done, lost, word: this.secret, answerCells: this.secret.split('').map((ch, i) => ({ ch, d: i * 0.08 })),
+timeText: Math.floor(s.secs / 60) + ':' + String(s.secs % 60).padStart(2, '0'), again: () => UZ.next('Wordle'),
 nextWord: (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; const p = (x) => String(x).padStart(2, '0'); return (this.daily ? 'Новое слово дня через ' : 'Тренировка. Новое слово дня через ') + p(Math.floor(ms / 3600000)) + ':' + p(Math.floor(ms / 60000) % 60) + ':' + p(Math.floor(ms / 1000) % 60); })(), accent, cells, kb, msg: s.msg || (s.guesses.length ? '' : 'Угадай слово из 5 букв за 6 попыток'), msgColor: s.msg ? (good ? accent : (s.done ? '#FDA4AF' : '#FBBF24')) : '#8C9698' };
 }
 }

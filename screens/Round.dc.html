@@ -39,10 +39,9 @@ button{font-family:inherit}
 </div>
 </sc-for>
 </div>
-<div style="margin-top:14px;align-self:center;width:350px;height:350px;box-sizing:border-box;padding:8px;border-radius:24px;background:#121618;border:1px solid #232A2E;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
-<sc-for list="{{tiles}}" as="t" hint-placeholder-count="16">
-<div style="position:relative;overflow:hidden;border-radius:12px;background:{{t.bg}};border:1px solid {{t.border}};display:flex;align-items:flex-end;justify-content:flex-start;padding:6px;font-size:11px;color:#062B26;font-weight:600"><div style="position:absolute;left:{{t.x}}px;top:{{t.y}}px;width:334px;height:334px;background-image:{{imgBg}};background-size:cover;background-position:center;opacity:{{t.op}};transition:opacity .5s"></div>{{t.label}}</div>
-</sc-for>
+<div style="margin-top:14px;flex:1 1 auto;min-height:220px;max-height:400px;box-sizing:border-box;border-radius:24px;background:#121618;border:1px solid {{frame}};overflow:hidden;position:relative">
+<div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.2)"></div>
+<div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:contain;background-repeat:no-repeat;background-position:center"></div>
 </div>
 <div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#8C9698">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2L14 2M12 14L15 11M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
@@ -88,7 +87,6 @@ const C = UZ.C;
 const pool = mode === 'games' ? C.GAMES : C.MEMES;
 this.mode = mode;
 this.item = C.pick(pool);
-this.order = C.shuffle(Array.from({ length: 16 }, (_, i) => i));
 this.state = { step: 0, left: 3, phase: 'guess', picked: -1, removed: [], opts: C.options4(pool.map((x) => x.name), this.item.name) };
 }
 componentDidMount() {
@@ -104,7 +102,7 @@ answer(i) {
 const ok = i >= 0 && this.state.opts[i] === this.item.name;
 const pts = ok ? 6 - this.state.step : 0;
 this.setState({ phase: ok ? 'win' : 'lose', picked: i });
-UZ.roundDone({ ok, pts, answer: this.item.name, img: this.item.img, mode: 'Картинка по кусочкам', game: this.mode === 'games' ? 'Игры' : 'Мемы' });
+UZ.roundDone({ ok, pts, answer: this.item.name, img: this.item.img, mode: 'По картинке', game: this.mode === 'games' ? 'Игры' : 'Мемы' });
 UZ.last.next = ['Round', { mode: this.mode }];
 this.to = setTimeout(() => UZ.go('Result', { keepSession: true }), 1300);
 }
@@ -112,7 +110,7 @@ renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
 v.ny = ny;
-v.help = {"title": "Картинка по кусочкам", "steps": [{"n": "1", "t": "Картинка закрыта плитками и открывается по кусочкам."}, {"n": "2", "t": "Узнал? Выбери ответ из четырёх вариантов."}, {"n": "3", "t": "Чем меньше кусочков открыто, тем больше очков: от +6 до +1."}, {"n": "4", "t": "Застрял? Подсказка за Stars убирает лишний вариант."}], "note": "", "hasNote": false};
+v.help = {"title": "Угадай по картинке", "steps": [{"n": "1", "t": "Смотри на картинку и узнавай, что это."}, {"n": "2", "t": "Выбери ответ из четырёх вариантов."}, {"n": "3", "t": "Чем быстрее ответишь, тем больше очков: от +6 до +1. Каждые 3 секунды минус одно очко."}, {"n": "4", "t": "Подсказка убирает один неверный вариант."}], "hasNote": false, "note": ""};
 v.helpOpen = !!(this.state && this.state.helpOpen);
 v.openHelp = () => this.setState({ helpOpen: true });
 v.closeHelp = () => this.setState({ helpOpen: false });
@@ -125,17 +123,14 @@ return v;
 _rv() {
 const accent = this.props.accent ?? '#2DD4BF';
 const st = this.state;
-const steps = [1, 2, 4, 7, 11, 16].map((n, i) => ({ label: n + (i === 0 ? ' из 16' : ''), bar: i <= st.step ? accent : '#232A2E', text: i <= st.step ? accent : '#6F7A7D' }));
-const shownN = st.phase === 'guess' ? [1, 2, 4, 7, 11, 16][st.step] : 16;
-const shown = new Set(this.order.slice(0, shownN));
-const tiles = Array.from({ length: 16 }, (_, i) => ({ label: '', bg: shown.has(i) ? '#121618' : '#181D20', border: shown.has(i) ? '#121618' : '#232A2E', x: -(i % 4) * 85 - 1, y: -Math.floor(i / 4) * 85 - 1, op: shown.has(i) ? 1 : 0 }));
+const steps = [6, 5, 4, 3, 2, 1].map((n, i) => ({ label: '+' + n, bar: i >= st.step ? (i === st.step ? accent : '#1E3A36') : '#181D20', text: i === st.step ? accent : '#6F7A7D' }));
 const done = st.phase !== 'guess';
 const options = st.opts.map((o, i) => {
 const right = o === this.item.name, mine = i === st.picked, gone = st.removed.includes(i);
 return { t: o, op: gone ? 0.3 : 1, color: '#F0F3F3', bg: done && right ? '#0F2E2A' : (done && mine ? '#2A1214' : '#121618'), border: done && right ? accent : (done && mine ? '#F43F5E' : '#232A2E'), pick: (e) => { e.preventDefault(); if (!done && !gone) this.answer(i); } };
 });
-return { accent, steps, tiles, options, imgBg: 'url(' + this.item.img + ')', potential: 6 - st.step,
-openText: done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Открыто всё' : 'Открыто ' + shownN + ' из 16. Следующий кусочек через ' + st.left + ' с'),
+return { accent, steps, options, frame: done ? (st.phase === 'win' ? accent : '#F43F5E') : '#232A2E', imgBg: 'url(' + this.item.img + ')', potential: 6 - st.step,
+openText: done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Минимум очков: +1' : 'Через ' + st.left + ' с останется +' + (5 - st.step)),
 hint: () => { if (done || st.removed.length) return; const wrong = st.opts.map((o, k) => k).filter((k) => st.opts[k] !== this.item.name); this.setState({ removed: [wrong[Math.floor(Math.random() * wrong.length)]] }); },
 giveUp: () => { if (!done) this.answer(-1); } };
 }
