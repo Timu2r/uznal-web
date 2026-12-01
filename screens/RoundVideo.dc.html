@@ -56,10 +56,10 @@ button{font-family:inherit}
 </div>
 <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
-<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:15px;font-weight:600;color:#F0F3F3;text-decoration:none">{{o.t}}</a>
+<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:15px;font-weight:600;color:#F0F3F3;text-decoration:none;transition:background .25s,border-color .25s;animation:{{o.anim}}">{{o.t}}</a>
 </sc-for>
 </div>
-<div style="margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div style="margin-top:auto;padding-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <button onClick="{{more}}" style="height:48px;border-radius:24px;background:transparent;border:1px solid #232A2E;color:#F0F3F3;font-size:14px;font-weight:600;cursor:pointer">{{moreLabel}}</button>
 <button onClick="{{giveUp}}" style="height:48px;border-radius:24px;background:transparent;border:1px solid #232A2E;color:#8C9698;font-size:14px;font-weight:600;cursor:pointer">Не знаю</button>
 </div>
@@ -140,7 +140,7 @@ return {
 accent, marks, points: 6 - step,
 videoSrc: this.state.src,
 vidMsg: this.state.loading ? 'загружаю видео…' : (!this.state.src ? 'видео не загрузилось' : ''),
-options: this.state.opts.map((o, i) => { const done = this.state.phase !== 'guess'; const right = o === this.item.name, mine = i === this.state.picked; return { t: o, bg: done && right ? '#0F2E2A' : (done && mine ? '#2A1214' : '#121618'), border: done && right ? accent : (done && mine ? '#F43F5E' : '#232A2E'), pick: (e) => { e.preventDefault(); if (!done) this.answer(i); } }; }),
+options: this.state.opts.map((o, i) => { const done = this.state.phase !== 'guess'; const right = o === this.item.name, mine = i === this.state.picked; return { t: o, anim: done ? (right ? 'uzPulse .5s ease .1s both' : (mine ? 'uzShake .42s ease both' : 'none')) : 'uzUp .36s cubic-bezier(.2,.8,.2,1) ' + (0.15 + i * 0.06) + 's both', bg: done && right ? '#0F2E2A' : (done && mine ? '#2A1214' : '#121618'), border: done && right ? accent : (done && mine ? '#F43F5E' : '#232A2E'), pick: (e) => { e.preventDefault(); if (!done) this.answer(i); } }; }),
 giveUp: () => { if (this.state.phase === 'guess') this.answer(-1); },
 unlocked: (step + 1) / 6 * 100, fill: this.state.fill,
 fillTransition: this.state.anim ? 'width ' + this.secs() + 's linear' : 'none',

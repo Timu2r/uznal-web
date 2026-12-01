@@ -104,16 +104,16 @@ button{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
-<div onClick="{{closeSheet}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.72)"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 28px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
-<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
-<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<div onClick="{{closeSheet}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.78)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;background:#101416;border-radius:28px;border:1px solid #1F2629;padding:18px 16px 16px;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+<button onClick="{{closeSheet}}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="display:flex;align-items:center;gap:12px;padding-right:40px">
 <span style="width:44px;height:44px;border-radius:14px;background:{{sheet.tint}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{sheet.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sheet.icon}}"/></svg></span>
 <div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">{{sheet.name}}</div><div style="margin-top:3px;font-size:13px;color:#8C9698">Как будем угадывать?</div></div>
 </div>
 <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{sheet.options}}" as="o" hint-placeholder-count="4">
-<a href="{{o.href}}" onClick="{{o.go}}" style="display:flex;align-items:center;gap:12px;min-height:62px;box-sizing:border-box;border-radius:18px;background:#161B1E;padding:10px 14px;text-decoration:none;color:#F0F3F3">
+<a href="{{o.href}}" onClick="{{o.go}}" style="display:flex;align-items:center;gap:12px;min-height:62px;box-sizing:border-box;border-radius:18px;background:#161B1E;padding:10px 14px;text-decoration:none;color:#F0F3F3;animation:uzUp .34s cubic-bezier(.2,.8,.2,1) {{o.d}}s both">
 <span style="width:36px;height:36px;border-radius:11px;background:#0B0E0F;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{o.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"/></svg></span>
 <span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">{{o.name}}</span><span style="display:block;margin-top:2px;font-size:12px;color:#8C9698">{{o.sub}}</span></span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F7A7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -239,12 +239,12 @@ music: { name: 'Музыка', color: '#A78BFA', tint: '#1A1626', icon: IC.music
 ['Обложка + звук', 'Играет трек, выбираешь обложку из 4', 'MemeSound', IC.image]] },
 memes: { name: 'Мемы', color: '#FBBF24', tint: '#221C0E', icon: IC.meme, options: [
 ['Видео', 'Кусочек видео-мема', 'RoundVideo', IC.video],
-['Картинка', 'Мем открывается по кусочкам', 'Round', IC.image],
+['Картинка', 'Мем целиком, 4 варианта ответа', 'Round', IC.image],
 ['Картинка + звук', 'Звук мема и 4 картинки', 'MemeSound', IC.sound],
 ['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] },
 games: { name: 'Игры', color: '#FB7185', tint: '#24121A', icon: IC.pad, options: [
 ['Видео', 'Отрывок геймплея', 'RoundVideo', IC.video],
-['Кадр из игры', 'Скриншот открывается по кусочкам', 'Round', IC.image],
+['Кадр из игры', 'Скриншот целиком, 4 варианта ответа', 'Round', IC.image],
 ['Обложка + саундтрек', 'Играет музыка из игры, выбираешь обложку', 'MemeSound', IC.sound],
 ['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] }
 };
@@ -261,7 +261,7 @@ G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', 
 G('Ребус', 'Слово по картинкам', 'Rebus', '#C084FC', '#1D1426', IC.rebus, { badge: 'Головоломка' })
 ];
 const sh = s.sheet ? sheets[s.sheet] : sheets.music;
-const sheet = { ...sh, options: sh.options.map((o) => ({ name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ.go(o[2], { mode: s.sheet }); } })) };
+const sheet = { ...sh, options: sh.options.map((o, oi) => ({ d: 0.06 + oi * 0.05, name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ.go(o[2], { mode: s.sheet }); } })) };
 const items = [['Играть', ny ? 'MainNY.dc.html' : 'Main.dc.html', IC.home], ['Рейтинг', P('Top'), IC.trophy], ['Магазин', P('Shop'), IC.bag], ['Профиль', P('Profile'), IC.user]];
 const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], color: i === 0 ? accent : '#B9C2C4', iosBg: i === 0 ? 'rgba(255,255,255,.12)' : 'transparent', mdBg: i === 0 ? '#0F2E2A' : 'transparent' }));
 const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];

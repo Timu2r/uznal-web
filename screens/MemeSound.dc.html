@@ -39,7 +39,7 @@ input::placeholder{color:#6F7A7D}
 <div style="margin-top:8px;height:6px;border-radius:3px;background:#181D20;overflow:hidden"><div style="height:6px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div>
 <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-<button onClick="{{c.pick}}" aria-label="{{c.name}}" style="height:206px;padding:0;border-radius:18px;background:#121618;border:2px solid {{c.border}};box-shadow:{{c.glow}};position:relative;overflow:hidden;cursor:pointer;opacity:{{c.opacity}};transition:opacity .3s,border-color .3s">
+<button onClick="{{c.pick}}" aria-label="{{c.name}}" style="height:206px;padding:0;border-radius:18px;background:#121618;border:2px solid {{c.border}};box-shadow:{{c.glow}};position:relative;overflow:hidden;cursor:pointer;opacity:{{c.opacity}};transition:opacity .3s,border-color .3s;animation:{{c.anim}}">
 <div style="position:absolute;inset:8px 8px 40px;border-radius:12px;border:1px dashed {{c.dash}};display:flex;align-items:center;justify-content:center;font-size:11px;color:#6F7A7D;background:#181D20 {{c.img}} center/cover no-repeat">{{c.ph}}</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#F0F3F3">{{c.name}}</div>
 </button>
@@ -71,8 +71,8 @@ input::placeholder{color:#6F7A7D}
 <button onClick="{{listen}}" style="height:34px;border-radius:17px;border:none;background:#181D20;color:{{accent}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;text-transform:uppercase;padding:0 12px;cursor:pointer">Послушать</button>
 </div>
 <div style="display:flex;gap:8px">
-<a href="{{homeHref}}" aria-label="В главное меню" style="height:56px;padding:0 18px;flex:none;box-sizing:border-box;border-radius:28px;background:#121618;border:1.5px solid #232A2E;display:flex;align-items:center;gap:8px;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Меню</a>
-<button onClick="{{next}}" style="flex:1;height:56px;border-radius:28px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.5px;cursor:pointer">Следующий мем</button>
+<a href="{{homeHref}}" aria-label="В главное меню" style="height:56px;padding:0 14px;flex:1;min-width:0;justify-content:center;box-sizing:border-box;border-radius:28px;background:#121618;border:1.5px solid #232A2E;display:flex;align-items:center;gap:8px;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Меню</a>
+<button onClick="{{next}}" style="flex:1;height:56px;border-radius:28px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.5px;cursor:pointer">Следующий мем</button>
 </div>
 </div>
 </sc-if>
@@ -155,12 +155,13 @@ const s = this.state;
 const guessing = s.phase === 'guess';
 const cards = s.items.map((it, i) => { const name = it.name;
 let border = 'transparent', glow = 'none', opacity = 1;
+const anim = guessing ? 'uzUp .38s cubic-bezier(.2,.8,.2,1) ' + (0.1 + i * 0.07) + 's both' : (i === this.right ? 'uzPulse .5s ease .1s both' : (i === s.picked ? 'uzShake .42s ease both' : 'none'));
 if (!guessing) {
 if (i === this.right) { border = accent; glow = '0 0 18px rgba(45,212,191,.35)'; }
 else if (i === s.picked) border = '#F43F5E';
 else opacity = 0.35;
 }
-return { name, border, glow, opacity, img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), pick: () => this.choose(i) };
+return { name, anim, border, glow, opacity, img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), pick: () => this.choose(i) };
 });
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;
