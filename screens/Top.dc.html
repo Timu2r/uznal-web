@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Рейтинг</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button{font-family:inherit}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="padding:22px 20px 0;display:flex;align-items:baseline;justify-content:space-between">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px">Рейтинг</div>
+<div style="font-size:12px;color:#8C9698">Обновится через 2 ч</div>
+</div>
+<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#121618;border:1px solid #232A2E;border-radius:22px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" style="height:40px;border-radius:18px;border:none;background:{{t.bg}};color:{{t.color}};font-size:14px;font-weight:600;cursor:pointer;transition:background .2s">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="margin:16px 20px 0;height:272px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end">
+<sc-for list="{{podium}}" as="p" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:center">
+<sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:2px"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg></sc-if>
+<div style="width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:#181D20;border:2.5px solid {{p.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{p.ring}}">{{p.initial}}</div>
+<div style="margin-top:6px;font-size:13px;font-weight:600;white-space:nowrap">{{p.name}}</div>
+<div style="font-size:12px;color:#8C9698">{{p.points}}</div>
+<div style="margin-top:8px;width:100%;height:{{p.h}}px;border-radius:16px 16px 6px 6px;background:{{p.block}};border:1px solid {{p.blockBorder}};border-bottom:none;box-sizing:border-box;display:flex;justify-content:center;padding-top:10px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;color:{{p.ring}};transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden">{{p.rank}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin:12px 20px 0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;height:52px;box-sizing:border-box;padding:0 14px;border-radius:16px;background:#121618;border:1px solid #232A2E">
+<div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:#6F7A7D">{{r.rank}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#181D20;border:1px solid #2A3236;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#B9C2C4">{{r.initial}}</div>
+<div style="flex:1;font-size:15px;font-weight:600">{{r.name}}</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{r.points}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin:10px 20px 0;display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 14px;border-radius:18px;background:#0F2E2A;border:1.5px solid {{accent}}">
+<div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:{{accent}}">{{myRank}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#07090A;border:1.5px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5EEAD4">{{uz.initial}}</div>
+<div style="flex:1"><div style="font-size:15px;font-weight:600">Ты</div><div style="font-size:11px;color:#8FD9CC">{{myGap}}</div></div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{myPts}}</div>
+</div>
+<sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
+<nav style="position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;background:rgba(38,44,48,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:6px;gap:4px;box-sizing:border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;height:52px;border-radius:26px;background:{{n.iosBg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:{{n.color}};text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{false}}">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#121618;border-top:1px solid #1B2124;display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 0, grown: false }; }
+componentDidMount() { this.t = setTimeout(() => this.setState({ grown: true }), 120); }
+componentWillUnmount() { clearTimeout(this.t); }
+pickTab(i) {
+clearTimeout(this.t);
+this.setState({ tab: i, grown: false });
+this.t = setTimeout(() => this.setState({ grown: true }), 120);
+}
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+v.prizesHref = ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html';
+v.editHref = ny ? 'NYProfileEdit.dc.html' : 'ProfileEdit.dc.html';
+v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const platform = this.props.platform ?? 'ios';
+const tabs = ['Друзья', 'Все', 'Неделя'].map((label, i) => ({
+label,
+bg: this.state.tab === i ? '#232A2E' : 'transparent',
+color: this.state.tab === i ? '#F0F3F3' : '#8C9698',
+pick: () => this.pickTab(i)
+}));
+const sets = [
+[2480, 2110, 1890, 1705, 1610, 1480, 1390],
+[9820, 9410, 8975, 8600, 8240, 7990, 7710],
+[640, 590, 555, 520, 470, 455, 430]
+];
+const pts = sets[this.state.tab];
+const fmt = (n) => n.toLocaleString('ru-RU');
+const g = this.state.grown;
+const meta = [
+{ rank: '2', pos: 1, size: 60, h: 92, ring: '#CBD5E1', block: '#14181B', blockBorder: '#2A3236' },
+{ rank: '1', pos: 0, size: 74, h: 124, ring: '#FBBF24', block: '#211B0D', blockBorder: '#4D3D14', first: true },
+{ rank: '3', pos: 2, size: 56, h: 70, ring: '#FB923C', block: '#1F160F', blockBorder: '#4A2E19' }
+];
+const podium = meta.map((m) => ({
+...m, first: !!m.first,
+name: this.names[m.pos], initial: this.names[m.pos][0],
+points: fmt(pts[m.pos]),
+h: g ? m.h : 8
+}));
+const rows = [3, 4, 5, 6].map((i) => ({ rank: String(i + 1), name: this.names[i], initial: this.names[i][0], points: fmt(pts[i]) }));
+const myPts = this.state.tab === 2 ? UZ.s.history.filter((h) => h.when === new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) && h.v > 0).reduce((a, h) => a + h.v, 0) : UZ.s.points;
+const above = pts.filter((p) => p > myPts);
+const myRank = above.length + 1 + (above.length >= 7 ? 6 : 0);
+const gap = above.length ? above[above.length - 1] - myPts + 1 : 0;
+const items = [
+['Играть', (this.props.newYear ? 'MainNY.dc.html' : 'Main.dc.html'), 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+['Рейтинг', (this.props.newYear ? 'NYTop.dc.html' : 'Top.dc.html'), 'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3'],
+['Магазин', (this.props.newYear ? 'NYShop.dc.html' : 'Shop.dc.html'), 'M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z'],
+['Профиль', (this.props.newYear ? 'NYProfile.dc.html' : 'Profile.dc.html'), 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0']
+];
+const nav = items.map((it, i) => ({
+label: it[0], href: it[1], icon: it[2],
+color: i === 1 ? accent : '#B9C2C4',
+iosBg: i === 1 ? 'rgba(255,255,255,.12)' : 'transparent',
+mdBg: i === 1 ? '#0F2E2A' : 'transparent'
+}));
+const extra = { myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : 'Ты на первом месте!' };
+return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android' });
+}
+}
+</script>
+</body>
+</html>

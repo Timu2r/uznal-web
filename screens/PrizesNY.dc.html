@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Новогодняя рулетка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+@keyframes fall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#060A0D;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:30px 0 20px;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;pointer-events:none" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:fall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+</div>
+<svg width="390" height="44" viewBox="0 0 390 44" style="position:absolute;top:0;left:0;pointer-events:none" aria-hidden="true"><path d="M-5 6 Q 48 30 97 10 T 195 10 T 293 10 T 395 8" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<div style="position:absolute;top:0;left:0;width:390px;height:44px;pointer-events:none" aria-hidden="true">
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:8px;height:11px;border-radius:4px 4px 5px 5px;background:{{b.c}};box-shadow:0 0 10px {{b.c}};animation:blink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:0 20px">
+<a href="MainNY.dc.html" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1"></div>
+<div style="display:flex;align-items:center;gap:6px;background:#121618;border-radius:999px;padding:7px 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{accent}}" stroke="{{accent}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px">{{balance}}</span><span style="font-size:11px;color:#8C9698">очков</span></div>
+</div>
+<div style="margin-top:16px;padding:0 20px">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;line-height:1;text-transform:uppercase">Новогодняя <span style="color:#F43F5E">рулетка</span></div>
+<div style="margin-top:6px;font-size:13px;color:#8C9698">Праздничные призы до 31 декабря. Очки дают только за игру.</div>
+</div>
+<div style="margin-top:18px;position:relative;height:164px;overflow:hidden;background:#0B0E0F;border-top:1px solid #161B1D;border-bottom:1px solid #161B1D">
+<div style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translateX({{x}}px);transition:{{transition}}">
+<sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
+<div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:18px;background:#121618;border:1.5px solid {{c.border}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="{{c.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"/></svg>
+<div style="font-size:12px;font-weight:700;text-align:center;padding:0 6px;line-height:1.2">{{c.name}}</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:{{c.color}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;top:0;bottom:0;left:0;width:60px;background:linear-gradient(90deg,#0B0E0F,rgba(11,14,15,0))"></div>
+<div style="position:absolute;top:0;bottom:0;right:0;width:60px;background:linear-gradient(270deg,#0B0E0F,rgba(11,14,15,0))"></div>
+<div style="position:absolute;top:0;bottom:0;left:194px;width:2px;background:{{accent}};box-shadow:0 0 12px rgba(45,212,191,.6)"></div>
+<svg width="18" height="10" viewBox="0 0 18 10" style="position:absolute;top:0;left:186px" aria-hidden="true"><path d="M0 0h18L9 10z" fill="{{accent}}"/></svg>
+</div>
+<div style="margin:12px 20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{odds}}" as="o" hint-placeholder-count="4">
+<div style="border-radius:12px;background:#121618;padding:8px 6px;text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{o.color}}">{{o.pct}}</div>
+<div style="font-size:10px;font-weight:700;letter-spacing:.5px;color:#8C9698;text-transform:uppercase">{{o.name}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin:18px 20px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Главные призы</div>
+<div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="height:88px;box-sizing:border-box;border-radius:18px;background:#1C170A;border:1.5px solid #4D3D14;padding:12px;display:flex;flex-direction:column;justify-content:space-between">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">От 5 до 50 Stars</div><div style="font-size:11px;color:#C9A64A">Сколько выпадет, случайно</div></div>
+</div>
+<div style="height:88px;box-sizing:border-box;border-radius:18px;background:#1C170A;border:1.5px solid #4D3D14;padding:12px;display:flex;flex-direction:column;justify-content:space-between">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Premium</div><div style="font-size:11px;color:#C9A64A">Подарком на 3, 6 или 12 мес</div></div>
+</div>
+</div>
+<div style="margin:8px 20px 0;height:58px;box-sizing:border-box;border-radius:18px;border:1.5px dashed #5B4A86;background:#151022;display:flex;align-items:center;gap:12px;padding:0 14px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/></svg>
+<div style="flex:1"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">NFT-подарки Telegram</div><div style="font-size:11px;color:#A99BD1">Уникальные коллекционные подарки в рулетке</div></div>
+<div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#C4B5FD;background:#241A3A;border-radius:999px;padding:5px 9px">Скоро</div>
+</div>
+<div style="margin:auto 20px 0;display:flex;flex-direction:column;gap:8px">
+<div style="text-align:center;font-size:12px;color:#8C9698">{{freeText}}</div>
+<button onClick="{{spin}}" style="height:58px;border-radius:29px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 26px rgba(45,212,191,.25)">{{btnLabel}}</button>
+</div>
+<sc-if value="{{showWin}}" hint-placeholder-val="{{false}}">
+<div onClick="{{close}}" style="position:absolute;inset:0;background:rgba(5,6,7,.82);display:flex;align-items:center;justify-content:center;padding:24px">
+<div style="width:100%;border-radius:26px;background:#121618;border:2px solid {{win.color}};padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">Тебе выпало</div>
+<div style="width:96px;height:96px;border-radius:24px;background:#0B0E0F;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{win.icon}}"/></svg></div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{win.name}}</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{{win.color}}">{{win.rarity}}</div>
+<button style="margin-top:8px;width:100%;height:52px;border-radius:26px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{win.cta}}</button>
+<div style="font-size:12px;color:#6F7A7D">Нажми на фон, чтобы закрыть</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { x: 195 - 55, anim: false, spinning: false, done: false, pick: 0, balance: UZ.s.points }; }
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+prizes() {
+return [
+{ name: 'Рамка «Гирлянда»', rarity: 'Обычный', color: '#94A3B8', cta: 'Надеть', icon: 'M22 6L2 6M22 18L2 18M6 2L6 22M18 2L18 22', w: 35 },
+{ name: 'Аватар «Снеговик»', rarity: 'Обычный', color: '#94A3B8', cta: 'Поставить', icon: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', w: 35 },
+{ name: 'Баннер «Снегопад»', rarity: 'Редкий', color: '#38BDF8', cta: 'Поставить', icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21', w: 15 },
+{ name: 'Ник «Мороз»', rarity: 'Редкий', color: '#38BDF8', cta: 'Выбрать цвет', icon: 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8zM13 6.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0M17 10.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0M6 12.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0M8 7.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0', w: 7 },
+{ name: 'Эффект «Снежинки»', rarity: 'Эпический', color: '#A78BFA', cta: 'Включить', icon: 'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4M2 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', w: 7 },
+{ name: '5–50 Stars', rarity: 'Легендарный', color: '#FBBF24', cta: 'Забрать', icon: 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z', w: 0.6, stars: true },
+{ name: 'Premium 3 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.3 },
+{ name: 'Premium 6 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.07 },
+{ name: 'Premium 12 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.03 }
+];
+}
+spin() {
+const s = this.state;
+const free = UZ.s.freeSpin !== new Date().toISOString().slice(0, 10);
+if (s.spinning || (!free && s.balance < 100)) return;
+clearTimeout(this.t1); clearTimeout(this.t2);
+const list = this.prizes();
+const total = list.reduce((a, p) => a + p.w, 0);
+let r = Math.random() * total, pick = 0;
+for (let i = 0; i < list.length; i++) { r -= list[i].w; if (r <= 0) { pick = i; break; } }
+this.setState({ x: 195 - 55, anim: false, spinning: true, done: false, pick, amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
+if (free) { UZ.s.freeSpin = new Date().toISOString().slice(0, 10); UZ.save(); } else UZ.spend(100, 'Рулетка призов');
+this.t1 = setTimeout(() => {
+const jitter = Math.round(Math.random() * 50 - 25);
+this.setState({ x: 195 - (34 * 120 + 55) + jitter, anim: true });
+this.t2 = setTimeout(() => this.setState({ spinning: false, done: true }), 4500);
+}, 60);
+}
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF';
+const s = this.state;
+const list = this.prizes();
+const seq = [0, 2, 1, 4, 0, 3, 1, 5, 2, 0, 6, 1, 3, 0, 4, 1, 7, 2, 0, 8];
+const reel = Array.from({ length: 40 }, (_, i) => {
+const p = i === 34 ? list[s.pick] : list[seq[i % seq.length]];
+return { ...p, border: s.done && i === 34 ? p.color : '#1B2124' };
+});
+const odds = [['Обычный', '70%', '#94A3B8'], ['Редкий', '22%', '#38BDF8'], ['Эпик', '7%', '#A78BFA'], ['Легенда', '1%', '#FBBF24']].map((o) => ({ name: o[0], pct: o[1], color: o[2] }));
+const freeNow = UZ.s.freeSpin !== new Date().toISOString().slice(0, 10);
+const can = !s.spinning && (freeNow || s.balance >= 100);
+const flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.25 + (i % 4) * 0.15, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+const bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; const y = 8 + Math.round(10 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))); return { x, y, c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+return {
+flakes, bulbs, accent, reel, odds, balance: s.balance.toLocaleString('ru-RU'),
+x: s.x, transition: s.anim ? 'transform 4.3s cubic-bezier(.08,.6,.12,1)' : 'none',
+btnLabel: s.spinning ? 'Крутится…' : (freeNow ? 'Крутить бесплатно' : (s.balance >= 100 ? 'Крутить за 100 очков' : 'Не хватает очков')),
+freeText: freeNow ? 'Сегодня одна прокрутка бесплатно' : (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; return 'Бесплатная прокрутка раз в день · следующая через ' + String(Math.floor(ms / 3600000)).padStart(2, '0') + ':' + String(Math.floor(ms / 60000) % 60).padStart(2, '0'); })(),
+btnBg: can ? accent : '#181D20', btnColor: can ? '#062B26' : '#6F7A7D',
+showWin: s.done, win: list[s.pick].stars ? { ...list[s.pick], name: (s.amt || 5) + ' Stars' } : list[s.pick],
+spin: () => this.spin(),
+close: () => { const w = list[s.pick]; UZ.s.prizes.unshift(w.stars ? (s.amt || 5) + ' Stars' : w.name); UZ.save(); UZ.vibrate('success'); this.setState({ done: false, balance: UZ.s.points }); }
+};
+}
+}
+</script>
+</body>
+</html>

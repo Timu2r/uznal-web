@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Раунд: музыка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button,input{font-family:inherit}
+input::placeholder{color:#6F7A7D}
+input[type=range]{accent-color:#2DD4BF}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;gap:8px">
+<a href="{{homeHref}}" aria-label="Выйти из игры" style="width:40px;height:40px;border-radius:50%;background:#121618;border:none;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<button onClick="{{toggleVol}}" aria-label="Громкость" style="width:44px;height:44px;border-radius:14px;background:{{volBtnBg}};border:1px solid #232A2E;display:flex;align-items:center;justify-content:center;color:#F0F3F3;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{volIcon}}"/></svg></button>
+<div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase;cursor:pointer">Трек по звуку<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
+<div style="width:96px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{accent}}">{{score}}</div><div style="font-size:11px;color:#8C9698">очков</div></div>
+</div>
+<sc-if value="{{volOpen}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;top:68px;left:20px;z-index:5;width:250px;box-sizing:border-box;background:#181D20;border:1px solid #2A3236;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.5)">
+<label for="vol" style="font-size:12px;color:#8C9698">Звук</label>
+<input id="vol" type="range" min="0" max="100" step="1" value="{{vol}}" onChange="{{onVol}}" style="flex:1">
+<div style="width:34px;text-align:right;font-size:13px;font-weight:600">{{vol}}%</div>
+</div>
+</sc-if>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="height:44px;box-sizing:border-box;border-radius:12px;background:{{r.bg}};border:1px solid {{r.border}};display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px;font-weight:600;color:{{r.color}}">
+<span style="flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.text}}</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px">{{r.pts}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:auto;position:relative;height:28px">
+<div style="position:absolute;left:{{bubbleLeft}}px;top:0;height:24px;padding:0 8px;border-radius:8px;background:{{accent}};color:#062B26;font-size:12px;font-weight:700;display:flex;align-items:center;transition:left .4s">{{secsLabel}}</div>
+</div>
+<div style="margin-top:4px;position:relative;height:8px;border-radius:4px;background:#181D20;overflow:hidden">
+<div style="position:absolute;left:0;top:0;bottom:0;width:{{unlockedPx}}px;background:#173B36;transition:width .4s"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:{{fillPx}}px;background:{{accent}};transition:{{fillTransition}}"></div>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><div style="position:absolute;top:0;bottom:0;left:{{t}}px;width:2px;background:#07090A"></div></sc-for>
+</div>
+<div style="margin-top:6px;text-align:right;font-size:11px;font-weight:600;color:#8C9698;font-variant-numeric:tabular-nums">{{timeLabel}}</div>
+<div style="margin-top:14px;display:flex;justify-content:center">
+<button onClick="{{play}}" aria-label="Слушать фрагмент" style="width:68px;height:68px;border-radius:50%;border:none;background:{{accent}};display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 22px rgba(45,212,191,.3)">
+<sc-if value="{{playing}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z"/></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{true}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></sc-if>
+</button>
+</div>
+<div style="margin-top:auto;position:relative">
+<sc-if value="{{showSuggest}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;left:0;right:0;bottom:62px;background:#181D20;border:1px solid #2A3236;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 -10px 30px rgba(0,0,0,.5)">
+<sc-for list="{{suggest}}" as="s" hint-placeholder-count="3">
+<button onClick="{{s.pick}}" style="height:42px;border:none;border-radius:10px;background:transparent;color:#F0F3F3;text-align:left;padding:0 12px;font-size:14px;cursor:pointer">{{s.text}}</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;gap:10px">
+<label for="guess" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Название трека или исполнитель</label>
+<div style="flex:1;min-width:0;height:52px;border-radius:26px;background:#121618;border:1.5px solid {{inputBorder}};display:flex;align-items:center;gap:10px;padding:0 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C9698" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
+<input id="guess" value="{{query}}" onChange="{{onInput}}" placeholder="Трек или исполнитель" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F0F3F3;font-size:15px">
+</div>
+<button onClick="{{action}}" style="width:124px;height:52px;border-radius:26px;border:{{actBorder}};background:{{actBg}};color:{{actColor}};font-size:14px;font-weight:700;cursor:pointer">{{actLabel}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:20px;background:#121618;border:1px solid #232A2E;border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center">
+<div style="width:76px;height:76px;flex:none;border-radius:14px;background:#181D20;border:1px dashed #3A4447;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8C9698;background-image:{{coverBg}};background-size:cover;background-position:center">{{coverTxt}}</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:16px;font-weight:600">{{trackTitle}}</div>
+<div style="font-size:13px;color:#8C9698;margin-top:2px">{{trackArtist}}</div>
+<div style="margin-top:10px;display:flex;gap:8px">
+<button onClick="{{openYm}}" style="height:34px;border-radius:17px;border:1px solid #2A3236;background:#181D20;color:#F0F3F3;font-size:13px;font-weight:600;padding:0 12px;display:flex;align-items:center;gap:6px;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{accent}}" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Послушать</button>
+<button onClick="{{like}}" aria-label="Нравится" style="width:34px;height:34px;border-radius:17px;border:1px solid {{likeBorder}};background:#181D20;color:{{likeColor}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88ZM7 10v12"/></svg></button>
+<button onClick="{{dislike}}" aria-label="Не нравится" style="width:34px;height:34px;border-radius:17px;border:1px solid {{dislikeBorder}};background:#181D20;color:{{dislikeColor}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88ZM17 14V2"/></svg></button>
+</div>
+</div>
+</div>
+<div style="margin-top:12px;text-align:center;font-size:14px;color:#8C9698">{{verdict}}</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px">
+<a href="{{homeHref}}" aria-label="В главное меню" style="height:56px;padding:0 18px;flex:none;box-sizing:border-box;border-radius:28px;background:#121618;border:1.5px solid #232A2E;display:flex;align-items:center;gap:8px;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Меню</a>
+<a href="#" onClick="{{next}}" style="flex:1;display:flex;align-items:center;justify-content:center;height:56px;border-radius:28px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;text-decoration:none">Следующий раунд</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{modal}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeYm}}" style="position:absolute;inset:0;z-index:10;background:rgba(5,6,7,.78);display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="width:100%;background:#121618;border:1px solid #2A3236;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:14px;font-weight:700">Яндекс Музыка</div><div style="font-size:12px;color:#8C9698">Нажми на фон, чтобы закрыть</div></div>
+<div style="height:150px;border-radius:14px;background:#181D20;border:1px dashed #3A4447;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8C9698;text-align:center;padding:0 20px">[встроенный плеер Яндекс Музыки с этим треком]</div>
+<a href="{{ymHref}}" style="height:46px;border-radius:14px;background:#FFDB4D;color:#1A1400;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">Открыть в Яндекс Музыке</a>
+<button onClick="{{copyName}}" style="height:42px;border-radius:14px;border:1px solid #2A3236;background:transparent;color:#F0F3F3;font-size:14px;font-weight:600;cursor:pointer">{{copyLabel}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.74)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 24px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;border-radius:14px;background:#0F2E2A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Как играть</div><div style="margin-top:3px;font-size:13px;color:#8C9698">{{help.title}}</div></div>
+</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{help.steps}}" as="h" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="width:28px;height:28px;flex:none;border-radius:50%;background:#161B1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:#2DD4BF">{{h.n}}</span>
+<span style="font-size:14px;line-height:1.45;color:#D5DCDD;padding-top:4px">{{h.t}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{help.hasNote}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;border-radius:14px;background:#161B1E;padding:10px 12px;font-size:12px;color:#8C9698">{{help.note}}</div></sc-if>
+<button onClick="{{closeHelp}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Понятно</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+let vol = 70;
+try { const v = window.localStorage.getItem('uznal-volume'); if (v !== null) vol = Number(v); } catch (e) {}
+const pair = UZ.C.pick(UZ.C.MUSIC_ROUNDS);
+this.state = { step: 0, tried: [], query: '', playing: false, fillPx: 0, anim: false, phase: 'guess', vol, volOpen: false, modal: false, liked: 0, score: 6, track: { artist: pair[0], title: pair[1] }, loading: true, copied: false };
+}
+componentDidMount() { const t = this.state.track; UZ.C.loadTrack(t.artist, t.title).then((tr) => this.setState({ track: tr, loading: false })); }
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); UZ.stop(); }
+label() { return UZ.C.songLabel(this.state.track); }
+finish(win, pts) { const t = this.state.track; UZ.roundDone({ ok: win, pts: win ? pts : 0, answer: this.label(), img: t.cover, mode: 'Трек по звуку', game: 'Музыка' }); }
+secs() { return [0.5, 1, 2, 4, 8, 15][this.state.step]; }
+px(s) { return Math.max(6, Math.round(350 * s / 15)); }
+play() {
+if (this.state.playing) return;
+clearTimeout(this.t1); clearTimeout(this.t2);
+this.setState({ playing: true, fillPx: 0, anim: false });
+if (this.state.track.preview) { const a = UZ.audio || (UZ.audio = new Audio()); }
+UZ.s.settings.vol = this.state.vol < 34 ? 0 : (this.state.vol < 67 ? 1 : 2);
+UZ.play(this.state.track.preview, this.secs());
+if (UZ.audio) UZ.audio.volume = this.state.vol / 100;
+this.t1 = setTimeout(() => this.setState({ anim: true, fillPx: this.px(this.secs()) }), 40);
+this.t2 = setTimeout(() => this.setState({ playing: false, anim: false, fillPx: 0 }), this.secs() * 1000 + 300);
+}
+advance(entry) {
+const tried = this.state.tried.concat([entry]);
+if (this.state.step >= 5) { this.setState({ tried, phase: 'lose', query: '' }); this.finish(false, 0); }
+else this.setState({ tried, step: this.state.step + 1, query: '' });
+}
+act() {
+const q = this.state.query.trim();
+if (q) {
+const n = UZ.C.norm, t = this.state.track;
+if (n(q) === n(this.label()) || n(q) === n(t.title)) {
+const pts = 6 - this.state.step;
+this.setState({ tried: this.state.tried.concat([{ type: 'win', text: this.label(), pts }]), phase: 'win', query: '', score: pts });
+this.finish(true, pts);
+UZ.play(t.preview, 30);
+} else this.advance({ type: 'wrong', text: q });
+} else if (this.state.step >= 5) { this.setState({ phase: 'lose' }); this.finish(false, 0); UZ.play(this.state.track.preview, 30); }
+else this.advance({ type: 'skip' });
+}
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.help = {"title": "Трек по звуку", "steps": [{"n": "1", "t": "Нажми play: сначала играет всего 0,5 секунды трека."}, {"n": "2", "t": "Начни писать название или исполнителя и выбери вариант из подсказок."}, {"n": "3", "t": "Не узнал? Жми «Пропустить», откроется кусок длиннее: 1, 2, 4, 8 и 15 секунд."}, {"n": "4", "t": "Чем раньше угадал, тем больше очков: от +6 до +1."}], "note": "Громкость сохраняется, кнопка слева сверху.", "hasNote": true};
+v.helpOpen = !!(this.state && this.state.helpOpen);
+v.openHelp = () => this.setState({ helpOpen: true });
+v.closeHelp = () => this.setState({ helpOpen: false });
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const s = this.state;
+const guessing = s.phase === 'guess';
+const rows = Array.from({ length: 6 }, (_, i) => {
+const t = s.tried[i];
+if (t && t.type === 'skip') return { text: 'Пропущено', pts: '', color: '#8C9698', bg: '#121618', border: '#1B2124' };
+if (t && t.type === 'wrong') return { text: '× ' + t.text, pts: '', color: '#FCA5A5', bg: '#1F1214', border: '#4A2228' };
+if (t && t.type === 'win') return { text: t.text, pts: '+' + t.pts, color: '#062B26', bg: accent, border: accent };
+if (guessing && i === s.tried.length) return { text: '', pts: '', color: '#8C9698', bg: '#181D20', border: '#2A3236' };
+return { text: '', pts: '', color: '#8C9698', bg: '#101315', border: '#161B1D' };
+});
+const unlockedPx = this.px(this.secs());
+const ticks = [0.5, 1, 2, 4, 8].map((v) => Math.round(350 * v / 15));
+const secsLabel = String(this.secs()).replace('.', ',') + ' с';
+const pool = UZ.C.SONGS.map((x) => UZ.C.songLabel(x)).filter((x) => UZ.C.norm(x).includes(UZ.C.norm(s.query))).slice(0, 4);
+const q = s.query;
+const showSuggest = guessing && q.length > 0 && pool.length > 0 && pool.indexOf(q) === -1;
+const last = s.step >= 5;
+let actLabel = 'Пропустить', actBg = 'transparent', actColor = '#F0F3F3', actBorder = '1px solid #2A3236';
+if (q) { actLabel = 'Ответить'; actBg = accent; actColor = '#062B26'; actBorder = 'none'; }
+else if (last) { actLabel = 'Сдаться'; actBg = '#E11D48'; actColor = '#FFFFFF'; actBorder = 'none'; }
+const save = (v) => { try { window.localStorage.setItem('uznal-volume', String(v)); } catch (e) {} };
+const won = s.tried.find((t) => t.type === 'win');
+return {
+accent, rows, guessing, revealed: !guessing, ticks, secsLabel, unlockedPx,
+bubbleLeft: Math.min(Math.max(unlockedPx - 22, 0), 300),
+fillPx: s.fillPx, fillTransition: s.anim ? 'width ' + this.secs() + 's linear' : 'none',
+timeLabel: s.loading ? 'загружаю трек…' : (!s.track.preview ? 'звук не загрузился' : '0:00,0 / 0:' + (this.secs() < 10 ? '0' : '') + String(this.secs()).replace('.', ',')),
+playing: s.playing, paused: !s.playing, score: guessing ? 6 - s.step : (won ? won.pts : 0),
+coverBg: s.track.cover ? 'url(' + s.track.cover + ')' : 'none', coverTxt: s.track.cover ? '' : 'нет обложки',
+trackTitle: s.track.title, trackArtist: s.track.artist,
+ymHref: 'https://music.yandex.ru/search?text=' + encodeURIComponent(this.label()),
+copyLabel: s.copied ? 'Скопировано' : 'Скопировать название',
+copyName: () => { try { navigator.clipboard.writeText(this.label()); } catch (e) {} this.setState({ copied: true }); },
+next: (e) => { e.preventDefault(); UZ.next('RoundMusic'); },
+query: q, inputBorder: q ? accent : '#232A2E', showSuggest,
+suggest: pool.map((text) => ({ text, pick: () => this.setState({ query: text }) })),
+actLabel, actBg, actColor, actBorder,
+vol: s.vol, volOpen: s.volOpen, volBtnBg: s.volOpen ? '#232A2E' : '#121618',
+volIcon: s.vol === 0 ? 'M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298zM16.5 14.5l5-5M16.5 9.5l5 5' : (s.vol < 50 ? 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6' : 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728'),
+verdict: won ? 'Узнал с ' + (6 - won.pts + 1) + '-й попытки' : 'Не угадал, очки за раунд: 0',
+modal: s.modal,
+likeColor: s.liked === 1 ? accent : '#B9C2C4', likeBorder: s.liked === 1 ? accent : '#2A3236',
+dislikeColor: s.liked === -1 ? '#FCA5A5' : '#B9C2C4', dislikeBorder: s.liked === -1 ? '#FCA5A5' : '#2A3236',
+onInput: (e) => this.setState({ query: e.target.value }),
+onVol: (e) => { const v = Number(e.target.value); this.setState({ vol: v }); save(v); },
+toggleVol: () => this.setState({ volOpen: !s.volOpen }),
+play: () => this.play(),
+action: () => this.act(),
+openYm: () => this.setState({ modal: true }),
+closeYm: () => this.setState({ modal: false }),
+like: () => this.setState({ liked: s.liked === 1 ? 0 : 1 }),
+dislike: () => this.setState({ liked: s.liked === -1 ? 0 : -1 }),
+reset: () => UZ.go('RoundMusic')
+};
+}
+}
+</script>
+</body>
+</html>

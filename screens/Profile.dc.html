@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Профиль</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button{font-family:inherit}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="height:122px;background:{{banner.bg}};position:relative;overflow:hidden;transition:background .3s">
+<div style="position:absolute;right:-6px;top:-6px;display:grid;grid-template-columns:repeat(9,22px);gap:5px;opacity:.9">
+<sc-for list="{{bannerTiles}}" as="b" hint-placeholder-count="45"><div style="width:22px;height:22px;border-radius:5px;background:{{b.c}};opacity:{{b.o}}"></div></sc-for>
+</div>
+<a href="{{settingsHref}}" aria-label="Настройки" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(7,9,10,.55);color:#F0F3F3;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></a>
+</div>
+<div style="padding:0 20px;margin-top:-44px;display:flex;align-items:flex-end;gap:14px;position:relative">
+<div style="width:88px;height:88px;flex:none;border-radius:50%;padding:4px;box-sizing:border-box;background:#07090A;border:3px {{frame.style}} {{frame.color}};box-shadow:{{frame.glow}};transition:border-color .3s,box-shadow .3s">
+<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:#5EEAD4;background-image:{{photoBg}};background-size:cover;background-position:center">{{photoTxt}}</div>
+</div>
+<div style="flex:1;padding-bottom:6px;min-width:0">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;color:{{nickColor}}">{{uz.name}}</div>
+<div style="margin-top:4px;font-size:12px;color:#8C9698">{{subline}}</div>
+</div>
+</div>
+<div style="margin:14px 20px 0">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase">Уровень {{uz.level}}</div>
+<div style="font-size:11px;color:#8C9698">{{uz.xp}} / 100 опыта</div>
+</div>
+<div style="margin-top:6px;height:6px;border-radius:3px;background:#181D20;overflow:hidden"><div style="width:{{uz.xpPct}}%;height:6px;background:{{accent}}"></div></div>
+</div>
+<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<a href="{{editHref}}" style="height:44px;box-sizing:border-box;border-radius:22px;border:1.5px solid #232A2E;color:#F0F3F3;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;text-transform:uppercase;text-decoration:none">Изменить</a>
+<button onClick="{{invite}}" style="height:44px;border-radius:22px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;text-transform:uppercase;cursor:pointer">Позвать друга</button>
+</div>
+<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="border-radius:14px;background:#121618;padding:10px 6px;text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1">{{s.v}}</div>
+<div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase;line-height:1.2">{{s.l}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin:18px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Достижения</div>
+<div style="font-size:12px;font-weight:700;color:#8C9698"><span style="color:{{accent}}">3</span> из 24</div>
+</div>
+<div style="margin:10px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:{{f.bg}};border:1.5px solid {{f.border}};padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:{{f.glow}};transition:background .3s,border-color .3s">
+<svg width="78" height="84" viewBox="0 0 52 56" aria-hidden="true"><path d="M26 2l22 12.5v25L26 54 4 39.5v-25z" fill="{{f.fill}}" stroke="{{f.color}}" stroke-width="2.5"/><path d="M26 8.5l16.5 9.4v19L26 46.5 9.5 36.9v-19z" fill="none" stroke="{{f.color}}" stroke-width="1" opacity=".35"/><g transform="translate(14 16)"><path d="{{f.icon}}" fill="none" stroke="{{f.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<div style="flex:1;min-width:0">
+<div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{{f.color}}">{{f.tier}}</div>
+<div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase">{{f.name}}</div>
+<div style="margin-top:5px;font-size:12px;color:#B9C2C4;line-height:1.35">{{f.desc}}</div>
+<div style="margin-top:6px;display:flex;align-items:center;gap:8px">
+<div style="flex:1;height:5px;border-radius:3px;background:#232A2E;overflow:hidden"><div style="width:{{f.pct}}%;height:5px;background:{{f.color}}"></div></div>
+<div style="font-size:11px;font-weight:700;color:#8C9698">{{f.status}}</div>
+</div>
+</div>
+</div>
+<div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ach}}" as="a" hint-placeholder-count="6">
+<button onClick="{{a.pick}}" aria-label="{{a.name}}" style="height:108px;border-radius:18px;background:#121618;border:1.5px solid {{a.border}};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#F0F3F3;cursor:pointer">
+<span style="opacity:{{a.opacity}}"><svg width="52" height="56" viewBox="0 0 52 56" aria-hidden="true"><path d="M26 2l22 12.5v25L26 54 4 39.5v-25z" fill="{{a.fill}}" stroke="{{a.color}}" stroke-width="2.5"/><path d="M26 8.5l16.5 9.4v19L26 46.5 9.5 36.9v-19z" fill="none" stroke="{{a.color}}" stroke-width="1" opacity=".35"/><g transform="translate(14 16)"><path d="{{a.icon}}" fill="none" stroke="{{a.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+<span style="font-size:11px;font-weight:700;text-align:center;line-height:1.15">{{a.name}}</span>
+<span style="width:80%;height:4px;border-radius:2px;background:#232A2E;overflow:hidden"><span style="display:block;width:{{a.pct}}%;height:4px;background:{{a.color}}"></span></span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
+<nav style="position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;background:rgba(38,44,48,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:6px;gap:4px;box-sizing:border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;height:52px;border-radius:26px;background:{{n.iosBg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:{{n.color}};text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{false}}">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#121618;border-top:1px solid #1B2124;display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); const p = UZ.s.profile; this.state = { tab: 0, frame: p.frame, banner: p.banner, nick: p.nickC, fx: p.fx, sel: 0 }; }
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+v.prizesHref = ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html';
+v.settingsHref = ny ? 'NYSettings.dc.html' : 'Settings.dc.html';
+v.editHref = ny ? 'NYProfileEdit.dc.html' : 'ProfileEdit.dc.html';
+v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const platform = this.props.platform ?? 'ios';
+const s = this.state;
+const frames = [
+{ name: 'Без рамки', color: '#232A2E', style: 'solid', glow: 'none', tag: 'Базовая', tagColor: '#6F7A7D' },
+{ name: 'Неон', color: accent, style: 'solid', glow: '0 0 16px rgba(45,212,191,.45)', tag: 'Обычная', tagColor: '#94A3B8' },
+{ name: 'Золото', color: '#FBBF24', style: 'double', glow: '0 0 14px rgba(251,191,36,.35)', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Искры', color: '#A78BFA', style: 'dashed', glow: 'none', tag: 'Эпик', tagColor: '#A78BFA' }
+];
+const banners = [
+{ name: 'Тёмный', bg: '#101416', tile: '#1E2427', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Бирюза', bg: '#0C2724', tile: accent, tag: 'Обычный', tagColor: '#94A3B8' },
+{ name: 'Ночной город', bg: '#0C1B2A', tile: '#38BDF8', tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Закат', bg: '#2A140F', tile: '#FB923C', tag: 'Эпик', tagColor: '#A78BFA', locked: true }
+];
+const nicks = [
+{ name: 'Белый', c: '#F0F3F3', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Бирюза', c: accent, tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Золото', c: '#FBBF24', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Сирень', c: '#C4B5FD', tag: 'Редкий', tagColor: '#38BDF8', locked: true }
+];
+const fx = [
+{ name: 'Нет', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Искры', tag: 'Эпик', tagColor: '#A78BFA' },
+{ name: 'Конфетти', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Молнии', tag: 'Легенда', tagColor: '#FBBF24', locked: true }
+];
+const cur = [frames, banners, nicks, fx][s.tab];
+const key = ['frame', 'banner', 'nick', 'fx'][s.tab];
+const items = cur.map((it, i) => {
+const on = s[key] === i;
+return {
+name: it.name, tag: it.locked ? 'Закрыто' : (on ? 'Надето' : it.tag), tagColor: it.locked ? '#6F7A7D' : (on ? accent : it.tagColor),
+border: on ? accent : 'transparent', opacity: it.locked ? 0.5 : 1,
+radius: s.tab === 1 ? '10px' : '50%',
+swatch: s.tab === 1 ? it.bg : (s.tab === 2 ? it.c : '#0F2E2A'),
+ring: s.tab === 0 ? it.color : (s.tab === 1 ? it.tile : '#232A2E'), ringStyle: s.tab === 0 ? it.style : 'solid',
+lock: '',
+pick: () => { if (!it.locked) this.setState({ [key]: i }); }
+};
+});
+const b = banners[s.banner];
+const pattern = [0, .5, 0, .8, .2, 0, .6, 0, .3, .4, 0, .9, 0, .5, .2, 0, .7, 0, 0, .3, .6, 0, .4, 1, 0, .2, .5, .2, 0, .5, 0, .7, .3, 0, .6, 0, .8, 0, .4, 0, .5, 0, .2, .7, 0];
+const bannerTiles = pattern.map((o) => ({ c: b.tile, o: o * 0.55 }));
+const tabs = ['Рамки', 'Баннеры', 'Ник', 'Эффекты'].map((label, i) => ({
+label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698',
+pick: () => this.setState({ tab: i })
+}));
+const V = UZ.view();
+const stats = [[V.pointsFmt, 'Очков'], [String(V.streak), 'Дней подряд'], [V.acc + '%', 'Угадано'], [String(V.played), 'Игр']].map((x) => ({ v: x[0], l: x[1] }));
+const badges = [
+{ name: 'Полсекунды', color: accent, icon: 'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z', opacity: 1 },
+{ name: 'Меломан', color: '#A78BFA', icon: 'M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 1 },
+{ name: '5 стран', color: '#6F7A7D', icon: 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 0.5 }
+];
+const tiers = { gold: ['Золото', '#FBBF24', '#2A2210'], silver: ['Серебро', '#CBD5E1', '#1E2328'], bronze: ['Бронза', '#FB923C', '#2A1A10'] };
+const A = [
+{ name: 'Полсекунды', desc: 'Угадай трек за 0,5 секунды', tier: 'gold', got: 1, need: 1, icon: 'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z', date: '28 ноября' },
+{ name: 'Меломан', desc: 'Угадай 100 треков в «Музыке»', tier: 'silver', got: 100, need: 100, icon: 'M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', date: '30 ноября' },
+{ name: 'Мемолог', desc: 'Узнай 50 мемов', tier: 'bronze', got: 50, need: 50, icon: 'M15 10V9M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302M9 10V9M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0', date: '1 декабря' },
+{ name: 'Огонь', desc: 'Играй 7 дней подряд', tier: 'silver', got: 4, need: 7, icon: 'M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4' },
+{ name: 'Турист', desc: 'Поставь точные метки в 5 странах', tier: 'silver', got: 3, need: 5, icon: 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0' },
+{ name: 'Снайпер', desc: 'Поставь метку ближе 1 км от места', tier: 'gold', got: 0, need: 1, icon: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M22 12L18 12M6 12L2 12M12 6L12 2M12 22L12 18' },
+{ name: 'С первого раза', desc: 'Отгадай слово в Вордли с первой попытки', tier: 'gold', got: 0, need: 1, icon: 'M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1z' }
+];
+const view = A.map((x, i) => {
+const t = tiers[x.tier]; const done = x.got >= x.need;
+return {
+name: x.name, desc: x.desc, icon: x.icon,
+color: done ? t[1] : '#6F7A7D', fill: done ? t[2] : '#121618',
+tier: done ? t[0] + ' · получено ' + x.date : t[0] + ' · не получено',
+pct: Math.round(x.got / x.need * 100), status: done ? 'Готово' : x.got + ' / ' + x.need,
+bg: done ? t[2] : '#121618', border: done ? t[1] : '#232A2E',
+glow: done && x.tier === 'gold' ? '0 0 22px rgba(251,191,36,.18)' : 'none'
+};
+});
+const f = view[s.sel];
+const ach = view.slice(1).map((v, k) => ({ ...v, opacity: v.status === 'Готово' ? 1 : 0.55, border: s.sel === k + 1 ? v.color : 'transparent', pick: () => this.setState({ sel: s.sel === k + 1 ? 0 : k + 1 }) }));
+const navItems = [
+['Играть', (this.props.newYear ? 'MainNY.dc.html' : 'Main.dc.html'), 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+['Рейтинг', (this.props.newYear ? 'NYTop.dc.html' : 'Top.dc.html'), 'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3'],
+['Магазин', (this.props.newYear ? 'NYShop.dc.html' : 'Shop.dc.html'), 'M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z'],
+['Профиль', (this.props.newYear ? 'NYProfile.dc.html' : 'Profile.dc.html'), 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0']
+];
+const nav = navItems.map((it, i) => ({
+label: it[0], href: it[1], icon: it[2],
+color: i === 3 ? accent : '#B9C2C4',
+iosBg: i === 3 ? 'rgba(255,255,255,.12)' : 'transparent',
+mdBg: i === 3 ? '#0F2E2A' : 'transparent'
+}));
+return {
+accent, tabs, items, stats, badges, nav, bannerTiles, f, ach,
+invite: () => { const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || {}; const link = 'https://t.me/uznal_game?start=ref_' + (u.id || 0); const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Го угадывать треки и мемы по кусочкам в «Узнал?»'); const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); },
+photoBg: V.photo ? 'url(' + V.photo + ')' : 'none', photoTxt: V.photo ? '' : V.initial,
+subline: (V.username ? V.username + ' · ' : '') + 'в игре с ' + new Date(UZ.s.since || Date.now()).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''),
+banner: b, frame: frames[s.frame], nickColor: nicks[s.nick].c,
+ios: platform === 'ios', android: platform === 'android'
+};
+}
+}
+</script>
+</body>
+</html>

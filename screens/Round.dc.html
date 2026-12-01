@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Раунд</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button{font-family:inherit}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:20px;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a href="{{homeHref}}" aria-label="Выйти из игры" style="width:40px;height:40px;border-radius:50%;background:#121618;border:none;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+<div style="width:48px"></div>
+<div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase;cursor:pointer">Мем по картинке<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
+<div style="width:88px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{accent}}">+{{potential}}</div><div style="font-size:11px;color:#8C9698">можно взять</div></div>
+</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="height:6px;border-radius:3px;background:{{s.bar}}"></div>
+<div style="font-size:11px;font-weight:600;color:{{s.text}}">{{s.label}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:14px;align-self:center;width:350px;height:350px;box-sizing:border-box;padding:8px;border-radius:24px;background:#121618;border:1px solid #232A2E;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="16">
+<div style="position:relative;overflow:hidden;border-radius:12px;background:{{t.bg}};border:1px solid {{t.border}};display:flex;align-items:flex-end;justify-content:flex-start;padding:6px;font-size:11px;color:#062B26;font-weight:600"><div style="position:absolute;left:{{t.x}}px;top:{{t.y}}px;width:334px;height:334px;background-image:{{imgBg}};background-size:cover;background-position:center;opacity:{{t.op}};transition:opacity .5s"></div>{{t.label}}</div>
+</sc-for>
+</div>
+<div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#8C9698">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2L14 2M12 14L15 11M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
+{{openText}}
+</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:15px;font-weight:600;color:{{o.color}};text-decoration:none;opacity:{{o.op}}">{{o.t}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button onClick="{{hint}}" style="height:48px;border-radius:24px;background:transparent;border:1px solid #232A2E;color:#F0F3F3;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5C451" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>Подсказка · 5</button>
+<button onClick="{{giveUp}}" style="height:48px;border-radius:24px;background:transparent;border:1px solid #232A2E;color:#8C9698;font-size:14px;font-weight:600;cursor:pointer">Не знаю</button>
+</div>
+<sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.74)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 24px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;border-radius:14px;background:#0F2E2A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Как играть</div><div style="margin-top:3px;font-size:13px;color:#8C9698">{{help.title}}</div></div>
+</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{help.steps}}" as="h" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="width:28px;height:28px;flex:none;border-radius:50%;background:#161B1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:#2DD4BF">{{h.n}}</span>
+<span style="font-size:14px;line-height:1.45;color:#D5DCDD;padding-top:4px">{{h.t}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{help.hasNote}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;border-radius:14px;background:#161B1E;padding:10px 12px;font-size:12px;color:#8C9698">{{help.note}}</div></sc-if>
+<button onClick="{{closeHelp}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Понятно</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const mode = UZ.params.mode || props.mode || 'memes';
+const C = UZ.C;
+const pool = mode === 'games' ? C.GAMES : C.MEMES;
+this.mode = mode;
+this.item = C.pick(pool);
+this.order = C.shuffle(Array.from({ length: 16 }, (_, i) => i));
+this.state = { step: 0, left: 3, phase: 'guess', picked: -1, removed: [], opts: C.options4(pool.map((x) => x.name), this.item.name) };
+}
+componentDidMount() {
+this.iv = setInterval(() => {
+const s = this.state;
+if (s.phase !== 'guess') return;
+if (s.left > 1) return this.setState({ left: s.left - 1 });
+if (s.step < 5) this.setState({ step: s.step + 1, left: 3 });
+}, 1000);
+}
+componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
+answer(i) {
+const ok = i >= 0 && this.state.opts[i] === this.item.name;
+const pts = ok ? 6 - this.state.step : 0;
+this.setState({ phase: ok ? 'win' : 'lose', picked: i });
+UZ.roundDone({ ok, pts, answer: this.item.name, img: this.item.img, mode: 'Картинка по кусочкам', game: this.mode === 'games' ? 'Игры' : 'Мемы' });
+UZ.last.next = ['Round', { mode: this.mode }];
+this.to = setTimeout(() => UZ.go('Result', { keepSession: true }), 1300);
+}
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.help = {"title": "Картинка по кусочкам", "steps": [{"n": "1", "t": "Картинка закрыта плитками и открывается по кусочкам."}, {"n": "2", "t": "Узнал? Выбери ответ из четырёх вариантов."}, {"n": "3", "t": "Чем меньше кусочков открыто, тем больше очков: от +6 до +1."}, {"n": "4", "t": "Застрял? Подсказка за Stars убирает лишний вариант."}], "note": "", "hasNote": false};
+v.helpOpen = !!(this.state && this.state.helpOpen);
+v.openHelp = () => this.setState({ helpOpen: true });
+v.closeHelp = () => this.setState({ helpOpen: false });
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const st = this.state;
+const steps = [1, 2, 4, 7, 11, 16].map((n, i) => ({ label: n + (i === 0 ? ' из 16' : ''), bar: i <= st.step ? accent : '#232A2E', text: i <= st.step ? accent : '#6F7A7D' }));
+const shownN = st.phase === 'guess' ? [1, 2, 4, 7, 11, 16][st.step] : 16;
+const shown = new Set(this.order.slice(0, shownN));
+const tiles = Array.from({ length: 16 }, (_, i) => ({ label: '', bg: shown.has(i) ? '#121618' : '#181D20', border: shown.has(i) ? '#121618' : '#232A2E', x: -(i % 4) * 85 - 1, y: -Math.floor(i / 4) * 85 - 1, op: shown.has(i) ? 1 : 0 }));
+const done = st.phase !== 'guess';
+const options = st.opts.map((o, i) => {
+const right = o === this.item.name, mine = i === st.picked, gone = st.removed.includes(i);
+return { t: o, op: gone ? 0.3 : 1, color: '#F0F3F3', bg: done && right ? '#0F2E2A' : (done && mine ? '#2A1214' : '#121618'), border: done && right ? accent : (done && mine ? '#F43F5E' : '#232A2E'), pick: (e) => { e.preventDefault(); if (!done && !gone) this.answer(i); } };
+});
+return { accent, steps, tiles, options, imgBg: 'url(' + this.item.img + ')', potential: 6 - st.step,
+openText: done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Открыто всё' : 'Открыто ' + shownN + ' из 16. Следующий кусочек через ' + st.left + ' с'),
+hint: () => { if (done || st.removed.length) return; const wrong = st.opts.map((o, k) => k).filter((k) => st.opts[k] !== this.item.name); this.setState({ removed: [wrong[Math.floor(Math.random() * wrong.length)]] }); },
+giveUp: () => { if (!done) this.answer(-1); } };
+}
+}
+</script>
+</body>
+</html>

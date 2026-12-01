@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Редактирование профиля</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button,input{font-family:inherit}
+input::placeholder{color:#6F7A7D}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a href="{{profileHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Мой профиль</div>
+<div style="width:40px"></div>
+</div>
+<div style="margin-top:14px;border-radius:22px;background:#121618;overflow:hidden">
+<div style="height:84px;background:{{banner.bg}};position:relative;overflow:hidden;transition:background .3s">
+<div style="position:absolute;right:-4px;top:-4px;display:grid;grid-template-columns:repeat(9,18px);gap:4px">
+<sc-for list="{{bannerTiles}}" as="b" hint-placeholder-count="36"><div style="width:18px;height:18px;border-radius:4px;background:{{b.c}};opacity:{{b.o}}"></div></sc-for>
+</div>
+</div>
+<div style="padding:0 14px 14px;margin-top:-34px;display:flex;align-items:flex-end;gap:12px;position:relative">
+<div style="width:72px;height:72px;flex:none;border-radius:50%;padding:3px;box-sizing:border-box;background:#121618;border:3px {{frame.style}} {{frame.color}};box-shadow:{{frame.glow}};transition:border-color .3s,box-shadow .3s">
+<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:#5EEAD4">{{uz.initial}}</div>
+</div>
+<div style="padding-bottom:4px;min-width:0">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;text-transform:uppercase;color:{{nickColor}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{nickText}}</div>
+<div style="margin-top:3px;font-size:11px;color:#8C9698">Так тебя видят другие</div>
+</div>
+</div>
+</div>
+<div style="margin-top:14px;display:flex;gap:8px;align-items:flex-end">
+<div style="flex:1">
+<label for="nick" style="display:block;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Ник</label>
+<input id="nick" value="{{nick}}" onChange="{{onNick}}" maxlength="16" placeholder="Твой ник" style="margin-top:6px;width:100%;height:46px;box-sizing:border-box;border-radius:23px;background:#121618;border:1.5px solid #1B2124;padding:0 16px;color:#F0F3F3;font-size:15px;outline:none">
+</div>
+<button aria-label="Сменить аватар" style="height:46px;padding:0 14px;border-radius:23px;border:1.5px solid #232A2E;background:transparent;color:#F0F3F3;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>Аватар</button>
+</div>
+<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline">
+<div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Мои украшения</div>
+<a href="{{prizesHref}}" style="font-size:12px;font-weight:700;color:{{accent}};text-decoration:none">Ещё в призах</a>
+</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#121618;border-radius:20px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" style="height:34px;border-radius:16px;border:none;background:{{t.bg}};color:{{t.color}};font-size:12px;font-weight:700;cursor:pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="8">
+<button onClick="{{i.pick}}" aria-label="{{i.name}}" style="height:98px;border-radius:16px;background:#121618;border:1.5px solid {{i.border}};padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#F0F3F3;cursor:pointer;opacity:{{i.opacity}}">
+<span style="width:42px;height:42px;border-radius:{{i.radius}};background:{{i.swatch}};border:3px {{i.ringStyle}} {{i.ring}};box-sizing:border-box"></span>
+<span style="font-size:11px;font-weight:600;text-align:center;line-height:1.15">{{i.name}}</span>
+<span style="font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:{{i.tagColor}}">{{i.tag}}</span>
+</button>
+</sc-for>
+</div>
+<a href="{{profileHref}}" onClick="{{save}}" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:56px;border-radius:28px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;text-decoration:none">Сохранить</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); const p = UZ.s.profile; this.state = { tab: 0, frame: p.frame, banner: p.banner, nickC: p.nickC, fx: p.fx, nick: p.nick }; }
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+v.prizesHref = ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html';
+v.editHref = ny ? 'NYProfileEdit.dc.html' : 'ProfileEdit.dc.html';
+v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const s = this.state;
+const frames = [
+{ name: 'Без рамки', color: '#232A2E', style: 'solid', glow: 'none', tag: 'Базовая', tagColor: '#6F7A7D' },
+{ name: 'Неон', color: accent, style: 'solid', glow: '0 0 16px rgba(45,212,191,.45)', tag: 'Обычная', tagColor: '#94A3B8' },
+{ name: 'Искры', color: '#A78BFA', style: 'dashed', glow: 'none', tag: 'Эпик', tagColor: '#A78BFA' },
+{ name: 'Серебро', color: '#CBD5E1', style: 'double', glow: 'none', tag: 'Редкая', tagColor: '#38BDF8' },
+{ name: 'Закат', color: '#FB923C', style: 'solid', glow: 'none', tag: 'Обычная', tagColor: '#94A3B8' },
+{ name: 'Золото', color: '#FBBF24', style: 'double', glow: '0 0 14px rgba(251,191,36,.35)', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Пиксели', color: '#4ADE80', style: 'dotted', glow: 'none', tag: 'Редкая', tagColor: '#38BDF8', locked: true },
+{ name: 'Лёд', color: '#7DD3FC', style: 'solid', glow: '0 0 14px rgba(125,211,252,.35)', tag: 'Эпик', tagColor: '#A78BFA', locked: true }
+];
+const banners = [
+{ name: 'Тёмный', bg: '#101416', tile: '#1E2427', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Бирюза', bg: '#0C2724', tile: accent, tag: 'Обычный', tagColor: '#94A3B8' },
+{ name: 'Ночной город', bg: '#0C1B2A', tile: '#38BDF8', tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Сирень', bg: '#1A1226', tile: '#A78BFA', tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Закат', bg: '#2A140F', tile: '#FB923C', tag: 'Эпик', tagColor: '#A78BFA', locked: true },
+{ name: 'Лес', bg: '#0F2216', tile: '#4ADE80', tag: 'Обычный', tagColor: '#94A3B8', locked: true },
+{ name: 'Роза', bg: '#26121D', tile: '#F472B6', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Золото', bg: '#2A2210', tile: '#FBBF24', tag: 'Легенда', tagColor: '#FBBF24', locked: true }
+];
+const nicks = [
+{ name: 'Белый', c: '#F0F3F3', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Бирюза', c: accent, tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Сирень', c: '#C4B5FD', tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Персик', c: '#FDBA74', tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Золото', c: '#FBBF24', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Мята', c: '#86EFAC', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Роза', c: '#F9A8D4', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Лёд', c: '#BAE6FD', tag: 'Эпик', tagColor: '#A78BFA', locked: true }
+];
+const fx = [
+{ name: 'Нет', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Искры', tag: 'Эпик', tagColor: '#A78BFA' },
+{ name: 'Помидор', tag: 'Кидалка', tagColor: '#FB7185' },
+{ name: 'Сердечки', tag: 'Кидалка', tagColor: '#FB7185' },
+{ name: 'Конфетти', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Молнии', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Снег', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Огонь', tag: 'Эпик', tagColor: '#A78BFA', locked: true }
+];
+const cur = [frames, banners, nicks, fx][s.tab];
+const key = ['frame', 'banner', 'nickC', 'fx'][s.tab];
+const items = cur.map((it, i) => {
+const on = s[key] === i;
+return {
+name: it.name, tag: it.locked ? 'Закрыто' : (on ? 'Надето' : it.tag), tagColor: it.locked ? '#6F7A7D' : (on ? accent : it.tagColor),
+border: on ? accent : 'transparent', opacity: it.locked ? 0.45 : 1,
+radius: s.tab === 1 ? '10px' : '50%',
+swatch: s.tab === 1 ? it.bg : (s.tab === 2 ? it.c : '#0F2E2A'),
+ring: s.tab === 0 ? it.color : (s.tab === 1 ? it.tile : '#232A2E'), ringStyle: s.tab === 0 ? it.style : 'solid',
+pick: () => { if (!it.locked) this.setState({ [key]: i }); }
+};
+});
+const b = banners[s.banner];
+const pattern = [0, .5, 0, .8, .2, 0, .6, 0, .3, .4, 0, .9, 0, .5, .2, 0, .7, 0, 0, .3, .6, 0, .4, 1, 0, .2, .5, .2, 0, .5, 0, .7, .3, 0, .6, 0];
+const bannerTiles = pattern.map((o) => ({ c: b.tile, o: o * 0.55 }));
+const tabs = ['Рамки', 'Баннеры', 'Ник', 'Эффекты'].map((label, i) => ({
+label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698',
+pick: () => this.setState({ tab: i })
+}));
+return {
+accent, tabs, items, bannerTiles, banner: b, frame: frames[s.frame],
+nickColor: nicks[s.nickC].c, nick: s.nick, nickText: s.nick || 'Без ника',
+onNick: (e) => this.setState({ nick: e.target.value }),
+save: (e) => { e.preventDefault(); const st = this.state; Object.assign(UZ.s.profile, { frame: st.frame, banner: st.banner, nickC: st.nickC, fx: st.fx, nick: (st.nick || '').trim() || UZ.s.profile.nick }); UZ.save(); UZ.vibrate('success'); UZ.go('Profile'); }
+};
+}
+}
+</script>
+</body>
+</html>

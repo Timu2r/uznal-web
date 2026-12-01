@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Где ты: выбор карты</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button,input{font-family:inherit}
+input::placeholder{color:#6F7A7D}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="background:#0F2E2A;color:#5EEAD4;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase">Бесплатно, без лимита</div>
+</div>
+<div style="margin-top:18px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:36px;line-height:1;text-transform:uppercase">Где <span style="color:{{accent}}">ты?</span></div>
+<div style="margin-top:6px;font-size:14px;color:#8C9698">Осмотрись и поставь метку на карте. Чем ближе, тем больше очков.</div>
+<div style="margin-top:20px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Где ищем</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#121618;border-radius:22px;padding:4px">
+<sc-for list="{{scopes}}" as="k" hint-placeholder-count="3">
+<button onClick="{{k.pick}}" style="height:40px;border-radius:18px;border:none;background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">{{k.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top:12px;min-height:212px">
+<sc-if value="{{isWorld}}" hint-placeholder-val="{{false}}">
+<div style="height:120px;border-radius:18px;background:#121618;display:flex;align-items:center;gap:14px;padding:0 18px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+<div><div style="font-size:15px;font-weight:700">Любая точка планеты</div><div style="font-size:12px;color:#8C9698;margin-top:2px">Самый сложный и самый честный вариант</div></div>
+</div>
+</sc-if>
+<sc-if value="{{isCountry}}" hint-placeholder-val="{{true}}">
+<label for="cq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Поиск страны</label>
+<input id="cq" value="{{cq}}" onChange="{{onCq}}" placeholder="Найди страну" style="width:100%;height:44px;box-sizing:border-box;border-radius:22px;background:#121618;border:1.5px solid #1B2124;padding:0 16px;color:#F0F3F3;font-size:14px;outline:none">
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{countries}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" style="height:38px;border-radius:12px;border:1.5px solid {{c.border}};background:{{c.bg}};color:#F0F3F3;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer"><span>{{c.name}}</span><span style="font-size:11px;color:#8C9698">{{c.code}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isCity}}" hint-placeholder-val="{{false}}">
+<label for="city" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Город</label>
+<input id="city" value="{{city}}" onChange="{{onCity}}" placeholder="Напиши город, например Ташкент" style="width:100%;height:48px;box-sizing:border-box;border-radius:24px;background:#121618;border:1.5px solid {{cityBorder}};padding:0 18px;color:#F0F3F3;font-size:15px;outline:none">
+<div style="margin-top:10px;font-size:12px;color:#8C9698;padding:0 6px">Метки будут только в пределах выбранного города: улицы, площади, дворы.</div>
+</sc-if>
+</div>
+<div style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Сложность</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button onClick="{{l.pick}}" style="height:92px;border-radius:16px;background:{{l.bg}};border:1.5px solid {{l.border}};display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px;color:#F0F3F3;text-align:left;cursor:pointer">
+<span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;color:{{l.titleColor}}">{{l.name}}</span>
+<span style="font-size:11px;line-height:1.35;color:#8C9698;white-space:pre-line">{{l.sub}}</span>
+</button>
+</sc-for>
+</div>
+<a href="Places.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:58px;border-radius:29px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;box-shadow:0 0 26px rgba(45,212,191,.28)">Играть · 5 раундов</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { scope: 1, country: 0, cq: '', city: '', level: 1 }; }
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const s = this.state;
+const scopes = ['Весь мир', 'Страна', 'Город'].map((label, i) => ({
+label, bg: s.scope === i ? '#232A2E' : 'transparent', color: s.scope === i ? '#F0F3F3' : '#8C9698',
+pick: () => this.setState({ scope: i })
+}));
+const all = [['Россия', 'RU'], ['Узбекистан', 'UZ'], ['Казахстан', 'KZ'], ['Турция', 'TR'], ['Япония', 'JP'], ['Италия', 'IT'], ['Бразилия', 'BR']];
+const q = s.cq.trim().toLowerCase();
+const filtered = all.map((c, i) => ({ c, i })).filter((x) => !q || x.c[0].toLowerCase().indexOf(q) === 0).slice(0, 4);
+const countries = filtered.map((x) => ({
+name: x.c[0], code: x.c[1],
+bg: s.country === x.i ? '#0F2E2A' : '#121618', border: s.country === x.i ? accent : 'transparent',
+pick: () => this.setState({ country: x.i })
+}));
+const lv = [['Лёгкий', 'Можно ходить\n3 минуты'], ['Средний', 'Можно ходить\n1 минута'], ['Сложный', 'Стоишь на месте\n30 секунд']];
+const levels = lv.map((l, i) => ({
+name: l[0], sub: l[1],
+bg: s.level === i ? '#0F2E2A' : '#121618', border: s.level === i ? accent : 'transparent',
+titleColor: s.level === i ? accent : '#F0F3F3',
+pick: () => this.setState({ level: i })
+}));
+return {
+accent, scopes, countries, levels,
+isWorld: s.scope === 0, isCountry: s.scope === 1, isCity: s.scope === 2,
+cq: s.cq, city: s.city, cityBorder: s.city ? accent : '#1B2124',
+onCq: (e) => this.setState({ cq: e.target.value }),
+onCity: (e) => this.setState({ city: e.target.value })
+};
+}
+}
+</script>
+</body>
+</html>

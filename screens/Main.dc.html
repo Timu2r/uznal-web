@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button{font-family:inherit}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div style="position:absolute;right:-34px;top:{{qTop}}px;width:236px;height:236px;display:grid;grid-template-columns:repeat(4,56px);gap:4px;pointer-events:none" aria-hidden="true">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="16">
+<div style="width:56px;height:56px;position:relative;overflow:hidden">
+<div style="position:absolute;left:{{t.x}}px;top:{{t.y}}px;width:236px;height:236px;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:260px;line-height:1;color:{{accent}};opacity:.22">?</div>
+<div style="position:absolute;inset:0;background:{{bg}};opacity:{{t.cover}};transition:opacity .6s"></div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:{{headPad}}">
+<a href="{{L.profile}}" aria-label="Профиль" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F0F3F3">
+<div style="width:40px;height:40px;border-radius:50%;background:#0F2E2A;border:1.5px solid #2DD4BF;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5EEAD4;overflow:hidden">{{uz.initial}}</div>
+<div><div style="font-size:15px;font-weight:700">{{uz.name}}</div><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#8C9698;text-transform:uppercase">Уровень {{uz.level}}</div></div>
+</a>
+<div style="display:flex;gap:6px;align-items:center">
+<button onClick="{{openStreak}}" aria-label="Серия дней" style="height:32px;display:flex;align-items:center;gap:5px;background:rgba(18,22,24,.85);border:1px solid #3A2414;border-radius:999px;padding:0 11px;color:#F0F3F3;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px">{{uz.streak}}</span></button>
+<button onClick="{{openPoints}}" aria-label="Мои очки" style="height:32px;display:flex;align-items:center;gap:5px;background:rgba(18,22,24,.85);border:1px solid #1E3A36;border-radius:999px;padding:0 11px;color:#F0F3F3;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{accent}}" stroke="{{accent}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;white-space:nowrap">{{uz.pointsFmt}}</span></button>
+<a href="{{L.settings}}" aria-label="Настройки" style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;background:rgba(18,22,24,.85);display:flex;align-items:center;justify-content:center;color:#B9C2C4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></a>
+</div>
+</div>
+
+<div style="position:relative;margin:{{titleMargin}}">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="display:inline-flex;align-items:center;gap:6px;background:#2A0E14;color:#FDA4AF;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17ZM12 22v-3"/></svg>Новогодний сезон</div>
+</sc-if>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:40px;line-height:.98;text-transform:uppercase">Во что<br>играем<span style="color:{{accent}}">?</span></div>
+<sc-if value="{{notNy}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:8px;font-size:13px;color:#8C9698">Выбери игру или доверься рандому</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<a href="PrizesNY.dc.html" style="position:relative;margin:14px 20px 0;height:56px;box-sizing:border-box;border-radius:18px;background:#1F0C12;border:1.5px solid #7F1D33;display:flex;align-items:center;gap:12px;padding:0 14px;text-decoration:none;color:#F0F3F3">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/></svg>
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">Новогодняя рулетка</span><span style="display:block;font-size:11px;color:#FDA4AF">Праздничные рамки и подарки до 31 декабря</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+</a>
+</sc-if>
+
+<div style="position:relative;margin:{{gridMargin}};display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="8">
+<a href="{{g.href}}" onClick="{{g.open}}" style="height:{{cardH}}px;box-sizing:border-box;border-radius:20px;background:#121618;border:1.5px solid {{g.border}};padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#F0F3F3">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="width:34px;height:34px;border-radius:11px;background:{{g.tint}};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"/></svg></span>
+<span style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:{{g.badgeColor}}">{{g.badge}}</span>
+</div>
+<div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.05;text-transform:uppercase">{{g.name}}</div>
+<div style="margin-top:2px;font-size:12px;color:#8C9698">{{g.sub}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+
+<div style="position:relative;margin:10px 20px 0;height:64px;box-sizing:border-box;border-radius:20px;border:1.5px dashed #2A3236;background:#0C0F10;display:flex;align-items:center;gap:12px;padding:0 10px 0 14px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#1A1416;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 19l6-6M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5M14.828 6.172l2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586M16 16l4 4M19 21l2-2M5 14l4 4M5 21l-2-2M7.5 16.5 4 20"/></svg></span>
+<span style="flex:1;min-width:0">
+<span style="display:flex;align-items:center;gap:8px"><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Батл 1 на 1</span><span style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#F87171;background:#2A1214;border-radius:999px;padding:3px 7px">Скоро</span></span>
+<span style="display:block;margin-top:2px;font-size:12px;color:#8C9698">Кто узнает быстрее: ты или друг</span>
+</span>
+<button onClick="{{toggleRemind}}" aria-label="Напомнить о запуске батлов" style="height:36px;flex:none;border-radius:18px;border:1.5px solid {{remind.border}};background:{{remind.bg}};color:{{remind.color}};display:flex;align-items:center;gap:6px;padding:0 11px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{remind.icon}}"/></svg>{{remind.label}}</button>
+</div>
+
+<sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
+<nav style="position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;background:rgba(38,44,48,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:6px;gap:2px;box-sizing:border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;height:52px;border-radius:26px;background:{{n.iosBg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:{{n.color}};text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{false}}">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#121618;border-top:1px solid #1B2124;display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeSheet}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.72)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 28px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;border-radius:14px;background:{{sheet.tint}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{sheet.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sheet.icon}}"/></svg></span>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">{{sheet.name}}</div><div style="margin-top:3px;font-size:13px;color:#8C9698">Как будем угадывать?</div></div>
+</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{sheet.options}}" as="o" hint-placeholder-count="4">
+<a href="{{o.href}}" onClick="{{o.go}}" style="display:flex;align-items:center;gap:12px;min-height:62px;box-sizing:border-box;border-radius:18px;background:#161B1E;padding:10px 14px;text-decoration:none;color:#F0F3F3">
+<span style="width:36px;height:36px;border-radius:11px;background:#0B0E0F;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{o.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"/></svg></span>
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">{{o.name}}</span><span style="display:block;margin-top:2px;font-size:12px;color:#8C9698">{{o.sub}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F7A7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{streakOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closePanel}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.72)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 26px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span style="width:48px;height:48px;border-radius:15px;background:#2A1709;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FB923C" stroke="#FB923C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></span>
+<div style="flex:1"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase">{{streakTitle}}</div><div style="margin-top:4px;font-size:13px;color:#8C9698">Лучшая серия: {{uz.best}} {{bestWord}}</div></div>
+<button onClick="{{closePanel}}" aria-label="Закрыть" style="width:36px;height:36px;border-radius:50%;border:none;background:#161B1E;color:#8C9698;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<span style="width:38px;height:38px;box-sizing:border-box;border-radius:50%;background:{{d.bg}};border:2px {{d.borderStyle}} {{d.border}};display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{d.fill}}" stroke="{{d.stroke}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></span>
+<span style="font-size:11px;font-weight:700;color:{{d.label}}">{{d.n}}</span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:16px;border-radius:16px;background:#1C140C;border:1px solid #3A2414;padding:12px 14px;display:flex;align-items:center;gap:12px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L14 2M12 14L15 11M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
+<div style="flex:1"><div style="font-size:14px;font-weight:600">{{streakTodo}}</div><div style="margin-top:2px;font-size:12px;color:#C9A27A">{{streakLeft}}</div></div>
+</div>
+<div style="margin-top:16px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">Награды за серию</div>
+<div style="margin-top:10px;position:relative;height:6px;border-radius:3px;background:#1B2124"><div style="position:absolute;left:0;top:0;bottom:0;width:18%;border-radius:3px;background:#FB923C"></div></div>
+<div style="margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+<sc-for list="{{rewards}}" as="r" hint-placeholder-count="4">
+<div style="border-radius:14px;background:{{r.bg}};border:1px solid {{r.border}};padding:9px 8px;text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;color:{{r.color}}">{{r.days}}</div>
+<div style="margin-top:2px;font-size:11px;color:#B9C2C4;line-height:1.25">{{r.prize}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:12px;border-radius:16px;background:#161B1E;padding:12px 14px;display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;flex:none;border-radius:11px;background:#0E1C26;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20l-1.25-2.5L6 18M10 4 8.75 6.5 6 6M14 20l1.25-2.5L18 18M14 4l1.25 2.5L18 6M17 21l-3-6h-4M17 3l-3 6 1.5 3M2 12h6.5L10 9M20 10l-1.5 2 1.5 2M22 12h-6.5L14 15M4 10l1.5 2L4 14M7 21l3-6-1.5-3M7 3l3 6h4"/></svg></span>
+<div style="flex:1"><div style="font-size:14px;font-weight:600">Заморозка серии: {{uz.freeze}}</div><div style="margin-top:2px;font-size:12px;color:#8C9698">Спасёт серию, если пропустишь день. Новая каждый понедельник</div></div>
+</div>
+<button onClick="{{closePanel}}" style="margin-top:14px;width:100%;height:54px;border-radius:27px;border:none;background:#FB923C;color:#2A1305;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Играть</button>
+</div>
+</sc-if>
+
+<sc-if value="{{pointsOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closePanel}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.72)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 26px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span style="width:48px;height:48px;border-radius:15px;background:#0F2E2A;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="{{accent}}" stroke="{{accent}}" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg></span>
+<div style="flex:1"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase">{{uz.pointsFmt}} очков</div><div style="margin-top:4px;font-size:13px;color:#8C9698">Зарабатываешь в играх, тратишь на призы</div></div>
+<button onClick="{{closePanel}}" aria-label="Закрыть" style="width:36px;height:36px;border-radius:50%;border:none;background:#161B1E;color:#8C9698;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<div style="margin-top:18px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">Как получить</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<sc-for list="{{earn}}" as="e" hint-placeholder-count="4">
+<div style="border-radius:14px;background:#161B1E;padding:10px 12px;display:flex;align-items:center;gap:10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{e.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{e.icon}}"/></svg>
+<div style="min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:{{accent}}">{{e.v}}</div><div style="font-size:11px;color:#B9C2C4">{{e.t}}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:16px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">Последние</div>
+<div style="margin-top:6px">
+<sc-for list="{{history}}" as="h" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #182023">
+<span style="flex:1;font-size:14px">{{h.t}}</span><span style="font-size:12px;color:#6F7A7D">{{h.when}}</span>
+<span style="width:56px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{h.color}}">{{h.v}}</span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:12px;font-size:12px;color:#6F7A7D">Очки нельзя купить. Только выиграть.</div>
+<a href="{{L.prizes}}" style="margin-top:14px;height:54px;border-radius:27px;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/></svg>Рулетка призов</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 0, sheet: null, panel: null, remind: UZ.s.remindBattle }; }
+componentDidMount() { this.timer = setInterval(() => this.setState(s => ({ step: (s.step + 1) % 22 })), 700); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF';
+const platform = this.props.platform ?? 'ios';
+const ny = this.props.newYear ?? false;
+const s = this.state;
+const P = (f) => (ny ? 'NY' + f : f) + '.dc.html';
+const L = { profile: P('Profile'), settings: P('Settings'), prizes: ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html' };
+const order = [5, 6, 9, 1, 10, 2, 13, 0, 14, 4, 7, 8, 3, 11, 12, 15];
+const shown = new Set(order.slice(0, Math.min(s.step + 3, 16)));
+const tiles = Array.from({ length: 16 }, (_, k) => ({ x: -(k % 4) * 60, y: -Math.floor(k / 4) * 60, cover: shown.has(k) ? 0 : 1 }));
+const IC = {
+music: 'M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+pin: 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+meme: 'M15 10V9M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302M9 10V9M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0',
+pad: 'M6 11L10 11M8 9L8 13M15 12L15.01 12M18 10L18.01 10M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z',
+emoji: 'M15 10V9M16.472 15a6 6 0 01-8.943 0M9 10V9M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0',
+grid: 'M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1z',
+rebus: 'M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z',
+shuffle: 'M18 14l4 4-4 4M18 2l4 4-4 4M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45',
+video: 'M16 13l5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z',
+image: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21',
+sound: 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728',
+home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+trophy: 'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3',
+bag: 'M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z',
+user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+check: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M16 9l-5.5 5.5L8 12',
+flame: 'M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4',
+users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+target: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0',
+bell: 'M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326',
+bellRing: 'M10.268 21a2 2 0 0 0 3.464 0M22 8c0-2.3-.8-4.3-2-6M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326M4 2C2.8 3.7 2 5.7 2 8'
+};
+const sheets = {
+music: { name: 'Музыка', color: '#A78BFA', tint: '#1A1626', icon: IC.music, options: [
+['Трек по звуку', 'От 0,5 до 15 секунд, пишешь название', 'RoundMusic', IC.sound],
+['Обложка + звук', 'Играет трек, выбираешь обложку из 4', 'MemeSound', IC.image]] },
+memes: { name: 'Мемы', color: '#FBBF24', tint: '#221C0E', icon: IC.meme, options: [
+['Видео', 'Кусочек видео-мема', 'RoundVideo', IC.video],
+['Картинка', 'Мем открывается по кусочкам', 'Round', IC.image],
+['Картинка + звук', 'Звук мема и 4 картинки', 'MemeSound', IC.sound],
+['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] },
+games: { name: 'Игры', color: '#FB7185', tint: '#24121A', icon: IC.pad, options: [
+['Видео', 'Отрывок геймплея', 'RoundVideo', IC.video],
+['Кадр из игры', 'Скриншот открывается по кусочкам', 'Round', IC.image],
+['Обложка + саундтрек', 'Играет музыка из игры, выбираешь обложку', 'MemeSound', IC.sound],
+['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] }
+};
+const open = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sheet: k }); };
+const G = (name, sub, href, color, tint, icon, extra) => Object.assign({ name, sub, href: href === '#' ? '#' : P(href), color, tint, icon, badge: '', badgeColor: '#8C9698', border: 'transparent', open: () => {} }, extra || {});
+const games = [
+G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, open: (e) => { e.preventDefault(); UZ.startRandom(); } }),
+G('Музыка', 'Трек, обложка + звук', '#', '#A78BFA', '#1A1626', IC.music, { open: open('music'), badge: '2 режима' }),
+G('Мемы', 'Видео, картинка, звук', '#', '#FBBF24', '#221C0E', IC.meme, { open: open('memes'), badge: '3 режима' }),
+G('Игры', 'Видео, кадр, саундтрек', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '3 режима' }),
+G('Где ты?', 'Место по панораме', 'PlacesSetup', '#38BDF8', '#0E1C26', IC.pin),
+G('Эмодзи', 'Песню по смайликам', 'Emoji', '#F472B6', '#26121D', IC.emoji),
+G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня' }),
+G('Ребус', 'Слово по картинкам', 'Rebus', '#C084FC', '#1D1426', IC.rebus, { badge: 'Головоломка' })
+];
+const sh = s.sheet ? sheets[s.sheet] : sheets.music;
+const sheet = { ...sh, options: sh.options.map((o) => ({ name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ.go(o[2], { mode: s.sheet }); } })) };
+const items = [['Играть', ny ? 'MainNY.dc.html' : 'Main.dc.html', IC.home], ['Рейтинг', P('Top'), IC.trophy], ['Магазин', P('Shop'), IC.bag], ['Профиль', P('Profile'), IC.user]];
+const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], color: i === 0 ? accent : '#B9C2C4', iosBg: i === 0 ? 'rgba(255,255,255,.12)' : 'transparent', mdBg: i === 0 ? '#0F2E2A' : 'transparent' }));
+const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+const week = days.map((n, i) => {
+const wd = (new Date().getDay() + 6) % 7; const sn = UZ.view().streak; const playedToday = UZ.s.streak.last === new Date().toISOString().slice(0, 10); const firstDone = playedToday ? wd - sn + 1 : wd - sn; const done = i >= firstDone && (playedToday ? i <= wd : i < wd), today = i === wd && !playedToday;
+return { n, bg: done ? '#2A1709' : '#121618', border: done ? '#FB923C' : (today ? '#FB923C' : '#232A2E'), borderStyle: today ? 'dashed' : 'solid', fill: done ? '#FB923C' : 'none', stroke: done ? '#FB923C' : (today ? '#FB923C' : '#3A4448'), label: today ? '#FB923C' : (done ? '#F0F3F3' : '#6F7A7D') };
+});
+const sn2 = UZ.view().streak; const rewards = [['3 дня', '+20 очков', sn2 >= 3], ['7 дней', '+50 очков', sn2 >= 7], ['14 дней', 'Рамка «Огонь»', sn2 >= 14], ['30 дней', '+300 и значок', sn2 >= 30]].map((r) => ({ days: r[0], prize: r[1], bg: r[2] ? '#2A1709' : '#161B1E', border: r[2] ? '#7C3A12' : 'transparent', color: r[2] ? '#FB923C' : '#F0F3F3' }));
+const earn = [['+1…+6', 'за угаданный раунд', IC.check, '#4ADE80'], ['до +300', 'за серию дней', IC.flame, '#FB923C'], ['+100', 'за друга по ссылке', IC.users, '#38BDF8'], ['+30', 'за задание дня', IC.target, '#C084FC']].map((e) => ({ v: e[0], t: e[1], icon: e[2], color: e[3] }));
+const history = (UZ.s.history.length ? UZ.s.history.slice(0, 4) : [{ t: 'Пока пусто. Сыграй раунд!', v: 0, when: '' }]).map((h) => ({ t: h.t, when: h.when, v: h.v ? (h.v > 0 ? '+' + h.v : '−' + Math.abs(h.v)) : '', color: h.v < 0 ? '#F87171' : accent }));
+const remind = s.remind
+? { label: 'Напомним', icon: IC.bellRing, bg: '#2A1214', border: '#F87171', color: '#FCA5A5' }
+: { label: 'Напомнить', icon: IC.bell, bg: 'transparent', border: '#2A3236', color: '#F0F3F3' };
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+return {
+accent, ny, notNy: !ny, L, tiles, games, nav, sheet, week, rewards, earn, history, remind,
+bg: ny ? '#060A0D' : '#07090A', qTop: ny ? 70 : 40,
+headPad: ny ? '26px 20px 8px' : '16px 20px 8px',
+titleMargin: ny ? '12px 20px 0' : '22px 20px 0',
+gridMargin: ny ? '12px 20px 0' : '18px 20px 0',
+cardH: ny ? 86 : 92,
+sheetOpen: !!s.sheet, closeSheet: () => this.setState({ sheet: null }),
+streakOpen: s.panel === 'streak', pointsOpen: s.panel === 'points',
+openStreak: () => this.setState({ panel: 'streak' }), openPoints: () => this.setState({ panel: 'points' }), closePanel: () => this.setState({ panel: null }),
+toggleRemind: () => { UZ.s.remindBattle = !UZ.s.remindBattle; UZ.save(); UZ.vibrate(); this.setState({ remind: UZ.s.remindBattle }); },
+streakTitle: (() => { const n = UZ.view().streak; return 'Серия ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней')); })(),
+bestWord: (() => { const n = UZ.view().best; return n % 10 === 1 && n % 100 !== 11 ? 'день' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней'); })(),
+streakTodo: UZ.s.streak.last === new Date().toISOString().slice(0, 10) ? 'Сегодня ты уже играл' : 'Сыграй сегодня хотя бы 1 раунд',
+streakLeft: (() => { const d = new Date(); const end = new Date(d); end.setHours(24, 0, 0, 0); const ms = end - d; const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60; return UZ.s.streak.last === new Date().toISOString().slice(0, 10) ? 'Серия в безопасности до завтра' : 'Иначе серия сгорит через ' + h + ' ч ' + m + ' мин'; })(),
+flakes: Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) })),
+bulbs: Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; }),
+ios: platform === 'ios', android: platform === 'android'
+};
+}
+}
+</script>
+</body>
+</html>
