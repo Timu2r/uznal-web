@@ -252,7 +252,7 @@ const open = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); this
 const G = (name, sub, href, color, tint, icon, extra) => Object.assign({ name, sub, href: href === '#' ? '#' : P(href), color, tint, icon, badge: '', badgeColor: '#8C9698', border: 'transparent', open: () => {} }, extra || {});
 const games = [
 G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, open: (e) => { e.preventDefault(); UZ.startRandom(); } }),
-G('Музыка', 'Чарты, плейлисты, артисты', 'MusicHub', '#A78BFA', '#1A1626', IC.music, { open: (e) => { e.preventDefault(); UZ.go('MusicHub'); }, badge: 'Чарты' }),
+G('Музыка', 'Чарты и плейлисты', 'MusicHub', '#A78BFA', '#1A1626', IC.music, { open: (e) => { e.preventDefault(); UZ.go('MusicHub'); }, badge: 'Чарты' }),
 G('Мемы', 'Видео, картинка, звук', '#', '#FBBF24', '#221C0E', IC.meme, { open: open('memes'), badge: '3 режима' }),
 G('Игры', 'Видео, кадр, саундтрек', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '3 режима' }),
 G('Где ты?', 'Место по панораме', 'PlacesSetup', '#38BDF8', '#0E1C26', IC.pin),

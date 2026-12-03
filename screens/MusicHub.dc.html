@@ -8,7 +8,7 @@
 <x-dc>
 <helmet>
 <style>
-.uzh-row{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.uzh-row{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none;scroll-padding:0 20px}
 .uzh-row::-webkit-scrollbar{display:none}
 .uzh-sk{background:linear-gradient(90deg,#121618 0%,#1A2023 50%,#121618 100%);background-size:200% 100%;animation:uzhsk 1.2s linear infinite}
 @keyframes uzhsk{0%{background-position:200% 0}100%{background-position:-200% 0}}
@@ -57,11 +57,11 @@
 <a href="#" onClick="{{playChart}}" style="margin:12px 20px 0;position:relative;overflow:hidden;min-height:96px;box-sizing:border-box;border-radius:22px;background:#121618;border:1px solid #232A2E;padding:14px;display:flex;align-items:center;gap:12px;text-decoration:none;color:#F0F3F3;animation:uzUp .4s ease .15s both">
 <span style="width:44px;height:44px;flex:none;border-radius:14px;background:#2A1A10;color:#FB923C;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6M22 7l-8.5 8.5-5-5L2 17"/></svg></span>
 <span style="flex:1;min-width:0">
-<span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">Топ-чарты</span>
+<span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap">Топ-чарты</span>
 <span style="display:block;margin-top:2px;font-size:12px;color:#8C9698">Случайные треки из чартов России</span>
 </span>
 <span style="display:flex;flex:none">
-<sc-for list="{{faces}}" as="f" hint-placeholder-count="4"><span style="width:36px;height:36px;margin-left:-10px;border-radius:50%;border:2px solid #121618;background:#1A2023;background-image:{{f.bg}};background-size:cover;background-position:center"></span></sc-for>
+<sc-for list="{{faces}}" as="f" hint-placeholder-count="3"><span style="width:34px;height:34px;margin-left:-12px;border-radius:50%;border:2px solid #121618;background:#1A2023;background-image:{{f.bg}};background-size:cover;background-position:center"></span></sc-for>
 </span>
 </a>
 
@@ -145,7 +145,7 @@ return {
   playWeekly: (e) => { e.preventDefault(); if (!wDone) UZ.go('RoundMusic', { src: { kind: 'weekly' } }); else UZ.vibrate('error'); },
   playChart: go({ kind: 'chart' }),
   plEmpty: !!s.playlists && !s.playlists.length, arEmpty: !!s.artists && !s.artists.length,
-  faces: (s.artists || []).slice(0, 4).map((a) => ({ bg: a.cover ? 'url(' + a.cover + ')' : 'none' })),
+  faces: (s.artists || []).slice(0, 3).map((a) => ({ bg: a.cover ? 'url(' + a.cover + ')' : 'none' })),
   playlists: sk(s.playlists, 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go({ kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   artists: sk(s.artists, 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
