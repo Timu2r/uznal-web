@@ -42,7 +42,7 @@ input::placeholder{color:#6F7A7D}
 <sc-if value="{{isWorld}}" hint-placeholder-val="{{false}}">
 <div style="height:120px;border-radius:18px;background:#121618;display:flex;align-items:center;gap:14px;padding:0 18px">
 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
-<div><div style="font-size:15px;font-weight:700">Любая точка планеты</div><div style="font-size:12px;color:#8C9698;margin-top:2px">Самый сложный и самый честный вариант</div></div>
+<div><div style="font-size:15px;font-weight:700">Любое место</div><div style="font-size:12px;color:#8C9698;margin-top:2px">Россия, Беларусь, Казахстан, Узбекистан, Турция, Армения</div></div>
 </div>
 </sc-if>
 <sc-if value="{{isCountry}}" hint-placeholder-val="{{true}}">
@@ -57,7 +57,7 @@ input::placeholder{color:#6F7A7D}
 <sc-if value="{{isCity}}" hint-placeholder-val="{{false}}">
 <label for="city" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Город</label>
 <input id="city" value="{{city}}" onChange="{{onCity}}" placeholder="Напиши город, например Ташкент" style="width:100%;height:48px;box-sizing:border-box;border-radius:24px;background:#121618;border:1.5px solid {{cityBorder}};padding:0 18px;color:#F0F3F3;font-size:15px;outline:none">
-<div style="margin-top:10px;font-size:12px;color:#8C9698;padding:0 6px">Метки будут только в пределах выбранного города: улицы, площади, дворы.</div>
+<div style="margin-top:10px;font-size:12px;color:#8C9698;padding:0 6px">Места будут только в этом городе: улицы, площади, дворы. Панорамы есть в большинстве городов России и соседних стран.</div>
 </sc-if>
 </div>
 <div style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Сложность</div>
@@ -69,12 +69,12 @@ input::placeholder{color:#6F7A7D}
 </button>
 </sc-for>
 </div>
-<a href="Places.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:58px;border-radius:29px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;box-shadow:0 0 26px rgba(45,212,191,.28)">Играть · 5 раундов</a>
+<a href="#" onClick="{{start}}" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:58px;border-radius:29px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;opacity:{{startOp}}">Играть · 5 раундов</a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { scope: 1, country: 0, cq: '', city: '', level: 1 }; }
+constructor(props) { super(props); this.state = { scope: 0, country: 0, cq: '', city: '', level: 0 }; }
 renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
@@ -92,7 +92,8 @@ const scopes = ['Весь мир', 'Страна', 'Город'].map((label, i) 
 label, bg: s.scope === i ? '#232A2E' : 'transparent', color: s.scope === i ? '#F0F3F3' : '#8C9698',
 pick: () => this.setState({ scope: i })
 }));
-const all = [['Россия', 'RU'], ['Узбекистан', 'UZ'], ['Казахстан', 'KZ'], ['Турция', 'TR'], ['Япония', 'JP'], ['Италия', 'IT'], ['Бразилия', 'BR']];
+const codes = { 'Россия': 'RU', 'Беларусь': 'BY', 'Казахстан': 'KZ', 'Узбекистан': 'UZ', 'Турция': 'TR', 'Армения': 'AM' };
+const all = UZ.C.GEO_COUNTRIES.map((n) => [n, codes[n] || '']);
 const q = s.cq.trim().toLowerCase();
 const filtered = all.map((c, i) => ({ c, i })).filter((x) => !q || x.c[0].toLowerCase().indexOf(q) === 0).slice(0, 4);
 const countries = filtered.map((x) => ({
@@ -100,7 +101,7 @@ name: x.c[0], code: x.c[1],
 bg: s.country === x.i ? '#0F2E2A' : '#121618', border: s.country === x.i ? accent : 'transparent',
 pick: () => this.setState({ country: x.i })
 }));
-const lv = [['Лёгкий', 'Можно ходить\n3 минуты'], ['Средний', 'Можно ходить\n1 минута'], ['Сложный', 'Стоишь на месте\n30 секунд']];
+const lv = [['Лёгкий', 'Центры больших\nгородов · 3 мин'], ['Средний', 'Весь город\n1 минута'], ['Сложный', 'И малые города\n30 секунд']];
 const levels = lv.map((l, i) => ({
 name: l[0], sub: l[1],
 bg: s.level === i ? '#0F2E2A' : '#121618', border: s.level === i ? accent : 'transparent',
@@ -112,7 +113,9 @@ accent, scopes, countries, levels,
 isWorld: s.scope === 0, isCountry: s.scope === 1, isCity: s.scope === 2,
 cq: s.cq, city: s.city, cityBorder: s.city ? accent : '#1B2124',
 onCq: (e) => this.setState({ cq: e.target.value }),
-onCity: (e) => this.setState({ city: e.target.value })
+onCity: (e) => this.setState({ city: e.target.value }),
+startOp: s.scope === 2 && !s.city.trim() ? 0.5 : 1,
+start: (e) => { e.preventDefault(); if (s.scope === 2 && !s.city.trim()) { UZ.vibrate('error'); return; } UZ.go('Places', { scope: s.scope, country: all[s.country] ? all[s.country][0] : 'Россия', city: s.city.trim(), level: s.level }); }
 };
 }
 }
