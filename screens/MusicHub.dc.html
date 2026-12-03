@@ -146,7 +146,7 @@ return {
   playChart: go({ kind: 'chart' }),
   plEmpty: !!s.playlists && !s.playlists.length, arEmpty: !!s.artists && !s.artists.length,
   faces: (s.artists || []).slice(0, 3).map((a) => ({ bg: a.cover ? 'url(' + a.cover + ')' : 'none' })),
-  playlists: sk(s.playlists, 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go({ kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
+  playlists: sk(s.playlists, 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   artists: sk(s.artists, 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
     { name: 'Обложка + звук', sub: 'Играет трек, выбираешь обложку из 4', c: '#A78BFA', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
