@@ -53,8 +53,8 @@ button{font-family:inherit}
 </div>
 </sc-if>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
-<div style="margin:auto -16px 0;padding-bottom:16px;display:flex;flex-direction:column;gap:11px">
-<sc-for list="{{kb}}" as="row" hint-placeholder-count="4">
+<div style="margin:auto -16px 0;padding-bottom:34px;display:flex;flex-direction:column;gap:11px">
+<sc-for list="{{kb}}" as="row" hint-placeholder-count="3">
 <div style="display:flex;justify-content:center;gap:5px">
 <sc-for list="{{row}}" as="k" hint-placeholder-count="11">
 <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:{{k.flex}};min-width:0;max-width:{{k.max}}px;height:44px;padding:0;border-radius:6px;border:none;background:{{k.bg}};color:{{k.color}};font-family:{{k.ff}};font-style:{{k.fst}};font-size:{{k.fs}}px;font-weight:{{k.fw}};text-transform:uppercase;visibility:{{k.vis}};display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent">{{k.label}}</button>
@@ -209,16 +209,15 @@ const p = st ? paint[st] : ['#232A2E', '', '#F0F3F3'];
 return { label: ch, aria: ch, flex: 1, max: 40, fs: 21, fw: 500, ff: 'Inter,system-ui,sans-serif', fst: 'normal', vis: 'visible', bg: p[0], color: p[2], press: () => this.press(ch) };
 });
 if (ri === 2) {
-// как на айфоне: слева место под Shift, справа стирание
-keys.unshift({ label: '', aria: '', flex: 1.45, max: 58, fs: 16, fw: 500, ff: 'inherit', fst: 'normal', vis: 'hidden', bg: 'transparent', color: '#F0F3F3', press: () => {} });
+// как на айфоне: по краям широкие служебные клавиши, слева проверка, справа стирание
+const full = s.slots.every(Boolean);
+keys.unshift({ label: 'ОК', aria: 'Проверить слово', flex: 1.45, max: 58, fs: 15, fw: 900, ff: "'Exo 2',sans-serif", fst: 'italic', vis: 'visible', bg: full ? accent : '#3A4447', color: full ? '#062B26' : '#F0F3F3', press: () => this.press('ENTER') });
 keys.push({ label: '⌫', aria: 'Стереть букву', flex: 1.45, max: 58, fs: 19, fw: 500, ff: 'inherit', fst: 'normal', vis: 'visible', bg: '#3A4447', color: '#F0F3F3', press: () => this.press('BACK') });
 }
 return keys;
 });
-const full = s.slots.every(Boolean);
-kb.push([{ label: 'Проверить', aria: 'Проверить слово', flex: 1, max: 9999, fs: 16, fw: 900, ff: "'Exo 2',sans-serif", fst: 'italic', vis: 'visible', bg: full ? accent : '#3A4447', color: full ? '#062B26' : '#F0F3F3', press: () => this.press('ENTER') }]);
 const H = s.vh || window.innerHeight || 812;
-const cs = Math.max(40, Math.min(58, Math.floor((H - 440) / 6)));
+const cs = Math.max(40, Math.min(58, Math.floor((H - 410) / 6)));
 const good = s.done && s.guesses[s.guesses.length - 1] === this.secret;
 const lost = s.done && !good;
 return { isDone: s.done, notDone: !s.done, lost, word: this.secret, answerCells: this.secret.split('').map((ch, i) => ({ ch, d: i * 0.08 })),
