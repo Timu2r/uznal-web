@@ -9,9 +9,10 @@
 <helmet>
 <style>
 .g{background:rgba(12,16,18,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
-.uzg-panel{position:absolute;left:0;right:0;bottom:0;height:64%;z-index:8;background:#0E1214;border-radius:22px 22px 0 0;border-top:1px solid #1F2629;display:flex;flex-direction:column;overflow:hidden;animation:uzSheet .32s cubic-bezier(.2,.9,.25,1) both}
+.uzg-panel{position:absolute;left:0;right:0;bottom:0;height:var(--ph,64%);z-index:8;background:#0E1214;border-radius:22px 22px 0 0;border-top:1px solid #1F2629;display:flex;flex-direction:column;overflow:hidden;animation:uzSheet .32s cubic-bezier(.2,.9,.25,1) both}
 .uzg-map [class*="ground-pane"]{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.92) saturate(.55)}
 .uzg-map [class*="copyrights-pane"]{opacity:.5}
+.uzg-map [class*="gotoymaps"],.uzg-map [class*="gototech"],.uzg-map [class*="map-open"]{display:none!important}
 @keyframes uzgspin{to{transform:rotate(360deg)}}
 @media (min-width:720px){
 .uzg-panel{left:auto;right:16px;bottom:16px;width:480px;height:min(520px,calc(100% - 100px));border-radius:20px;border:1px solid #1F2629}
@@ -20,7 +21,7 @@
 </style>
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:#0B0E0F;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
-<iframe id="uz-pano" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#0B0E0F"></iframe>
+<iframe id="uz-pano" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" style="position:absolute;left:0;top:-56px;width:100%;height:calc(100% + 100px);border:0;background:#0B0E0F"></iframe>
 <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:72px;z-index:3;background:linear-gradient(180deg,rgba(7,9,10,.8),rgba(7,9,10,0))"></div>
 <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:40px;z-index:3"></div>
 
@@ -54,7 +55,7 @@
 </div>
 </sc-if>
 
-<div class="uzg-panel" style="display:{{panelDisplay}}">
+<div class="uzg-panel" style="display:{{panelDisplay}};--ph:{{panelH}}">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 16px;flex:none">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">{{panelTitle}}</div>
 <sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
@@ -243,7 +244,7 @@ clock: mm + ':' + String(ss).padStart(2, '0'),
 timerColor: s.t <= 10 && !done ? '#FDA4AF' : '#F0F3F3',
 dots: [1, 2, 3, 4, 5].map((n) => ({ bg: n < s.round || (n === s.round && done) ? accent : 'transparent', border: n <= s.round ? accent : 'rgba(255,255,255,.28)' })),
 exploring: s.view === 'explore',
-panelDisplay: s.view === 'map' || done ? 'flex' : 'none',
+panelDisplay: s.view === 'map' || done ? 'flex' : 'none', panelH: done ? '78%' : '64%',
 panelTitle: done ? 'Раунд ' + s.round + ' из 5' : 'Где это?',
 guessing: s.view === 'map', done, final,
 mapHint: s.view === 'map' && !s.pin,
