@@ -20,7 +20,8 @@
 </style>
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:#0E1A1F;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
-<iframe id="uz-pano" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:0;width:calc(100% + 64px);height:calc(100% + 40px);border:0;background:#0E1A1F"></iframe>
+<iframe id="uz-pano-0" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:0;z-index:1;width:calc(100% + 64px);height:calc(100% + 40px);border:0;background:#0E1A1F"></iframe>
+<iframe id="uz-pano-1" data-uz-keep="1" title="Следующая панорама" aria-hidden="true" tabindex="-1" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:0;z-index:0;width:calc(100% + 64px);height:calc(100% + 40px);border:0;background:#0E1A1F"></iframe>
 <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:34px;z-index:3"></div>
 
 <sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
@@ -158,6 +159,8 @@ this.limit = [180, 60, 30][this.opts.level] || 180;
 this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], rerolls: 0, used: 0, fs: false };
 }
 componentDidMount() {
+const warm = document.getElementById('uz-warm');
+if (warm) setTimeout(() => warm.remove(), 3000);
 this.iv = setInterval(() => {
 const s = this.state;
 if (s.view === 'done' || s.view === 'final' || s.loading) return;
@@ -173,15 +176,51 @@ if (this.mini) { this.mini.remove(); this.mini = null; }
 const w = window.Telegram && window.Telegram.WebApp;
 if (this.state.fs && w && w.exitFullscreen) try { w.exitFullscreen(); } catch (e) {}
 }
-async startRound() {
-if (this.opts.scope === 2 && this.opts.cityName && !this.city) {
-this.setState({ loading: true, loadingText: 'Ищу город…' });
-this.city = await UZ.C.geoFindCity(this.opts.cityName);
+frame(i) { return document.getElementById('uz-pano-' + i); }
+async makeSpot() {
+if (this.opts.scope === 2 && this.opts.cityName && !this.city) this.city = await UZ.C.geoFindCity(this.opts.cityName);
+const raw = UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
+return UZ.C.geoSnap(raw);
 }
-const spot = UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
-this.loadedFor = null;
+// грузит панораму в окно i; готово, когда Google отдал страницу и успел дорисовать первые кадры
+loadInto(i, spot) {
+const fr = this.frame(i);
+const job = { i, spot, ready: false, cbs: [] };
+const done = () => { if (job.ready) return; job.ready = true; job.cbs.forEach((f) => f()); };
+if (fr) { fr.onload = () => setTimeout(done, 1200); fr.src = UZ.C.panoUrl(spot); }
+setTimeout(done, 7000);
+job.when = (f) => { if (job.ready) f(); else job.cbs.push(f); };
+return job;
+}
+show(i) {
+this.cur = i;
+for (const k of [0, 1]) { const fr = this.frame(k); if (fr) { fr.style.zIndex = k === i ? '1' : '0'; fr.style.pointerEvents = k === i ? 'auto' : 'none'; } }
+}
+// следующая панорама грузится заранее в нижнем окне, пока идёт раунд
+async preloadNext() {
+if (this.nextJob || this.preloading) return;
+this.preloading = true;
+try {
+const spot = await this.makeSpot();
+this.nextJob = this.loadInto(1 - (this.cur || 0), spot);
+} finally { this.preloading = false; }
+}
+async startRound() {
 this.fitted = false;
-this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: true, loadingText: 'Ищу место…', addr: null, km: 0, gained: 0 });
+let job = this.nextJob;
+this.nextJob = null;
+if (!job) {
+this.setState({ loading: true, loadingText: this.opts.scope === 2 && !this.city ? 'Ищу город…' : 'Ищу место…', view: 'explore' });
+const spot = await this.makeSpot();
+job = this.loadInto(this.cur || 0, spot);
+}
+this.show(job.i);
+const spot = job.spot;
+this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: !job.ready, loadingText: 'Загружаю панораму…', addr: null, km: 0, gained: 0 });
+job.when(() => {
+if (this.state.spot === spot && this.state.loading) this.setState({ loading: false });
+setTimeout(() => this.preloadNext(), 1500);
+});
 }
 tiles() { return UZ.L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ru&x={x}&y={y}&z={z}', { subdomains: '0123', maxZoom: 20, className: 'uzg-tiles' }); }
 home() {
@@ -191,13 +230,6 @@ return [[25, 15], 1];
 }
 componentDidRender(root) {
 const s = this.state, L = UZ.L;
-const fr = root && root.querySelector('#uz-pano');
-if (fr && s.spot && this.loadedFor !== s.spot) {
-this.loadedFor = s.spot;
-const spot = s.spot;
-fr.onload = () => { if (this.state.spot === spot) setTimeout(() => this.setState({ loading: false }), 600); };
-fr.src = UZ.C.panoUrl(spot);
-}
 const mi = root && root.querySelector('#uz-mini');
 if (mi && !this.mini) {
 const [c, z] = this.home();
@@ -300,7 +332,7 @@ openMap: () => this.setState({ view: 'map' }),
 closeMap: () => this.setState({ view: 'explore' }),
 zoomIn: () => this.gmap && this.gmap.zoomIn(),
 zoomOut: () => this.gmap && this.gmap.zoomOut(),
-backToStart: () => { const fr = document.getElementById('uz-pano'); if (fr && s.spot) fr.src = UZ.C.panoUrl(s.spot); },
+backToStart: () => { const fr = this.frame(this.cur || 0); if (fr && s.spot) fr.src = UZ.C.panoUrl(s.spot); },
 reroll: () => { if (s.rerolls >= 3 || s.loading) return; this.setState({ rerolls: s.rerolls + 1 }); this.startRound(); },
 guess: () => { if (!s.pin) { UZ.vibrate('error'); return; } this.finish(); },
 next: () => {

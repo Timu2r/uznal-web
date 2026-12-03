@@ -16,6 +16,9 @@ button{font-family:inherit}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes uzpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+.uzk{position:relative;transition:transform .07s ease,filter .07s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.uzk:active{transform:translateY(2px);filter:brightness(1.18)}
+.uzk-l:active::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);min-width:46px;height:56px;padding:0 8px;box-sizing:border-box;border-radius:12px;background:inherit;color:inherit;border-bottom:3px solid rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;z-index:5;pointer-events:none}
 </style>
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 18px;position:relative;overflow:hidden">
@@ -57,7 +60,7 @@ button{font-family:inherit}
 <sc-for list="{{kb}}" as="row" hint-placeholder-count="3">
 <div style="display:flex;justify-content:center;gap:5px">
 <sc-for list="{{row}}" as="k" hint-placeholder-count="11">
-<button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:{{k.flex}};min-width:0;max-width:{{k.max}}px;height:44px;padding:0;border-radius:6px;border:none;background:{{k.bg}};color:{{k.color}};font-family:{{k.ff}};font-style:{{k.fst}};font-size:{{k.fs}}px;font-weight:{{k.fw}};text-transform:uppercase;visibility:{{k.vis}};display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent">{{k.label}}</button>
+<button class="{{k.cls}}" data-l="{{k.label}}" onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:{{k.flex}};min-width:0;max-width:{{k.max}}px;height:47px;padding:0;box-sizing:border-box;border-radius:9px;border:none;border-bottom:3px solid {{k.sh}};background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-size:{{k.fs}}px;font-weight:900;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer">{{k.label}}<sc-if value="{{k.icon}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM12 9l6 6M18 9l-6 6"/></svg></sc-if></button>
 </sc-for>
 </div>
 </sc-for>
@@ -116,10 +119,13 @@ else if (k === 'ArrowRight') this.setState({ pos: Math.min(4, this.state.pos + 1
 else if (/^[а-яёА-ЯЁ]$/.test(k)) this.press(k.toUpperCase().replace('Ё', 'Е'));
 };
 window.addEventListener('keydown', this.onKey);
+// на айфоне :active срабатывает только при слушателе касаний
+this.onTouch = () => {};
+document.addEventListener('touchstart', this.onTouch, { passive: true });
 this.onResize = () => this.setState({ vh: window.innerHeight });
 window.addEventListener('resize', this.onResize);
 }
-componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); }
+componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); document.removeEventListener('touchstart', this.onTouch); }
 score(g) {
 const secret = this.secret;
 const res = Array(5).fill('miss');
@@ -176,6 +182,8 @@ _rv() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const paint = { hit: [accent, accent, '#062B26'], near: ['#D97706', '#D97706', '#FFFFFF'], miss: ['#1B2124', '#1B2124', '#8C9698'] };
+// клавиши: цвет, нижняя грань для объёма, цвет буквы
+const keyPaint = { hit: [accent, '#11867A', '#062B26'], near: ['#D97706', '#8A4B04', '#FFFFFF'], miss: ['#121618', '#08090A', '#4A5356'], none: ['#232B2F', '#0E1214', '#F0F3F3'], fn: ['#323C40', '#151A1C', '#F0F3F3'] };
 const cells = [];
 const best = {};
 // угаданные на своём месте буквы подсказываем в следующей строке
@@ -204,15 +212,15 @@ for (let i = 0; i < 5; i++) cells.push({ ch: '', bg: '#0B0D0E', border: '#181D20
 const rows = ['ЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'];
 const kb = rows.map((row, ri) => {
 const keys = row.split('').map((ch) => {
-const st = best[ch];
-const p = st ? paint[st] : ['#232A2E', '', '#F0F3F3'];
-return { label: ch, aria: ch, flex: 1, max: 40, fs: 21, fw: 500, ff: 'Inter,system-ui,sans-serif', fst: 'normal', vis: 'visible', bg: p[0], color: p[2], press: () => this.press(ch) };
+const p = keyPaint[best[ch] || 'none'];
+return { label: ch, cls: 'uzk uzk-l', icon: false, aria: ch, flex: 1, max: 40, fs: 22, bg: p[0], sh: p[1], color: p[2], press: () => this.press(ch) };
 });
 if (ri === 2) {
 // как на айфоне: по краям широкие служебные клавиши, слева проверка, справа стирание
 const full = s.slots.every(Boolean);
-keys.unshift({ label: 'ОК', aria: 'Проверить слово', flex: 1.45, max: 58, fs: 15, fw: 900, ff: "'Exo 2',sans-serif", fst: 'italic', vis: 'visible', bg: full ? accent : '#3A4447', color: full ? '#062B26' : '#F0F3F3', press: () => this.press('ENTER') });
-keys.push({ label: '⌫', aria: 'Стереть букву', flex: 1.45, max: 58, fs: 19, fw: 500, ff: 'inherit', fst: 'normal', vis: 'visible', bg: '#3A4447', color: '#F0F3F3', press: () => this.press('BACK') });
+const okp = full ? keyPaint.hit : keyPaint.fn;
+keys.unshift({ label: 'ОК', cls: 'uzk', icon: false, aria: 'Проверить слово', flex: 1.45, max: 58, fs: 17, bg: okp[0], sh: okp[1], color: okp[2], press: () => this.press('ENTER') });
+keys.push({ label: '', cls: 'uzk', icon: true, aria: 'Стереть букву', flex: 1.45, max: 58, fs: 17, bg: keyPaint.fn[0], sh: keyPaint.fn[1], color: keyPaint.fn[2], press: () => this.press('BACK') });
 }
 return keys;
 });

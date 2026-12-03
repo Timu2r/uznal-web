@@ -75,6 +75,17 @@ input::placeholder{color:#6F7A7D}
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { scope: 0, country: 0, cq: '', city: '', level: 0 }; }
+// прогреваем Google Карты, пока выбираешь режим: скрипты панорамы попадут в кэш и первая загрузится быстрее
+componentDidMount() {
+if (document.getElementById('uz-warm')) return;
+const f = document.createElement('iframe');
+f.id = 'uz-warm';
+f.setAttribute('aria-hidden', 'true');
+f.tabIndex = -1;
+f.style.cssText = 'position:fixed;left:0;bottom:0;width:4px;height:4px;opacity:0.01;pointer-events:none;border:0;z-index:-1';
+f.src = UZ.C.panoUrl({ lat: 55.7539, lng: 37.6208, dir: 0, city: '', country: '' });
+document.body.appendChild(f);
+}
 renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
