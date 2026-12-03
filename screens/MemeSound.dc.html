@@ -75,7 +75,7 @@ input::placeholder{color:#6F7A7D}
 <div style="background:#121618;border-radius:18px;padding:10px;display:flex;align-items:center;gap:12px">
 <div style="width:52px;height:52px;border-radius:12px;border:1px dashed {{ans.dash}};display:flex;align-items:center;justify-content:center;font-size:10px;color:#6F7A7D;background:#181D20 {{ans.img}} center/cover no-repeat">{{ans.ph}}</div>
 <div style="flex:1"><div style="font-size:14px;font-weight:600">{{ans.title}}</div><div style="font-size:12px;color:#8C9698">{{ans.sub}}</div></div>
-<button onClick="{{listen}}" style="height:34px;border-radius:17px;border:none;background:#181D20;color:{{accent}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;text-transform:uppercase;padding:0 12px;cursor:pointer">Послушать</button>
+<div style="display:flex;gap:6px;flex:none"><button onClick="{{listen}}" aria-label="{{listenAria}}" style="width:36px;height:36px;border-radius:10px;border:none;background:#181D20;color:{{accent}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{listenIcon}}"/></svg></button><sc-if value="{{isMusic}}" hint-placeholder-val="{{false}}"><button onClick="{{openYandex}}" style="height:36px;border-radius:10px;border:none;background:#FFDB4D;color:#1A1400;font-size:12px;font-weight:800;padding:0 10px;cursor:pointer">Яндекс Музыка</button></sc-if></div>
 </div>
 <div style="display:flex;gap:8px">
 <a href="{{homeHref}}" aria-label="В главное меню" style="height:56px;padding:0 14px;flex:1;min-width:0;justify-content:center;box-sizing:border-box;border-radius:28px;background:#121618;border:1.5px solid #232A2E;display:flex;align-items:center;gap:8px;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Меню</a>
@@ -178,7 +178,7 @@ const cards = s.items.map((it, i) => { const name = it.name;
 let border = 'transparent', glow = 'none', opacity = 1;
 const anim = guessing ? 'uzUp .38s cubic-bezier(.2,.8,.2,1) ' + (0.1 + i * 0.07) + 's both' : (i === this.right ? 'uzPulse .5s ease .1s both' : (i === s.picked ? 'uzShake .42s ease both' : 'none'));
 if (!guessing) {
-if (i === this.right) { border = accent; glow = '0 0 18px rgba(45,212,191,.35)'; }
+if (i === this.right) { border = accent; }
 else if (i === s.picked) border = '#F43F5E';
 else opacity = 0.35;
 }
@@ -191,13 +191,16 @@ accent, cards, guessing, revealed: !guessing, t: s.t,
 timePct: s.t / 20 * 100, score: s.score,
 ptsLabel: p === 1 ? '+1 очко' : '+' + p + ' очка', ptsColor: p > 0 ? accent : '#6F7A7D',
 playing: s.playing, paused: !s.playing,
-audioPct: s.a / 15 * 100, audioLabel: '0:' + String(s.a).padStart(2, '0') + ' / 0:15',
+audioPct: (20 - s.t) / 20 * 100, audioLabel: !s.playing && s.t === 20 && guessing && !s.loading ? 'Нажми ▶, чтобы включить звук' : '0:' + String(20 - s.t).padStart(2, '0') + ' / 0:20',
 query: q, inputBorder: q ? accent : '#1B2124',
 ansBg: q ? accent : '#181D20', ansColor: q ? '#062B26' : '#6F7A7D',
 verdict: s.phase === 'win' ? 'Узнал! +' + s.gained : (s.picked >= 0 ? 'Мимо. Это: ' + s.items[this.right].name : 'Время вышло'),
 ans: (() => { const it = s.items[this.right]; return { title: it.q[1], sub: it.q[0], img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : 'обложка' }; })(),
-placeholder: s.mode === 'games' ? 'Или напиши название игры' : (s.mode === 'music' ? 'Или напиши название песни' : 'Или напиши название мема'),
-listen: () => UZ.play(s.preview, 30),
+placeholder: s.mode === 'games' ? 'Или напиши игру' : (s.mode === 'music' ? 'Или напиши название' : 'Или напиши мем'),
+listen: () => { if (s.listening) { UZ.stop(); this.setState({ listening: false }); return; } this.setState({ listening: true }); UZ.play(s.preview, 30, () => this.setState({ listening: false }), undefined, () => this.setState({ listening: false })); },
+listenAria: s.listening ? 'Остановить' : 'Послушать', listenIcon: s.listening ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M6 4.5v15l13-7.5z',
+isMusic: s.mode === 'music',
+openYandex: () => { const it = s.items[this.right]; UZ.openLink(UZ.C.yandexSearch(it.sub || '', it.name)); },
 modeTitle: s.mode === 'music' ? 'Обложка + звук' : (s.mode === 'games' ? 'Игра по звуку' : 'Мем по звуку'),
 volIcon: s.vol === 0 ? 'M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298zM16.5 14.5l5-5M16.5 9.5l5 5' : (s.vol < 50 ? 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6' : 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728'),
 vol: s.vol, volOpen: s.volOpen, volBtnBg: s.volOpen ? '#232A2E' : '#121618',

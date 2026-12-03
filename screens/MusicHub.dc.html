@@ -150,7 +150,7 @@ return {
   artists: sk(s.artists, 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
     { name: 'Обложка + звук', sub: 'Играет трек, выбираешь обложку из 4', c: '#A78BFA', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
-    { name: 'Случайный', sub: 'Любой трек из чартов, без остановки', c: '#2DD4BF', icon: IC.shuffle, go: go({ kind: 'chart' }) }
+    { name: 'Эмодзи', sub: 'Угадай песню по смайликам', c: '#F472B6', icon: 'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0', go: (e) => { e.preventDefault(); UZ.go('Emoji'); } }
   ]
 };
 }

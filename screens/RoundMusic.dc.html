@@ -87,9 +87,9 @@ input[type=range]{accent-color:#2DD4BF}
 </sc-if>
 <sc-if value="{{revealed}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:20px;background:#121618;border:1px solid #232A2E;border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center">
-<div style="width:76px;height:76px;flex:none;border-radius:14px;background:#181D20;border:1px dashed #3A4447;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8C9698;background-image:{{coverBg}};background-size:cover;background-position:center">{{coverTxt}}</div>
+<div style="width:76px;height:76px;flex:none;border-radius:12px;background:#181D20;border:1px dashed {{coverDash}};display:flex;align-items:center;justify-content:center;font-size:11px;color:#8C9698;background-image:{{coverBg}};background-size:cover;background-position:center">{{coverTxt}}</div>
 <div style="flex:1;min-width:0">
-<div style="font-size:16px;font-weight:600">{{trackTitle}}</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.15;text-transform:uppercase">{{trackTitle}}</div>
 <div style="font-size:13px;color:#8C9698;margin-top:2px">{{trackArtist}}</div>
 <div style="margin-top:10px;display:flex;gap:8px">
 <button onClick="{{openYm}}" style="height:34px;border-radius:17px;border:1px solid #2A3236;background:#181D20;color:#F0F3F3;font-size:13px;font-weight:600;padding:0 12px;display:flex;align-items:center;gap:6px;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{accent}}" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Послушать</button>
@@ -213,7 +213,7 @@ this.setState({ tried: this.state.tried.concat([{ type: 'win', text: this.label(
 this.finish(true, pts);
 this.halt();
 } else this.advance({ type: 'wrong', text: q });
-} else if (this.state.step >= 5) { this.setState({ phase: 'lose' }); this.finish(false, 0); this.halt(); }
+} else if (this.state.step >= 5) { this.setState({ phase: 'lose', tried: this.state.tried.concat([{ type: 'skip' }]) }); this.finish(false, 0); this.halt(); }
 else this.advance({ type: 'skip' });
 }
 renderVals() {
@@ -262,7 +262,7 @@ nowLabel: this.fmt(0), totalLabel: this.fmt(this.secs()),
 playBg: accent, playColor: '#062B26', playBorder: 'none', playGlow: 'none',
 timeLabel: s.loading ? 'подбираю трек…' : (!s.track.preview ? 'звук не загрузился' : (s.playing && !s.anim ? 'загрузка…' : String(this.secs()).replace('.', ',') + ' с')),
 playing: s.playing, paused: !s.playing, score: guessing ? 6 - s.step : (won ? won.pts : 0),
-coverBg: s.track.cover ? 'url(' + s.track.cover + ')' : 'none', coverTxt: s.track.cover ? '' : 'нет обложки',
+coverDash: s.track.cover ? 'transparent' : '#3A4447', coverBg: s.track.cover ? 'url(' + s.track.cover + ')' : 'none', coverTxt: s.track.cover ? '' : 'нет обложки',
 trackTitle: s.track.title, trackArtist: s.track.artist,
 copyLabel: s.copied ? 'Скопировано' : 'Скопировать название',
 copyName: () => { try { navigator.clipboard.writeText(this.label()); } catch (e) {} this.setState({ copied: true }); },
