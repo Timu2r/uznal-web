@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Топ-16 недели</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes uzbspin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;padding:16px 20px 24px;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="MusicHub.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase">Топ-16 <span style="color:#A78BFA">недели</span></div>
+<div style="margin-top:4px;font-size:12px;color:#8C9698">{{stageText}}</div>
+</div>
+<div style="text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;color:#A78BFA">{{wins}}</div><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#8C9698;text-transform:uppercase">побед</div></div>
+</div>
+
+<div style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="4">
+<div style="height:30px;border-radius:8px;background:{{st.bg}};border:1px solid {{st.border}};color:{{st.color}};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.5px">{{st.label}}</div>
+</sc-for>
+</div>
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+<div style="width:36px;height:36px;border-radius:50%;border:3px solid #1F2629;border-top-color:#A78BFA;animation:uzbspin .8s linear infinite"></div>
+<div style="font-size:13px;color:#8C9698">{{loadingText}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{playingMatch}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:19px;line-height:1.2;text-transform:uppercase">Какой трек выше<br>в чарте России?</div>
+<div style="margin-top:6px;font-size:13px;color:#8C9698">{{hint}}</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{pair}}" as="c" hint-placeholder-count="2">
+<div style="position:relative;border-radius:18px;background:{{c.bg}};border:1.5px solid {{c.border}};padding:12px;display:flex;align-items:center;gap:12px;transition:background .25s,border-color .25s;animation:{{c.anim}}">
+<button onClick="{{c.pick}}" aria-label="{{c.aria}}" style="position:absolute;inset:0;border:none;background:transparent;border-radius:18px;cursor:pointer"></button>
+<div style="width:92px;height:92px;flex:none;border-radius:12px;background:#1A2023;background-image:{{c.cover}};background-size:cover;background-position:center"></div>
+<div style="flex:1;min-width:0;pointer-events:none">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.15;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{c.title}}</div>
+<div style="margin-top:3px;font-size:13px;color:#8C9698;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.artist}}</div>
+<sc-if value="{{c.showPos}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;background:{{c.posBg}};color:{{c.posColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px">#{{c.pos}} в чарте</div></sc-if>
+</div>
+<button onClick="{{c.listen}}" aria-label="{{c.listenAria}}" style="position:relative;width:46px;height:46px;flex:none;border-radius:50%;border:none;background:{{c.playBg}};color:{{c.playColor}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{c.playIcon}}"/></svg></button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:14px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;color:{{verdictColor}};animation:uzUp .3s ease both">{{verdict}}</div>
+</sc-if>
+<div style="margin-top:auto;padding-top:16px">
+<button onClick="{{next}}" style="width:100%;height:56px;border-radius:14px;border:none;background:{{nextBg}};color:{{nextColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{over}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+<div style="background:#101416;border:1px solid #1F2629;border-radius:22px;padding:22px 18px;text-align:center;animation:uzPop .45s cubic-bezier(.2,.9,.3,1.15) both">
+<div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:{{overIconBg}};color:{{overIconColor}};display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{overIcon}}"/></svg></div>
+<div style="margin-top:14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase">{{overTitle}}</div>
+<div style="margin-top:8px;font-size:14px;line-height:1.45;color:#8C9698">{{overSub}}</div>
+<div style="margin-top:14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:40px;color:#A78BFA">+{{wins}}</div>
+<div style="margin-top:2px;font-size:12px;color:#5F6A6D">{{overNext}}</div>
+</div>
+<a href="MusicHub.dc.html" style="margin-top:16px;height:56px;border-radius:14px;background:#A78BFA;color:#170F2A;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">К музыке</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const pr = UZ.musicProg('weekly');
+this.state = { list: null, alive: [], match: 0, picked: -1, wins: pr.ok || 0, over: !!pr.done, champion: !!pr.champion, playingIdx: -1, waitIdx: -1, failed: false };
+}
+componentDidMount() {
+if (this.state.over) return;
+UZ.C.weeklyBracket().then((list) => {
+if (!list || list.length < 16) { this.setState({ failed: true, list: [] }); return; }
+this.setState({ list, alive: list.slice(), match: 0, picked: -1 });
+this.preloadPair(list.slice(), 0);
+}).catch(() => this.setState({ failed: true, list: [] }));
+}
+componentWillUnmount() { UZ.stop(); }
+preloadPair(alive, m) { const a = alive[m * 2], b = alive[m * 2 + 1]; UZ.preload(a && a.preview); UZ.preload(b && b.preview); }
+stageOf(n) { return n === 16 ? 0 : n === 8 ? 1 : n === 4 ? 2 : 3; }
+end(champion) {
+const pr = UZ.musicProg('weekly');
+pr.done = true; pr.ok = this.state.wins; pr.pts = this.state.wins; pr.champion = champion; pr.i = 15;
+UZ.save();
+UZ.roundDone({ ok: champion, pts: this.state.wins, answer: champion ? 'Чемпион недели' : 'Топ-16 недели', mode: 'Топ-16 недели', game: 'Музыка' });
+this.setState({ over: true, champion });
+}
+renderVals() {
+const s = this.state;
+const P = 'M6 4.5v15l13-7.5z', S = 'M7 5h3v14H7zM14 5h3v14h-3z';
+const n = s.alive.length;
+const stage = n ? this.stageOf(n) : 0;
+const matchesInStage = n / 2;
+const names = ['1/8', '1/4', '1/2', 'Финал'];
+const fullNames = ['1/8 финала', '1/4 финала', '1/2 финала', 'Финал'];
+const a = s.alive[s.match * 2], b = s.alive[s.match * 2 + 1];
+const answered = s.picked >= 0;
+const correctIdx = a && b ? (a.pos < b.pos ? 0 : 1) : 0;
+const right = answered && s.picked === correctIdx;
+const pr = UZ.musicProg('weekly');
+const now = Date.now(), day = Math.floor(now / 86400000);
+const weekEnd = (Math.floor((day + 3) / 7) + 1) * 7 * 86400000 - 3 * 86400000;
+const left = weekEnd - now, dd = Math.floor(left / 86400000), hh = Math.floor(left / 3600000) % 24;
+const card = (t, i) => {
+const mine = s.picked === i, isRight = i === correctIdx;
+let bg = '#121618', border = '#1B2124', anim = 'uzUp .35s ease ' + (i * 0.08) + 's both';
+if (answered) { if (isRight) { bg = '#0F2E2A'; border = '#2DD4BF'; anim = mine ? 'uzPulse .5s ease both' : 'none'; } else if (mine) { bg = '#1F1214'; border = '#F43F5E'; anim = 'uzShake .42s ease both'; } }
+const playing = s.playingIdx === i;
+return {
+title: t.title, artist: t.artist, cover: t.cover ? 'url(' + t.cover + ')' : 'none', bg, border, anim,
+aria: 'Выбрать: ' + t.artist + ' — ' + t.title,
+showPos: answered, pos: t.pos, posBg: isRight ? '#2DD4BF' : '#232A2E', posColor: isRight ? '#062B26' : '#B9C2C4',
+playBg: playing ? '#A78BFA' : '#1A2023', playColor: playing ? '#170F2A' : '#A78BFA', playIcon: playing ? S : P,
+listenAria: playing ? 'Остановить' : 'Послушать',
+listen: () => {
+if (s.playingIdx === i) { UZ.stop(); this.setState({ playingIdx: -1 }); return; }
+this.setState({ playingIdx: i });
+UZ.play(t.preview, 15, () => { if (this.state.playingIdx === i) this.setState({ playingIdx: -1 }); }, undefined, () => this.setState({ playingIdx: -1 }));
+},
+pick: () => {
+if (answered) return;
+UZ.stop();
+const ok = i === correctIdx;
+UZ.vibrate(ok ? 'success' : 'error');
+this.setState({ picked: i, playingIdx: -1, wins: s.wins + (ok ? 1 : 0) });
+}
+};
+};
+const lastMatch = s.match + 1 >= matchesInStage;
+const finalMatch = n === 2;
+return {
+loading: !s.over && (!s.list || (!s.failed && !n)) || s.failed,
+loadingText: s.failed ? 'Не удалось загрузить чарт. Проверь интернет и зайди снова.' : 'Собираю сетку недели…',
+playingMatch: !s.over && !!a && !!b,
+over: s.over,
+wins: s.wins,
+stageText: s.over ? 'Новая сетка через ' + (dd ? dd + ' д ' : '') + hh + ' ч' : (n ? fullNames[stage] + ' · матч ' + (s.match + 1) + ' из ' + matchesInStage : 'Турнир треков на вылет'),
+stages: names.map((l, i) => {
+const st = s.over ? (pr.champion ? 4 : -1) : stage;
+const doneSt = i < st, cur = i === st;
+return { label: l, bg: cur ? '#1A1626' : (doneSt ? '#0F2E2A' : '#101315'), border: cur ? '#A78BFA' : (doneSt ? '#1E3A36' : '#1B2124'), color: cur ? '#C4B5FD' : (doneSt ? '#2DD4BF' : '#5F6A6D') };
+}),
+hint: 'Нажми на трек, который, по-твоему, выше. Можно сначала послушать.',
+pair: a && b ? [card(a, 0), card(b, 1)] : [],
+answered,
+verdict: right ? (finalMatch ? 'Есть! Ты чемпион недели' : 'В точку! Идём дальше') : 'Мимо, ты вылетел',
+verdictColor: right ? '#2DD4BF' : '#FDA4AF',
+nextLabel: !answered ? 'Выбери трек' : (!right ? 'Итоги' : (finalMatch ? 'Забрать награду' : (lastMatch ? 'Следующий этап' : 'Следующий матч'))),
+nextBg: answered ? (right ? '#A78BFA' : '#F43F5E') : '#1A2023', nextColor: answered ? (right ? '#170F2A' : '#FFFFFF') : '#5F6A6D',
+next: () => {
+if (!answered) { UZ.vibrate('error'); return; }
+UZ.stop();
+if (!right) { this.end(false); return; }
+if (finalMatch) { this.end(true); return; }
+if (!lastMatch) { this.setState({ match: s.match + 1, picked: -1 }); this.preloadPair(s.alive, s.match + 1); return; }
+const winners = [];
+for (let m = 0; m < matchesInStage; m++) { const x = s.alive[m * 2], y = s.alive[m * 2 + 1]; winners.push(x.pos < y.pos ? x : y); }
+this.setState({ alive: winners, match: 0, picked: -1 });
+this.preloadPair(winners, 0);
+},
+overIconBg: pr.champion || s.champion ? '#1A1626' : '#1A2023', overIconColor: pr.champion || s.champion ? '#A78BFA' : '#8C9698',
+overIcon: pr.champion || s.champion ? 'M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2z' : 'M12 8v4M12 16h.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+overTitle: pr.champion || s.champion ? 'Чемпион недели!' : 'Ты вылетел',
+overSub: pr.champion || s.champion ? 'Ты прошёл всю сетку и угадал все 15 матчей.' : 'Сетка этой недели пройдена. Побед в матчах: ' + s.wins + ' из 15.',
+overNext: 'Новая сетка через ' + (dd ? dd + ' д ' : '') + hh + ' ч'
+};
+}
+}
+</script>
+</body>
+</html>
