@@ -48,15 +48,16 @@ input[type=range]{accent-color:#2DD4BF}
 </sc-for>
 </div>
 <sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
-<div style="margin-top:auto;position:relative;height:28px">
-<div style="position:absolute;left:{{bubbleLeft}}px;top:0;height:24px;padding:0 8px;border-radius:8px;background:{{accent}};color:#062B26;font-size:12px;font-weight:700;display:flex;align-items:center;transition:left .4s">{{secsLabel}}</div>
+<div style="margin-top:auto;position:relative;height:32px">
+<div style="position:absolute;left:clamp(0px, calc({{unlockedPx}}% - 26px), calc(100% - 56px));top:0;height:26px;padding:0 10px;border-radius:9px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;display:flex;align-items:center;box-shadow:0 6px 16px rgba(45,212,191,.35);transition:left .4s cubic-bezier(.2,.8,.2,1)">{{secsLabel}}</div>
 </div>
-<div style="margin-top:4px;position:relative;height:8px;border-radius:4px;background:#181D20;overflow:hidden">
-<div style="position:absolute;left:0;top:0;bottom:0;width:{{unlockedPx}}px;background:#173B36;transition:width .4s"></div>
-<div style="position:absolute;left:0;top:0;bottom:0;width:{{fillPx}}px;background:{{accent}};transition:{{fillTransition}}"></div>
-<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><div style="position:absolute;top:0;bottom:0;left:{{t}}px;width:2px;background:#07090A"></div></sc-for>
+<div style="margin-top:6px;position:relative;height:18px;box-sizing:border-box;border-radius:9px;background:#0E1214;border:1px solid #1E2528;box-shadow:inset 0 3px 6px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04);overflow:hidden">
+<div style="position:absolute;left:0;top:0;bottom:0;width:{{unlockedPx}}%;background:linear-gradient(180deg,#1F4C46,#14332F);transition:width .4s"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:{{fillPx}}%;border-radius:0 9px 9px 0;background:linear-gradient(180deg,#8AF5E4 0%,{{accent}} 45%,#0F9E8E 100%);box-shadow:0 0 16px rgba(45,212,191,.6);transition:{{fillTransition}}"></div>
+<div style="position:absolute;left:0;right:0;top:1px;height:5px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));pointer-events:none"></div>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><div style="position:absolute;top:0;bottom:0;left:{{t}}%;width:3px;margin-left:-1px;background:#07090A"></div></sc-for>
 </div>
-<div style="margin-top:6px;text-align:right;font-size:11px;font-weight:600;color:#8C9698;font-variant-numeric:tabular-nums">{{timeLabel}}</div>
+<div style="margin-top:8px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#8C9698;font-variant-numeric:tabular-nums"><span>{{stepText}}</span><span>{{timeLabel}}</span></div>
 <div style="margin-top:14px;display:flex;justify-content:center">
 <button onClick="{{play}}" aria-label="Слушать фрагмент" style="width:68px;height:68px;border-radius:50%;border:none;background:{{accent}};display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 22px rgba(45,212,191,.3)">
 <sc-if value="{{playing}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z"/></svg></sc-if>
@@ -75,7 +76,7 @@ input[type=range]{accent-color:#2DD4BF}
 <label for="guess" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Название трека или исполнитель</label>
 <div style="flex:1;min-width:0;height:52px;border-radius:26px;background:#121618;border:1.5px solid {{inputBorder}};display:flex;align-items:center;gap:10px;padding:0 14px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C9698" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
-<input id="guess" value="{{query}}" onChange="{{onInput}}" placeholder="Трек или исполнитель" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F0F3F3;font-size:15px">
+<input id="guess" value="{{query}}" onChange="{{onInput}}" placeholder="Трек или исполнитель" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F0F3F3;font-size:16px">
 </div>
 <button onClick="{{action}}" style="width:124px;height:52px;border-radius:26px;border:{{actBorder}};background:{{actBg}};color:{{actColor}};font-size:14px;font-weight:700;cursor:pointer">{{actLabel}}</button>
 </div>
@@ -148,41 +149,41 @@ input[type=range]{accent-color:#2DD4BF}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-let vol = 70;
-try { const v = window.localStorage.getItem('uznal-volume'); if (v !== null) vol = Number(v); } catch (e) {}
-const pair = UZ.C.nextSong();
-this.state = { step: 0, tried: [], query: '', playing: false, fillPx: 0, anim: false, phase: 'guess', vol, volOpen: false, modal: false, liked: 0, score: 6, track: { artist: pair[0], title: pair[1] }, loading: true, copied: false };
+const vol = UZ.volume();
+this.state = { step: 0, tried: [], query: '', pickedId: null, sugg: [], playing: false, fillPx: 0, anim: false, phase: 'guess', vol, volOpen: false, modal: false, liked: 0, score: 6, track: { artist: '', title: '' }, loading: true, copied: false };
 }
-componentDidMount() { const t = this.state.track; UZ.C.loadTrack(t.artist, t.title).then((tr) => this.setState({ track: tr, loading: false })); }
-componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); UZ.stop(); }
+componentDidMount() { UZ.C.randomTrack().then((tr) => { this.setState({ track: tr, loading: false }); UZ.preload(tr.preview); }); }
+componentWillUnmount() { clearTimeout(this.tq); UZ.stop(); }
+componentDidRender() {
+const el = document.getElementById('guess');
+if (!el || el._uzk) return;
+el._uzk = 1;
+el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); this.act(); } });
+}
 label() { return UZ.C.songLabel(this.state.track); }
 finish(win, pts) { const t = this.state.track; UZ.roundDone({ ok: win, pts: win ? pts : 0, answer: this.label(), img: t.cover, mode: 'Трек по звуку', game: 'Музыка' }); }
 secs() { return [0.5, 1, 2, 4, 8, 15][this.state.step]; }
-px(s) { return Math.max(6, Math.round(350 * s / 15)); }
+px(s) { return Math.round(1000 * Math.log2(s / 0.25) / Math.log2(15 / 0.25)) / 10; }
 play() {
-if (this.state.playing) return;
-clearTimeout(this.t1); clearTimeout(this.t2);
+if (this.state.playing || this.state.loading) return;
+const secs = this.secs();
 this.setState({ playing: true, fillPx: 0, anim: false });
-if (this.state.track.preview) { const a = UZ.audio || (UZ.audio = new Audio()); }
-UZ.s.settings.vol = this.state.vol < 34 ? 0 : (this.state.vol < 67 ? 1 : 2);
-UZ.play(this.state.track.preview, this.secs());
-if (UZ.audio) UZ.audio.volume = this.state.vol / 100;
-this.t1 = setTimeout(() => this.setState({ anim: true, fillPx: this.px(this.secs()) }), 40);
-this.t2 = setTimeout(() => this.setState({ playing: false, anim: false, fillPx: 0 }), this.secs() * 1000 + 300);
+UZ.play(this.state.track.preview, secs, () => this.setState({ playing: false, anim: false, fillPx: 0 }), () => this.setState({ anim: true, fillPx: this.px(secs) }));
 }
-halt() { clearTimeout(this.t1); clearTimeout(this.t2); UZ.stop(); this.setState({ playing: false, anim: false, fillPx: 0 }); }
+halt() { UZ.stop(); this.setState({ playing: false, anim: false, fillPx: 0 }); }
 advance(entry) {
 const tried = this.state.tried.concat([entry]);
-if (this.state.step >= 5) { this.setState({ tried, phase: 'lose', query: '' }); this.finish(false, 0); this.halt(); }
-else this.setState({ tried, step: this.state.step + 1, query: '' });
+if (this.state.step >= 5) { this.setState({ tried, phase: 'lose', query: '', sugg: [] }); this.finish(false, 0); this.halt(); }
+else this.setState({ tried, step: this.state.step + 1, query: '', sugg: [], pickedId: null });
 }
 act() {
 const q = this.state.query.trim();
 if (q) {
-const n = UZ.C.norm, t = this.state.track;
-if (n(q) === n(this.label()) || n(q) === n(t.title)) {
+const n = UZ.C.norm, t = this.state.track, ct = UZ.C.cleanTitle;
+const qTitle = q.includes(' — ') ? q.split(' — ').slice(1).join(' — ') : q;
+if ((this.state.pickedId && this.state.pickedId === t.id) || n(q) === n(this.label()) || ct(qTitle) === ct(t.title)) {
 const pts = 6 - this.state.step;
-this.setState({ tried: this.state.tried.concat([{ type: 'win', text: this.label(), pts }]), phase: 'win', query: '', score: pts });
+this.setState({ tried: this.state.tried.concat([{ type: 'win', text: this.label(), pts }]), phase: 'win', query: '', sugg: [], pickedId: null, score: pts });
 this.finish(true, pts);
 this.halt();
 } else this.advance({ type: 'wrong', text: q });
@@ -216,11 +217,11 @@ if (guessing && i === s.tried.length) return { text: '', pts: '', color: '#8C969
 return { text: '', pts: '', color: '#8C9698', bg: '#101315', border: '#161B1D' };
 });
 const unlockedPx = this.px(this.secs());
-const ticks = [0.5, 1, 2, 4, 8].map((v) => Math.round(350 * v / 15));
+const ticks = [0.5, 1, 2, 4, 8].map((v) => this.px(v));
 const secsLabel = String(this.secs()).replace('.', ',') + ' с';
-const pool = UZ.C.SONGS.map((x) => UZ.C.songLabel(x)).filter((x) => UZ.C.norm(x).includes(UZ.C.norm(s.query))).slice(0, 4);
+const pool = (s.sugg || []).slice(0, 5).map((t) => ({ text: UZ.C.songLabel(t), id: t.id }));
 const q = s.query;
-const showSuggest = guessing && q.length > 0 && pool.length > 0 && pool.indexOf(q) === -1;
+const showSuggest = guessing && q.length > 0 && pool.length > 0 && !pool.some((x) => x.text === q);
 const last = s.step >= 5;
 let actLabel = 'Пропустить', actBg = 'transparent', actColor = '#F0F3F3', actBorder = '1px solid #2A3236';
 if (q) { actLabel = 'Ответить'; actBg = accent; actColor = '#062B26'; actBorder = 'none'; }
@@ -229,18 +230,17 @@ const save = (v) => { try { window.localStorage.setItem('uznal-volume', String(v
 const won = s.tried.find((t) => t.type === 'win');
 return {
 accent, rows, guessing, revealed: !guessing, ticks, secsLabel, unlockedPx,
-bubbleLeft: Math.min(Math.max(unlockedPx - 22, 0), 300),
-fillPx: s.fillPx, fillTransition: s.anim ? 'width ' + this.secs() + 's linear' : 'none',
-timeLabel: s.loading ? 'загружаю трек…' : (!s.track.preview ? 'звук не загрузился' : '0:00,0 / 0:' + (this.secs() < 10 ? '0' : '') + String(this.secs()).replace('.', ',')),
+stepText: 'Попытка ' + Math.min(s.step + 1, 6) + ' из 6',
+fillPx: s.fillPx, fillTransition: s.anim ? 'width ' + this.secs() + 's cubic-bezier(.5,0,1,.6)' : 'none',
+timeLabel: s.loading ? 'подбираю трек…' : (!s.track.preview ? 'звук не загрузился' : (s.playing && !s.anim ? 'загрузка…' : String(this.secs()).replace('.', ',') + ' с')),
 playing: s.playing, paused: !s.playing, score: guessing ? 6 - s.step : (won ? won.pts : 0),
 coverBg: s.track.cover ? 'url(' + s.track.cover + ')' : 'none', coverTxt: s.track.cover ? '' : 'нет обложки',
 trackTitle: s.track.title, trackArtist: s.track.artist,
-ymHref: 'https://music.yandex.ru/search?text=' + encodeURIComponent(this.label()),
 copyLabel: s.copied ? 'Скопировано' : 'Скопировать название',
 copyName: () => { try { navigator.clipboard.writeText(this.label()); } catch (e) {} this.setState({ copied: true }); },
 next: (e) => { e.preventDefault(); UZ.next('RoundMusic'); },
 query: q, inputBorder: q ? accent : '#232A2E', showSuggest,
-suggest: pool.map((text) => ({ text, pick: () => this.setState({ query: text }) })),
+suggest: pool.map((x) => ({ text: x.text, pick: () => this.setState({ query: x.text, pickedId: x.id }) })),
 actLabel, actBg, actColor, actBorder,
 vol: s.vol, volOpen: s.volOpen, volBtnBg: s.volOpen ? '#232A2E' : '#121618',
 volIcon: s.vol === 0 ? 'M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298zM16.5 14.5l5-5M16.5 9.5l5 5' : (s.vol < 50 ? 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6' : 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728'),
@@ -248,18 +248,18 @@ verdict: won ? 'Узнал с ' + (6 - won.pts + 1) + '-й попытки' : 'Н
 modal: s.modal,
 likeColor: s.liked === 1 ? accent : '#B9C2C4', likeBorder: s.liked === 1 ? accent : '#2A3236',
 dislikeColor: s.liked === -1 ? '#FCA5A5' : '#B9C2C4', dislikeBorder: s.liked === -1 ? '#FCA5A5' : '#2A3236',
-onInput: (e) => this.setState({ query: e.target.value }),
-onVol: (e) => { const v = Number(e.target.value); this.setState({ vol: v }); save(v); },
+onInput: (e) => { const val = e.target.value; this.setState({ query: val, pickedId: null }); clearTimeout(this.tq); if (val.trim().length < 2) { this.setState({ sugg: [] }); return; } this.tq = setTimeout(() => UZ.C.searchTracks(val).then((r) => { if (this.state.query === val) this.setState({ sugg: r }); }).catch(() => {}), 280); },
+onVol: (e) => { const v = Number(e.target.value); this.setState({ vol: v }); UZ.setVolume(v); },
 toggleVol: () => this.setState({ volOpen: !s.volOpen }),
 play: () => this.play(),
 action: () => this.act(),
 openYm: () => { UZ.stop(); this.setState({ modal: true, pv: false }); },
 closeYm: () => { UZ.stop(); this.setState({ modal: false, pv: false }); },
-togglePv: () => { const t = s.track; if (s.pv) { UZ.stop(); this.setState({ pv: false }); return; } if (!t.preview) return; UZ.play(t.preview, 30, () => this.setState({ pv: false })); this.setState({ pv: true, pvKey: (s.pvKey || 0) + 1 }); },
+togglePv: () => { const t = s.track; if (s.pv) { UZ.stop(); this.setState({ pv: false }); return; } if (!t.preview) return; this.setState({ pv: true, pvGo: false }); UZ.play(t.preview, 30, () => this.setState({ pv: false, pvGo: false }), () => this.setState({ pvGo: true, pvKey: (s.pvKey || 0) + 1 })); },
 pvLabel: s.pv ? 'Пауза' : 'Слушать отрывок',
 pvIcon: s.pv ? 'M7 4h3v16H7zM14 4h3v16h-3z' : 'M6 4.5v15a1 1 0 0 0 1.5.87l13-7.5a1 1 0 0 0 0-1.74l-13-7.5A1 1 0 0 0 6 4.5z',
-pvAnim: s.pv ? 'uzBar' + (s.pvKey % 2) + ' 30s linear both' : 'none',
-pvText: s.track.preview ? (s.pv ? 'Играет отрывок 30 секунд' : 'Отрывок 30 секунд') : 'Отрывок не загрузился',
+pvAnim: s.pv && s.pvGo ? 'uzBar' + ((s.pvKey || 0) % 2) + ' 30s linear both' : 'none',
+pvText: s.track.preview ? (s.pv ? (s.pvGo ? 'Играет отрывок 30 секунд' : 'Загрузка…') : 'Отрывок 30 секунд') : 'Отрывок не загрузился',
 openYandex: () => UZ.openLink(UZ.C.yandexSearch(s.track.artist, s.track.title)),
 like: () => this.setState({ liked: s.liked === 1 ? 0 : 1 }),
 dislike: () => this.setState({ liked: s.liked === -1 ? 0 : -1 }),
