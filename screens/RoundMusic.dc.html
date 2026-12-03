@@ -170,9 +170,10 @@ if (UZ.audio) UZ.audio.volume = this.state.vol / 100;
 this.t1 = setTimeout(() => this.setState({ anim: true, fillPx: this.px(this.secs()) }), 40);
 this.t2 = setTimeout(() => this.setState({ playing: false, anim: false, fillPx: 0 }), this.secs() * 1000 + 300);
 }
+halt() { clearTimeout(this.t1); clearTimeout(this.t2); UZ.stop(); this.setState({ playing: false, anim: false, fillPx: 0 }); }
 advance(entry) {
 const tried = this.state.tried.concat([entry]);
-if (this.state.step >= 5) { this.setState({ tried, phase: 'lose', query: '' }); this.finish(false, 0); }
+if (this.state.step >= 5) { this.setState({ tried, phase: 'lose', query: '' }); this.finish(false, 0); this.halt(); }
 else this.setState({ tried, step: this.state.step + 1, query: '' });
 }
 act() {
@@ -183,9 +184,9 @@ if (n(q) === n(this.label()) || n(q) === n(t.title)) {
 const pts = 6 - this.state.step;
 this.setState({ tried: this.state.tried.concat([{ type: 'win', text: this.label(), pts }]), phase: 'win', query: '', score: pts });
 this.finish(true, pts);
-UZ.play(t.preview, 30);
+this.halt();
 } else this.advance({ type: 'wrong', text: q });
-} else if (this.state.step >= 5) { this.setState({ phase: 'lose' }); this.finish(false, 0); UZ.play(this.state.track.preview, 30); }
+} else if (this.state.step >= 5) { this.setState({ phase: 'lose' }); this.finish(false, 0); this.halt(); }
 else this.advance({ type: 'skip' });
 }
 renderVals() {

@@ -132,6 +132,7 @@ pts(t) { return t > 15 ? 3 : t > 8 ? 2 : t > 0 ? 1 : 0; }
 choose(i) {
 const s = this.state;
 if (s.phase !== 'guess') return;
+UZ.stop();
 if (i === this.right) { const p = this.pts(s.t); this.setState({ phase: 'win', picked: i, gained: p }); this.finish(true, p); }
 else { this.setState({ phase: 'lose', picked: i }); this.finish(false, 0); }
 }
