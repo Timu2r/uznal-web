@@ -34,7 +34,7 @@ button{font-family:inherit}
 </div>
 <div style="margin:auto auto 0;width:314px;display:grid;grid-template-columns:repeat(5,58px);gap:6px">
 <sc-for list="{{cells}}" as="c" hint-placeholder-count="30">
-<div style="width:58px;height:58px;box-sizing:border-box;border-radius:12px;background:{{c.bg}};border:2px solid {{c.border}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{c.color}};transition:background .25s,border-color .25s">{{c.ch}}</div>
+<div style="width:58px;height:58px;box-sizing:border-box;border-radius:12px;background:{{c.bg}};border:2px solid {{c.border}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{c.color}};transition:background .25s,border-color .25s;animation:{{c.anim}}">{{c.ch}}</div>
 </sc-for>
 </div>
 <sc-if value="{{lost}}" hint-placeholder-val="{{false}}">
@@ -106,6 +106,7 @@ this.state = { guesses: [], cur: '', msg: '', done: false, secs: 0 };
 this.t0 = Date.now();
 }
 componentDidMount() {
+UZ.C.loadWords().then((d) => { this.dict = d; });
 this.onKey = (e) => {
 const k = e.key;
 if (k === 'Enter') this.press('ENTER');
@@ -127,7 +128,9 @@ press(key) {
 const s = this.state;
 if (s.done) return;
 if (key === 'ENTER') {
-if (s.cur.length < 5) { this.setState({ msg: 'Нужно слово из 5 букв' }); return; }
+if (s.cur.length < 5) { this.setState({ msg: 'Нужно слово из 5 букв', bad: (s.bad || 0) + 1 }); UZ.vibrate('error'); return; }
+const w = s.cur.toLowerCase().replace(/ё/g, 'е');
+if (this.dict && this.dict.size && !this.dict.has(w) && s.cur !== this.secret) { this.setState({ msg: 'Такого слова нет', bad: (s.bad || 0) + 1 }); UZ.vibrate('error'); return; }
 const guesses = s.guesses.concat([s.cur]);
 const win = s.cur === this.secret;
 const lose = !win && guesses.length >= 6;
@@ -163,13 +166,13 @@ if (g) {
 const res = this.score(g);
 for (let i = 0; i < 5; i++) {
 const p = paint[res[i]];
-cells.push({ ch: g[i], bg: p[0], border: p[1], color: p[2] });
+cells.push({ ch: g[i], bg: p[0], border: p[1], color: p[2], anim: 'none' });
 if (!best[g[i]] || rank[res[i]] > rank[best[g[i]]]) best[g[i]] = res[i];
 }
 } else if (r === s.guesses.length && !s.done) {
-for (let i = 0; i < 5; i++) cells.push({ ch: s.cur[i] || '', bg: '#0E1113', border: s.cur[i] ? '#4E585B' : '#232A2E', color: '#F0F3F3' });
+for (let i = 0; i < 5; i++) cells.push({ ch: s.cur[i] || '', bg: '#0E1113', border: s.cur[i] ? '#4E585B' : '#232A2E', color: '#F0F3F3', anim: s.bad ? 'uzShake' + (s.bad % 2) + ' .42s ease' : 'none' });
 } else {
-for (let i = 0; i < 5; i++) cells.push({ ch: '', bg: '#0B0D0E', border: '#181D20', color: '#F0F3F3' });
+for (let i = 0; i < 5; i++) cells.push({ ch: '', bg: '#0B0D0E', border: '#181D20', color: '#F0F3F3', anim: 'none' });
 }
 }
 const rows = ['ЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'];
