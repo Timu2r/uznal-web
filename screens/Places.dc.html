@@ -8,98 +8,110 @@
 <x-dc>
 <helmet>
 <style>
-.g{background:rgba(12,16,18,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
-.uzg-panel{position:absolute;left:0;right:0;bottom:0;height:var(--ph,64%);z-index:8;background:#0E1214;border-radius:22px 22px 0 0;border-top:1px solid #1F2629;display:flex;flex-direction:column;overflow:hidden;animation:uzSheet .32s cubic-bezier(.2,.9,.25,1) both}
-.uzg-map [class*="ground-pane"]{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.92) saturate(.55)}
-.uzg-map [class*="copyrights-pane"]{opacity:.5}
-.uzg-map [class*="gotoymaps"],.uzg-map [class*="gototech"],.uzg-map [class*="map-open"]{display:none!important}
+.g{background:rgba(12,16,18,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
+.uzg-sheet{position:absolute;left:0;right:0;bottom:0;height:min(560px,70%);z-index:8;background:#0E1A1F;border-radius:26px 26px 0 0;border-top:1px solid #1E3A40;display:flex;flex-direction:column;box-shadow:0 -20px 40px rgba(0,0,0,.5)}
+.uzg-tiles{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.5)}
+.uzg-map .leaflet-container,.uzg-map{background:#0E1A1F}
+.uzg-mini .leaflet-control-container{display:none}
 @keyframes uzgspin{to{transform:rotate(360deg)}}
 @media (min-width:720px){
-.uzg-panel{left:auto;right:16px;bottom:16px;width:480px;height:min(520px,calc(100% - 100px));border-radius:20px;border:1px solid #1F2629}
-.uzg-wide-hide{display:none!important}
+.uzg-sheet{left:auto;right:16px;bottom:16px;width:460px;height:min(540px,calc(100% - 110px));border-radius:22px;border:1px solid #1E3A40}
 }
 </style>
 </helmet>
-<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0E0F;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
-<iframe id="uz-pano" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" style="position:absolute;left:0;top:-56px;width:100%;height:calc(100% + 100px);border:0;background:#0B0E0F"></iframe>
-<div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:72px;z-index:3;background:linear-gradient(180deg,rgba(7,9,10,.8),rgba(7,9,10,0))"></div>
-<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:40px;z-index:3"></div>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E1A1F;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<iframe id="uz-pano" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:0;width:calc(100% + 64px);height:calc(100% + 40px);border:0;background:#0E1A1F"></iframe>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:34px;z-index:3"></div>
 
 <sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
-<div style="position:absolute;inset:0;z-index:4;background:#0B0E0F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
-<div style="width:38px;height:38px;border-radius:50%;border:3px solid #1F2629;border-top-color:{{accent}};animation:uzgspin .8s linear infinite"></div>
+<div style="position:absolute;inset:0;z-index:4;background:#0E1A1F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+<div style="width:38px;height:38px;border-radius:50%;border:3px solid #1E3A40;border-top-color:{{accent}};animation:uzgspin .8s linear infinite"></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;color:#8C9698">{{loadingText}}</div>
 </div>
 </sc-if>
 
-<div style="position:absolute;left:0;right:0;top:0;z-index:5;padding:14px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none">
-<a href="{{backHref}}" aria-label="Выйти" class="g" style="pointer-events:auto;width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F0F3F3;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-<div class="g" style="border-radius:12px;padding:4px 16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
+<a href="PlacesSetup.dc.html" aria-label="Выйти" class="g" style="position:absolute;top:16px;left:16px;z-index:5;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F0F3F3;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="position:absolute;top:16px;right:16px;z-index:5;display:flex;gap:8px">
+<sc-if value="{{canFs}}" hint-placeholder-val="{{false}}">
+<button onClick="{{toggleFs}}" aria-label="{{fsLabel}}" class="g" style="width:40px;height:40px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{fsIcon}}"/></svg></button>
+</sc-if>
+<button onClick="{{openHelp}}" aria-label="Как играть" class="g" style="width:40px;height:40px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button>
+</div>
+<div style="position:absolute;top:14px;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none">
+<div class="g" style="width:150px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:space-around;font-size:10px;font-weight:700;color:#8C9698;box-sizing:border-box">
+<sc-for list="{{compass}}" as="c" hint-placeholder-count="5"><span style="color:{{c.color}}">{{c.l}}</span></sc-for>
+</div>
+<div class="g" style="border-radius:999px;padding:4px 18px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
 <div style="display:flex;gap:5px">
 <sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><div style="width:8px;height:8px;border-radius:50%;background:{{d.bg}};border:1.5px solid {{d.border}};box-sizing:border-box"></div></sc-for>
 </div>
 </div>
-<div style="display:flex;gap:8px;pointer-events:auto">
-<sc-if value="{{canFs}}" hint-placeholder-val="{{false}}">
-<button onClick="{{toggleFs}}" aria-label="{{fsLabel}}" class="g" style="width:40px;height:40px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{fsIcon}}"/></svg></button>
-</sc-if>
-<button onClick="{{openHelp}}" aria-label="Как играть" class="g" style="width:40px;height:40px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button>
-</div>
-</div>
 
 <sc-if value="{{exploring}}" hint-placeholder-val="{{true}}">
-<div style="position:absolute;left:16px;right:16px;bottom:22px;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none">
-<button onClick="{{reroll}}" class="g" style="pointer-events:auto;height:44px;padding:0 14px;border-radius:12px;color:#F0F3F3;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;box-sizing:border-box;opacity:{{rerollOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>{{rerollLabel}}</button>
-<button onClick="{{openMap}}" style="pointer-events:auto;height:52px;padding:0 20px;border-radius:14px;border:none;background:{{accent}};color:#062B26;display:flex;align-items:center;gap:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>{{mapBtn}}</button>
+<div style="position:absolute;left:16px;bottom:24px;z-index:5;display:flex;flex-direction:column;gap:8px">
+<button onClick="{{reroll}}" aria-label="Другое место" class="g" style="width:44px;height:44px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{rerollOp}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/></svg></button>
+<button onClick="{{backToStart}}" aria-label="Вернуться к началу" class="g" style="width:44px;height:44px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></button>
+</div>
+<div onClick="{{openMap}}" role="button" aria-label="Открыть карту" class="g" style="position:absolute;right:16px;bottom:24px;z-index:5;width:170px;padding:6px;border-radius:18px;cursor:pointer;box-sizing:border-box">
+<div style="position:relative;width:156px;height:96px;border-radius:12px;overflow:hidden;background:#0E1A1F">
+<div id="uz-mini" class="uzg-mini" data-uz-keep="1" style="position:absolute;inset:0;pointer-events:none"></div>
+</div>
+<div style="margin-top:6px;height:30px;border-radius:12px;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;text-transform:uppercase">{{miniLabel}}</div>
 </div>
 </sc-if>
 
-<div class="uzg-panel" style="display:{{panelDisplay}};--ph:{{panelH}}">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 16px;flex:none">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">{{panelTitle}}</div>
+<div class="uzg-sheet" style="display:{{sheetDisplay}}">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;flex:none">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">{{sheetTitle}}</div>
 <sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
-<button onClick="{{closeMap}}" aria-label="Свернуть карту" style="width:34px;height:34px;border-radius:50%;border:none;background:#1A2023;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button onClick="{{closeMap}}" aria-label="Свернуть карту" style="width:36px;height:36px;border-radius:50%;border:none;background:#16272D;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </sc-if>
 </div>
-<div style="position:relative;flex:1;min-height:0;margin:0 10px;border-radius:14px;overflow:hidden;background:#0B0E0F">
-<div id="uz-ymap" class="uzg-map" data-uz-keep="1" style="position:absolute;inset:0"></div>
-<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;border-radius:10px;background:rgba(12,16,18,.78);padding:6px 10px;font-size:12px;color:#D5DCDD">Нажми на карту, чтобы поставить метку</div></sc-if>
+<div style="position:relative;flex:1;min-height:0;overflow:hidden">
+<div id="uz-gmap" class="uzg-map" data-uz-keep="1" style="position:absolute;inset:0;cursor:crosshair"></div>
+<div style="position:absolute;right:12px;top:12px;z-index:500;display:flex;flex-direction:column;gap:6px">
+<button onClick="{{zoomIn}}" aria-label="Приблизить карту" class="g" style="width:40px;height:40px;border-radius:12px;color:#F0F3F3;font-size:20px;cursor:pointer">+</button>
+<button onClick="{{zoomOut}}" aria-label="Отдалить карту" class="g" style="width:40px;height:40px;border-radius:12px;color:#F0F3F3;font-size:20px;cursor:pointer">−</button>
 </div>
-<div style="flex:none;padding:10px 12px 14px">
+<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="g" style="position:absolute;left:12px;top:12px;z-index:500;pointer-events:none;border-radius:10px;padding:6px 10px;font-size:12px;color:#D5DCDD">Нажми на карту, чтобы поставить метку</div></sc-if>
+</div>
+<div style="padding:10px 14px 18px;flex:none">
 <sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
-<button onClick="{{guess}}" style="width:100%;height:54px;border-radius:14px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{btnLabel}}</button>
+<button onClick="{{guess}}" style="width:100%;height:56px;border-radius:28px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{btnLabel}}</button>
 </sc-if>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;gap:10px;align-items:flex-start;animation:uzUp .35s ease both">
-<span style="width:36px;height:36px;flex:none;border-radius:10px;background:#2A2410;color:#FBBF24;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6a3 3 0 0 0 0 6z"/></svg></span>
-<div style="flex:1;min-width:0">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;line-height:1.15">{{placeName}}</div>
-<div style="margin-top:2px;font-size:13px;color:#B9C2C4">{{placeStreet}}</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="background:#16272D;border-radius:16px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;animation:uzUp .35s ease both">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>
+<div style="min-width:0"><div style="font-size:14px;font-weight:700">{{placeName}}</div><div style="font-size:12px;color:#B9C2C4;margin-top:2px">{{placeStreet}}</div></div>
 </div>
+<div style="background:#121618;border-radius:18px;padding:10px 6px;display:flex;align-items:center;animation:uzUp .35s ease .05s both">
+<div style="flex:1;text-align:center"><div style="font-size:10px;font-weight:700;letter-spacing:.6px;color:#8C9698;text-transform:uppercase">Время</div><div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;white-space:nowrap">{{usedText}}</div></div>
+<div style="width:1px;height:28px;background:#1F2629"></div>
+<div style="flex:1.4;text-align:center"><div style="font-size:10px;font-weight:700;letter-spacing:.6px;color:#8C9698;text-transform:uppercase">Мимо на</div><div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;white-space:nowrap">{{kmText}}</div></div>
+<div style="width:1px;height:28px;background:#1F2629"></div>
+<div style="flex:1;text-align:center"><div style="font-size:10px;font-weight:700;letter-spacing:.6px;color:#8C9698;text-transform:uppercase">Очки</div><div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;color:{{accent}}">+{{gained}}</div></div>
 </div>
-<div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation:uzUp .35s ease .08s both">
-<div style="background:#121618;border-radius:12px;padding:8px;text-align:center"><div style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#8C9698;text-transform:uppercase">Мимо на</div><div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{kmText}}</div></div>
-<div style="background:#121618;border-radius:12px;padding:8px;text-align:center"><div style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#8C9698;text-transform:uppercase">Время</div><div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{usedText}}</div></div>
-<div style="background:#121618;border-radius:12px;padding:8px;text-align:center"><div style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#8C9698;text-transform:uppercase">Очки</div><div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{accent}}">+{{gained}}</div></div>
+<div style="display:flex;gap:8px;animation:uzUp .35s ease .1s both">
+<a href="{{homeHref}}" aria-label="В главное меню" style="width:56px;height:56px;flex:none;border-radius:28px;background:#16272D;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+<button onClick="{{next}}" style="flex:1;height:56px;border-radius:28px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{nextLabel}}</button>
 </div>
-<div style="margin-top:10px;display:flex;gap:10px">
-<a href="{{homeHref}}" aria-label="В главное меню" style="height:50px;flex:1;border-radius:14px;background:#121618;border:1.5px solid #232A2E;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Меню</a>
-<button onClick="{{next}}" style="height:50px;flex:1;border-radius:14px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;cursor:pointer">{{nextLabel}}</button>
 </div>
 </sc-if>
 </div>
 </div>
 
+
+
 <sc-if value="{{final}}" hint-placeholder-val="{{false}}">
-<div style="position:absolute;inset:0;z-index:12;background:rgba(7,9,10,.88);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
-<div style="width:100%;max-width:420px;background:#101416;border:1px solid #1F2629;border-radius:22px;padding:18px;box-sizing:border-box;animation:uzPop .4s cubic-bezier(.2,.9,.3,1.15) both">
+<div style="position:absolute;inset:0;z-index:12;background:rgba(7,9,10,.86);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+<div style="width:100%;max-width:420px;background:#0E1A1F;border:1px solid #1E3A40;border-radius:26px;padding:18px;box-sizing:border-box;animation:uzPop .4s cubic-bezier(.2,.9,.3,1.15) both">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase">Итоги</div>
 <div style="margin-top:4px;font-size:13px;color:#8C9698">{{finalSub}}</div>
 <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{results}}" as="r" hint-placeholder-count="5">
-<div style="display:flex;align-items:center;gap:10px;background:#121618;border-radius:12px;padding:10px 12px">
-<span style="width:24px;height:24px;flex:none;border-radius:50%;background:#1A2023;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;color:#8C9698">{{r.n}}</span>
+<div style="display:flex;align-items:center;gap:10px;background:#121618;border-radius:14px;padding:10px 12px">
+<span style="width:24px;height:24px;flex:none;border-radius:50%;background:#16272D;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;color:#8C9698">{{r.n}}</span>
 <span style="flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.place}}</span>
 <span style="font-size:12px;color:#8C9698">{{r.km}}</span>
 <span style="width:32px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:{{accent}}">+{{r.pts}}</span>
@@ -108,8 +120,8 @@
 </div>
 <div style="margin-top:14px;display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:13px;color:#8C9698">Всего</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:{{accent}}">+{{total}}</span></div>
 <div style="margin-top:12px;display:flex;gap:10px">
-<a href="{{homeHref}}" style="height:50px;flex:1;border-radius:14px;background:#121618;border:1.5px solid #232A2E;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">Меню</a>
-<button onClick="{{again}}" style="height:50px;flex:1;border-radius:14px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;cursor:pointer">Ещё раз</button>
+<a href="{{homeHref}}" style="height:52px;flex:1;border-radius:26px;background:#1B2124;display:flex;align-items:center;justify-content:center;color:#F0F3F3;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">Меню</a>
+<button onClick="{{again}}" style="height:52px;flex:1;border-radius:26px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;cursor:pointer">Ещё раз</button>
 </div>
 </div>
 </div>
@@ -117,17 +129,21 @@
 
 <sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.74)"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:22px 22px 0 0;border-top:1px solid #1F2629;padding:16px 20px 24px">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">Как играть</div>
-<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 24px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;border-radius:14px;background:#0F2E2A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Как играть</div><div style="margin-top:3px;font-size:13px;color:#8C9698">Где ты?</div></div>
+</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{helpSteps}}" as="h" hint-placeholder-count="4">
 <div style="display:flex;gap:12px;align-items:flex-start">
-<span style="width:26px;height:26px;flex:none;border-radius:50%;background:#161B1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;color:#2DD4BF">{{h.n}}</span>
-<span style="font-size:14px;line-height:1.45;color:#D5DCDD;padding-top:3px">{{h.t}}</span>
+<span style="width:28px;height:28px;flex:none;border-radius:50%;background:#161B1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:#2DD4BF">{{h.n}}</span>
+<span style="font-size:14px;line-height:1.45;color:#D5DCDD;padding-top:4px">{{h.t}}</span>
 </div>
 </sc-for>
 </div>
-<button onClick="{{closeHelp}}" style="margin-top:16px;width:100%;height:52px;border-radius:14px;border:none;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Понятно</button>
+<button onClick="{{closeHelp}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Понятно</button>
 </div>
 </sc-if>
 </div>
@@ -150,7 +166,13 @@ this.setState({ t: s.t - 1 });
 }, 1000);
 this.startRound();
 }
-componentWillUnmount() { clearInterval(this.iv); if (this.ymap) { this.ymap.destroy(); this.ymap = null; } const tg = window.Telegram && window.Telegram.WebApp; if (this.state.fs && tg && tg.exitFullscreen) try { tg.exitFullscreen(); } catch (e) {} }
+componentWillUnmount() {
+clearInterval(this.iv);
+if (this.gmap) { this.gmap.remove(); this.gmap = null; }
+if (this.mini) { this.mini.remove(); this.mini = null; }
+const w = window.Telegram && window.Telegram.WebApp;
+if (this.state.fs && w && w.exitFullscreen) try { w.exitFullscreen(); } catch (e) {}
+}
 async startRound() {
 if (this.opts.scope === 2 && this.opts.cityName && !this.city) {
 this.setState({ loading: true, loadingText: 'Ищу город…' });
@@ -158,59 +180,62 @@ this.city = await UZ.C.geoFindCity(this.opts.cityName);
 }
 const spot = UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
 this.loadedFor = null;
+this.fitted = false;
 this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: true, loadingText: 'Ищу место…', addr: null, km: 0, gained: 0 });
-this.clearMarks();
 }
-clearMarks() {
-if (!this.ymap) return;
-this.ymap.geoObjects.removeAll();
-this.pinMark = null;
+tiles() { return UZ.L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ru&x={x}&y={y}&z={z}', { subdomains: '0123', maxZoom: 20, className: 'uzg-tiles' }); }
+home() {
+if (this.city) return [[this.city.lat, this.city.lng], 11];
+if (this.opts.scope === 1) { const g = UZ.C.GEO[this.opts.country] && UZ.C.GEO[this.opts.country][0]; if (g) return [[g[1], g[2]], 4]; }
+return [[25, 15], 1];
 }
 componentDidRender(root) {
-const s = this.state;
+const s = this.state, L = UZ.L;
 const fr = root && root.querySelector('#uz-pano');
 if (fr && s.spot && this.loadedFor !== s.spot) {
 this.loadedFor = s.spot;
 const spot = s.spot;
-fr.onload = () => { if (this.state.spot === spot) setTimeout(() => this.setState({ loading: false }), 700); };
+fr.onload = () => { if (this.state.spot === spot) setTimeout(() => this.setState({ loading: false }), 600); };
 fr.src = UZ.C.panoUrl(spot);
 }
-const el = root && root.querySelector('#uz-ymap');
-if (el && (s.view === 'map' || s.view === 'done') && !this.ymap && !this.ymLoading) {
-this.ymLoading = true;
-UZ.ymaps().then((ym) => {
-this.ymLoading = false;
-if (!document.body.contains(el)) return;
-const c = this.city ? [this.city.lat, this.city.lng] : (this.opts.scope === 1 ? (() => { const g = UZ.C.GEO[this.opts.country][0]; return [g[1], g[2]]; })() : [50, 55]);
-const z = this.city ? 11 : (this.opts.scope === 1 ? 5 : 3);
-this.ym = ym;
-this.ymap = new ym.Map(el, { center: c, zoom: z, controls: [] }, { suppressMapOpenBlock: true, yandexMapDisablePoiInteractivity: true, minZoom: 2 });
-this.ymap.controls.add(new ym.control.ZoomControl({ options: { size: 'small', position: { right: 10, top: 50 } } }));
-this.ymap.events.add('click', (e) => { if (this.state.view !== 'map') return; const co = e.get('coords'); this.setState({ pin: { lat: co[0], lng: co[1] } }); UZ.vibrate('light'); });
-this.syncMap();
-}).catch(() => { this.ymLoading = false; });
+const mi = root && root.querySelector('#uz-mini');
+if (mi && !this.mini) {
+const [c, z] = this.home();
+this.mini = L.map(mi, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false }).setView(c, Math.max(0, z - 1));
+this.tiles().addTo(this.mini);
+this.miniLayer = L.layerGroup().addTo(this.mini);
+} else if (!mi && this.mini) { this.mini.remove(); this.mini = null; }
+if (this.mini) {
+this.miniLayer.clearLayers();
+if (s.pin) { L.circleMarker([s.pin.lat, s.pin.lng], { radius: 5, color: '#07090A', weight: 2, fillColor: '#2DD4BF', fillOpacity: 1 }).addTo(this.miniLayer); }
+setTimeout(() => this.mini && this.mini.invalidateSize(), 50);
 }
-if (this.ymap) { this.ymap.container.fitToViewport(); this.syncMap(); }
+const el = root && root.querySelector('#uz-gmap');
+if (el && (s.view === 'map' || s.view === 'done')) {
+if (!this.gmap) {
+const [c, z] = this.home();
+const m = L.map(el, { zoomControl: false, attributionControl: false, worldCopyJump: true, minZoom: 1 }).setView(c, z);
+this.tiles().addTo(m);
+m.on('click', (e) => { if (this.state.view !== 'map') return; const ll = e.latlng.wrap(); this.setState({ pin: { lat: ll.lat, lng: ll.lng } }); UZ.vibrate('light'); });
+this.gmap = m;
+this.layer = L.layerGroup().addTo(m);
 }
-syncMap() {
-const ym = this.ym, m = this.ymap, s = this.state;
-if (!ym || !m) return;
-const key = JSON.stringify([s.pin, s.view, s.spot && s.spot.lat]);
-if (key === this.mapKey) return;
-this.mapKey = key;
-m.geoObjects.removeAll();
-if (s.pin) m.geoObjects.add(new ym.Placemark([s.pin.lat, s.pin.lng], {}, { preset: 'islands#circleDotIcon', iconColor: '#2DD4BF' }));
+setTimeout(() => this.gmap && this.gmap.invalidateSize(), 60);
+this.layer.clearLayers();
+const pinIcon = (color) => L.divIcon({ className: '', iconSize: [26, 34], iconAnchor: [13, 33], html: '<svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33s11-11.5 11-20A11 11 0 002 13c0 8.5 11 20 11 20z" fill="' + color + '" stroke="#07090A" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#07090A"/></svg>' });
+if (s.pin) L.marker([s.pin.lat, s.pin.lng], { icon: pinIcon('#2DD4BF'), interactive: false }).addTo(this.layer);
 if (s.view === 'done' && s.spot) {
 const t = [s.spot.lat, s.spot.lng];
-m.geoObjects.add(new ym.Placemark(t, {}, { preset: 'islands#circleDotIcon', iconColor: '#FBBF24' }));
+L.marker(t, { icon: pinIcon('#FBBF24'), interactive: false }).addTo(this.layer);
 if (s.pin) {
-m.geoObjects.add(new ym.Polyline([[s.pin.lat, s.pin.lng], t], {}, { strokeColor: '#F0F3F3', strokeWidth: 3, strokeStyle: 'dash' }));
-m.setBounds(ym.util.bounds.fromPoints([[s.pin.lat, s.pin.lng], t]), { checkZoomRange: true, zoomMargin: 50, duration: 400 });
-} else m.setCenter(t, 12, { duration: 400 });
+L.polyline([[s.pin.lat, s.pin.lng], t], { color: '#F0F3F3', weight: 2, dashArray: '5 5' }).addTo(this.layer);
+if (!this.fitted) { this.fitted = true; setTimeout(() => this.gmap && this.gmap.fitBounds([[s.pin.lat, s.pin.lng], t], { paddingTopLeft: [40, 40], paddingBottomRight: [60, 40], maxZoom: 15 }), 80); }
+} else if (!this.fitted) { this.fitted = true; this.gmap.setView(t, 12); }
+}
 }
 }
 pts(km) {
-const T = this.opts.scope === 2 ? [0.3, 1, 2, 4, 8, 20] : this.opts.scope === 1 ? [1, 5, 25, 100, 400, 1500] : [2, 25, 150, 500, 1500, 4000];
+const T = this.opts.scope === 2 ? [0.3, 1, 2, 4, 8, 20] : this.opts.scope === 1 ? [1, 10, 50, 200, 600, 1500] : [5, 50, 300, 1000, 2500, 5000];
 for (let i = 0; i < T.length; i++) if (km < T[i]) return 6 - i;
 return 0;
 }
@@ -219,8 +244,7 @@ const s = this.state;
 if (s.view === 'done' || !s.spot) return;
 const km = s.pin ? UZ.C.distKm(s.pin, s.spot) : 0;
 const gained = s.pin ? this.pts(km) : 0;
-const used = this.limit - s.t;
-this.setState({ view: 'done', km, gained, used });
+this.setState({ view: 'done', km, gained, used: this.limit - s.t });
 UZ.roundDone({ ok: gained >= 3, pts: gained, answer: s.spot.city + ', ' + s.spot.country, mode: 'Где ты?', game: 'Где ты?' });
 const spot = s.spot;
 UZ.C.geoAddress(spot.lat, spot.lng).then((addr) => { if (this.state.spot === spot) this.setState({ addr }); });
@@ -230,46 +254,53 @@ const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const done = s.view === 'done', final = s.view === 'final';
 const mm = Math.floor(s.t / 60), ss = s.t % 60;
-const tg = window.Telegram && window.Telegram.WebApp;
-const mobile = tg && (tg.platform === 'ios' || tg.platform === 'android');
-const fmtKm = (km) => km < 1 ? Math.round(km * 1000) + ' м' : (km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)) + ' км';
+const w = window.Telegram && window.Telegram.WebApp;
+const mobile = w && (w.platform === 'ios' || w.platform === 'android');
+const fmtKm = (km) => km < 1 ? Math.round(km * 1000) + ' м' : (km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km).toLocaleString('ru-RU')) + ' км';
 const addr = s.addr;
 const city = (addr && addr.city) || (s.spot && s.spot.city) || '';
 const country = (addr && addr.country) || (s.spot && s.spot.country) || '';
-const total = s.results.reduce((a, r) => a + r.pts, 0) + (done ? 0 : 0);
+const total = s.results.reduce((a, r) => a + r.pts, 0);
+// компас: стороны света вокруг направления, куда ты смотришь на старте
+const names = ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'];
+const k = s.spot ? Math.round(s.spot.dir / 45) % 8 : 0;
+const compass = [-2, -1, 0, 1, 2].map((d) => ({ l: names[(k + d + 8) % 8], color: d === 0 ? accent : '#8C9698' }));
 return {
-accent,
-backHref: 'PlacesSetup.dc.html', homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
+accent, compass,
+homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
 loading: s.loading && !final, loadingText: s.loadingText,
-clock: mm + ':' + String(ss).padStart(2, '0'),
+clock: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
 timerColor: s.t <= 10 && !done ? '#FDA4AF' : '#F0F3F3',
-dots: [1, 2, 3, 4, 5].map((n) => ({ bg: n < s.round || (n === s.round && done) ? accent : 'transparent', border: n <= s.round ? accent : 'rgba(255,255,255,.28)' })),
+dots: [1, 2, 3, 4, 5].map((n) => ({ bg: n < s.round || (n === s.round && done) ? accent : 'transparent', border: n <= s.round ? accent : 'rgba(255,255,255,.25)' })),
 exploring: s.view === 'explore',
-panelDisplay: s.view === 'map' || done ? 'flex' : 'none', panelH: done ? '78%' : '64%',
-panelTitle: done ? 'Раунд ' + s.round + ' из 5' : 'Где это?',
+sheetDisplay: s.view === 'map' || done ? 'flex' : 'none',
+sheetTitle: done ? 'Результат раунда' : 'Где это?',
 guessing: s.view === 'map', done, final,
 mapHint: s.view === 'map' && !s.pin,
-mapBtn: s.pin ? 'Карта · метка есть' : 'Карта',
-btnLabel: s.pin ? 'Угадать' : 'Поставь метку',
-btnBg: s.pin ? accent : '#1A2023', btnColor: s.pin ? '#062B26' : '#5F6A6D',
-rerollLabel: 'Другое место', rerollOp: s.rerolls >= 3 ? 0.4 : 1,
-placeName: [country, city].filter(Boolean).join(', ') || 'Определяю адрес…',
-placeStreet: addr ? (addr.street || 'Без названия улицы') : (s.pin ? 'Загружаю адрес…' : 'Ты не поставил метку'),
-kmText: s.pin ? fmtKm(s.km) : '—', usedText: Math.floor(s.used / 60) + ':' + String(s.used % 60).padStart(2, '0'), gained: s.gained,
+miniLabel: s.pin ? 'Метка стоит' : 'Поставить метку',
+btnLabel: s.pin ? 'Угадать' : 'Нажми на карту',
+btnBg: s.pin ? accent : '#16272D', btnColor: s.pin ? '#062B26' : '#5F6A6D',
+rerollOp: s.rerolls >= 3 ? 0.4 : 1,
+placeName: [city, country].filter(Boolean).join(', ') || 'Определяю адрес…',
+placeStreet: addr ? (addr.street || 'Без названия улицы') : 'Загружаю адрес…',
+kmText: s.pin ? fmtKm(s.km) : 'нет метки', usedText: String(Math.floor(s.used / 60)).padStart(2, '0') + ':' + String(s.used % 60).padStart(2, '0'), gained: s.gained,
 nextLabel: UZ.session ? 'Дальше' : (s.round >= 5 ? 'Итоги' : 'Дальше'),
 canFs: !mobile, fsLabel: s.fs ? 'Свернуть' : 'Во весь экран',
 fsIcon: s.fs ? 'M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3' : 'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',
 results: s.results.map((r, i) => ({ n: i + 1, place: r.place, km: r.km, pts: r.pts })),
 total, finalSub: 'Пять мест позади. Набрано ' + total + ' из 30 очков',
 helpSteps: [
-{ n: '1', t: 'Ты стоишь на улице где-то в мире. Крути панораму пальцем, шагай по стрелкам и ищи подсказки: вывески, машины, язык.' },
-{ n: '2', t: 'Открой карту и поставь метку туда, где, по-твоему, ты находишься.' },
-{ n: '3', t: 'Нажми «Угадать». Чем ближе метка к настоящему месту, тем больше очков, до +6 за раунд.' },
-{ n: '4', t: 'Если панорама не загрузилась или ты оказался внутри здания, нажми «Другое место».' }
+{ n: '1', t: 'Ты стоишь на улице где-то на планете. Крути панораму пальцем и нажимай на дорогу, чтобы идти. Ищи подсказки: вывески, машины, язык.' },
+{ n: '2', t: 'Открой карту справа внизу и поставь метку туда, где, по-твоему, ты находишься.' },
+{ n: '3', t: 'Нажми «Угадать». Чем ближе метка, тем больше очков, до +6 за раунд.' },
+{ n: '4', t: 'Чёрный экран или попал внутрь здания? Нажми кнопку со стрелками слева, это другое место.' }
 ],
 openHelp: () => this.setState({ helpOpen: true }), closeHelp: () => this.setState({ helpOpen: false }), helpOpen: !!s.helpOpen,
 openMap: () => this.setState({ view: 'map' }),
 closeMap: () => this.setState({ view: 'explore' }),
+zoomIn: () => this.gmap && this.gmap.zoomIn(),
+zoomOut: () => this.gmap && this.gmap.zoomOut(),
+backToStart: () => { const fr = document.getElementById('uz-pano'); if (fr && s.spot) fr.src = UZ.C.panoUrl(s.spot); },
 reroll: () => { if (s.rerolls >= 3 || s.loading) return; this.setState({ rerolls: s.rerolls + 1 }); this.startRound(); },
 guess: () => { if (!s.pin) { UZ.vibrate('error'); return; } this.finish(); },
 next: () => {
@@ -282,9 +313,9 @@ this.startRound();
 },
 again: () => { this.setState({ results: [], round: 1, rerolls: 0 }); this.startRound(); },
 toggleFs: () => {
-const w = window.Telegram && window.Telegram.WebApp;
+const tw = window.Telegram && window.Telegram.WebApp;
 try {
-if (w && w.requestFullscreen && w.isVersionAtLeast && w.isVersionAtLeast('8.0')) { if (w.isFullscreen) w.exitFullscreen(); else w.requestFullscreen(); this.setState({ fs: !w.isFullscreen }); return; }
+if (tw && tw.requestFullscreen && tw.isVersionAtLeast && tw.isVersionAtLeast('8.0')) { if (tw.isFullscreen) tw.exitFullscreen(); else tw.requestFullscreen(); this.setState({ fs: !tw.isFullscreen }); return; }
 if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
 this.setState({ fs: !document.fullscreenElement });
 } catch (e) {}

@@ -165,7 +165,7 @@ if (k) {
 const prog = UZ.musicProg(k);
 p = UZ.C.dailySet(k).then((list) => { this.setTotal = list.length; if (prog.i >= list.length) { UZ.go('MusicHub'); return null; } return list[prog.i]; });
 } else p = UZ.C.trackFrom(src);
-p.catch(() => UZ.C.randomTrack()).then((tr) => { if (!tr) return; this.setState({ track: tr, loading: false }); UZ.preload(tr.preview); if (!src || src.kind === 'chart') UZ.C.prefetchTracks(1).then((l) => UZ.preload(l[0] && l[0].preview)); });
+p.catch(() => UZ.C.randomTrack()).then((tr) => { if (!tr) return; this.setState({ track: tr, loading: false }); UZ.preload(tr.preview); if (!src || src.kind === 'chart') UZ.C.prefetchTracks(1).then((l) => UZ.preload(l[0] && l[0].preview)); if (src && src.kind === 'mine') UZ.C.prefetchMine().then((t) => t && UZ.preload(t.preview)); });
 }
 componentWillUnmount() { clearTimeout(this.tq); cancelAnimationFrame(this.raf); UZ.stop(); }
 componentDidRender() {
@@ -267,7 +267,7 @@ trackTitle: s.track.title, trackArtist: s.track.artist,
 copyLabel: s.copied ? 'Скопировано' : 'Скопировать название',
 copyName: () => { try { navigator.clipboard.writeText(this.label()); } catch (e) {} this.setState({ copied: true }); },
 next: (e) => { e.preventDefault(); if (this.setKind) { const pr = UZ.musicProg(this.setKind); if (pr.i >= (this.setTotal || 0)) UZ.go('MusicHub'); else UZ.go('RoundMusic', { src: this.src }); return; } if (this.src) UZ.go('RoundMusic', { src: this.src }); else UZ.next('RoundMusic'); },
-modeTitle: (() => { const sr = this.src; if (!sr || sr.kind === 'chart') return 'Трек по звуку'; if (sr.kind === 'daily' || sr.kind === 'weekly') { const pr = UZ.musicProg(sr.kind); const n = Math.min(pr.i + (s.phase === 'guess' ? 1 : 0), this.setTotal || (sr.kind === 'daily' ? 5 : 10)); return (sr.kind === 'daily' ? 'День · ' : 'Неделя · ') + Math.max(n, 1) + '/' + (this.setTotal || (sr.kind === 'daily' ? 5 : 10)); } return sr.kind === 'playlist' ? sr.title : sr.name; })(),
+modeTitle: (() => { const sr = this.src; if (!sr || sr.kind === 'chart') return 'Трек по звуку'; if (sr.kind === 'daily' || sr.kind === 'weekly') { const pr = UZ.musicProg(sr.kind); const n = Math.min(pr.i + (s.phase === 'guess' ? 1 : 0), this.setTotal || (sr.kind === 'daily' ? 5 : 10)); return (sr.kind === 'daily' ? 'День · ' : 'Неделя · ') + Math.max(n, 1) + '/' + (this.setTotal || (sr.kind === 'daily' ? 5 : 10)); } return sr.kind === 'playlist' || sr.kind === 'mine' ? sr.title : sr.name; })(),
 query: q, inputBorder: q ? accent : '#232A2E', showSuggest,
 suggest: pool.map((x, i) => ({ text: x.text, artist: x.artist, title: x.title, ac: '#B9C2C4', bg: i === 0 ? '#1A2023' : 'transparent', pick: () => { this.setState({ query: x.text, pickedId: x.id, sugg: [] }); } })),
 actLabel, actBg, actColor, actBorder,
