@@ -69,9 +69,9 @@ input[type=range]{accent-color:#2DD4BF}
 </div>
 <div style="margin-top:auto;position:relative">
 <sc-if value="{{showSuggest}}" hint-placeholder-val="{{false}}">
-<div style="position:absolute;left:0;right:0;bottom:62px;background:#181D20;border:1px solid #2A3236;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 -10px 30px rgba(0,0,0,.5)">
+<div style="position:absolute;left:0;right:0;bottom:62px;z-index:6;max-height:min(264px,42vh);overflow-y:auto;overscroll-behavior:contain;background:#14191B;border:1px solid #2A3236;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 -12px 30px rgba(0,0,0,.55);animation:uzUp .18s ease both">
 <sc-for list="{{suggest}}" as="s" hint-placeholder-count="3">
-<button onClick="{{s.pick}}" style="height:42px;border:none;border-radius:10px;background:transparent;color:#F0F3F3;text-align:left;padding:0 12px;font-size:14px;cursor:pointer">{{s.text}}</button>
+<button onClick="{{s.pick}}" style="min-height:44px;flex:none;border:none;border-radius:10px;background:{{s.bg}};color:#F0F3F3;text-align:left;padding:8px 12px;font-size:14px;line-height:1.25;cursor:pointer;display:block;width:100%"><span style="font-weight:800;color:{{s.ac}}">{{s.artist}}</span><span style="color:#5F6A6D"> — </span><span style="font-weight:500">{{s.title}}</span></button>
 </sc-for>
 </div>
 </sc-if>
@@ -245,7 +245,7 @@ return { text: '', pts: '', color: '#8C9698', bg: '#101315', border: '#161B1D', 
 const unlockedPx = this.px(this.secs());
 const ticks = [0.5, 1, 2, 4, 8].map((v) => this.px(v));
 const secsLabel = String(this.secs()).replace('.', ',') + ' с';
-const pool = (s.sugg || []).slice(0, 5).map((t) => ({ text: UZ.C.songLabel(t), id: t.id }));
+const pool = (s.sugg || []).slice(0, 8).map((t) => ({ text: UZ.C.songLabel(t), id: t.id, artist: t.artist, title: t.title }));
 const q = s.query;
 const showSuggest = guessing && q.length > 0 && pool.length > 0 && !pool.some((x) => x.text === q);
 const last = s.step >= 5;
@@ -269,7 +269,7 @@ copyName: () => { try { navigator.clipboard.writeText(this.label()); } catch (e)
 next: (e) => { e.preventDefault(); if (this.setKind) { const pr = UZ.musicProg(this.setKind); if (pr.i >= (this.setTotal || 0)) UZ.go('MusicHub'); else UZ.go('RoundMusic', { src: this.src }); return; } if (this.src) UZ.go('RoundMusic', { src: this.src }); else UZ.next('RoundMusic'); },
 modeTitle: (() => { const sr = this.src; if (!sr || sr.kind === 'chart') return 'Трек по звуку'; if (sr.kind === 'daily' || sr.kind === 'weekly') { const pr = UZ.musicProg(sr.kind); const n = Math.min(pr.i + (s.phase === 'guess' ? 1 : 0), this.setTotal || (sr.kind === 'daily' ? 5 : 10)); return (sr.kind === 'daily' ? 'День · ' : 'Неделя · ') + Math.max(n, 1) + '/' + (this.setTotal || (sr.kind === 'daily' ? 5 : 10)); } return sr.kind === 'playlist' ? sr.title : sr.name; })(),
 query: q, inputBorder: q ? accent : '#232A2E', showSuggest,
-suggest: pool.map((x) => ({ text: x.text, pick: () => this.setState({ query: x.text, pickedId: x.id }) })),
+suggest: pool.map((x, i) => ({ text: x.text, artist: x.artist, title: x.title, ac: '#B9C2C4', bg: i === 0 ? '#1A2023' : 'transparent', pick: () => { this.setState({ query: x.text, pickedId: x.id, sugg: [] }); } })),
 actLabel, actBg, actColor, actBorder,
 vol: s.vol, volOpen: s.volOpen, volBtnBg: s.volOpen ? '#232A2E' : '#121618',
 volIcon: s.vol === 0 ? 'M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298zM16.5 14.5l5-5M16.5 9.5l5 5' : (s.vol < 50 ? 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6' : 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728'),
