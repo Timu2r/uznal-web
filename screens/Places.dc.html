@@ -261,11 +261,11 @@ return { id: x.id, lat: c[1], lng: c[0] };
 async makeSpot() {
 if (this.opts.scope === 2 && this.opts.cityName && !this.city) this.city = await UZ.C.geoFindCity(this.opts.cityName);
 const pick = () => UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
-const YSET = ['Россия', 'Казахстан', 'Турция', 'Беларусь', 'Узбекистан', 'Армения', 'Грузия', 'Азербайджан', 'Кыргызстан'];
+const YSET = ['Россия', 'Беларусь', 'Армения'];
 let spot = null;
 for (let i = 0; i < 10 && !spot; i++) {
 const raw = pick();
-if (this.useY && (YSET.includes(raw.country) || (this.city && i < 5))) {
+if (this.useY && YSET.includes(raw.country)) {
 const sn = await UZ.C.geoSnap(raw);
 const p = await this.yLocate(sn.lat, sn.lng);
 if (p) { const pos = p.getPosition(); spot = { ...raw, lat: pos[0], lng: pos[1], src: 'y', ypano: p }; }
