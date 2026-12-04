@@ -1,0 +1,285 @@
+# База мемов «Узнал?». Формат строк:
+# i|тег|название|картинка   (@ = i.imgflip.com/, ~ = memepedia.world/wp-content/uploads/)
+# s|тег|название|звук       (файл с myinstants.com/media/sounds/)
+# v|тег|название|исполнитель|трек|itunesId|страна
+# тег: ru = русские и СНГ, en = зарубежные, new = свежие 2024-2026
+i|en|Дрейк|@30b1gx.jpg
+i|en|Две кнопки|@1g8my4.jpg
+i|en|Неверный парень|@1ur9b0.jpg
+i|en|Уно: возьми 25 карт|@3lmzyx.jpg
+i|en|Всегда им был|@46e43q.png
+i|en|Энакин и Падме|@5c7lwq.png
+i|en|Резкий съезд с трассы|@22bdq6.jpg
+i|en|План Грю|@26jxvz.jpg
+i|en|Эпичное рукопожатие|@28j0te.jpg
+i|en|Девочка и пожар|@23ls.jpg
+i|en|Убегающий шарик|@261o3j.jpg
+i|en|Грустный Пабло Эскобар|@1c1uej.jpg
+i|en|Скелет всё ещё ждёт|@2fm6x.jpg
+i|en|Базз: они повсюду|@1ihzfe.jpg
+i|en|Торговое предложение|@54hjww.jpg
+i|en|Женщина кричит на кота|@345v97.jpg
+i|en|Переубеди меня|@24y43o.jpg
+i|en|Бэтмен бьёт Робина|@9ehk.jpg
+i|en|Сквидвард у окна|@145qvv.jpg
+i|en|Нельзя просто так взять и...|@1bij.jpg
+i|en|Губка Боб передразнивает|@1otk96.jpg
+i|en|Это голубь?|@1o00in.jpg
+i|en|Это пришельцы|@26am.jpg
+i|en|Опра: и тебе, и тебе|@gtj5t.jpg
+i|en|Расширяющийся мозг|@1jwhww.jpg
+i|en|Палка в колесо|@1b42wl.jpg
+i|en|Абсолютное кино|@8d317n.png
+i|en|Качок Доге и Чимс|@43a45p.png
+i|en|Это одна и та же картинка|@2za3u1.jpg
+i|en|Всё нормально (пёс в огне)|@wxica.jpg
+i|en|Винни-Пух в смокинге|@2ybua0.png
+i|en|Мегамозг подглядывает|@64sz4u.png
+i|en|Гарольд, скрывающий боль|@gk5el.jpg
+i|en|Лучшее, что могу предложить|@19vcz0.jpg
+i|en|Умный парень (палец у виска)|@1h7in3.jpg
+i|en|Обезьянка отводит взгляд|@2gnnjh.jpg
+i|en|Человек-паук на Человека-паука|@1tkjq9.jpg
+i|en|Клоун красится|@38el31.jpg
+i|en|Двое в автобусе|@5v6gwj.jpg
+i|en|Губка Боб: воображение|@3i7p.jpg
+i|en|Невезучий Брайан|@1bip.jpg
+i|en|Злой Кермит|@1e7ql7.jpg
+i|en|Трёхглавый дракон|@33e92f.jpg
+i|en|Эффект домино|@2oo7h0.jpg
+i|en|Флекс Тейп|@2reqtg.png
+i|en|Кричащая чайка|@1w7ygt.jpg
+i|en|Совещание: выкинули в окно|@m78d.jpg
+i|en|Спящий Шак|@1nck6k.jpg
+i|en|Паника, спокойствие, паника|@3qqcim.png
+i|en|Скуби-Ду: срываем маску|@2eeunw.jpg
+i|en|Девочка прячется от Терминатора|@3po4m7.jpg
+i|en|Смеющийся Лео|@4acd7j.png
+i|en|Удивлённый Пикачу|@2kbn1e.jpg
+i|en|Бабушка нашла интернет|@1bhw.jpg
+i|en|Смерть стучит в дверь|@1qg8fp.jpg
+i|en|Я ведь тоже в каком-то смысле учёный|@27qxmb.jpg
+i|en|Подозрительный Фрай|@1bgw.jpg
+i|en|Чарли и теория заговора|@1itoun.jpg
+i|en|Жмёт на кнопку|@1yxkcp.jpg
+i|en|Мы с тобой не одинаковые|@5o32tt.png
+i|en|ДиКаприо поднимает бокал|@39t1o.jpg
+i|en|Два пути|@54d9lj.png
+i|en|Свиток правды|@21tqf4.jpg
+i|en|Йода|@8k0sa.jpg
+i|en|Теперь я капитан|@hlmst.jpg
+i|en|Скала за рулём|@grr.jpg
+i|en|Кермит пьёт чай|@9sw43.jpg
+i|en|Есть ещё?|@21uy0f.jpg
+i|en|Кривая IQ|@8tw3vb.png
+i|en|Все мои кенты ненавидят|@3kwur5.jpg
+i|en|Успешный малыш|@1bhk.jpg
+i|ru|Большой Шлёпа|~2020/10/big-floppa-meme.png
+i|ru|Это фиаско, братан|~2017/09/это-фиаско-братан2.png
+i|ru|Ля, ты крыса|~2020/11/lja-ty-krysa.png
+i|ru|Скуф|~2022/07/skuf.jpg
+i|ru|Альтушка|~2024/01/altushki.jpg
+i|ru|Наташ, мы всё уронили|~2020/03/natash-mem.png
+i|ru|Как тебе такое, Илон Маск?|~2018/02/PmQy2Ztw-580.jpg
+i|ru|Безумно можно быть первым|~2020/11/bezumno-mozhno-byt-pervym-mem.png
+i|ru|Абу Бандит|~2021/01/abu-bandity-eto.jpg
+i|ru|ГигаЧад|~2020/03/gigachad-1.jpg
+i|ru|Вы кто такие? Я вас не звал|~2018/01/вы-кто-такие-я-вас-не-звал-1.png
+i|ru|Давай, до свидания|~2017/08/ты-кто-такой-мем-5.jpg
+i|ru|Грустный хомяк|~2024/02/grustnyj-homjak.jpg
+i|ru|Муми-тролль с ножом|~2019/06/moomin-meme-7.jpg
+i|ru|Плывите, сосиски|~2019/12/sosiski-v-rakovine.jpg
+i|ru|Пупа и Лупа|~2018/08/crhek4fwaaawqwu.jpg
+i|ru|Жока и Бока|~2020/07/boka-i-zhoka.jpg
+i|ru|Бобр курва|~2024/08/bobr4.jpg
+i|ru|Капибара|~2023/03/2817.ou009c.840.jpg
+i|ru|Надоедливый апельсин|~2017/05/надоедливый-апельсин.jpg
+i|ru|Видишь суслика?|~2018/11/readyimage_65991.jpg
+i|ru|Сидим с бобром|~2025/01/bober-2.jpg
+i|new|Грязнульки|~2026/12/gryaz.jpg
+i|new|Озадаченный бабуин|~2026/11/baboon.jpg
+i|new|Кодзима думает|~2026/11/hwmtlhiwuaaf1z4.jpg
+i|new|Снежный барс трогает лапкой|~2026/10/snezhnyj-bars.jpg
+i|new|Котёнок с мечом|~2026/10/kotenok-s-mechom-mem.jpg
+i|new|Сырный Михаил|~2026/09/syrnyy-mikhail-cover.jpg
+i|new|Бурмалда|~2026/09/burmalda.jpg
+i|new|Белка в торнадо|~2026/09/belka-v-tornado-shablon.jpg
+i|new|Воздухан|~2026/09/vozduhan-mem.jpg
+i|new|Хомяк с пистолетом|~2026/09/homjak-s-pistoletom-mem.jpg
+i|new|Охаешечки|~2026/09/ohaeshechki.jpg
+i|new|Могнуть|~2026/09/mognut.jpg
+i|new|Одиссей кричит|~2026/07/matt_damon_yelling_odysseus_screaming_meme_banner_image.jpg
+i|new|Кошка с выпученными глазами|~2026/05/koshka-s-vypuchennymi-glazami.jpg
+i|new|67 (Six Seven)|~2026/05/6767.jpg
+i|new|Гора Эверест на фоне меня|~2026/05/gora-everest.jpg
+i|new|Хочу лицо как у Уиллема Дефо|~2026/04/ja-hochu-sebe-lico.jpg
+i|new|Да ты шуешь|~2026/04/da-ty-shuesh.jpg
+i|new|Черемша|~2026/04/cheremsha.jpg
+i|new|Муся, это ты?|~2026/03/musja-mem.jpg
+i|new|Возьми телефон, детка|~2026/03/vozmi-telefon-detka.jpg
+i|new|Обезьянка Панч|~2026/02/hbwu8k0beaazbk1.jpg
+i|new|Пингвин идёт к горам|~2026/01/pingvin-nigilist.jpg
+i|new|Дензел бьёт по столу|~2026/02/snimok-ekrana-2026-01-31-174627.png
+i|new|Фо ватафо шнейне пепе|~2026/01/fa-shnele-mem.jpg
+i|new|Вряд ли|~2025/12/mem-vrjad-li-s-pticej.jpg
+i|new|Свага|~2025/12/svaga-eto.jpg
+i|new|Технолоджия|~2025/12/tehnolodzhija.jpg
+i|new|Скебоб|~2025/12/skebob-eto.jpg
+i|new|Сам решу|~2025/12/sam-reshu-mem.jpg
+i|new|Парень с Озона|~2025/11/paren-s-ozona.jpg
+i|new|Знаю, но не могу доказать|~2025/12/doaks-za-rulem-mem.jpg
+i|new|Танцующий рыжий кот|~2025/10/bez-nazvi-1.jpg
+i|new|Танцующий Джон Хэмм|~2025/10/tancujushchij-dzhon-hemm.jpg
+i|new|Пупупу|~2025/10/snimok-ekrana-2025-10-09-120428.png
+i|new|Мама, вызывай такси|~2025/09/mama-vyzyvaj-taksi.jpg
+i|new|Тревожный Педро Паскаль|~2025/08/efzec9jrftu.jpg
+i|new|Дикий огурец|~2025/08/dikij-ogurec-original-mema.jpg
+i|new|Nothing Beats a Jet2 Holiday|~2025/07/snimok-ekrana-2025-08-12-113509.png
+i|new|Кукареку|~2025/07/kukareku.jpg
+i|new|Буду на жука охотиться|~2025/07/a-ja-budu-na-zhuka-ohotitsja.jpg
+i|new|Умный человек в очках|~2025/07/umnyj-chelovek-v-ochkah.jpg
+i|new|Тёрли свинки друг другу спинки|~2025/06/1272451781_522.jpg
+i|new|Белый кот говорит|~2025/06/belyj-kot.jpg
+i|new|Лабубу|~2025/05/snimok-ekrana-2025-05-24-113245.png
+i|new|Окак|~2025/05/okak-8-1.png
+i|new|Итальянский брейнрот|~2025/04/bombardiro-krokodilo.jpg
+i|new|Собака смеётся|~2025/03/smeetsja.jpg
+i|new|Тарелочница|~2025/03/snimok-ekrana-2025-03-03-135852.png
+i|new|Сурок орёт|~2025/02/surok-oret.jpg
+i|new|Это Сатана, он мой друг|~2025/02/satana.jpg
+i|new|Бежевая мама|~2025/02/scale_1200-3.jpeg
+i|new|Мага, сияй|~2025/02/maga-sijaj.jpg
+i|new|Я нехочун|~2025/02/nehochun-mem.jpg
+i|new|Обоюдно|~2025/01/obojudno.jpg
+i|new|Карась дуреет|~2024/12/karas-sdurel.jpg
+i|new|Пепе королевская креветка|~2024/12/pepe.jpg
+i|new|Планктон стонет|~2024/12/plankton.jpg
+i|new|Терпи|~2024/12/terpi.jpg
+i|new|Советское качество|~2024/11/cr.jpg
+i|new|Чай с сахаром или с моими слезами?|~2024/11/fo7mmmdqciq.jpg
+i|new|Просто чиловый парень|~2024/11/chil.jpg
+i|new|Терпим, карлики|~2024/11/terpim-karliki-mem.jpg
+i|new|Бегемотик Му Денг|~2024/11/8e4.jpeg
+i|new|Бу, испугался?|~2024/10/bu-ispugalsja.jpg
+i|new|Щавель, ракушка, палитра, гитара|~2024/09/palitra-gitara.jpg
+i|new|Пикми|~2024/09/pikmi.jpg
+i|new|Подсказать что-то, женщина?|~2025/01/snimok-ekrana-2025-01-24-164230.png
+i|new|ФПИ банк|~2025/01/fpi-bank.jpg
+i|new|Я хочу быть пылесосом|~2025/01/30873d138df21f7d091c94b75ee986ec.jpeg
+s|ru|Это фиаско, братан|eto-fiasko-bratan.mp3
+s|ru|Давай, до свидания!|ty-kto-takoi-davai-do-svidaniia.mp3
+s|ru|Ля, ты крыса|lia-ty-krysa.mp3
+s|ru|Я в своём познании преисполнился|idushchii-k-reke-ia-v-svoiom-poznanii-preispolnilsia.mp3
+s|ru|Опять работа?|opiat-rabota.mp3
+s|ru|Кто пчёлок уважает|kto-pchelok-uvazhaet.mp3
+s|ru|Вы позвонили царю-батюшке|vy-pozvonili-tsariu-batiushke.mp3
+s|ru|Я копаю, я копаю|ia-kopaiu-ia-kopaiu.mp3
+s|ru|Убери телефон!|uberi-telefon.mp3
+s|ru|Хорошо, что вы мне всё объяснили|khorosho-chto-vy-mne-vsio-obiasnili_AKOS5lw.mp3
+s|ru|Страшно, очень страшно|m_fixed_ZnPwqrT.mp3
+s|ru|Поначалу я не думал, что это станет проблемой|m_fixed_zAEmCWt.mp3
+s|ru|Майнкрафт: это моя жизнь|avgystina-toptyan-_-ra-fqsfk7fo-online-audio-converter.mp3
+s|ru|Мама, я в Германии|mama-ia-v-germanii.mp3
+s|ru|Сыночка, я в Сен-Тропе|synochka-ia-v-sen-trope.mp3
+s|ru|Да ладно (Якубович)|da-ladno-iakubovich.mp3
+s|ru|Смех волка из «Ну, погоди!»|zhoski-smekh-volka-nu-pogodi-mp3.mp3
+s|ru|Звук аськи|zvuk-aski.mp3
+s|ru|Шлёпа|shlepa.mp3
+s|ru|Вы кто такие? Я вас не звал|vy-kto-takie-ia-vas-ne-zval.mp3
+s|ru|Вот это поворот|vot-eto-povorot_PiHyqpD.mp3
+s|ru|А ну, чики-брики|a-nu-chiki-briki.mp3
+s|ru|Братишка, я тебе покушать принёс|bratishka-ia-tebe-pokushat-prines.mp3
+s|ru|Дратути! Я по объявлению|dratuti-ia-po-obiavleniiu.mp3
+s|ru|Безумно можно быть первым|bezumno-mozhno-byt-pervym-aaakh.mp3
+s|ru|Сэр, да, сэр|ser-da-ser-mem.mp3
+s|ru|Абонент временно недоступен|abonent-vremenno-nedostupen.mp3
+s|ru|Но это не точно|no-eto-ne-tochno-big-russian-boss.mp3
+s|ru|Мощный вжух|moshchnyi-vzhukh.mp3
+s|ru|Куда мы лезем, лысый ты глобус|kuda-my-lezem-kuda-lysyi-ty-globus.mp3
+s|ru|О нет, мой дом, всё пропало|oooo-net-moi-dom-vsio-propalo.mp3
+s|ru|Ой, чебупели|oi-chebupeli-chebupeli-chebupeli.mp3
+s|ru|Ну что, похимичим?|nu-chto-pokhimichim.mp3
+s|ru|Олухи, бездари, огузки!|olukhi-bezdari-oguzki-ogryzki-darmoedy.mp3
+s|ru|Нормально, нормально|normalno-normalno.mp3
+s|ru|Щас кайф поймаем|shchas-kaif-poimaem.mp3
+s|ru|Ужас какой|uzhas-kakoi.mp3
+s|ru|Да блин, капец|da-blin-kapets.mp3
+s|ru|Пасхалко|paskhalko-original.mp3
+s|ru|А чай сухой|a-chai-sukhoi-nu-kak-sukhoi.mp3
+s|new|Рыба крутится под рапапа|ryba-krutitsia-pod-rapapa-orig.mp3
+s|new|Звук Литвина|zvuk-litvina.mp3
+s|new|Привет, я Верити|privet-ia-veriti-pesnia.mp3
+s|new|Mellstroy x Benny Hill|veselaia-pesenka-mellstroy-x-benny-hill-mashup.mp3
+s|new|Включи это на макс. громкость|vkliuchi-eto-na-maks-gromkost.mp3
+s|new|Тунг тунг тунг сахур|tung-tung-sahur.mp3
+s|new|Тралалеро тралала|tralalero-tralala_liHLXPH.mp3
+s|new|Бомбардиро крокодило|bombardiro-crocodilo_3sTmG0N.mp3
+s|new|Балерина капучина|ballerina-cappuccina.mp3
+s|new|Брр брр патапим|brr-brr-patapim.mp3
+s|new|Капучино ассасино|cappuccino-assassino.mp3
+s|en|Vine Boom|vine-boom.mp3
+s|en|Bruh|movie_1.mp3
+s|en|Ошибка Windows XP|windows-xp-error-sound.mp3
+s|en|Грустная скрипка|sad-violin.mp3
+s|en|Emotional Damage|emotional-damage.mp3
+s|en|Джон Сина|cena.mp3
+s|en|Wow (Оуэн Уилсон)|owen_wilson_says_wowmp3converter.mp3
+s|en|Грустный тромбон|sad-trombone.mp3
+s|en|Танец с гробом|coffindance.mp3
+s|en|Directed by Robert B. Weide|directed-by-robert-b_voI2Z4T.mp3
+s|en|To Be Continued|2to-be-continued.mp3
+s|en|Mission Failed|mission-failed-well-get-em-next-time.mp3
+s|en|Roblox: Oof|roblox-death-sound_1.mp3
+s|en|GTA: Wasted|gta-v-death-sound-effect-102.mp3
+s|en|Ah shit, here we go again|gta_san_andreas_ah_shit_here_we_go_again.mp3
+s|en|MLG: сирена|air-horn-club-sample_1.mp3
+s|en|Рикролл|never-gona-give-you-up.mp3
+s|en|Omae wa mou shindeiru|omae-wa-mou-shindeiru.mp3
+s|en|Bonk|bonk.mp3
+s|en|Падающая труба|metal-pipe-falling.mp3
+s|en|Звонок Discord|yt1s_nYWSz5R.mp3
+s|en|Among Us|among-us-start-sound.mp3
+s|en|Skibidi bop|skibidi-bop-mm-dada_KmPaFlU.mp3
+s|en|Hello there|hllothere.mp3
+s|en|Dun dun dun|dun_dun.mp3
+s|en|Huh (кот)|huh-cat.mp3
+s|en|A few moments later|a-few-moments-later-hd.mp3
+s|en|FBI, Open Up!|fbi-open-up-sfx.mp3
+s|en|Why are you running?|why-are-you-running.mp3
+s|en|Дарт Вейдер: Нееет!|darth-vader-says-noooooo.mp3
+s|en|Ba Dum Tss|badumtsss.mp3
+s|en|Augh|that-home-improvement-sound.mp3
+s|en|FAAAH|faaah.mp3
+s|en|Арабская Nokia|arabic-nokia-ringtone.mp3
+s|en|Sigma|sigma.mp3
+s|en|Finish him!|finish-him.mp3
+s|en|ICQ: о-оу|message-1.mp3
+v|en|Gangnam Style|PSY|Gangnam Style|1467937858|
+v|en|Despacito|Luis Fonsi|Despacito|1444879986|
+v|en|Шрек: All Star|Smash Mouth|All Star|1502453979|ru
+v|en|What Is Love|Haddaway|What Is Love|1760378536|
+v|en|Caramelldansen|Caramella Girls|Caramelldansen|648905306|
+v|en|Barbie Girl|Aqua|Barbie Girl|1445728309|
+v|en|Макарена|Los del Río|Macarena|1516523066|
+v|en|Thriller|Michael Jackson|Thriller|273048822|
+v|en|Smooth Criminal|Michael Jackson|Smooth Criminal|405410806|
+v|en|Dragostea Din Tei|O-Zone|Dragostea Din Tei|207781653|
+v|en|Танец с гробом|Tony Igy|Astronomia|1534963462|
+v|en|Sandstorm|Darude|Sandstorm|273766102|
+v|en|Hey Ya!|OutKast|Hey Ya|262916643|
+v|en|APT.|ROSÉ|APT.|1774570775|
+v|en|Wellerman|Nathan Evans|Wellerman|1562320209|
+v|en|Cotton Eye Joe|Rednex|Cotton Eye Joe|637859230|
+v|en|Party Rock Anthem|LMFAO|Party Rock Anthem|1445741432|
+v|en|Old Town Road|Lil Nas X|Old Town Road|1464010872|
+v|en|Mr. Blue Sky|Electric Light Orchestra|Mr. Blue Sky|608448576|
+v|ru|Skibidi|Little Big|Skibidi|1439091321|
+v|ru|UNO|Little Big|UNO|1502986819|ru
+v|ru|Плачу на техно|Cream Soda|Плачу на техно|1506990856|ru
+v|ru|Розовое вино|Элджей|Розовое вино|1891252513|ru
+v|ru|Малиновая лада|GAYAZOV$ BROTHER$|Малиновая лада|1595855215|ru
+v|ru|Sigma Boy|Betsy|Sigma Boy|1822269185|
+v|ru|За деньги да|INSTASAMKA|За деньги да|1681148566|
+v|ru|Ягода малинка|Хабиб|Ягода малинка|1546861669|
+v|ru|Девочка с каре|MUKKA|Девочка с каре|1478573772|
+v|ru|Пчеловод|RASA|Пчеловод|1477635508|ru

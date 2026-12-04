@@ -28,7 +28,7 @@ button{font-family:inherit}
 <div style="display:flex;align-items:center;justify-content:space-between">
 <a href="{{homeHref}}" aria-label="Выйти из игры" style="width:40px;height:40px;border-radius:50%;background:#121618;border:none;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
 <div style="width:48px"></div>
-<div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase;cursor:pointer">Мем по картинке<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
+<div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase;cursor:pointer">{{modeTitle}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
 <div style="width:88px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{accent}}">+{{potential}}</div><div style="font-size:11px;color:#8C9698">можно взять</div></div>
 </div>
 <div style="margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
@@ -84,15 +84,34 @@ constructor(props) {
 super(props);
 const mode = UZ.params.mode || props.mode || 'memes';
 const C = UZ.C;
-const pool = mode === 'games' ? C.GAMES : C.MEMES;
 this.mode = mode;
-this.item = C.pick(pool);
-this.state = { step: 0, left: 3, phase: 'guess', picked: -1, removed: [], opts: C.options4(pool.map((x) => x.name), this.item.name) };
+// кадр геймплея из Steam или мем из базы, грузится асинхронно
+this.item = { name: '', img: '' };
+this.state = { step: 0, left: 3, phase: 'guess', picked: -1, removed: [], opts: ['', '', '', ''], loading: true };
 }
 componentDidMount() {
+const C = UZ.C;
+// картинка показывается только когда уже скачана, таймер ждёт
+const show = (name, img, opts, retry) => {
+let done = false;
+const go = () => { if (done) return; done = true; this.item = { name, img }; this.setState({ loading: false, opts }); };
+const pre = new Image();
+pre.onload = go; pre.onerror = () => { if (done) return; if (retry) { done = true; retry(); } else go(); }; pre.src = img;
+setTimeout(go, 7000);
+};
+// если картинка мема не открылась, берём другой мем (до трёх попыток)
+const meme = (n) => C.pickMeme('i').then((r) => { if (r) show(r.item.name, r.item.url, r.opts, n < 2 ? () => meme(n + 1) : null); });
+if (this.mode === 'games') {
+Promise.all([C.pickGame(false), C.loadGames()]).then(([g, all]) => {
+if (!g) return;
+show(g.name, g.shots[Math.floor(Math.random() * g.shots.length)], C.options4(all.map((x) => x.name), g.name));
+});
+} else {
+meme(0);
+}
 this.iv = setInterval(() => {
 const s = this.state;
-if (s.phase !== 'guess') return;
+if (s.phase !== 'guess' || s.loading) return;
 if (s.left > 1) return this.setState({ left: s.left - 1 });
 if (s.step < 5) this.setState({ step: s.step + 1, left: 3 });
 }, 1000);
@@ -110,6 +129,7 @@ renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
 v.ny = ny;
+v.modeTitle = this.mode === 'games' ? 'Игра по картинке' : 'Мем по картинке';
 v.help = {"title": "Угадай по картинке", "steps": [{"n": "1", "t": "Смотри на картинку и узнавай, что это."}, {"n": "2", "t": "Выбери ответ из четырёх вариантов."}, {"n": "3", "t": "Чем быстрее ответишь, тем больше очков: от +6 до +1. Каждые 3 секунды минус одно очко."}, {"n": "4", "t": "Подсказка убирает один неверный вариант."}], "hasNote": false, "note": ""};
 v.helpOpen = !!(this.state && this.state.helpOpen);
 v.openHelp = () => this.setState({ helpOpen: true });
@@ -129,7 +149,7 @@ const options = st.opts.map((o, i) => {
 const right = o === this.item.name, mine = i === st.picked, gone = st.removed.includes(i);
 return { t: o, anim: done ? (right ? 'uzPulse .5s ease .1s both' : (mine ? 'uzShake .42s ease both' : 'none')) : 'uzUp .36s cubic-bezier(.2,.8,.2,1) ' + (0.15 + i * 0.06) + 's both', op: gone ? 0.3 : 1, color: '#F0F3F3', bg: done && right ? '#0F2E2A' : (done && mine ? '#2A1214' : '#121618'), border: done && right ? accent : (done && mine ? '#F43F5E' : '#232A2E'), pick: (e) => { e.preventDefault(); if (!done && !gone) this.answer(i); } };
 });
-return { accent, steps, options, frame: done ? (st.phase === 'win' ? accent : '#F43F5E') : '#232A2E', imgBg: 'url(' + this.item.img + ')', potential: 6 - st.step,
+return { accent, steps, options, frame: done ? (st.phase === 'win' ? accent : '#F43F5E') : '#232A2E', imgBg: this.item.img ? 'url(' + this.item.img + ')' : 'none', potential: 6 - st.step,
 openText: done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Минимум очков: +1' : 'Через ' + st.left + ' с останется +' + (5 - st.step)),
 hintLabel: (() => { const hi = UZ.hintInfo(); return hi.free > 0 ? 'Подсказка · бесплатно ' + hi.free : 'Подсказка · ' + hi.price; })(),
 hint: () => { if (done || st.removed.length) return; if (!UZ.takeHint()) { UZ.vibrate('error'); return; } const wrong = st.opts.map((o, k) => k).filter((k) => st.opts[k] !== this.item.name); this.setState({ removed: [wrong[Math.floor(Math.random() * wrong.length)]] }); },

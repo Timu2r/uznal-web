@@ -46,9 +46,9 @@ input::placeholder{color:#6F7A7D}
 <div style="margin-top:8px;height:6px;border-radius:3px;background:#181D20;overflow:hidden"><div style="height:6px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div>
 <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-<button onClick="{{c.pick}}" aria-label="{{c.name}}" style="height:206px;padding:0;border-radius:18px;background:#121618;border:2px solid {{c.border}};box-shadow:{{c.glow}};position:relative;overflow:hidden;cursor:pointer;opacity:{{c.opacity}};transition:opacity .3s,border-color .3s;animation:{{c.anim}}">
-<div style="position:absolute;inset:8px 8px 40px;border-radius:12px;border:1px dashed {{c.dash}};display:flex;align-items:center;justify-content:center;font-size:11px;color:#6F7A7D;background:#181D20 {{c.img}} center/cover no-repeat">{{c.ph}}</div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#F0F3F3">{{c.name}}</div>
+<button onClick="{{c.pick}}" aria-label="{{c.name}}" style="height:{{c.h}};padding:0;border-radius:18px;background:#121618;border:2px solid {{c.border}};box-shadow:{{c.glow}};position:relative;overflow:hidden;cursor:pointer;opacity:{{c.opacity}};transition:opacity .3s,border-color .3s;animation:{{c.anim}}">
+<div style="position:absolute;inset:{{c.inset}};border-radius:12px;border:1px dashed {{c.dash}};display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center;line-height:1.25;font-size:{{c.phSize}};font-weight:{{c.phW}};color:{{c.phColor}};background:#181D20 {{c.img}} center/cover no-repeat">{{c.ph}}</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#F0F3F3">{{c.label}}</div>
 </button>
 </sc-for>
 </div>
@@ -62,6 +62,7 @@ input::placeholder{color:#6F7A7D}
 <button onClick="{{togglePlay}}" aria-label="Пауза или воспроизведение" style="width:56px;height:56px;flex:none;border-radius:50%;border:none;background:{{accent}};display:flex;align-items:center;justify-content:center;cursor:pointer">
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z"/></svg></sc-if>
 <sc-if value="{{paused}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></sc-if>
+<sc-if value="{{replay}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#062B26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></sc-if>
 </button>
 <div style="flex:1">
 <div style="height:8px;border-radius:4px;background:#181D20;overflow:hidden"><div style="height:8px;width:{{audioPct}}%;background:{{accent}};transition:width 1s linear"></div></div>
@@ -114,7 +115,7 @@ const C = UZ.C;
 let items;
 if (mode === 'games') items = C.shuffle(C.GAMES).slice(0, 4).map((g) => ({ name: g.name, sub: 'Саундтрек', img: g.cover, q: g.soundtrack }));
 else if (mode === 'music') items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''] }));
-else items = C.shuffle(C.MEME_VIDEOS).slice(0, 4).map((m) => ({ name: m.name, sub: m.q[0] + ' — ' + m.q[1], img: '', q: m.q }));
+else items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''], snd: true }));
 this.right = Math.floor(Math.random() * 4);
 this.state = { t: 20, a: 0, playing: false, phase: 'guess', picked: -1, query: '', score: 3, gained: 0, mode, items, preview: null, loading: true, vol: UZ.volume(), volOpen: false };
 }
@@ -125,6 +126,15 @@ const items = list.map((t) => ({ name: t.title, sub: t.artist, img: t.cover || '
 this.setState({ items, preview: list[this.right] && list[this.right].preview || null });
 this.begin(list[this.right] && list[this.right].preview);
 UZ.C.prefetchTracks(4).then((l) => l.forEach((t) => UZ.preload(t.preview)));
+});
+} else if (this.state.mode === 'memes') {
+// звук мема из базы: короткий mp3, варианты из той же категории
+UZ.C.pickMeme('s').then((r) => {
+if (!r) { this.setState({ loading: false }); return; }
+this.right = r.opts.indexOf(r.item.name);
+const lab = r.item.tag === 'en' ? 'Зарубежный мем' : (r.item.tag === 'new' ? 'Свежий мем' : 'Мем из СНГ');
+this.setState({ items: r.opts.map((n) => ({ name: n, sub: lab, img: '', q: [lab, n], snd: true })), preview: r.item.url });
+this.begin(r.item.url);
 });
 } else {
 this.state.items.forEach((it, i) => UZ.C.loadTrack(it.q[0], it.q[1]).then((tr) => {
@@ -182,7 +192,8 @@ if (i === this.right) { border = accent; }
 else if (i === s.picked) border = '#F43F5E';
 else opacity = 0.35;
 }
-return { name, anim, border, glow, opacity, img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), pick: () => this.choose(i) };
+if (it.snd) return { name, anim, border, glow, opacity, img: 'linear-gradient(160deg,#1D2629,#141A1C)', dash: 'transparent', ph: name || (s.loading ? 'загрузка…' : ''), inset: '8px', phSize: name.length > 28 ? '14px' : '17px', phW: 800, phColor: '#F0F3F3', label: '', h: '128px', pick: () => this.choose(i) };
+return { name, anim, border, glow, opacity, img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), inset: '8px 8px 40px', phSize: '11px', phW: 400, phColor: '#6F7A7D', label: name, h: '206px', pick: () => this.choose(i) };
 });
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;
@@ -190,12 +201,12 @@ return {
 accent, cards, guessing, revealed: !guessing, t: s.t,
 timePct: s.t / 20 * 100, score: s.score,
 ptsLabel: p === 1 ? '+1 очко' : '+' + p + ' очка', ptsColor: p > 0 ? accent : '#6F7A7D',
-playing: s.playing, paused: !s.playing,
-audioPct: (20 - s.t) / 20 * 100, audioLabel: !s.playing && s.t === 20 && guessing && !s.loading ? 'Нажми ▶, чтобы включить звук' : '0:' + String(20 - s.t).padStart(2, '0') + ' / 0:20',
+playing: s.playing && s.mode !== 'memes', paused: !s.playing && s.mode !== 'memes', replay: s.mode === 'memes',
+audioPct: (20 - s.t) / 20 * 100, audioLabel: !s.playing && s.t === 20 && guessing && !s.loading ? (s.mode === 'memes' ? 'Нажми кнопку слева, чтобы включить звук' : 'Нажми ▶, чтобы включить звук') : s.mode === 'memes' && guessing ? 'Повторить звук: кнопка слева · 0:' + String(s.t).padStart(2, '0') : '0:' + String(20 - s.t).padStart(2, '0') + ' / 0:20',
 query: q, inputBorder: q ? accent : '#1B2124',
 ansBg: q ? accent : '#181D20', ansColor: q ? '#062B26' : '#6F7A7D',
 verdict: s.phase === 'win' ? 'Узнал! +' + s.gained : (s.picked >= 0 ? 'Мимо. Это: ' + s.items[this.right].name : 'Время вышло'),
-ans: (() => { const it = s.items[this.right]; return { title: it.q[1], sub: it.q[0], img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : 'обложка' }; })(),
+ans: (() => { const it = s.items[this.right]; if (it.snd) return { title: it.q[1], sub: it.q[0], img: 'linear-gradient(160deg,#0F2E2A,#141A1C)', dash: 'transparent', ph: '' }; return { title: it.q[1], sub: it.q[0], img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#3A4447', ph: it.img ? '' : 'обложка' }; })(),
 placeholder: s.mode === 'games' ? 'Или напиши игру' : (s.mode === 'music' ? 'Или напиши название' : 'Или напиши мем'),
 listen: () => { if (s.listening) { UZ.stop(); this.setState({ listening: false }); return; } this.setState({ listening: true }); UZ.play(s.preview, 30, () => this.setState({ listening: false }), undefined, () => this.setState({ listening: false })); },
 listenAria: s.listening ? 'Остановить' : 'Послушать', listenIcon: s.listening ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M6 4.5v15l13-7.5z',
@@ -210,7 +221,7 @@ next: () => UZ.next('MemeSound', { mode: s.mode }),
 verdictColor: s.phase === 'win' ? accent : '#FDA4AF',
 onInput: (e) => this.setState({ query: e.target.value }),
 answer: () => { if (!q.trim()) return; const n = UZ.C.norm; const hit = s.items.findIndex((it) => n(it.name) === n(q)); this.choose(hit >= 0 ? hit : (this.right + 1) % 4); },
-togglePlay: () => { if (s.playing) { UZ.stop(); this.setState({ playing: false }); } else { UZ.play(s.preview, Math.max(1, s.t), () => this.setState({ playing: false }), () => this.setState({ playing: true })); } },
+togglePlay: () => { if (s.mode === 'memes') { UZ.play(s.preview, Math.max(1, s.t), () => this.setState({ playing: false }), () => this.setState({ playing: true, loading: false })); return; } if (s.playing) { UZ.stop(); this.setState({ playing: false }); } else { UZ.play(s.preview, Math.max(1, s.t), () => this.setState({ playing: false }), () => this.setState({ playing: true })); } },
 reset: () => this.setState({ t: 20, a: 0, playing: true, phase: 'guess', picked: -1, query: '', gained: 0 })
 };
 }
