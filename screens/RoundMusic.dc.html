@@ -165,7 +165,7 @@ if (k) {
 const prog = UZ.musicProg(k);
 p = UZ.C.dailySet(k).then((list) => { this.setTotal = list.length; if (prog.i >= list.length) { UZ.go('MusicHub'); return null; } return list[prog.i]; });
 } else p = UZ.C.trackFrom(src);
-p.catch(() => UZ.C.randomTrack()).then((tr) => { if (!tr) return; this.setState({ track: tr, loading: false }); UZ.preload(tr.preview); if (!src || src.kind === 'chart') UZ.C.prefetchTracks(1).then((l) => UZ.preload(l[0] && l[0].preview)); if (src && src.kind === 'mine') UZ.C.prefetchMine().then((t) => t && UZ.preload(t.preview)); });
+p.catch(() => UZ.C.randomTrack()).then((tr) => { if (!tr) return; this.setState({ track: tr, loading: false }); UZ.preload(tr.preview); if (!src || src.kind === 'chart') UZ.C.prefetchTracks(1).then((l) => UZ.preload(l[0] && l[0].preview)); if (src && src.kind === 'mine') UZ.C.prefetchMine(src.key).then((t) => t && UZ.preload(t.preview)); });
 }
 componentWillUnmount() { clearTimeout(this.tq); cancelAnimationFrame(this.raf); UZ.stop(); }
 componentDidRender() {

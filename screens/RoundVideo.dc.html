@@ -125,7 +125,7 @@ UZ.C.pickMeme('v').then((r) => {
 if (!r) return this.setState({ loading: false });
 this.item = { name: r.item.name };
 this.setState({ opts: r.opts });
-UZ.C.loadVideo(r.item.q[0], r.item.q[1], r.item.id, r.item.cc).then((src) => this.setState({ src: src || '', loading: false }));
+(r.item.url ? Promise.resolve(r.item.url) : UZ.C.loadVideo(r.item.q[0], r.item.q[1], r.item.id, r.item.cc)).then((src) => this.setState({ src: src || '', loading: false }));
 });
 }
 video() { return document.getElementById('uz-video'); }
