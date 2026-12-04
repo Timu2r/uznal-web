@@ -173,26 +173,31 @@ if (s.view === 'done' || s.view === 'final' || s.loading) return;
 if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
-this.gm = UZ.hasGmaps();
-if (this.gm) this.initGoogle().catch(() => { this.gm = false; this.setState({ gmOff: true }); this.startRound(); });
-else this.startRound();
+this.buildCompass();
+// источники панорам: Яндекс для России и соседей, Mapillary для всего мира, Google по ключу, без ключей встройка Google
+this.useY = !!UZ.yKey;
+this.useM = !!UZ.mlyToken;
+this.gm = !this.useY && !this.useM && UZ.hasGmaps();
+this.views = [null, null];
+const init = async () => {
+if (this.useY) { try { this.ym = await UZ.ymaps(); } catch (e) { this.useY = false; } }
+if (this.useM) { try { this.mly = await UZ.mapillary(); } catch (e) { this.useM = false; } }
+if (this.gm) { try { await this.initGoogle(); } catch (e) { this.gm = false; } }
+};
+init().then(() => this.startRound());
 }
-// режим с ключом Google: свои панорамы без подписей улиц, живой компас, управление пальцем
+// Google Maps JS по ключу: панорамы без подписей улиц
 async initGoogle() {
 const g = await UZ.gmaps();
 this.g = g;
 this.sv = new g.StreetViewService();
-for (const k of [0, 1]) { const fr = this.frame(k); if (fr) fr.style.display = 'none'; }
 this.P = [0, 1].map((k) => {
 const el = document.getElementById('uz-sv-' + k);
 el.style.display = 'block';
 const p = new g.StreetViewPanorama(el, { visible: true, addressControl: false, showRoadLabels: false, linksControl: true, panControl: false, zoomControl: false, fullscreenControl: false, motionTracking: false, motionTrackingControl: false, enableCloseButton: false, clickToGo: true, imageDateControl: false, scrollwheel: true, disableDefaultUI: true });
-p.addListener('pov_changed', () => { if (this.cur === k) this.setHeading(p.getPov().heading); });
+p.addListener('pov_changed', () => { if (this.curJob && this.curJob.i === k && this.curJob.src === 'g') this.setHeading(p.getPov().heading); });
 return p;
 });
-this.buildCompass();
-this.setState({ gmOn: true });
-this.startRound();
 }
 buildCompass() {
 const box = document.getElementById('uz-compass');
@@ -207,6 +212,7 @@ html += n ? '<span style="position:absolute;left:' + x + 'px;top:0;line-height:2
 box.innerHTML = '<div id="uz-compass-band" style="position:absolute;left:0;top:0;height:24px;width:1px;will-change:transform">' + html + '</div><i style="position:absolute;left:84px;top:0;width:2px;height:5px;border-radius:1px;background:#2DD4BF"></i>';
 }
 setHeading(h) {
+if (typeof h !== 'number' || isNaN(h)) return;
 this.heading = ((h % 360) + 360) % 360;
 if (this.raf) return;
 this.raf = requestAnimationFrame(() => {
@@ -219,19 +225,57 @@ componentWillUnmount() {
 clearInterval(this.iv);
 if (this.gmap) { this.gmap.remove(); this.gmap = null; }
 if (this.mini) { this.mini.remove(); this.mini = null; }
+for (const k of [0, 1]) this.clearView(k);
 const w = window.Telegram && window.Telegram.WebApp;
 if (this.state.fs && w && w.exitFullscreen) try { w.exitFullscreen(); } catch (e) {}
 }
 frame(i) { return document.getElementById('uz-pano-' + i); }
+elFor(i, src) { return src === 'e' ? this.frame(i) : document.getElementById('uz-sv-' + i); }
+clearView(i) {
+const v = this.views && this.views[i];
+if (!v) return;
+try { if (v.t === 'y') v.o.destroy(); else if (v.t === 'm') v.o.remove(); } catch (e) { /* уже закрыт */ }
+this.views[i] = null;
+const el = document.getElementById('uz-sv-' + i);
+if (el && !this.P) el.innerHTML = '';
+}
+// Яндекс: ближайшая панорама к точке
+async yLocate(lat, lng) {
+try { const r = await this.ym.panorama.locate([lat, lng], { layer: 'yandex#panorama' }); return (r && r[0]) || null; } catch (e) { return null; }
+}
+// Mapillary: случайный снимок рядом с точкой, сначала круговые
+async mFind(lat, lng, pano) {
+const d = 0.006;
+const u = 'https://graph.mapillary.com/images?access_token=' + encodeURIComponent(UZ.mlyToken) + '&fields=id,computed_geometry,geometry,is_pano&limit=30&bbox=' + [lng - d, lat - d, lng + d, lat + d].map((x) => x.toFixed(6)).join(',') + (pano ? '&is_pano=true' : '');
+try {
+const j = await fetch(u).then((r) => r.json());
+const list = (j.data || []).filter((x) => x.computed_geometry || x.geometry);
+if (!list.length) return null;
+const x = list[Math.floor(Math.random() * list.length)];
+const c = (x.computed_geometry || x.geometry).coordinates;
+return { id: x.id, lat: c[1], lng: c[0] };
+} catch (e) { return null; }
+}
 async makeSpot() {
 if (this.opts.scope === 2 && this.opts.cityName && !this.city) this.city = await UZ.C.geoFindCity(this.opts.cityName);
 const pick = () => UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
+const YSET = ['Россия', 'Казахстан', 'Турция', 'Беларусь', 'Узбекистан', 'Армения', 'Грузия', 'Азербайджан', 'Кыргызстан'];
 let spot = null;
-if (this.gm && this.sv) {
-// с ключом: берём только настоящие уличные панорамы Google рядом с точкой
-const g = this.g;
-for (let i = 0; i < 8 && !spot; i++) {
+for (let i = 0; i < 10 && !spot; i++) {
 const raw = pick();
+if (this.useY && (YSET.includes(raw.country) || (this.city && i < 5))) {
+const sn = await UZ.C.geoSnap(raw);
+const p = await this.yLocate(sn.lat, sn.lng);
+if (p) { const pos = p.getPosition(); spot = { ...raw, lat: pos[0], lng: pos[1], src: 'y', ypano: p }; }
+continue;
+}
+if (this.useM) {
+const m = (await this.mFind(raw.lat, raw.lng, true)) || (i >= 4 ? await this.mFind(raw.lat, raw.lng, false) : null);
+if (m) spot = { ...raw, lat: m.lat, lng: m.lng, src: 'm', mid: m.id };
+continue;
+}
+if (this.gm && this.sv) {
+const g = this.g;
 const req = { location: { lat: raw.lat, lng: raw.lng }, radius: this.city ? 300 : 800, preference: g.StreetViewPreference.NEAREST };
 if (g.StreetViewSource.GOOGLE) req.sources = [g.StreetViewSource.GOOGLE, g.StreetViewSource.OUTDOOR]; else req.source = g.StreetViewSource.OUTDOOR;
 try {
@@ -239,42 +283,68 @@ const r = await this.sv.getPanorama(req);
 const loc = r.data.location;
 const links = r.data.links || [];
 const dir = links.length ? Math.round(links[Math.floor(Math.random() * links.length)].heading) : raw.dir;
-spot = { ...raw, lat: loc.latLng.lat(), lng: loc.latLng.lng(), pano: loc.pano, dir };
-} catch (e) { /* рядом нет панорамы, пробуем другую точку */ }
+spot = { ...raw, lat: loc.latLng.lat(), lng: loc.latLng.lng(), pano: loc.pano, dir, src: 'g' };
+} catch (e) { /* рядом нет панорамы */ }
+continue;
 }
+spot = { ...(await UZ.C.geoSnap(raw)), src: 'e' };
 }
-if (!spot) spot = await UZ.C.geoSnap(pick());
+if (!spot) spot = { ...(await UZ.C.geoSnap(pick())), src: 'e' };
 // адрес нужен для подсказок, грузим сразу
 spot.addrP = UZ.C.geoAddress(spot.lat, spot.lng);
 return spot;
 }
-// грузит панораму в окно i; готово, когда Google отдал страницу и успел дорисовать первые кадры
+// грузит место в окно i; следующее место грузится заранее под текущим
 loadInto(i, spot) {
-const job = { i, spot, ready: false, cbs: [] };
+const job = { i, spot, src: spot.src, ready: false, cbs: [] };
 const done = () => { if (job.ready) return; job.ready = true; job.cbs.forEach((f) => f()); };
-if (this.P) {
+if (spot.src !== 'g') this.clearView(i);
+const el = this.elFor(i, spot.src);
+if (el) { el.style.display = 'block'; if (this.cur !== i || !this.curJob) el.style.zIndex = '0'; }
+if (spot.src === 'y') {
+const p = spot.ypano;
+try { p.getMarkers = () => []; } catch (e) { /* без номеров домов */ }
+const pl = new this.ym.panorama.Player(el, p, { direction: [spot.dir, 0], controls: [], suppressMapOpenBlock: true, hotkeysEnabled: true, scrollZoomBehavior: true });
+pl.events.add('directionchange', () => { if (this.curJob === job) this.setHeading(pl.getDirection()[0]); });
+this.views[i] = { t: 'y', o: pl };
+job.heading = () => pl.getDirection()[0];
+setTimeout(done, 1400);
+} else if (spot.src === 'm') {
+const v = new this.mly.Viewer({ accessToken: UZ.mlyToken, container: el, imageId: spot.mid, component: { cover: false, bearing: false, sequence: false, zoom: false, spatial: false, tag: false, popup: false, marker: false, slider: false, keyboard: true } });
+v.on('bearing', (e) => { job.h = e.bearing; if (this.curJob === job) this.setHeading(e.bearing); });
+v.on('image', () => setTimeout(done, 400));
+this.views[i] = { t: 'm', o: v };
+job.heading = () => job.h;
+setTimeout(done, 8000);
+} else if (spot.src === 'g') {
 const p = this.P[i];
 this.g.event.clearListeners(p, 'status_changed');
 p.addListener('status_changed', () => { if (p.getStatus() === 'OK') setTimeout(done, 500); });
-if (spot.pano) p.setPano(spot.pano); else p.setPosition({ lat: spot.lat, lng: spot.lng });
+p.setPano(spot.pano);
 p.setPov({ heading: spot.dir, pitch: 0 });
 p.setZoom(0);
+job.heading = () => p.getPov().heading;
 setTimeout(done, 6000);
 } else {
-const fr = this.frame(i);
-if (fr) { fr.onload = () => setTimeout(done, 1200); fr.src = UZ.C.panoUrl(spot); }
+if (el) { el.onload = () => setTimeout(done, 1200); el.src = UZ.C.panoUrl(spot); }
 setTimeout(done, 7000);
 }
 job.when = (f) => { if (job.ready) f(); else job.cbs.push(f); };
 return job;
 }
-show(i) {
-this.cur = i;
-for (const k of [0, 1]) {
-const el = this.P ? document.getElementById('uz-sv-' + k) : this.frame(k);
-if (el) { el.style.zIndex = k === i ? '1' : '0'; el.style.pointerEvents = k === i ? 'auto' : 'none'; }
+show(job) {
+this.cur = job.i;
+this.curJob = job;
+const cur = this.elFor(job.i, job.src);
+const nx = this.nextJob ? this.elFor(this.nextJob.i, this.nextJob.src) : null;
+for (const el of [this.frame(0), this.frame(1), document.getElementById('uz-sv-0'), document.getElementById('uz-sv-1')]) {
+if (!el) continue;
+if (el === cur) { el.style.display = 'block'; el.style.zIndex = '1'; el.style.pointerEvents = 'auto'; el.removeAttribute('aria-hidden'); }
+else if (el === nx) { el.style.display = 'block'; el.style.zIndex = '0'; el.style.pointerEvents = 'none'; el.setAttribute('aria-hidden', 'true'); }
+else { el.style.display = 'none'; el.style.zIndex = '0'; el.style.pointerEvents = 'none'; }
 }
-if (this.P) this.setHeading(this.P[i].getPov().heading);
+if (job.heading) this.setHeading(job.heading());
+else this.setHeading(job.spot.dir);
 }
 // следующая панорама грузится заранее в нижнем окне, пока идёт раунд
 async preloadNext() {
@@ -294,9 +364,9 @@ this.setState({ loading: true, loadingText: this.opts.scope === 2 && !this.city 
 const spot = await this.makeSpot();
 job = this.loadInto(this.cur || 0, spot);
 }
-this.show(job.i);
+this.show(job);
 const spot = job.spot;
-this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: !job.ready, loadingText: 'Загружаю панораму…', addr: null, km: 0, gained: 0, hints: 0, hintList: [], skipped: false });
+this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: !job.ready, loadingText: 'Загружаю панораму…', addr: null, km: 0, gained: 0, hints: 0, hintList: [], skipped: false, compassOn: job.src !== 'e' });
 job.when(() => {
 if (this.state.spot === spot && this.state.loading) this.setState({ loading: false });
 setTimeout(() => this.preloadNext(), 1500);
@@ -380,7 +450,7 @@ const hintsLeft = 2 - (s.hints || 0);
 const hi = UZ.hintInfo();
 return {
 accent,
-compassDisplay: s.gmOn ? 'block' : 'none', blockerDisplay: s.gmOn ? 'none' : 'block',
+compassDisplay: s.compassOn ? 'block' : 'none', blockerDisplay: s.compassOn ? 'none' : 'block',
 hintsShown: (s.hintList || []).slice(0, s.hints || 0),
 hintOp: hintsLeft > 0 ? 1 : 0.4,
 hintBadge: hi.free > 0 ? String(hi.free) : String(hi.price), hintStar: hi.free <= 0,
