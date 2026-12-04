@@ -17,8 +17,8 @@ button{font-family:inherit}
 @keyframes uzpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 .uzk{position:relative;transition:transform .07s ease,filter .07s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.uzk:active{transform:translateY(2px);filter:brightness(1.18)}
-.uzk-l:active::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);min-width:50px;height:60px;padding:0 8px;box-sizing:border-box;border-radius:14px;background:#2E383C;color:#F0F3F3;border:1px solid #3E4B50;border-bottom:3px solid #0A0E10;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;z-index:5;pointer-events:none}
+.uzk:active{transform:scale(.94);filter:brightness(1.18)}
+.uzk-l:active::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);min-width:50px;height:60px;padding:0 8px;box-sizing:border-box;border-radius:14px;background:#2E383C;color:#F0F3F3;border:1px solid #3E4B50;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;z-index:5;pointer-events:none}
 </style>
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 18px;position:relative;overflow:hidden">
@@ -56,11 +56,11 @@ button{font-family:inherit}
 </div>
 </sc-if>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
-<div style="margin:auto -20px -18px;padding:12px 4px calc(26px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));background:linear-gradient(180deg,#11171A 0%,#0B0F11 100%);border-top:1px solid #1C262A;border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:10px">
+<div style="margin:auto -16px -18px;padding:12px 0 calc(26px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{kb}}" as="row" hint-placeholder-count="3">
 <div style="display:flex;justify-content:center;gap:5px">
 <sc-for list="{{row}}" as="k" hint-placeholder-count="11">
-<button class="{{k.cls}}" data-l="{{k.label}}" onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:{{k.flex}};min-width:0;max-width:{{k.max}}px;height:47px;padding:0;box-sizing:border-box;border-radius:9px;border:1px solid {{k.edge}};border-bottom:3px solid {{k.sh}};background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-size:{{k.fs}}px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer">{{k.label}}<sc-if value="{{k.icon}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM12 9l6 6M18 9l-6 6"/></svg></sc-if></button>
+<button class="{{k.cls}}" data-l="{{k.label}}" onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:{{k.flex}};min-width:0;max-width:{{k.max}}px;height:47px;padding:0;box-sizing:border-box;border-radius:9px;border:1px solid {{k.edge}};background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-size:{{k.fs}}px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer">{{k.label}}<sc-if value="{{k.icon}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM12 9l6 6M18 9l-6 6"/></svg></sc-if></button>
 </sc-for>
 </div>
 </sc-for>
