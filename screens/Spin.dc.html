@@ -144,7 +144,7 @@ btnLabel: done ? 'Начать раунд' : 'Крутится…',
 btnBg: done ? accent : '#181D20',
 btnColor: done ? '#062B26' : '#6F7A7D',
 spin: () => this.spin(),
-start: (e) => { e.preventDefault(); if (!done) return; const C = UZ.C; const p = this.state.pick; const opt = [[['RoundMusic', {}], ['MemeSound', { mode: 'music' }], ['Emoji', {}]], [['Round', { mode: 'memes' }], ['RoundVideo', { mode: 'memes' }], ['MemeSound', { mode: 'memes' }]], [['Round', { mode: 'games' }], ['MemeSound', { mode: 'games' }]], [['Places', {}]]][p]; const g = C.pick(opt); UZ.go(g[0], Object.assign({ keepSession: true }, g[1])); },
+start: (e) => { e.preventDefault(); if (!done) return; const C = UZ.C; const p = this.state.pick; const opt = [[['RoundMusic', {}], ['MemeSound', { mode: 'music' }]], [['Round', { mode: 'memes' }], ['RoundVideo', { mode: 'memes' }], ['MemeSound', { mode: 'memes' }]], [['Round', { mode: 'games' }], ['MemeSound', { mode: 'games' }]], [['Places', {}]]][p]; const g = C.pick(opt); UZ.go(g[0], Object.assign({ keepSession: true }, g[1])); },
 roundLabel: 'Раунд ' + (UZ.session ? UZ.session.round : 1) + ' из ' + (UZ.session ? UZ.session.total : 10)
 };
 }

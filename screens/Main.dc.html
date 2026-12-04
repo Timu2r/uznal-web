@@ -65,7 +65,7 @@ button{font-family:inherit}
 </sc-if>
 
 <div style="position:relative;margin:{{gridMargin}};display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<sc-for list="{{games}}" as="g" hint-placeholder-count="7">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="6">
 <a href="{{g.href}}" onClick="{{g.open}}" style="grid-column:{{g.span}};height:{{cardH}}px;box-sizing:border-box;border-radius:20px;background:#121618;border:1.5px solid {{g.border}};padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#F0F3F3">
 <div style="display:flex;align-items:center;justify-content:space-between">
 <span style="width:34px;height:34px;border-radius:11px;background:{{g.tint}};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"/></svg></span>
@@ -251,13 +251,12 @@ games: { name: 'Игры', color: '#FB7185', tint: '#24121A', icon: IC.pad, opti
 const open = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sheet: k }); };
 const G = (name, sub, href, color, tint, icon, extra) => Object.assign({ name, sub, href: href === '#' ? '#' : P(href), color, tint, icon, badge: '', badgeColor: '#8C9698', border: 'transparent', span: 'auto', open: () => {} }, extra || {});
 const games = [
-G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, span: 'span 2', open: (e) => { e.preventDefault(); UZ.startRandom(); } }),
+G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, open: (e) => { e.preventDefault(); UZ.startRandom(); } }),
 G('Музыка', 'Чарты и плейлисты', 'MusicHub', '#A78BFA', '#1A1626', IC.music, { open: (e) => { e.preventDefault(); UZ.go('MusicHub'); }, badge: 'Чарты' }),
 G('Мемы', 'Видео, картинка, звук', '#', '#FBBF24', '#221C0E', IC.meme, { open: open('memes'), badge: '3 режима' }),
 G('Игры', 'Видео, кадр, саундтрек', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '3 режима' }),
 G('Где ты?', 'Место по панораме', 'PlacesSetup', '#38BDF8', '#0E1C26', IC.pin),
-G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня' }),
-G('Ребус', 'Слово по картинкам', 'Rebus', '#C084FC', '#1D1426', IC.rebus, { badge: 'Головоломка' })
+G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня' })
 ];
 const sh = s.sheet ? sheets[s.sheet] : sheets.music;
 const sheet = { ...sh, options: sh.options.map((o, oi) => ({ d: 0.06 + oi * 0.05, name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ.go(o[2], { mode: s.sheet }); } })) };
@@ -281,7 +280,7 @@ bg: ny ? '#060A0D' : '#07090A', qTop: ny ? 70 : 40,
 headPad: ny ? '26px 20px 8px' : '16px 20px 8px',
 titleMargin: ny ? '12px 20px 0' : '22px 20px 0',
 gridMargin: ny ? '12px 20px 0' : '18px 20px 0',
-cardH: ny ? 86 : 92,
+cardH: ny ? 96 : 108,
 sheetOpen: !!s.sheet, closeSheet: () => this.setState({ sheet: null }),
 streakOpen: s.panel === 'streak', pointsOpen: s.panel === 'points',
 openStreak: () => this.setState({ panel: 'streak' }), openPoints: () => this.setState({ panel: 'points' }), closePanel: () => this.setState({ panel: null }),
