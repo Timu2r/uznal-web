@@ -14,6 +14,8 @@
 .uzg-map .leaflet-container,.uzg-map{background:#0E1A1F}
 .uzg-mini .leaflet-control-container{display:none}
 @keyframes uzgspin{to{transform:rotate(360deg)}}
+/* у Яндекса прячем только ссылку «Открыть в Яндекс Картах»: она показывает ответ. Логотип и условия остаются */
+#uz-sv-0 [class*="panorama-gotoymaps"],#uz-sv-1 [class*="panorama-gotoymaps"]{display:none!important}
 @media (min-width:720px){
 .uzg-sheet{left:auto;right:16px;bottom:16px;width:460px;height:min(540px,calc(100% - 110px));border-radius:22px;border:1px solid #1E3A40}
 }
