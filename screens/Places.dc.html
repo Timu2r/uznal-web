@@ -20,9 +20,11 @@
 </style>
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:#0E1A1F;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
-<iframe id="uz-pano-0" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:-90px;z-index:1;width:calc(100% + 64px);height:calc(100% + 130px);border:0;background:#0E1A1F"></iframe>
-<iframe id="uz-pano-1" data-uz-keep="1" title="Следующая панорама" aria-hidden="true" tabindex="-1" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:-90px;z-index:0;width:calc(100% + 64px);height:calc(100% + 130px);border:0;background:#0E1A1F"></iframe>
-<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:34px;z-index:3"></div>
+<iframe id="uz-pano-0" data-uz-keep="1" title="Панорама улицы" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:-110px;z-index:1;width:calc(100% + 64px);height:calc(100% + 110px);border:0;background:#0E1A1F"></iframe>
+<iframe id="uz-pano-1" data-uz-keep="1" title="Следующая панорама" aria-hidden="true" tabindex="-1" allow="fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;left:0;top:-110px;z-index:0;width:calc(100% + 64px);height:calc(100% + 110px);border:0;background:#0E1A1F"></iframe>
+<div id="uz-sv-0" data-uz-keep="1" style="position:absolute;inset:0;z-index:1;display:none;background:#0E1A1F"></div>
+<div id="uz-sv-1" data-uz-keep="1" aria-hidden="true" style="position:absolute;inset:0;z-index:0;display:none;background:#0E1A1F"></div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:34px;z-index:3;display:{{blockerDisplay}}"></div>
 
 <sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
 <div style="position:absolute;inset:0;z-index:4;background:#0E1A1F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
@@ -39,19 +41,22 @@
 <button onClick="{{openHelp}}" aria-label="Как играть" class="g" style="width:40px;height:40px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button>
 </div>
 <div style="position:absolute;top:14px;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none">
-<div class="g" style="width:150px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:space-around;font-size:10px;font-weight:700;color:#8C9698;box-sizing:border-box">
-<sc-for list="{{compass}}" as="c" hint-placeholder-count="5"><span style="color:{{c.color}}">{{c.l}}</span></sc-for>
+<div style="display:{{compassDisplay}}">
+<div id="uz-compass" data-uz-keep="1" class="g" style="position:relative;width:170px;height:24px;border-radius:12px;overflow:hidden;box-sizing:border-box;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)"></div>
 </div>
 <div class="g" style="border-radius:999px;padding:4px 18px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
 <div style="display:flex;gap:5px">
 <sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><div style="width:8px;height:8px;border-radius:50%;background:{{d.bg}};border:1.5px solid {{d.border}};box-sizing:border-box"></div></sc-for>
 </div>
+<sc-for list="{{hintsShown}}" as="h" hint-placeholder-count="0">
+<div class="g" style="margin-top:2px;border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-size:13px;max-width:300px;animation:uzUp .3s ease both"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="color:#8C9698">{{h.k}}:</span><span style="font-weight:700">{{h.v}}</span></div>
+</sc-for>
 </div>
 
 <sc-if value="{{exploring}}" hint-placeholder-val="{{true}}">
-<div style="position:absolute;left:16px;bottom:24px;z-index:5;display:flex;flex-direction:column;gap:8px">
-<button onClick="{{reroll}}" aria-label="Другое место" class="g" style="width:44px;height:44px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{rerollOp}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/></svg></button>
-<button onClick="{{backToStart}}" aria-label="Вернуться к началу" class="g" style="width:44px;height:44px;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></button>
+<div style="position:absolute;left:16px;bottom:24px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+<button onClick="{{useHint}}" aria-label="Подсказка" class="g" style="height:44px;padding:0 14px 0 12px;border-radius:22px;color:#F0F3F3;display:flex;align-items:center;gap:8px;cursor:pointer;opacity:{{hintOp}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>Подсказка<span style="min-width:18px;height:18px;border-radius:9px;background:#FBBF24;color:#2A1600;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center">{{hintsLeft}}</span></button>
+<button onClick="{{skip}}" aria-label="Пропустить место" class="g" style="height:44px;padding:0 14px 0 12px;border-radius:22px;color:#F0F3F3;display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg>Пропуск</button>
 </div>
 <div onClick="{{openMap}}" role="button" aria-label="Открыть карту" class="g" style="position:absolute;right:16px;bottom:24px;z-index:5;width:170px;padding:6px;border-radius:18px;cursor:pointer;box-sizing:border-box">
 <div style="position:relative;width:156px;height:96px;border-radius:12px;overflow:hidden;background:#0E1A1F">
@@ -156,7 +161,7 @@ super(props);
 const p = UZ.params || {};
 this.opts = { scope: p.scope ?? 0, country: p.country || 'Россия', cityName: p.city || '', level: p.level ?? 0 };
 this.limit = [180, 60, 30][this.opts.level] || 180;
-this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], rerolls: 0, used: 0, fs: false };
+this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], used: 0, fs: false };
 }
 componentDidMount() {
 const warm = document.getElementById('uz-warm');
@@ -167,7 +172,47 @@ if (s.view === 'done' || s.view === 'final' || s.loading) return;
 if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
+this.gm = UZ.hasGmaps();
+if (this.gm) this.initGoogle().catch(() => { this.gm = false; this.setState({ gmOff: true }); this.startRound(); });
+else this.startRound();
+}
+// режим с ключом Google: свои панорамы без подписей улиц, живой компас, управление пальцем
+async initGoogle() {
+const g = await UZ.gmaps();
+this.g = g;
+this.sv = new g.StreetViewService();
+for (const k of [0, 1]) { const fr = this.frame(k); if (fr) fr.style.display = 'none'; }
+this.P = [0, 1].map((k) => {
+const el = document.getElementById('uz-sv-' + k);
+el.style.display = 'block';
+const p = new g.StreetViewPanorama(el, { visible: true, addressControl: false, showRoadLabels: false, linksControl: true, panControl: false, zoomControl: false, fullscreenControl: false, motionTracking: false, motionTrackingControl: false, enableCloseButton: false, clickToGo: true, imageDateControl: false, scrollwheel: true, disableDefaultUI: true });
+p.addListener('pov_changed', () => { if (this.cur === k) this.setHeading(p.getPov().heading); });
+return p;
+});
+this.buildCompass();
+this.setState({ gmOn: true });
 this.startRound();
+}
+buildCompass() {
+const box = document.getElementById('uz-compass');
+if (!box || box.firstChild) return;
+const names = { 0: 'С', 45: 'СВ', 90: 'В', 135: 'ЮВ', 180: 'Ю', 225: 'ЮЗ', 270: 'З', 315: 'СЗ' };
+let html = '';
+for (let a = -360; a <= 720; a += 15) {
+const n = names[((a % 360) + 360) % 360];
+const x = (a + 360) * 1.3;
+html += n ? '<span style="position:absolute;left:' + x + 'px;top:0;line-height:24px;transform:translateX(-50%);font-size:11px;font-weight:800;color:' + (n === 'С' ? '#2DD4BF' : '#D5DCDD') + '">' + n + '</span>' : '<i style="position:absolute;left:' + x + 'px;top:9px;width:1px;height:6px;background:#56636A"></i>';
+}
+box.innerHTML = '<div id="uz-compass-band" style="position:absolute;left:0;top:0;height:24px;width:1px;will-change:transform">' + html + '</div><i style="position:absolute;left:84px;top:0;width:2px;height:5px;border-radius:1px;background:#2DD4BF"></i>';
+}
+setHeading(h) {
+this.heading = ((h % 360) + 360) % 360;
+if (this.raf) return;
+this.raf = requestAnimationFrame(() => {
+this.raf = 0;
+const band = document.getElementById('uz-compass-band');
+if (band) band.style.transform = 'translateX(' + (85 - (this.heading + 360) * 1.3) + 'px)';
+});
 }
 componentWillUnmount() {
 clearInterval(this.iv);
@@ -179,22 +224,56 @@ if (this.state.fs && w && w.exitFullscreen) try { w.exitFullscreen(); } catch (e
 frame(i) { return document.getElementById('uz-pano-' + i); }
 async makeSpot() {
 if (this.opts.scope === 2 && this.opts.cityName && !this.city) this.city = await UZ.C.geoFindCity(this.opts.cityName);
-const raw = UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
-return UZ.C.geoSnap(raw);
+const pick = () => UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
+let spot = null;
+if (this.gm && this.sv) {
+// с ключом: берём только настоящие уличные панорамы Google рядом с точкой
+const g = this.g;
+for (let i = 0; i < 8 && !spot; i++) {
+const raw = pick();
+const req = { location: { lat: raw.lat, lng: raw.lng }, radius: this.city ? 300 : 800, preference: g.StreetViewPreference.NEAREST };
+if (g.StreetViewSource.GOOGLE) req.sources = [g.StreetViewSource.GOOGLE, g.StreetViewSource.OUTDOOR]; else req.source = g.StreetViewSource.OUTDOOR;
+try {
+const r = await this.sv.getPanorama(req);
+const loc = r.data.location;
+const links = r.data.links || [];
+const dir = links.length ? Math.round(links[Math.floor(Math.random() * links.length)].heading) : raw.dir;
+spot = { ...raw, lat: loc.latLng.lat(), lng: loc.latLng.lng(), pano: loc.pano, dir };
+} catch (e) { /* рядом нет панорамы, пробуем другую точку */ }
+}
+}
+if (!spot) spot = await UZ.C.geoSnap(pick());
+// адрес нужен для подсказок, грузим сразу
+spot.addrP = UZ.C.geoAddress(spot.lat, spot.lng);
+return spot;
 }
 // грузит панораму в окно i; готово, когда Google отдал страницу и успел дорисовать первые кадры
 loadInto(i, spot) {
-const fr = this.frame(i);
 const job = { i, spot, ready: false, cbs: [] };
 const done = () => { if (job.ready) return; job.ready = true; job.cbs.forEach((f) => f()); };
+if (this.P) {
+const p = this.P[i];
+this.g.event.clearListeners(p, 'status_changed');
+p.addListener('status_changed', () => { if (p.getStatus() === 'OK') setTimeout(done, 500); });
+if (spot.pano) p.setPano(spot.pano); else p.setPosition({ lat: spot.lat, lng: spot.lng });
+p.setPov({ heading: spot.dir, pitch: 0 });
+p.setZoom(0);
+setTimeout(done, 6000);
+} else {
+const fr = this.frame(i);
 if (fr) { fr.onload = () => setTimeout(done, 1200); fr.src = UZ.C.panoUrl(spot); }
 setTimeout(done, 7000);
+}
 job.when = (f) => { if (job.ready) f(); else job.cbs.push(f); };
 return job;
 }
 show(i) {
 this.cur = i;
-for (const k of [0, 1]) { const fr = this.frame(k); if (fr) { fr.style.zIndex = k === i ? '1' : '0'; fr.style.pointerEvents = k === i ? 'auto' : 'none'; } }
+for (const k of [0, 1]) {
+const el = this.P ? document.getElementById('uz-sv-' + k) : this.frame(k);
+if (el) { el.style.zIndex = k === i ? '1' : '0'; el.style.pointerEvents = k === i ? 'auto' : 'none'; }
+}
+if (this.P) this.setHeading(this.P[i].getPov().heading);
 }
 // следующая панорама грузится заранее в нижнем окне, пока идёт раунд
 async preloadNext() {
@@ -216,7 +295,7 @@ job = this.loadInto(this.cur || 0, spot);
 }
 this.show(job.i);
 const spot = job.spot;
-this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: !job.ready, loadingText: 'Загружаю панораму…', addr: null, km: 0, gained: 0 });
+this.setState({ spot, pin: null, view: 'explore', t: this.limit, loading: !job.ready, loadingText: 'Загружаю панораму…', addr: null, km: 0, gained: 0, hints: 0, hintList: [], skipped: false });
 job.when(() => {
 if (this.state.spot === spot && this.state.loading) this.setState({ loading: false });
 setTimeout(() => this.preloadNext(), 1500);
@@ -271,15 +350,17 @@ const T = this.opts.scope === 2 ? [0.3, 1, 2, 4, 8, 20] : this.opts.scope === 1 
 for (let i = 0; i < T.length; i++) if (km < T[i]) return 6 - i;
 return 0;
 }
-finish() {
+finish(skipped) {
 const s = this.state;
 if (s.view === 'done' || !s.spot) return;
-const km = s.pin ? UZ.C.distKm(s.pin, s.spot) : 0;
-const gained = s.pin ? this.pts(km) : 0;
+const pin = skipped ? null : s.pin;
+const km = pin ? UZ.C.distKm(pin, s.spot) : 0;
+const gained = pin ? Math.max(0, this.pts(km) - 2 * (s.hints || 0)) : 0;
+if (skipped) this.setState({ pin: null, skipped: true });
 this.setState({ view: 'done', km, gained, used: this.limit - s.t });
 UZ.roundDone({ ok: gained >= 3, pts: gained, answer: s.spot.city + ', ' + s.spot.country, mode: 'Где ты?', game: 'Где ты?' });
 const spot = s.spot;
-UZ.C.geoAddress(spot.lat, spot.lng).then((addr) => { if (this.state.spot === spot) this.setState({ addr }); });
+(spot.addrP || UZ.C.geoAddress(spot.lat, spot.lng)).then((addr) => { if (this.state.spot === spot) this.setState({ addr }); });
 }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
@@ -294,11 +375,24 @@ const city = (addr && addr.city) || (s.spot && s.spot.city) || '';
 const country = (addr && addr.country) || (s.spot && s.spot.country) || '';
 const total = s.results.reduce((a, r) => a + r.pts, 0);
 // компас: стороны света вокруг направления, куда ты смотришь на старте
-const names = ['С', 'СВ', 'В', 'ЮВ', 'Ю', 'ЮЗ', 'З', 'СЗ'];
-const k = s.spot ? Math.round(s.spot.dir / 45) % 8 : 0;
-const compass = [-2, -1, 0, 1, 2].map((d) => ({ l: names[(k + d + 8) % 8], color: d === 0 ? accent : '#8C9698' }));
+const hintsLeft = 2 - (s.hints || 0);
 return {
-accent, compass,
+accent,
+compassDisplay: s.gmOn ? 'block' : 'none', blockerDisplay: s.gmOn ? 'none' : 'block',
+hintsShown: (s.hintList || []).slice(0, s.hints || 0),
+hintOp: hintsLeft > 0 ? 1 : 0.4, hintsLeft,
+useHint: async () => {
+if ((s.hints || 0) >= 2 || s.view !== 'explore' || !s.spot) return;
+const spot = s.spot;
+const addr = await (spot.addrP || Promise.resolve(null));
+if (this.state.spot !== spot) return;
+const list = UZ.C.geoHints(this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), spot, addr);
+const n = (this.state.hints || 0) + 1;
+if (list.length < n) { UZ.vibrate('error'); return; }
+this.setState({ hints: n, hintList: list });
+UZ.vibrate('light');
+},
+skip: () => { if (s.view === 'done' || s.loading) return; this.finish(true); },
 homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
 loading: s.loading && !final, loadingText: s.loadingText,
 clock: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
@@ -312,10 +406,9 @@ mapHint: s.view === 'map' && !s.pin,
 miniLabel: s.pin ? 'Метка стоит' : 'Поставить метку',
 btnLabel: s.pin ? 'Угадать' : 'Нажми на карту',
 btnBg: s.pin ? accent : '#16272D', btnColor: s.pin ? '#062B26' : '#5F6A6D',
-rerollOp: s.rerolls >= 3 ? 0.4 : 1,
 placeName: [city, country].filter(Boolean).join(', ') || 'Определяю адрес…',
 placeStreet: addr ? (addr.street || 'Без названия улицы') : 'Загружаю адрес…',
-kmText: s.pin ? fmtKm(s.km) : 'нет метки', usedText: String(Math.floor(s.used / 60)).padStart(2, '0') + ':' + String(s.used % 60).padStart(2, '0'), gained: s.gained,
+kmText: s.skipped ? 'пропуск' : (s.pin ? fmtKm(s.km) : 'нет метки'), usedText: String(Math.floor(s.used / 60)).padStart(2, '0') + ':' + String(s.used % 60).padStart(2, '0'), gained: s.gained,
 nextLabel: UZ.session ? 'Дальше' : (s.round >= 5 ? 'Итоги' : 'Дальше'),
 canFs: !mobile, fsLabel: s.fs ? 'Свернуть' : 'Во весь экран',
 fsIcon: s.fs ? 'M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3' : 'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',
@@ -325,25 +418,23 @@ helpSteps: [
 { n: '1', t: 'Ты стоишь на улице где-то на планете. Крути панораму пальцем и нажимай на дорогу, чтобы идти. Ищи подсказки: вывески, машины, язык.' },
 { n: '2', t: 'Открой карту справа внизу и поставь метку туда, где, по-твоему, ты находишься.' },
 { n: '3', t: 'Нажми «Угадать». Чем ближе метка, тем больше очков, до +6 за раунд.' },
-{ n: '4', t: 'Чёрный экран или попал внутрь здания? Нажми кнопку со стрелками слева, это другое место.' }
+{ n: '4', t: '«Подсказка» откроет часть света, страну или район, но каждая стоит 2 очка. «Пропуск» сразу покажет ответ, очков за место не будет.' }
 ],
 openHelp: () => this.setState({ helpOpen: true }), closeHelp: () => this.setState({ helpOpen: false }), helpOpen: !!s.helpOpen,
 openMap: () => this.setState({ view: 'map' }),
 closeMap: () => this.setState({ view: 'explore' }),
 zoomIn: () => this.gmap && this.gmap.zoomIn(),
 zoomOut: () => this.gmap && this.gmap.zoomOut(),
-backToStart: () => { const fr = this.frame(this.cur || 0); if (fr && s.spot) fr.src = UZ.C.panoUrl(s.spot); },
-reroll: () => { if (s.rerolls >= 3 || s.loading) return; this.setState({ rerolls: s.rerolls + 1 }); this.startRound(); },
 guess: () => { if (!s.pin) { UZ.vibrate('error'); return; } this.finish(); },
 next: () => {
 if (UZ.session) { UZ.nextRandom(); return; }
-const r = { place: [s.spot.city, s.spot.country].filter(Boolean).join(', '), km: s.pin ? fmtKm(s.km) : 'нет метки', pts: s.gained };
+const r = { place: [s.spot.city, s.spot.country].filter(Boolean).join(', '), km: s.skipped ? 'пропуск' : (s.pin ? fmtKm(s.km) : 'нет метки'), pts: s.gained };
 const results = s.results.concat([r]);
 if (s.round >= 5) { this.setState({ results, view: 'final' }); return; }
-this.setState({ results, round: s.round + 1, rerolls: 0 });
+this.setState({ results, round: s.round + 1 });
 this.startRound();
 },
-again: () => { this.setState({ results: [], round: 1, rerolls: 0 }); this.startRound(); },
+again: () => { this.setState({ results: [], round: 1 }); this.startRound(); },
 toggleFs: () => {
 const tw = window.Telegram && window.Telegram.WebApp;
 try {
