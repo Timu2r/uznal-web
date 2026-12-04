@@ -241,7 +241,7 @@ if (el && !this.P) el.innerHTML = '';
 }
 // Яндекс: ближайшая панорама к точке
 async yLocate(lat, lng) {
-try { const r = await this.ym.panorama.locate([lat, lng], { layer: 'yandex#panorama' }); return (r && r[0]) || null; } catch (e) { return null; }
+try { const r = await this.ym.panorama.locate([lat, lng], { layer: 'yandex#panorama' }); this.yFail = 0; return (r && r[0]) || null; } catch (e) { this.yFail = (this.yFail || 0) + 1; if (this.yFail >= 2) this.useY = false; return null; }
 }
 // Mapillary: случайный снимок рядом с точкой, сначала круговые
 async mFind(lat, lng, pano) {
