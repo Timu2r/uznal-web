@@ -162,7 +162,7 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 const p = UZ.params || {};
-this.opts = { scope: p.scope ?? 0, country: p.country || 'Россия', cityName: p.city || '', level: p.level ?? 0 };
+this.opts = { scope: p.scope === 1 ? 1 : 0, country: p.country || 'Россия', cityName: p.city || '', level: p.level ?? 0 };
 this.limit = [180, 60, 30][this.opts.level] || 180;
 this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], used: 0, fs: false };
 }
@@ -259,16 +259,20 @@ return { id: x.id, lat: c[1], lng: c[0] };
 } catch (e) { return null; }
 }
 async makeSpot() {
-if (this.opts.scope === 2 && this.opts.cityName && !this.city) this.city = await UZ.C.geoFindCity(this.opts.cityName);
-const pick = () => UZ.C.geoSpot({ scope: this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), country: this.opts.country, city: this.city, level: this.opts.level });
+// случайный населённый пункт страны и случайная точка рядом; нет панорамы: берём следующую точку
+const C = UZ.C;
+const pick = async () => {
+const country = this.opts.scope === 1 ? this.opts.country : C.GEO_COUNTRIES[Math.floor(Math.random() * C.GEO_COUNTRIES.length)];
+return (await C.geoRandom(country, this.opts.level)) || C.geoSpot({ scope: 1, country, city: null, level: this.opts.level });
+};
 const YSET = ['Россия', 'Беларусь', 'Армения'];
 let spot = null;
 for (let i = 0; i < 10 && !spot; i++) {
-const raw = pick();
+const raw = await pick();
 if (this.useY && YSET.includes(raw.country)) {
 const sn = await UZ.C.geoSnap(raw);
 const p = await this.yLocate(sn.lat, sn.lng);
-if (p) { const pos = p.getPosition(); spot = { ...raw, lat: pos[0], lng: pos[1], src: 'y', ypano: p }; }
+if (p) { const pos = p.getPosition(); if (UZ.C.distKm(sn, { lat: pos[0], lng: pos[1] }) < 3) spot = { ...raw, lat: pos[0], lng: pos[1], src: 'y', ypano: p }; }
 continue;
 }
 if (this.useM) {
@@ -278,7 +282,7 @@ continue;
 }
 if (this.gm && this.sv) {
 const g = this.g;
-const req = { location: { lat: raw.lat, lng: raw.lng }, radius: this.city ? 300 : 800, preference: g.StreetViewPreference.NEAREST };
+const req = { location: { lat: raw.lat, lng: raw.lng }, radius: 1000, preference: g.StreetViewPreference.NEAREST };
 if (g.StreetViewSource.GOOGLE) req.sources = [g.StreetViewSource.GOOGLE, g.StreetViewSource.OUTDOOR]; else req.source = g.StreetViewSource.OUTDOOR;
 try {
 const r = await this.sv.getPanorama(req);
@@ -291,7 +295,7 @@ continue;
 }
 spot = { ...(await UZ.C.geoSnap(raw)), src: 'e' };
 }
-if (!spot) spot = { ...(await UZ.C.geoSnap(pick())), src: 'e' };
+if (!spot) spot = { ...(await UZ.C.geoSnap(await pick())), src: 'e' };
 // адрес нужен для подсказок, грузим сразу
 spot.addrP = UZ.C.geoAddress(spot.lat, spot.lng);
 return spot;

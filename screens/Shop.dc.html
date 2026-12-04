@@ -46,7 +46,7 @@ button{font-family:inherit}
 <span style="position:absolute;left:14px;top:12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1C1405;background:#FBBF24;border-radius:999px;padding:4px 9px">−45% · 2 дня</span>
 </div>
 <div style="padding:12px 14px 14px;display:flex;align-items:center;gap:12px">
-<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">Набор новичка</span><span style="display:block;margin-top:3px;font-size:12px;color:#B9C2C4">Золотая рамка, баннер «Звёзды» и 5 подсказок</span></span>
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">Набор новичка</span><span style="display:block;margin-top:3px;font-size:12px;color:#B9C2C4">Золотая рамка, баннер «Золото» и 5 подсказок</span></span>
 <span style="text-align:right"><span style="display:block;font-size:12px;color:#6F7A7D;text-decoration:line-through">90</span><span style="display:flex;align-items:center;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#FBBF24"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>49</span></span>
 </div>
 </button>
@@ -58,7 +58,7 @@ button{font-family:inherit}
 <sc-for list="{{gr.items}}" as="it" hint-placeholder-count="3">
 <button onClick="{{it.open}}" style="border-radius:18px;border:1.5px solid {{it.border}};background:#121618;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:#F0F3F3;min-width:0">
 <sc-if value="{{it.isFrame}}" hint-placeholder-val="{{true}}">
-<span style="width:56px;height:56px;box-sizing:border-box;border-radius:50%;padding:3px;border:3px {{it.fStyle}} {{it.fColor}};box-shadow:{{it.glow}};background:#07090A"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#5EEAD4">Т</span></span>
+<span style="width:56px;height:56px;box-sizing:border-box;border-radius:50%;padding:{{it.fw}};box-shadow:{{it.glow}};background:{{it.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:2px;box-sizing:border-box;background:#07090A"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#5EEAD4">Т</span></span></span>
 </sc-if>
 <sc-if value="{{it.isBanner}}" hint-placeholder-val="{{false}}">
 <span style="width:100%;height:56px;border-radius:12px;background:{{it.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-3px;top:-3px;display:grid;grid-template-columns:repeat(7,12px);gap:3px"><sc-for list="{{it.tiles}}" as="tt" hint-placeholder-count="21"><span style="width:12px;height:12px;border-radius:3px;background:{{it.tile}};opacity:{{tt}}"></span></sc-for></span></span>
@@ -99,7 +99,7 @@ button{font-family:inherit}
 <div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
 <div style="margin-top:18px;display:flex;justify-content:center">
 <sc-if value="{{sel.isFrame}}" hint-placeholder-val="{{true}}">
-<span style="width:96px;height:96px;box-sizing:border-box;border-radius:50%;padding:5px;border:4px {{sel.fStyle}} {{sel.fColor}};box-shadow:{{sel.glow}};background:#07090A"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#5EEAD4">Т</span></span>
+<span style="width:96px;height:96px;box-sizing:border-box;border-radius:50%;padding:{{sel.fw}};box-shadow:{{sel.glow}};background:{{sel.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:3px;box-sizing:border-box;background:#07090A"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#5EEAD4">Т</span></span></span>
 </sc-if>
 <sc-if value="{{sel.isBanner}}" hint-placeholder-val="{{false}}">
 <span style="width:100%;height:96px;border-radius:18px;background:{{sel.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-4px;top:-4px;display:grid;grid-template-columns:repeat(12,20px);gap:5px"><sc-for list="{{sel.bigTiles}}" as="tt" hint-placeholder-count="48"><span style="width:20px;height:20px;border-radius:5px;background:{{sel.tile}};opacity:{{tt}}"></span></sc-for></span></span>
@@ -128,7 +128,7 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 0, sel: null, bought: Object.assign({}, UZ.s.owned), balance: UZ.s.stars }; }
+constructor(props) { super(props); this.state = { tab: 0, sel: UZ.params.sel || null, bought: Object.assign({}, UZ.s.owned), balance: UZ.s.stars }; }
 renderVals() {
 const s = this.state;
 const accent = this.props.accent ?? '#2DD4BF';
@@ -147,16 +147,13 @@ user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 
 };
 const pat = (n, seed) => Array.from({ length: n }, (_, i) => [0.9, 0.25, 0.6, 0.12, 0.45, 0.75, 0.2][(i * 3 + seed) % 7]);
 const ITEMS = [
-{ id: 'f1', g: 'frames', kind: 'Рамка', name: 'Золото', price: 25, fColor: '#FBBF24', fStyle: 'solid', glow: '0 0 14px rgba(251,191,36,.45)', desc: 'Золотая рамка вокруг аватарки. Видно в рейтинге и в профиле.' },
-{ id: 'f2', g: 'frames', kind: 'Рамка', name: 'Неон', price: 35, fColor: '#22D3EE', fStyle: 'solid', glow: '0 0 16px rgba(34,211,238,.6)', desc: 'Светящаяся бирюзовая рамка. Мягко мерцает.' },
-{ id: 'f3', g: 'frames', kind: 'Рамка', name: 'Пунктир', price: 15, fColor: '#C084FC', fStyle: 'dashed', glow: 'none', desc: 'Фиолетовая пунктирная рамка.' },
-{ id: 'b1', g: 'banners', kind: 'Баннер', name: 'Звёзды', price: 30, bg: 'linear-gradient(120deg,#3B2A0A,#121618)', tile: '#FBBF24', desc: 'Золотые квадраты на шапке профиля.' },
-{ id: 'b2', g: 'banners', kind: 'Баннер', name: 'Северное сияние', price: 45, bg: 'linear-gradient(120deg,#0B3B36,#1A1240)', tile: '#5EEAD4', desc: 'Бирюзово-фиолетовая шапка профиля.' },
+...UZ.C.FRAMES.filter((f) => f.price).map((f) => ({ id: f.id, g: 'frames', kind: 'Рамка', name: f.name, price: f.price, ring: f.ring, fw: (f.w || 3) + 'px', glow: f.glow || 'none', desc: 'Рамка вокруг аватарки: ' + UZ.C.RARITY[f.r][0].toLowerCase() + (f.spin ? ', медленно вращается.' : '.') + ' Видно в профиле и в рейтинге.' })),
+...UZ.C.BANNERS.filter((b) => b.price).map((b) => ({ id: b.id, g: 'banners', kind: 'Баннер', name: b.name, price: b.price, bg: b.bg, tile: b.tile || 'transparent', desc: 'Шапка профиля: ' + UZ.C.RARITY[b.r][0].toLowerCase() + '.' })),
 { id: 'h1', g: 'bonus', kind: 'Бонус', name: '5 подсказок', price: 15, icon: IC.bulb, color: '#FBBF24', tint: '#221C0E', desc: 'Подсказка убирает лишний вариант или открывает букву.', done: 'Подсказки добавлены: теперь их 5', cta: 'Играть' },
 { id: 'h2', g: 'bonus', kind: 'Бонус', name: 'Заморозка серии', price: 10, icon: IC.snow, color: '#7DD3FC', tint: '#0E1C26', desc: 'Пропустишь день, а серия не сгорит.', done: 'Заморозка добавлена', cta: 'Играть' },
 { id: 'h3', g: 'bonus', kind: 'Бонус', name: 'Без рекламы', price: 99, icon: IC.ban, color: '#F87171', tint: '#2A1214', desc: '30 дней без рекламы между раундами.', done: 'Реклама отключена на 30 дней', cta: 'Играть' }
 ];
-const owned = Object.assign({ f3: true }, s.bought);
+const owned = Object.assign({}, s.bought);
 const deco = (it) => Object.assign({}, it, {
 isFrame: it.g === 'frames', isBanner: it.g === 'banners', isBonus: it.g === 'bonus',
 tiles: pat(21, it.id.length + it.price), bigTiles: pat(48, it.price),
@@ -174,7 +171,7 @@ const cur = TABS[s.tab][1];
 const G = [['frames', 'Рамки', 3, 'на аватарку'], ['banners', 'Баннеры', 2, 'шапка профиля'], ['bonus', 'Бонусы', 3, 'для игры']];
 const groups = G.filter((g) => !cur || cur === g[0]).map((g) => ({ title: g[1], cols: g[2], note: g[3], items: all.filter((i) => i.g === g[0]) }));
 const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => this.setState({ tab: i }), bg: s.tab === i ? '#F0F3F3' : 'transparent', color: s.tab === i ? '#07090A' : '#B9C2C4', border: s.tab === i ? '#F0F3F3' : '#232A2E' }));
-const pack = { id: 'pack', g: 'bonus', kind: 'Набор', name: 'Набор новичка', price: 49, icon: IC.gift, color: '#FBBF24', tint: '#221C0E', desc: 'Золотая рамка, баннер «Звёзды» и 5 подсказок. Отдельно стоит 90 Stars.', done: 'Набор твой! Рамка и баннер уже в профиле', cta: 'Надеть' };
+const pack = { id: 'pack', g: 'bonus', kind: 'Набор', name: 'Набор новичка', price: 49, icon: IC.gift, color: '#FBBF24', tint: '#221C0E', desc: 'Золотая рамка, баннер «Золото» и 5 подсказок. Отдельно стоит 90 Stars.', done: 'Набор твой! Рамка и баннер уже в профиле', cta: 'Надеть' };
 const selRaw = s.sel === 'pack' ? pack : (ITEMS.find((i) => i.id === s.sel) || ITEMS[0]);
 const sel = deco(selRaw);
 const isBought = !!s.bought[selRaw.id];
@@ -188,7 +185,7 @@ heroTiles: pat(27, 2),
 buyOpen: !!s.sel, bought: isBought, notBought: !isBought,
 openPack: () => this.setState({ sel: 'pack' }),
 closeBuy: () => this.setState({ sel: null }),
-buy: () => { if (this.state.balance < selRaw.price) { UZ.vibrate('error'); return; } const bought = Object.assign({}, this.state.bought, { [selRaw.id]: true }); const balance = this.state.balance - selRaw.price; UZ.s.owned = bought; UZ.s.stars = balance; UZ.save(); UZ.vibrate('success'); this.setState({ bought, balance }); },
+buy: () => { if (this.state.balance < selRaw.price) { UZ.vibrate('error'); return; } const bought = Object.assign({}, this.state.bought, { [selRaw.id]: true }, selRaw.id === 'pack' ? { 'f-gold': true, 'b-gold': true } : {}); const balance = this.state.balance - selRaw.price; UZ.s.owned = bought; UZ.s.stars = balance; UZ.save(); UZ.vibrate('success'); this.setState({ bought, balance }); },
 editHref: selRaw.g === 'bonus' && selRaw.id !== 'pack' ? (ny ? 'MainNY.dc.html' : 'Main.dc.html') : P('ProfileEdit'),
 bg: ny ? '#060A0D' : '#07090A',
 headPad: ny ? '30px 20px 6px' : '18px 20px 6px',

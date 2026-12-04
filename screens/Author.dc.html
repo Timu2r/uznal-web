@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Добавить в игру</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090A}
+button,input{font-family:inherit}
+input::placeholder{color:#6F7A7D}
+.au-in{width:100%;height:46px;box-sizing:border-box;border-radius:23px;background:#121618;border:1.5px solid #1B2124;padding:0 16px;color:#F0F3F3;font-size:14px;outline:none}
+.au-in:focus{border-color:#2DD4BF}
+.au-lab{margin:16px 0 6px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 24px;position:relative;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px">
+<a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Добавь <span style="color:{{accent}}">своё</span></div>
+<div style="margin-top:4px;font-size:12px;color:#8C9698">{{authorLine}}</div>
+</div>
+</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#121618;border-radius:22px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="height:40px;border-radius:18px;border:none;background:{{t.bg}};color:{{t.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{showNotice}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:12px;border-radius:16px;background:{{noticeBg}};border:1px solid {{noticeBorder}};padding:12px 14px;font-size:12px;line-height:1.45;color:#D7DEDF;display:flex;gap:10px;align-items:flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{noticeIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 8v4M12 16h.01"/></svg>
+<div style="flex:1">{{notice}}<sc-if value="{{showBotLink}}" hint-placeholder-val="{{false}}"><button onClick="{{openBot}}" style="display:block;margin-top:8px;height:34px;padding:0 14px;border-radius:17px;border:none;background:#232A2E;color:#F0F3F3;font-size:12px;font-weight:700;cursor:pointer">Прислать через бота</button></sc-if></div>
+</div>
+</sc-if>
+
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px">
+
+<sc-if value="{{isPlaylist}}" hint-placeholder-val="{{true}}">
+<div class="au-lab">Название плейлиста</div>
+<input id="au-pl-title" class="au-in" value="{{plTitle}}" onChange="{{onPlTitle}}" maxlength="60" placeholder="Например, Треки для дороги">
+<div class="au-lab">Песни · {{plCount}}</div>
+<input id="au-pl-q" class="au-in" value="{{plQ}}" onChange="{{onPlQ}}" placeholder="Найди песню или исполнителя">
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{plFound}}" as="r" hint-placeholder-count="0">
+<button onClick="{{r.toggle}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:none;background:#121618;color:#F0F3F3;text-align:left;cursor:pointer">
+<span style="width:40px;height:40px;flex:none;border-radius:10px;background:#181D20 {{r.cover}} center/cover no-repeat"></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}}</span><span style="display:block;font-size:11px;color:#8C9698;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.artist}}</span></span>
+<span style="width:30px;height:30px;flex:none;border-radius:50%;background:{{r.btnBg}};color:{{r.btnColor}};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">{{r.mark}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{plHasTracks}}" hint-placeholder-val="{{false}}">
+<div class="au-lab">В плейлисте</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{plTracks}}" as="r" hint-placeholder-count="0">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 6px 8px 12px;border-radius:12px;background:#0E1113">
+<span style="width:20px;flex:none;font-size:11px;font-weight:700;color:#6F7A7D">{{r.n}}</span>
+<span style="flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>{{r.title}}</b> <span style="color:#8C9698">· {{r.artist}}</span></span>
+<button onClick="{{r.remove}}" aria-label="Убрать песню" style="width:28px;height:28px;flex:none;border-radius:50%;border:none;background:transparent;color:#8C9698;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isMeme}}" hint-placeholder-val="{{false}}">
+<div class="au-lab">Файл мема</div>
+<label style="display:block;position:relative;border-radius:18px;border:1.5px dashed {{fileBorder}};background:#0E1113;min-height:150px;overflow:hidden;cursor:pointer">
+<input id="au-file" data-uz-keep="1" type="file" accept="image/*,video/*,audio/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2">
+<div id="au-preview" data-uz-keep="1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div>
+<div style="position:relative;z-index:1;display:{{filePh}};height:150px;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8C9698;font-size:13px;text-align:center;padding:0 20px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+<span>Картинка, видео или звук до 20 МБ</span>
+</div>
+</label>
+<div style="margin-top:6px;font-size:11px;color:#6F7A7D;min-height:14px">{{fileInfo}}</div>
+<div class="au-lab">Правильный ответ</div>
+<input id="au-m-name" class="au-in" value="{{mName}}" onChange="{{onMName}}" maxlength="80" placeholder="Как называется мем">
+<div class="au-lab">Неправильные варианты · по желанию</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<input id="au-m-o1" class="au-in" value="{{mO1}}" onChange="{{onMO1}}" maxlength="80" placeholder="Вариант 1">
+<input id="au-m-o2" class="au-in" value="{{mO2}}" onChange="{{onMO2}}" maxlength="80" placeholder="Вариант 2">
+<input id="au-m-o3" class="au-in" value="{{mO3}}" onChange="{{onMO3}}" maxlength="80" placeholder="Вариант 3">
+</div>
+<div style="margin-top:6px;font-size:11px;color:#6F7A7D">Если не заполнишь, игра подберёт другие мемы.</div>
+</sc-if>
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{false}}">
+<div class="au-lab">Игра из Steam</div>
+<input id="au-g-q" class="au-in" value="{{gQ}}" onChange="{{onGQ}}" placeholder="Название игры">
+<div style="margin-top:6px;font-size:11px;color:#6F7A7D">Скриншоты и трейлер возьмём из Steam сами.</div>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{gFound}}" as="g" hint-placeholder-count="0">
+<button onClick="{{g.pick}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:1.5px solid {{g.border}};background:{{g.bg}};color:#F0F3F3;text-align:left;cursor:pointer">
+<span style="width:96px;height:36px;flex:none;border-radius:8px;background:#181D20 {{g.img}} center/cover no-repeat"></span>
+<span style="flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{g.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:8px;font-size:12px;color:#8C9698">{{gMsg}}</div>
+</sc-if>
+<div style="height:16px"></div>
+</div>
+
+<div style="padding-top:10px">
+<div style="min-height:18px;margin-bottom:8px;text-align:center;font-size:13px;font-weight:600;color:{{msgColor}}">{{msg}}</div>
+<button onClick="{{submit}}" style="width:100%;height:56px;border-radius:28px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{btnLabel}}</button>
+<div style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#6F7A7D"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Каждую заявку проверяем вручную</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const t = UZ.params.tab;
+this.file = null;
+this.state = { tab: t === 'meme' ? 1 : t === 'game' ? 2 : 0, api: null, sending: false, msg: '', ok: false,
+plTitle: '', plQ: '', plFound: [], plTracks: [], mName: '', mO1: '', mO2: '', mO3: '', fileInfo: '', gQ: '', gFound: [], gPick: null, gMsg: '' };
+}
+componentDidMount() {
+this.checkApi(false);
+this.bindFile();
+}
+componentDidRender() { this.bindFile(); }
+componentWillUnmount() { this.gone = true; clearTimeout(this.tq); clearTimeout(this.tg); if (this.blobUrl) URL.revokeObjectURL(this.blobUrl); }
+checkApi(fresh) {
+this.setState({ api: null });
+UZ.apiBase(fresh).then((u) => { if (!this.gone) this.setState({ api: u }); });
+}
+// выбор файла: поле живёт вне перерисовок, поэтому слушаем его напрямую
+bindFile() {
+const el = document.getElementById('au-file');
+if (!el || el._uzBound) return;
+el._uzBound = true;
+el.addEventListener('change', () => {
+const f = el.files && el.files[0];
+if (!f) return;
+const box = document.getElementById('au-preview');
+if (this.blobUrl) URL.revokeObjectURL(this.blobUrl);
+const kind = /^image\//.test(f.type) ? 'i' : /^video\//.test(f.type) ? 'v' : /^audio\//.test(f.type) ? 's' : '';
+if (!kind) { this.file = null; this.setState({ fileInfo: 'Такой файл не подходит', msg: '' }); return; }
+if (f.size > 20 * 1024 * 1024) { this.file = null; this.setState({ fileInfo: 'Файл больше 20 МБ', msg: '' }); return; }
+this.file = f;
+this.blobUrl = URL.createObjectURL(f);
+if (box) {
+box.innerHTML = '';
+if (kind === 's') {
+const d = document.createElement('div');
+d.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:8px;color:#F0F3F3;font-size:13px;font-weight:700;padding:0 16px;text-align:center';
+d.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg>';
+const n = document.createElement('span'); n.textContent = f.name; d.appendChild(n);
+box.appendChild(d);
+} else {
+const m = document.createElement(kind === 'i' ? 'img' : 'video');
+m.src = this.blobUrl;
+m.style.cssText = 'width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none';
+if (kind === 'v') { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; }
+box.appendChild(m);
+}
+}
+const mb = (f.size / 1024 / 1024).toFixed(1);
+this.setState({ fileInfo: (kind === 'i' ? 'Картинка' : kind === 'v' ? 'Видео' : 'Звук') + ' · ' + mb + ' МБ · нажми, чтобы заменить', msg: '' });
+});
+}
+searchSongs(q) {
+clearTimeout(this.tq);
+if (q.trim().length < 2) { this.setState({ plFound: [] }); return; }
+this.tq = setTimeout(() => UZ.C.searchTracks(q).then((l) => { if (!this.gone && this.state.plQ === q) this.setState({ plFound: l.slice(0, 8) }); }).catch(() => {}), 350);
+}
+searchGames(q) {
+clearTimeout(this.tg);
+if (q.trim().length < 2) { this.setState({ gFound: [], gMsg: '' }); return; }
+this.tg = setTimeout(async () => {
+const api = this.state.api;
+if (!api) { this.setState({ gMsg: 'Поиск игр работает, когда включён приём заявок' }); return; }
+try {
+const j = await fetch(api + '/steam?q=' + encodeURIComponent(q)).then((r) => r.json());
+if (!this.gone && this.state.gQ === q) this.setState({ gFound: j.items || [], gMsg: (j.items || []).length ? '' : 'Ничего не нашлось, попробуй по-английски' });
+} catch (e) { this.setState({ gMsg: 'Не получилось найти, попробуй ещё раз' }); }
+}, 450);
+}
+async submit() {
+const s = this.state;
+if (s.sending) return;
+const init = UZ.initData();
+if (!init) { this.setState({ msg: 'Открой игру в Telegram, чтобы прислать заявку', ok: false }); return; }
+if (!s.api) { this.setState({ msg: 'Приём заявок сейчас выключен', ok: false }); return; }
+let url = s.api + '/submit?kind=', body, headers = { 'X-Init-Data': init };
+if (s.tab === 0) {
+if (s.plTitle.trim().length < 2) { this.setState({ msg: 'Придумай название плейлиста', ok: false }); return; }
+if (s.plTracks.length < 10) { this.setState({ msg: 'Добавь хотя бы 10 песен, сейчас ' + s.plTracks.length, ok: false }); return; }
+url += 'playlist'; headers['Content-Type'] = 'application/json';
+body = JSON.stringify({ title: s.plTitle.trim(), tracks: s.plTracks.map((t) => [t.artist, t.title]) });
+} else if (s.tab === 1) {
+if (!this.file) { this.setState({ msg: 'Выбери файл мема', ok: false }); return; }
+if (s.mName.trim().length < 2) { this.setState({ msg: 'Напиши правильный ответ', ok: false }); return; }
+url += 'meme'; headers['Content-Type'] = this.file.type || 'application/octet-stream';
+headers['X-Meta'] = encodeURIComponent(JSON.stringify({ name: s.mName.trim(), opts: [s.mO1, s.mO2, s.mO3].map((x) => x.trim()).filter(Boolean) }));
+body = this.file;
+} else {
+if (!s.gPick) { this.setState({ msg: 'Найди и выбери игру', ok: false }); return; }
+url += 'game'; headers['Content-Type'] = 'application/json';
+body = JSON.stringify({ appid: s.gPick.id });
+}
+this.setState({ sending: true, msg: 'Отправляю…', ok: true });
+try {
+const r = await fetch(url, { method: 'POST', headers, body });
+const j = await r.json().catch(() => ({}));
+if (!r.ok) { this.setState({ sending: false, msg: j.error || 'Не получилось отправить', ok: false }); return; }
+UZ.vibrate('success');
+const reset = s.tab === 0 ? { plTitle: '', plQ: '', plFound: [], plTracks: [] } : s.tab === 1 ? { mName: '', mO1: '', mO2: '', mO3: '', fileInfo: '' } : { gQ: '', gFound: [], gPick: null };
+if (s.tab === 1) { this.file = null; const box = document.getElementById('au-preview'); if (box) box.innerHTML = ''; const el = document.getElementById('au-file'); if (el) el.value = ''; }
+this.setState({ ...reset, sending: false, msg: 'Отправлено! Проверим и напишем тебе в Telegram', ok: true });
+} catch (e) {
+this.setState({ sending: false, msg: 'Нет связи с приёмом заявок, попробуй позже', ok: false });
+this.checkApi(true);
+}
+}
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF';
+const s = this.state;
+const inTg = !!UZ.initData();
+const name = UZ.tgName() || (UZ.s.profile && UZ.s.profile.nick) || '';
+const tabs = ['Плейлист', 'Мем', 'Игра'].map((label, i) => ({ label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698', pick: () => this.setState({ tab: i, msg: '' }) }));
+const added = new Set(s.plTracks.map((t) => t.artist + '|' + t.title));
+const plFound = s.plFound.map((t) => { const k = t.artist + '|' + t.title; const has = added.has(k); return {
+title: t.title, artist: t.artist, cover: t.cover ? 'url(' + t.cover + ')' : '', mark: has ? '✓' : '+', btnBg: has ? accent : '#232A2E', btnColor: has ? '#062B26' : '#F0F3F3',
+toggle: () => this.setState({ plTracks: has ? s.plTracks.filter((x) => x.artist + '|' + x.title !== k) : [...s.plTracks, { artist: t.artist, title: t.title }].slice(0, 500) }) }; });
+const plTracks = s.plTracks.map((t, i) => ({ n: i + 1, title: t.title, artist: t.artist, remove: () => this.setState({ plTracks: s.plTracks.filter((_, k) => k !== i) }) }));
+const gFound = s.gFound.map((g) => { const on = s.gPick && s.gPick.id === g.id; return { name: g.name, img: g.img ? 'url(' + g.img + ')' : '', border: on ? accent : 'transparent', bg: on ? '#0F2E2A' : '#121618', pick: () => this.setState({ gPick: g, msg: '' }) }; });
+let notice = '', showBotLink = false, warn = true;
+if (!inTg) { notice = 'Присылать своё можно из игры в Telegram: так мы знаем, кто автор. Открой «Узнал?» в боте.'; showBotLink = true; }
+else if (s.api === null) { notice = 'Проверяю связь с приёмом заявок…'; warn = false; }
+else if (!s.api) { notice = 'Приём заявок сейчас выключен: компьютер с ботом не в сети. Попробуй позже или пришли через бота.'; showBotLink = true; }
+const ready = inTg && !!s.api && !s.sending;
+return {
+accent, tabs, isPlaylist: s.tab === 0, isMeme: s.tab === 1, isGame: s.tab === 2,
+authorLine: name ? 'Автор: ' + name : 'Плейлисты, мемы и игры от игроков',
+showNotice: !!notice, notice, showBotLink, noticeBg: warn ? '#1F1A0C' : '#121618', noticeBorder: warn ? '#4A3A12' : '#1B2124', noticeIcon: warn ? '#FBBF24' : '#8C9698',
+openBot: () => UZ.openBot(s.tab === 0 ? 'add_playlist' : s.tab === 1 ? 'add_meme' : 'add_game'),
+plTitle: s.plTitle, plQ: s.plQ, plFound, plTracks, plHasTracks: plTracks.length > 0, plCount: s.plTracks.length + (s.plTracks.length < 10 ? ' из 10 минимум' : ''),
+onPlTitle: (e) => this.setState({ plTitle: e.target.value }),
+onPlQ: (e) => { const q = e.target.value; this.setState({ plQ: q }); this.searchSongs(q); },
+mName: s.mName, mO1: s.mO1, mO2: s.mO2, mO3: s.mO3,
+onMName: (e) => this.setState({ mName: e.target.value }), onMO1: (e) => this.setState({ mO1: e.target.value }), onMO2: (e) => this.setState({ mO2: e.target.value }), onMO3: (e) => this.setState({ mO3: e.target.value }),
+filePh: this.file ? 'none' : 'flex', fileBorder: this.file ? accent : '#2A3236', fileInfo: s.fileInfo,
+gQ: s.gQ, gFound, gMsg: s.gMsg,
+onGQ: (e) => { const q = e.target.value; this.setState({ gQ: q, gPick: null }); this.searchGames(q); },
+msg: s.msg, msgColor: s.ok ? accent : '#FDA4AF',
+btnLabel: s.sending ? 'Отправляю…' : 'Отправить на проверку',
+btnBg: ready ? accent : '#181D20', btnColor: ready ? '#062B26' : '#6F7A7D',
+submit: () => this.submit()
+};
+}
+}
+</script>
+</body>
+</html>

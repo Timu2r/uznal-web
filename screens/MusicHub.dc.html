@@ -93,7 +93,7 @@
 
 <div style="margin:24px 20px 12px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8C9698">Другие режимы</div>
 <div style="margin:0 20px;display:flex;flex-direction:column;gap:10px">
-<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="1">
 <a href="#" onClick="{{m.go}}" style="display:flex;align-items:center;gap:12px;min-height:66px;box-sizing:border-box;border-radius:18px;background:#121618;border:1px solid #1B2124;padding:10px 14px;text-decoration:none;color:#F0F3F3">
 <span style="width:42px;height:42px;flex:none;border-radius:13px;background:#1A2023;color:{{m.c}};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"/></svg></span>
 <span style="flex:1;min-width:0"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">{{m.name}}</span><span style="display:block;margin-top:2px;font-size:12px;color:#8C9698">{{m.sub}}</span></span>
@@ -149,8 +149,7 @@ return {
   playlists: sk(s.playlists, 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   artists: sk(s.artists, 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
-    { name: 'Обложка + звук', sub: 'Играет трек, выбираешь обложку из 4', c: '#A78BFA', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
-    { name: 'Эмодзи', sub: 'Угадай песню по смайликам', c: '#F472B6', icon: 'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0', go: (e) => { e.preventDefault(); UZ.go('Emoji'); } }
+    { name: 'Обложка + звук', sub: 'Играет трек, выбираешь обложку из 4', c: '#A78BFA', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } }
   ]
 };
 }

@@ -33,8 +33,8 @@ input::placeholder{color:#6F7A7D}
 <div style="margin-top:18px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:36px;line-height:1;text-transform:uppercase">Где <span style="color:{{accent}}">ты?</span></div>
 <div style="margin-top:6px;font-size:14px;color:#8C9698">Осмотрись и поставь метку на карте. Чем ближе, тем больше очков.</div>
 <div style="margin-top:20px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Где ищем</div>
-<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#121618;border-radius:22px;padding:4px">
-<sc-for list="{{scopes}}" as="k" hint-placeholder-count="3">
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#121618;border-radius:22px;padding:4px">
+<sc-for list="{{scopes}}" as="k" hint-placeholder-count="2">
 <button onClick="{{k.pick}}" style="height:40px;border-radius:18px;border:none;background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">{{k.label}}</button>
 </sc-for>
 </div>
@@ -54,11 +54,7 @@ input::placeholder{color:#6F7A7D}
 </sc-for>
 </div>
 </sc-if>
-<sc-if value="{{isCity}}" hint-placeholder-val="{{false}}">
-<label for="city" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Город</label>
-<input id="city" value="{{city}}" onChange="{{onCity}}" placeholder="Напиши город, например Ташкент" style="width:100%;height:48px;box-sizing:border-box;border-radius:24px;background:#121618;border:1.5px solid {{cityBorder}};padding:0 18px;color:#F0F3F3;font-size:15px;outline:none">
-<div style="margin-top:10px;font-size:12px;color:#8C9698;padding:0 6px">Места будут только в этом городе: улицы, площади, дворы. Подойдёт почти любой город мира.</div>
-</sc-if>
+
 </div>
 <div style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Сложность</div>
 <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
@@ -99,11 +95,11 @@ return v;
 _rv() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
-const scopes = ['Весь мир', 'Страна', 'Город'].map((label, i) => ({
+const scopes = ['Весь мир', 'Страна'].map((label, i) => ({
 label, bg: s.scope === i ? '#232A2E' : 'transparent', color: s.scope === i ? '#F0F3F3' : '#8C9698',
 pick: () => this.setState({ scope: i })
 }));
-const all = UZ.C.GEO_COUNTRIES.map((n) => [n, UZ.C.GEO[n].length + ' ' + (UZ.C.GEO[n].length === 1 ? 'город' : UZ.C.GEO[n].length < 5 ? 'города' : 'городов')]);
+const all = UZ.C.GEO_COUNTRIES.map((n) => [n, UZ.C.continentOf(n)]);
 const q = s.cq.trim().toLowerCase();
 const filtered = all.map((c, i) => ({ c, i })).filter((x) => !q || x.c[0].toLowerCase().indexOf(q) === 0).slice(0, 4);
 const countries = filtered.map((x) => ({
@@ -111,7 +107,7 @@ name: x.c[0], code: x.c[1],
 bg: s.country === x.i ? '#0F2E2A' : '#121618', border: s.country === x.i ? accent : 'transparent',
 pick: () => this.setState({ country: x.i })
 }));
-const lv = [['Лёгкий', 'Центры городов\n3 минуты'], ['Средний', 'Весь город\n1 минута'], ['Сложный', 'И малые города\n30 секунд']];
+const lv = [['Лёгкий', 'Крупные города\n3 минуты'], ['Средний', 'Города и посёлки\n1 минута'], ['Сложный', 'Любое место, даже деревни\n30 секунд']];
 const levels = lv.map((l, i) => ({
 name: l[0], sub: l[1],
 bg: s.level === i ? '#0F2E2A' : '#121618', border: s.level === i ? accent : 'transparent',
@@ -119,13 +115,13 @@ titleColor: s.level === i ? accent : '#F0F3F3',
 pick: () => this.setState({ level: i })
 }));
 return {
-accent, scopes, countries, levels, worldSub: UZ.C.GEO_COUNTRIES.length + ' стран: от Нью-Йорка до Найроби и Токио',
+accent, scopes, countries, levels, worldSub: UZ.C.GEO_COUNTRIES.length + ' стран, каждый раз случайная точка',
 isWorld: s.scope === 0, isCountry: s.scope === 1, isCity: s.scope === 2,
 cq: s.cq, city: s.city, cityBorder: s.city ? accent : '#1B2124',
 onCq: (e) => this.setState({ cq: e.target.value }),
 onCity: (e) => this.setState({ city: e.target.value }),
-startOp: s.scope === 2 && !s.city.trim() ? 0.5 : 1,
-start: (e) => { e.preventDefault(); if (s.scope === 2 && !s.city.trim()) { UZ.vibrate('error'); return; } UZ.go('Places', { scope: s.scope, country: all[s.country] ? all[s.country][0] : 'Россия', city: s.city.trim(), level: s.level }); }
+startOp: 1,
+start: (e) => { e.preventDefault(); UZ.go('Places', { scope: s.scope === 1 ? 1 : 0, country: all[s.country] ? all[s.country][0] : 'Россия', level: s.level }); }
 };
 }
 }

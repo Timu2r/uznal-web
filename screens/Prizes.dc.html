@@ -28,10 +28,12 @@ button{font-family:inherit}
 <div style="margin-top:18px;position:relative;height:164px;overflow:hidden;background:#0B0E0F;border-top:1px solid #161B1D;border-bottom:1px solid #161B1D">
 <div style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translateX({{x}}px);transition:{{transition}}">
 <sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
-<div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:18px;background:#121618;border:1.5px solid {{c.border}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="{{c.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"/></svg>
-<div style="font-size:12px;font-weight:700;text-align:center;padding:0 6px;line-height:1.2">{{c.name}}</div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:{{c.color}}"></div>
+<div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:18px;background:{{c.bg}};border:1.5px solid {{c.border}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
+<img src="{{c.full}}" alt="" style="display:{{c.dFull}};position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="display:{{c.dFull}};position:absolute;left:0;right:0;bottom:0;padding:22px 6px 9px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72));font-size:12px;font-weight:800;text-align:center;line-height:1.15">{{c.name}}</div>
+<img src="{{c.img}}" alt="" style="display:{{c.dImg}};width:42px;height:42px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="{{c.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{c.dIcon}}"><path d="{{c.icon}}"/></svg>
+<div style="display:{{c.dName}};font-size:12px;font-weight:700;text-align:center;padding:0 6px;line-height:1.2">{{c.name}}</div>
 </div>
 </sc-for>
 </div>
@@ -50,19 +52,25 @@ button{font-family:inherit}
 </div>
 <div style="margin:18px 20px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase">Главные призы</div>
 <div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<div style="height:88px;box-sizing:border-box;border-radius:18px;background:#1C170A;border:1.5px solid #4D3D14;padding:12px;display:flex;flex-direction:column;justify-content:space-between">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">От 5 до 50 Stars</div><div style="font-size:11px;color:#C9A64A">Сколько выпадет, случайно</div></div>
+<div style="height:96px;box-sizing:border-box;border-radius:18px;background:linear-gradient(150deg,#2A200A,#140F05);border:1.5px solid #4D3D14;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden">
+<img src="{{starImg}}" alt="" style="position:absolute;right:10px;top:12px;width:44px;height:44px">
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase">5–50 Stars</div><div style="font-size:11px;color:#C9A64A">Сколько выпадет, случайно</div></div>
 </div>
-<div style="height:88px;box-sizing:border-box;border-radius:18px;background:#1C170A;border:1.5px solid #4D3D14;padding:12px;display:flex;flex-direction:column;justify-content:space-between">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg>
-<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Premium</div><div style="font-size:11px;color:#C9A64A">Подарком на 3, 6 или 12 мес</div></div>
+<div style="height:96px;box-sizing:border-box;border-radius:18px;background:linear-gradient(150deg,#211843,#110D22);border:1.5px solid #3F3175;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden">
+<img src="{{premImg}}" alt="" style="position:absolute;right:10px;top:12px;width:44px;height:44px">
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Premium</div><div style="font-size:11px;color:#A99BD1">Подарком на 3, 6 или 12 мес</div></div>
 </div>
 </div>
-<div style="margin:8px 20px 0;height:58px;box-sizing:border-box;border-radius:18px;border:1.5px dashed #5B4A86;background:#151022;display:flex;align-items:center;gap:12px;padding:0 14px">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/></svg>
-<div style="flex:1"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">NFT-подарки Telegram</div><div style="font-size:11px;color:#A99BD1">Уникальные коллекционные подарки в рулетке</div></div>
-<div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#C4B5FD;background:#241A3A;border-radius:999px;padding:5px 9px">Скоро</div>
+<div style="margin:8px 20px 0;border-radius:18px;background:linear-gradient(150deg,#0E2A2D,#0A1416);border:1.5px solid #1D4A4F;padding:12px 0 12px 12px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding-right:12px">
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">NFT-подарки Telegram</div><div style="font-size:11px;color:#7FB8B2">Уникальные, выпадают в рулетке</div></div>
+<div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#062B26;background:{{accent}};border-radius:999px;padding:5px 9px">Легенда</div>
+</div>
+<div style="margin-top:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-right:12px">
+<sc-for list="{{nfts}}" as="n" hint-placeholder-count="8">
+<div style="flex:none;width:64px"><img src="{{n.img}}" alt="{{n.name}}" loading="lazy" style="display:block;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#0B0E0F"><div style="margin-top:4px;font-size:9px;font-weight:700;color:#9FB3B1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{n.name}}</div></div>
+</sc-for>
+</div>
 </div>
 <div style="margin:auto 20px 0;display:flex;flex-direction:column;gap:8px">
 <div style="text-align:center;font-size:12px;color:#8C9698">{{freeText}}</div>
@@ -72,7 +80,7 @@ button{font-family:inherit}
 <div onClick="{{close}}" style="position:absolute;inset:0;background:rgba(5,6,7,.82);display:flex;align-items:center;justify-content:center;padding:24px">
 <div style="width:100%;border-radius:26px;background:#121618;border:2px solid {{win.color}};padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
 <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">Тебе выпало</div>
-<div style="width:96px;height:96px;border-radius:24px;background:#0B0E0F;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{win.icon}}"/></svg></div>
+<div style="width:120px;height:120px;border-radius:26px;background:#0B0E0F;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{win.name}}</div>
 <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{{win.color}}">{{win.rarity}}</div>
 <button style="margin-top:8px;width:100%;height:52px;border-radius:26px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{win.cta}}</button>
@@ -93,10 +101,11 @@ return [
 { name: 'Баннер «Ночной город»', rarity: 'Редкий', color: '#38BDF8', cta: 'Поставить', icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21', w: 15 },
 { name: 'Цвет ника', rarity: 'Редкий', color: '#38BDF8', cta: 'Выбрать цвет', icon: 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8zM13 6.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0M17 10.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0M6 12.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0M8 7.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0', w: 7 },
 { name: 'Эффект «Искры»', rarity: 'Эпический', color: '#A78BFA', cta: 'Включить', icon: 'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4M2 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', w: 7 },
-{ name: '5–50 Stars', rarity: 'Легендарный', color: '#FBBF24', cta: 'Забрать', icon: 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z', w: 0.6, stars: true },
-{ name: 'Premium 3 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.3 },
-{ name: 'Premium 6 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.07 },
-{ name: 'Premium 12 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.03 }
+{ name: '5–50 Stars', rarity: 'Легендарный', color: '#FBBF24', cta: 'Забрать', img: UZ.C.TG_STAR, icon: 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z', w: 0.6, stars: true },
+{ name: 'Premium 3 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', img: UZ.C.TG_PREMIUM, icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.3 },
+{ name: 'Premium 6 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', img: UZ.C.TG_PREMIUM, icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.07 },
+{ name: 'Premium 12 мес', rarity: 'Легендарный', color: '#FBBF24', cta: 'Получить подарок', img: UZ.C.TG_PREMIUM, icon: 'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14', w: 0.03 },
+{ name: 'NFT-подарок', rarity: 'Легендарный', color: '#FBBF24', cta: 'Забрать подарок', nft: true, icon: '', w: 0.05 }
 ];
 }
 spin() {
@@ -108,7 +117,7 @@ const list = this.prizes();
 const total = list.reduce((a, p) => a + p.w, 0);
 let r = Math.random() * total, pick = 0;
 for (let i = 0; i < list.length; i++) { r -= list[i].w; if (r <= 0) { pick = i; break; } }
-this.setState({ x: 195 - 55, anim: false, spinning: true, done: false, pick, amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
+this.setState({ x: 195 - 55, anim: false, spinning: true, done: false, pick, nft: Math.floor(Math.random() * UZ.C.NFT_GIFTS.length), amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
 if (free) { UZ.s.freeSpin = new Date().toISOString().slice(0, 10); UZ.save(); } else UZ.spend(100, 'Рулетка призов');
 this.t1 = setTimeout(() => {
 const jitter = Math.round(Math.random() * 50 - 25);
@@ -120,10 +129,20 @@ renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const list = this.prizes();
-const seq = [0, 2, 1, 4, 0, 3, 1, 5, 2, 0, 6, 1, 3, 0, 4, 1, 7, 2, 0, 8];
+const seq = [0, 2, 1, 4, 0, 3, 1, 5, 2, 0, 6, 1, 3, 0, 9, 1, 4, 2, 0, 7, 1, 3, 0, 8];
+const G = UZ.C.NFT_GIFTS;
+const rgba = (h, a) => 'rgba(' + [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)).join(',') + ',' + a + ')';
+// плитка: фон своей редкости; Stars и Premium с настоящими значками, NFT во всю плитку
+const deco = (p, gi, big) => {
+const g = p.nft ? G[gi % G.length] : null;
+return { ...p, name: g ? g[0] : p.name, bg: 'linear-gradient(160deg,' + rgba(p.color, 0.3) + ',' + rgba(p.color, 0.07) + ')',
+full: g ? UZ.C.nftImg(g[1], big ? 'large' : 'medium') : '', img: p.img || '', dFull: g ? 'block' : 'none', dImg: !g && p.img ? 'block' : 'none', dIcon: !g && !p.img ? 'block' : 'none', dName: g ? 'none' : 'block' };
+};
 const reel = Array.from({ length: 40 }, (_, i) => {
-const p = i === 34 ? list[s.pick] : list[seq[i % seq.length]];
-return { ...p, border: s.done && i === 34 ? p.color : '#1B2124' };
+const win = i === 34;
+const p = win ? list[s.pick] : list[seq[i % seq.length]];
+const d = deco(p, win ? (s.nft || 0) : i * 7 + 3, false);
+return { ...d, border: s.done && win ? p.color : rgba(p.color, 0.42) };
 });
 const odds = [['Обычный', '70%', '#94A3B8'], ['Редкий', '22%', '#38BDF8'], ['Эпик', '7%', '#A78BFA'], ['Легенда', '1%', '#FBBF24']].map((o) => ({ name: o[0], pct: o[1], color: o[2] }));
 const freeNow = UZ.s.freeSpin !== new Date().toISOString().slice(0, 10);
@@ -134,9 +153,10 @@ x: s.x, transition: s.anim ? 'transform 4.3s cubic-bezier(.08,.6,.12,1)' : 'none
 btnLabel: s.spinning ? 'Крутится…' : (freeNow ? 'Крутить бесплатно' : (s.balance >= 100 ? 'Крутить за 100 очков' : 'Не хватает очков')),
 freeText: freeNow ? 'Сегодня одна прокрутка бесплатно' : (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; return 'Бесплатная прокрутка раз в день · следующая через ' + String(Math.floor(ms / 3600000)).padStart(2, '0') + ':' + String(Math.floor(ms / 60000) % 60).padStart(2, '0'); })(),
 btnBg: can ? accent : '#181D20', btnColor: can ? '#062B26' : '#6F7A7D',
-showWin: s.done, win: list[s.pick].stars ? { ...list[s.pick], name: (s.amt || 5) + ' Stars' } : list[s.pick],
+showWin: s.done, win: (() => { const p = list[s.pick]; const d = deco(p, s.nft || 0, true); return p.stars ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT «' + d.name + '»' } : d; })(),
+starImg: UZ.C.TG_STAR, premImg: UZ.C.TG_PREMIUM, nfts: G.map((g) => ({ name: g[0], img: UZ.C.nftImg(g[1]) })),
 spin: () => this.spin(),
-close: () => { const w = list[s.pick]; UZ.s.prizes.unshift(w.stars ? (s.amt || 5) + ' Stars' : w.name); UZ.save(); UZ.vibrate('success'); this.setState({ done: false, balance: UZ.s.points }); }
+close: () => { const w = list[s.pick]; UZ.s.prizes.unshift(w.stars ? (s.amt || 5) + ' Stars' : w.nft ? 'NFT «' + G[(s.nft || 0) % G.length][0] + '»' : w.name); const did = UZ.C.decoByPrize(w.name); if (did) UZ.s.owned = Object.assign({}, UZ.s.owned, { [did]: true }); UZ.save(); UZ.vibrate('success'); this.setState({ done: false, balance: UZ.s.points }); }
 };
 }
 }

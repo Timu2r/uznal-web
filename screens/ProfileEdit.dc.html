@@ -38,8 +38,8 @@ input::placeholder{color:#6F7A7D}
 </div>
 </div>
 <div style="padding:0 14px 14px;margin-top:-34px;display:flex;align-items:flex-end;gap:12px;position:relative">
-<div style="width:72px;height:72px;flex:none;border-radius:50%;padding:3px;box-sizing:border-box;background:#121618;border:3px {{frame.style}} {{frame.color}};box-shadow:{{frame.glow}};transition:border-color .3s,box-shadow .3s">
-<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:#5EEAD4">{{uz.initial}}</div>
+<div style="width:72px;height:72px;flex:none;border-radius:50%;position:relative;box-shadow:{{frame.glow}};transition:box-shadow .3s"><div style="position:absolute;inset:0;border-radius:50%;background:{{frame.ring}};animation:{{frame.anim}}"></div><div style="position:absolute;inset:{{frame.w}};border-radius:50%;background:#07090A;padding:2px;box-sizing:border-box">
+<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:#5EEAD4">{{uz.initial}}</div></div>
 </div>
 <div style="padding-bottom:4px;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;text-transform:uppercase;color:{{nickColor}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{nickText}}</div>
@@ -66,7 +66,7 @@ input::placeholder{color:#6F7A7D}
 <div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
 <sc-for list="{{items}}" as="i" hint-placeholder-count="8">
 <button onClick="{{i.pick}}" aria-label="{{i.name}}" style="height:98px;border-radius:16px;background:#121618;border:1.5px solid {{i.border}};padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#F0F3F3;cursor:pointer;opacity:{{i.opacity}}">
-<span style="width:42px;height:42px;border-radius:{{i.radius}};background:{{i.swatch}};border:3px {{i.ringStyle}} {{i.ring}};box-sizing:border-box"></span>
+<span style="width:44px;height:44px;border-radius:{{i.radius}};background:{{i.outer}};padding:{{i.pad}};box-sizing:border-box;display:block;position:relative;overflow:hidden"><span style="display:block;width:100%;height:100%;border-radius:{{i.radius}};background:{{i.inner}}"></span></span>
 <span style="font-size:11px;font-weight:600;text-align:center;line-height:1.15">{{i.name}}</span>
 <span style="font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:{{i.tagColor}}">{{i.tag}}</span>
 </button>
@@ -94,26 +94,11 @@ return v;
 _rv() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
-const frames = [
-{ name: 'Без рамки', color: '#232A2E', style: 'solid', glow: 'none', tag: 'Базовая', tagColor: '#6F7A7D' },
-{ name: 'Неон', color: accent, style: 'solid', glow: '0 0 16px rgba(45,212,191,.45)', tag: 'Обычная', tagColor: '#94A3B8' },
-{ name: 'Искры', color: '#A78BFA', style: 'dashed', glow: 'none', tag: 'Эпик', tagColor: '#A78BFA' },
-{ name: 'Серебро', color: '#CBD5E1', style: 'double', glow: 'none', tag: 'Редкая', tagColor: '#38BDF8' },
-{ name: 'Закат', color: '#FB923C', style: 'solid', glow: 'none', tag: 'Обычная', tagColor: '#94A3B8' },
-{ name: 'Золото', color: '#FBBF24', style: 'double', glow: '0 0 14px rgba(251,191,36,.35)', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
-{ name: 'Пиксели', color: '#4ADE80', style: 'dotted', glow: 'none', tag: 'Редкая', tagColor: '#38BDF8', locked: true },
-{ name: 'Лёд', color: '#7DD3FC', style: 'solid', glow: '0 0 14px rgba(125,211,252,.35)', tag: 'Эпик', tagColor: '#A78BFA', locked: true }
-];
-const banners = [
-{ name: 'Тёмный', bg: '#101416', tile: '#1E2427', tag: 'Базовый', tagColor: '#6F7A7D' },
-{ name: 'Бирюза', bg: '#0C2724', tile: accent, tag: 'Обычный', tagColor: '#94A3B8' },
-{ name: 'Ночной город', bg: '#0C1B2A', tile: '#38BDF8', tag: 'Редкий', tagColor: '#38BDF8' },
-{ name: 'Сирень', bg: '#1A1226', tile: '#A78BFA', tag: 'Редкий', tagColor: '#38BDF8' },
-{ name: 'Закат', bg: '#2A140F', tile: '#FB923C', tag: 'Эпик', tagColor: '#A78BFA', locked: true },
-{ name: 'Лес', bg: '#0F2216', tile: '#4ADE80', tag: 'Обычный', tagColor: '#94A3B8', locked: true },
-{ name: 'Роза', bg: '#26121D', tile: '#F472B6', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
-{ name: 'Золото', bg: '#2A2210', tile: '#FBBF24', tag: 'Легенда', tagColor: '#FBBF24', locked: true }
-];
+const C = UZ.C;
+const own = UZ.s.owned || {};
+const R = C.RARITY;
+const frames = C.FRAMES.map((f) => ({ ...f, tag: R[f.r][0], tagColor: R[f.r][1], locked: !C.isOwned(f.id, own) }));
+const banners = C.BANNERS.map((b) => ({ ...b, tag: R[b.r][0], tagColor: R[b.r][1], locked: !C.isOwned(b.id, own) }));
 const nicks = [
 { name: 'Белый', c: '#F0F3F3', tag: 'Базовый', tagColor: '#6F7A7D' },
 { name: 'Бирюза', c: accent, tag: 'Редкий', tagColor: '#38BDF8' },
@@ -138,24 +123,26 @@ const cur = [frames, banners, nicks, fx][s.tab];
 const key = ['frame', 'banner', 'nickC', 'fx'][s.tab];
 const items = cur.map((it, i) => {
 const on = s[key] === i;
+// закрытые рамки и баннеры можно купить в магазине
+const lockTag = it.price ? it.price + ' Stars' : 'Закрыто';
 return {
-name: it.name, tag: it.locked ? 'Закрыто' : (on ? 'Надето' : it.tag), tagColor: it.locked ? '#6F7A7D' : (on ? accent : it.tagColor),
-border: on ? accent : 'transparent', opacity: it.locked ? 0.45 : 1,
+name: it.name, tag: it.locked ? lockTag : (on ? 'Надето' : it.tag), tagColor: it.locked ? '#FBBF24' : (on ? accent : it.tagColor),
+border: on ? accent : 'transparent', opacity: it.locked ? 0.6 : 1,
 radius: s.tab === 1 ? '10px' : '50%',
-swatch: s.tab === 1 ? it.bg : (s.tab === 2 ? it.c : '#0F2E2A'),
-ring: s.tab === 0 ? it.color : (s.tab === 1 ? it.tile : '#232A2E'), ringStyle: s.tab === 0 ? it.style : 'solid',
-pick: () => { if (!it.locked) this.setState({ [key]: i }); }
+outer: s.tab === 0 ? it.ring : s.tab === 1 ? it.bg : s.tab === 2 ? it.c : '#0F2E2A',
+inner: s.tab === 0 ? '#0F2E2A' : 'transparent', pad: s.tab === 0 ? (it.w || 3) + 'px' : '0',
+pick: () => { if (!it.locked) this.setState({ [key]: i }); else if (it.price) UZ.go('Shop', { sel: it.id }); }
 };
 });
-const b = banners[s.banner];
+const b = banners[s.banner] || banners[0];
 const pattern = [0, .5, 0, .8, .2, 0, .6, 0, .3, .4, 0, .9, 0, .5, .2, 0, .7, 0, 0, .3, .6, 0, .4, 1, 0, .2, .5, .2, 0, .5, 0, .7, .3, 0, .6, 0];
-const bannerTiles = pattern.map((o) => ({ c: b.tile, o: o * 0.55 }));
+const bannerTiles = pattern.map((o) => ({ c: b.tile || 'transparent', o: o * 0.55 }));
 const tabs = ['Рамки', 'Баннеры', 'Ник', 'Эффекты'].map((label, i) => ({
 label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698',
 pick: () => this.setState({ tab: i })
 }));
 return {
-accent, tabs, items, bannerTiles, banner: b, frame: frames[s.frame],
+accent, tabs, items, bannerTiles, banner: b, frame: C.frameView(C.FRAMES[s.frame] || C.FRAMES[0]),
 nickColor: nicks[s.nickC].c, nick: s.nick, nickText: s.nick || 'Без ника',
 onNick: (e) => this.setState({ nick: e.target.value }),
 save: (e) => { e.preventDefault(); const st = this.state; Object.assign(UZ.s.profile, { frame: st.frame, banner: st.banner, nickC: st.nickC, fx: st.fx, nick: (st.nick || '').trim() || UZ.s.profile.nick }); UZ.save(); UZ.vibrate('success'); UZ.go('Profile'); }

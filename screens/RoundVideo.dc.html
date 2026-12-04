@@ -32,7 +32,7 @@ button{font-family:inherit}
 <div style="width:88px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{accent}}">+{{points}}</div><div style="font-size:11px;color:#8C9698">можно взять</div></div>
 </div>
 <div style="margin-top:14px;position:relative;height:370px;border-radius:24px;background:#121618;border:1px solid #232A2E;overflow:hidden">
-<video id="uz-video" src="{{videoSrc}}" playsinline webkit-playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#121618"></video>
+<div id="uz-video-box" data-uz-keep="1" style="position:absolute;inset:0;background:#121618"></div>
 <div style="position:absolute;left:0;right:0;top:16px;display:flex;justify-content:center;font-size:13px;color:#8C9698;pointer-events:none">{{vidMsg}}</div>
 <sc-if value="{{locked}}" hint-placeholder-val="{{false}}">
 <div style="position:absolute;inset:0;background:rgba(10,12,13,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
@@ -101,31 +101,24 @@ this.state = { step: 0, playing: false, fill: 0, anim: false, watched: false, sr
 }
 }
 componentDidMount() {
-if (this.mode === 'games') {
-const C = UZ.C;
-Promise.all([C.pickGame(true), C.loadGames()]).then(([g, all]) => {
-if (!g) return;
-this.item = { name: g.name };
-this.setState({ src: g.video, opts: C.options4(all.filter((x) => x.video).map((x) => x.name), g.name) });
-// ждём длину ролика и прыгаем в середину: там геймплей, а не логотипы
-const v = this.video();
-const ready = () => {
-const d = v && isFinite(v.duration) ? v.duration : 0;
-this.offset = d > 20 ? d * (0.25 + Math.random() * 0.4) : 0;
-try { v.currentTime = this.offset; } catch (e) {}
+// ролик уже мог загрузиться заранее, пока шёл прошлый раунд
+UZ.C.takeVideo(this.mode).then(async (job) => {
+if (this.gone) return;
+if (!job) { this.setState({ loading: false }); return; }
+this.item = { name: job.name };
+this.offset = job.offset;
+this.setState({ opts: job.opts, src: job.src });
+const box = document.getElementById('uz-video-box');
+const el = job.el;
+el.id = 'uz-video';
+el.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#121618';
+if (box) { box.innerHTML = ''; box.appendChild(el); }
+await job.ready;
+if (this.gone) return;
+this.offset = job.offset;
 this.setState({ loading: false });
-};
-if (v) { v.addEventListener('loadedmetadata', ready, { once: true }); v.addEventListener('error', () => this.setState({ loading: false }), { once: true }); }
-setTimeout(() => { if (this.state.loading) ready(); }, 8000);
-});
-return;
-}
-// клип-мем из базы, варианты из той же категории
-UZ.C.pickMeme('v').then((r) => {
-if (!r) return this.setState({ loading: false });
-this.item = { name: r.item.name };
-this.setState({ opts: r.opts });
-(r.item.url ? Promise.resolve(r.item.url) : UZ.C.loadVideo(r.item.q[0], r.item.q[1], r.item.id, r.item.cc)).then((src) => this.setState({ src: src || '', loading: false }));
+// следующий ролик начинаем грузить сразу
+UZ.C.prefetchVideo(this.mode);
 });
 }
 video() { return document.getElementById('uz-video'); }
@@ -133,19 +126,19 @@ answer(i) {
 const ok = i >= 0 && this.state.opts[i] === this.item.name;
 const pts = ok ? 6 - this.state.step : 0;
 this.setState({ phase: ok ? 'win' : 'lose', picked: i });
-const v = this.video(); if (v) { try { v.currentTime = this.offset; v.play(); } catch (e) {} }
+const v = this.video(); if (v) { try { v.muted = false; v.currentTime = this.offset; v.play(); } catch (e) {} }
 UZ.roundDone({ ok, pts, answer: this.item.name, mode: 'Видео по кусочку', game: this.mode === 'games' ? 'Игры' : 'Мемы' });
 UZ.last.next = ['RoundVideo', { mode: this.mode }];
 this.to = setTimeout(() => UZ.go('Result', { keepSession: true }), 2500);
 }
-componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.to); const v = this.video(); if (v) v.pause(); }
+componentWillUnmount() { this.gone = true; clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.to); const v = this.video(); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } }
 secs() { return [0.5, 1, 2, 4, 8, 15][this.state.step]; }
 play() {
 if (this.state.playing) return;
 clearTimeout(this.t1); clearTimeout(this.t2);
 const pct = (this.state.step + 1) / 6 * 100;
 this.setState({ playing: true, watched: false, fill: 0, anim: false });
-const v = this.video(); if (v && this.state.src) { try { v.currentTime = this.offset; v.volume = 1; v.play(); } catch (e) {} }
+const v = this.video(); if (v && this.state.src) { try { v.muted = false; v.currentTime = this.offset; v.volume = 1; v.play(); } catch (e) {} }
 this.t1 = setTimeout(() => this.setState({ anim: true, fill: pct }), 40);
 this.t2 = setTimeout(() => { const v = this.video(); if (v) v.pause(); this.setState({ playing: false, watched: true }); }, this.secs() * 1000 + 200);
 }

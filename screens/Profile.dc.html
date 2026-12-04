@@ -32,8 +32,8 @@ button{font-family:inherit}
 <a href="{{settingsHref}}" aria-label="Настройки" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(7,9,10,.55);color:#F0F3F3;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></a>
 </div>
 <div style="padding:0 20px;margin-top:-44px;display:flex;align-items:flex-end;gap:14px;position:relative">
-<div style="width:88px;height:88px;flex:none;border-radius:50%;padding:4px;box-sizing:border-box;background:#07090A;border:3px {{frame.style}} {{frame.color}};box-shadow:{{frame.glow}};transition:border-color .3s,box-shadow .3s">
-<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:#5EEAD4;background-image:{{photoBg}};background-size:cover;background-position:center">{{photoTxt}}</div>
+<div style="width:88px;height:88px;flex:none;border-radius:50%;position:relative;box-shadow:{{frame.glow}};transition:box-shadow .3s"><div style="position:absolute;inset:0;border-radius:50%;background:{{frame.ring}};animation:{{frame.anim}}"></div><div style="position:absolute;inset:{{frame.w}};border-radius:50%;background:#07090A;padding:3px;box-sizing:border-box">
+<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:#5EEAD4;background-image:{{photoBg}};background-size:cover;background-position:center">{{photoTxt}}</div></div>
 </div>
 <div style="flex:1;padding-bottom:6px;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;color:{{nickColor}}">{{uz.name}}</div>
@@ -88,12 +88,12 @@ button{font-family:inherit}
 <div style="margin:10px 20px 0;border-radius:22px;background:#121618;border:1.5px solid #1B2124;padding:14px">
 <div style="display:flex;gap:12px;align-items:flex-start">
 <span style="width:44px;height:44px;flex:none;border-radius:14px;background:#0F2E2A;color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.497.497 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span>
-<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">Добавь своё в игру</div><div style="margin-top:3px;font-size:12px;color:#B9C2C4;line-height:1.4">Присылай плейлисты, мемы и ребусы. Лучшие попадут в игру с твоим именем.</div></div>
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">Добавь своё в игру</div><div style="margin-top:3px;font-size:12px;color:#B9C2C4;line-height:1.4">Присылай плейлисты, мемы и игры прямо отсюда. Лучшие попадут в игру с твоим именем.</div></div>
 </div>
 <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <button onClick="{{addPlaylist}}" aria-label="Прислать: плейлист" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Плейлист</button>
 <button onClick="{{addMeme}}" aria-label="Прислать: мем" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span>Мем</button>
-<button onClick="{{addRebus}}" aria-label="Прислать: ребус" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg></span>Ребус</button>
+<button onClick="{{addGame}}" aria-label="Прислать: игра" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Игра</button>
 </div>
 <div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:11px;color:#8C9698"><span style="display:flex;color:#8C9698"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Каждую заявку проверяем вручную</div>
 </div>
@@ -129,9 +129,9 @@ v.prizesHref = ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html';
 v.settingsHref = ny ? 'NYSettings.dc.html' : 'Settings.dc.html';
 v.editHref = ny ? 'NYProfileEdit.dc.html' : 'ProfileEdit.dc.html';
 v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
-v.addPlaylist = () => UZ.openBot('add_playlist');
-v.addMeme = () => UZ.openBot('add_meme');
-v.addRebus = () => UZ.openBot('add_rebus');
+v.addPlaylist = () => UZ.go('Author', { tab: 'playlist' });
+v.addMeme = () => UZ.go('Author', { tab: 'meme' });
+v.addGame = () => UZ.go('Author', { tab: 'game' });
 return v;
 }
 _rv() {
@@ -176,9 +176,9 @@ lock: '',
 pick: () => { if (!it.locked) this.setState({ [key]: i }); }
 };
 });
-const b = banners[s.banner];
+const b = UZ.C.BANNERS[s.banner] || UZ.C.BANNERS[0];
 const pattern = [0, .5, 0, .8, .2, 0, .6, 0, .3, .4, 0, .9, 0, .5, .2, 0, .7, 0, 0, .3, .6, 0, .4, 1, 0, .2, .5, .2, 0, .5, 0, .7, .3, 0, .6, 0, .8, 0, .4, 0, .5, 0, .2, .7, 0];
-const bannerTiles = pattern.map((o) => ({ c: b.tile, o: o * 0.55 }));
+const bannerTiles = pattern.map((o) => ({ c: b.tile || 'transparent', o: o * 0.55 }));
 const tabs = ['Рамки', 'Баннеры', 'Ник', 'Эффекты'].map((label, i) => ({
 label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698',
 pick: () => this.setState({ tab: i })
@@ -230,7 +230,7 @@ accent, tabs, items, stats, badges, nav, bannerTiles, f, ach,
 invite: () => { const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || {}; const link = 'https://t.me/uznal_game?start=ref_' + (u.id || 0); const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Го угадывать треки и мемы по кусочкам в «Узнал?»'); const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); },
 photoBg: V.photo ? 'url(' + V.photo + ')' : 'none', photoTxt: V.photo ? '' : V.initial,
 subline: (V.username ? V.username + ' · ' : '') + 'в игре с ' + new Date(UZ.s.since || Date.now()).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''),
-banner: b, frame: frames[s.frame], nickColor: nicks[s.nick].c,
+banner: b, frame: UZ.C.frameView(UZ.C.FRAMES[s.frame] || UZ.C.FRAMES[0]), nickColor: nicks[s.nick].c,
 ios: platform === 'ios', android: platform === 'android'
 };
 }
