@@ -65,8 +65,8 @@ button{font-family:inherit}
 </sc-if>
 
 <div style="position:relative;margin:{{gridMargin}};display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<sc-for list="{{games}}" as="g" hint-placeholder-count="8">
-<a href="{{g.href}}" onClick="{{g.open}}" style="height:{{cardH}}px;box-sizing:border-box;border-radius:20px;background:#121618;border:1.5px solid {{g.border}};padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#F0F3F3">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="7">
+<a href="{{g.href}}" onClick="{{g.open}}" style="grid-column:{{g.span}};height:{{cardH}}px;box-sizing:border-box;border-radius:20px;background:#121618;border:1.5px solid {{g.border}};padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#F0F3F3">
 <div style="display:flex;align-items:center;justify-content:space-between">
 <span style="width:34px;height:34px;border-radius:11px;background:{{g.tint}};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"/></svg></span>
 <span style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:{{g.badgeColor}}">{{g.badge}}</span>
@@ -249,14 +249,13 @@ games: { name: 'Игры', color: '#FB7185', tint: '#24121A', icon: IC.pad, opti
 ['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] }
 };
 const open = (k) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sheet: k }); };
-const G = (name, sub, href, color, tint, icon, extra) => Object.assign({ name, sub, href: href === '#' ? '#' : P(href), color, tint, icon, badge: '', badgeColor: '#8C9698', border: 'transparent', open: () => {} }, extra || {});
+const G = (name, sub, href, color, tint, icon, extra) => Object.assign({ name, sub, href: href === '#' ? '#' : P(href), color, tint, icon, badge: '', badgeColor: '#8C9698', border: 'transparent', span: 'auto', open: () => {} }, extra || {});
 const games = [
-G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, open: (e) => { e.preventDefault(); UZ.startRandom(); } }),
+G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, span: 'span 2', open: (e) => { e.preventDefault(); UZ.startRandom(); } }),
 G('Музыка', 'Чарты и плейлисты', 'MusicHub', '#A78BFA', '#1A1626', IC.music, { open: (e) => { e.preventDefault(); UZ.go('MusicHub'); }, badge: 'Чарты' }),
 G('Мемы', 'Видео, картинка, звук', '#', '#FBBF24', '#221C0E', IC.meme, { open: open('memes'), badge: '3 режима' }),
 G('Игры', 'Видео, кадр, саундтрек', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '3 режима' }),
 G('Где ты?', 'Место по панораме', 'PlacesSetup', '#38BDF8', '#0E1C26', IC.pin),
-G('Эмодзи', 'Песню по смайликам', 'Emoji', '#F472B6', '#26121D', IC.emoji),
 G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня' }),
 G('Ребус', 'Слово по картинкам', 'Rebus', '#C084FC', '#1D1426', IC.rebus, { badge: 'Головоломка' })
 ];
