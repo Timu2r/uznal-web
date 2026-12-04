@@ -48,6 +48,7 @@
 <div style="display:flex;gap:5px">
 <sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><div style="width:8px;height:8px;border-radius:50%;background:{{d.bg}};border:1.5px solid {{d.border}};box-sizing:border-box"></div></sc-for>
 </div>
+<sc-if value="{{hintMsgOn}}" hint-placeholder-val="{{false}}"><div class="g" style="margin-top:2px;border-radius:12px;padding:6px 12px;font-size:13px;color:#FDA4AF;animation:uzUp .3s ease both">{{hintMsg}}</div></sc-if>
 <sc-for list="{{hintsShown}}" as="h" hint-placeholder-count="0">
 <div class="g" style="margin-top:2px;border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-size:13px;max-width:300px;animation:uzUp .3s ease both"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="color:#8C9698">{{h.k}}:</span><span style="font-weight:700">{{h.v}}</span></div>
 </sc-for>
@@ -55,7 +56,7 @@
 
 <sc-if value="{{exploring}}" hint-placeholder-val="{{true}}">
 <div style="position:absolute;left:16px;bottom:24px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-<button onClick="{{useHint}}" aria-label="Подсказка" class="g" style="height:44px;padding:0 14px 0 12px;border-radius:22px;color:#F0F3F3;display:flex;align-items:center;gap:8px;cursor:pointer;opacity:{{hintOp}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>Подсказка<span style="min-width:18px;height:18px;border-radius:9px;background:#FBBF24;color:#2A1600;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center">{{hintsLeft}}</span></button>
+<button onClick="{{useHint}}" aria-label="{{hintAria}}" class="g" style="position:relative;height:44px;padding:0 14px 0 12px;border-radius:22px;color:#F0F3F3;display:flex;align-items:center;gap:8px;cursor:pointer;opacity:{{hintOp}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>Подсказка<span style="position:absolute;top:-7px;right:-7px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #0E1A1F;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;gap:2px;text-transform:none">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
 <button onClick="{{skip}}" aria-label="Пропустить место" class="g" style="height:44px;padding:0 14px 0 12px;border-radius:22px;color:#F0F3F3;display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg>Пропуск</button>
 </div>
 <div onClick="{{openMap}}" role="button" aria-label="Открыть карту" class="g" style="position:absolute;right:16px;bottom:24px;z-index:5;width:170px;padding:6px;border-radius:18px;cursor:pointer;box-sizing:border-box">
@@ -355,7 +356,7 @@ const s = this.state;
 if (s.view === 'done' || !s.spot) return;
 const pin = skipped ? null : s.pin;
 const km = pin ? UZ.C.distKm(pin, s.spot) : 0;
-const gained = pin ? Math.max(0, this.pts(km) - 2 * (s.hints || 0)) : 0;
+const gained = pin ? this.pts(km) : 0;
 if (skipped) this.setState({ pin: null, skipped: true });
 this.setState({ view: 'done', km, gained, used: this.limit - s.t });
 UZ.roundDone({ ok: gained >= 3, pts: gained, answer: s.spot.city + ', ' + s.spot.country, mode: 'Где ты?', game: 'Где ты?' });
@@ -376,11 +377,16 @@ const country = (addr && addr.country) || (s.spot && s.spot.country) || '';
 const total = s.results.reduce((a, r) => a + r.pts, 0);
 // компас: стороны света вокруг направления, куда ты смотришь на старте
 const hintsLeft = 2 - (s.hints || 0);
+const hi = UZ.hintInfo();
 return {
 accent,
 compassDisplay: s.gmOn ? 'block' : 'none', blockerDisplay: s.gmOn ? 'none' : 'block',
 hintsShown: (s.hintList || []).slice(0, s.hints || 0),
-hintOp: hintsLeft > 0 ? 1 : 0.4, hintsLeft,
+hintOp: hintsLeft > 0 ? 1 : 0.4,
+hintBadge: hi.free > 0 ? String(hi.free) : String(hi.price), hintStar: hi.free <= 0,
+hintAria: hi.free > 0 ? 'Подсказка, бесплатных сегодня: ' + hi.free : 'Подсказка за ' + hi.price + ' звёзд',
+hintBadgeBg: hi.free > 0 ? '#FBBF24' : '#2A2410', hintBadgeC: hi.free > 0 ? '#2A1600' : '#FBBF24',
+hintMsgOn: !!s.hintMsg, hintMsg: s.hintMsg || '',
 useHint: async () => {
 if ((s.hints || 0) >= 2 || s.view !== 'explore' || !s.spot) return;
 const spot = s.spot;
@@ -389,7 +395,14 @@ if (this.state.spot !== spot) return;
 const list = UZ.C.geoHints(this.city ? 2 : (this.opts.scope === 2 ? 0 : this.opts.scope), spot, addr);
 const n = (this.state.hints || 0) + 1;
 if (list.length < n) { UZ.vibrate('error'); return; }
-this.setState({ hints: n, hintList: list });
+const paid = UZ.takeHint();
+if (!paid) {
+UZ.vibrate('error');
+this.setState({ hintMsg: 'Бесплатные подсказки на сегодня кончились, нужно ' + UZ.HINT_PRICE + ' звёзд' });
+clearTimeout(this.msgT); this.msgT = setTimeout(() => this.setState({ hintMsg: '' }), 2600);
+return;
+}
+this.setState({ hints: n, hintList: list, hintMsg: '' });
 UZ.vibrate('light');
 },
 skip: () => { if (s.view === 'done' || s.loading) return; this.finish(true); },
@@ -418,7 +431,7 @@ helpSteps: [
 { n: '1', t: 'Ты стоишь на улице где-то на планете. Крути панораму пальцем и нажимай на дорогу, чтобы идти. Ищи подсказки: вывески, машины, язык.' },
 { n: '2', t: 'Открой карту справа внизу и поставь метку туда, где, по-твоему, ты находишься.' },
 { n: '3', t: 'Нажми «Угадать». Чем ближе метка, тем больше очков, до +6 за раунд.' },
-{ n: '4', t: '«Подсказка» откроет часть света, страну или район, но каждая стоит 2 очка. «Пропуск» сразу покажет ответ, очков за место не будет.' }
+{ n: '4', t: '«Подсказка» откроет часть света, страну или район: 2 в день бесплатно, дальше по 5 звёзд. «Пропуск» сразу покажет ответ, очков за место не будет.' }
 ],
 openHelp: () => this.setState({ helpOpen: true }), closeHelp: () => this.setState({ helpOpen: false }), helpOpen: !!s.helpOpen,
 openMap: () => this.setState({ view: 'map' }),
