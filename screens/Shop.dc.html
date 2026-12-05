@@ -71,6 +71,9 @@ button{font-family:inherit}
 </button>
 </sc-for>
 </div>
+<sc-if value="{{gr.hasMore}}" hint-placeholder-val="{{false}}">
+<button onClick="{{gr.toggle}}" style="margin-top:8px;width:100%;height:42px;border-radius:21px;border:1.5px solid #232A2E;background:transparent;color:#F0F3F3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{gr.moreLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{gr.moreRot}})"><path d="M6 9l6 6 6-6"/></svg></button>
+</sc-if>
 </sc-for>
 <div style="margin-top:18px;border-radius:16px;background:#101416;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C9698" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 16v-4M12 8h.01"/></svg>
@@ -79,9 +82,10 @@ button{font-family:inherit}
 </div>
 
 <sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
-<nav style="position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;background:rgba(38,44,48,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:6px;gap:2px;box-sizing:border-box;z-index:20">
+<nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.5);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
+<div aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:calc(5px + (100% - 10px) / 4 * {{navPos}});width:calc((100% - 10px) / 4);border-radius:26px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1);transition:left .45s cubic-bezier(.3,1.3,.5,1);animation:{{navLens}}"></div>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" style="flex:1;height:52px;border-radius:26px;background:{{n.iosBg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:{{n.color}};text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
@@ -128,11 +132,11 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { tab: 0, sel: UZ.params.sel || null, bought: Object.assign({}, UZ.s.owned), balance: UZ.s.stars }; }
+constructor(props) { super(props); this.navPos = UZ.navFrom(2); if (this.navPos !== 2) setTimeout(() => { this.navPos = 2; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { tab: 0, sel: UZ.params.sel || null, bought: Object.assign({}, UZ.s.owned), balance: UZ.s.stars }; }
 renderVals() {
 const s = this.state;
 const accent = this.props.accent ?? '#2DD4BF';
-const platform = this.props.platform ?? 'ios';
+const platform = UZ.isIOS() ? 'ios' : 'android';
 const ny = this.props.newYear ?? false;
 const P = (f) => (ny ? 'NY' + f : f) + '.dc.html';
 const IC = {
@@ -168,8 +172,16 @@ open: () => this.setState({ sel: it.id })
 const all = ITEMS.map(deco);
 const TABS = [['Всё', null], ['Рамки', 'frames'], ['Баннеры', 'banners'], ['Бонусы', 'bonus']];
 const cur = TABS[s.tab][1];
-const G = [['frames', 'Рамки', 3, 'на аватарку'], ['banners', 'Баннеры', 2, 'шапка профиля'], ['bonus', 'Бонусы', 3, 'для игры']];
-const groups = G.filter((g) => !cur || cur === g[0]).map((g) => ({ title: g[1], cols: g[2], note: g[3], items: all.filter((i) => i.g === g[0]) }));
+const G = [['frames', 'Рамки', 3, 'на аватарку'], ['banners', 'Баннеры', 3, 'шапка профиля'], ['bonus', 'Бонусы', 3, 'для игры']];
+// в каждом разделе сначала 2 ряда по 3, остальное по кнопке; во вкладке раздела видно всё
+const groups = G.filter((g) => !cur || cur === g[0]).map((g) => {
+const list = all.filter((i) => i.g === g[0]);
+const open = !!cur || !!(s.open || {})[g[0]];
+const cut = g[2] * 2;
+return { title: g[1], cols: g[2], note: list.length + ' шт · ' + g[3], items: open ? list : list.slice(0, cut),
+hasMore: !cur && list.length > cut, moreLabel: open ? 'Свернуть' : 'Показать все ' + list.length, moreRot: open ? '180deg' : '0deg',
+toggle: () => this.setState({ open: Object.assign({}, s.open, { [g[0]]: !open }) }) };
+});
 const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => this.setState({ tab: i }), bg: s.tab === i ? '#F0F3F3' : 'transparent', color: s.tab === i ? '#07090A' : '#B9C2C4', border: s.tab === i ? '#F0F3F3' : '#232A2E' }));
 const pack = { id: 'pack', g: 'bonus', kind: 'Набор', name: 'Набор новичка', price: 49, icon: IC.gift, color: '#FBBF24', tint: '#221C0E', desc: 'Золотая рамка, баннер «Золото» и 5 подсказок. Отдельно стоит 90 Stars.', done: 'Набор твой! Рамка и баннер уже в профиле', cta: 'Надеть' };
 const selRaw = s.sel === 'pack' ? pack : (ITEMS.find((i) => i.id === s.sel) || ITEMS[0]);
@@ -185,13 +197,13 @@ heroTiles: pat(27, 2),
 buyOpen: !!s.sel, bought: isBought, notBought: !isBought,
 openPack: () => this.setState({ sel: 'pack' }),
 closeBuy: () => this.setState({ sel: null }),
-buy: () => { if (this.state.balance < selRaw.price) { UZ.vibrate('error'); return; } const bought = Object.assign({}, this.state.bought, { [selRaw.id]: true }, selRaw.id === 'pack' ? { 'f-gold': true, 'b-gold': true } : {}); const balance = this.state.balance - selRaw.price; UZ.s.owned = bought; UZ.s.stars = balance; UZ.save(); UZ.vibrate('success'); this.setState({ bought, balance }); },
+buy: () => { if (this.state.balance < selRaw.price) { UZ.vibrate('error'); return; } const bought = Object.assign({}, this.state.bought, { [selRaw.id]: true }, selRaw.id === 'pack' ? { 'f-gold': true, 'b-gold': true } : {}); const balance = this.state.balance - selRaw.price; UZ.s.owned = bought; UZ.s.stars = balance; UZ.achMax('owned', Object.keys(bought).length); UZ.save(); UZ.vibrate('success'); this.setState({ bought, balance }); },
 editHref: selRaw.g === 'bonus' && selRaw.id !== 'pack' ? (ny ? 'MainNY.dc.html' : 'Main.dc.html') : P('ProfileEdit'),
 bg: ny ? '#060A0D' : '#07090A',
 headPad: ny ? '30px 20px 6px' : '18px 20px 6px',
 flakes: Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) })),
 bulbs: Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; }),
-ios: platform === 'ios', android: platform === 'android'
+ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 2, navLens: this.navMoved ? 'uzLens .5s ease' : 'none'
 };
 }
 }

@@ -35,6 +35,9 @@ button{font-family:inherit}
 <div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase;cursor:pointer">Вордли · слово дня<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
 <div style="width:88px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1">{{uz.streak}}</div><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#8C9698;text-transform:uppercase">дня подряд</div></div>
 </div>
+<div style="margin:12px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#121618;border-radius:18px;padding:3px;width:100%;max-width:300px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" style="height:30px;border-radius:15px;border:none;background:{{l.bg}};color:{{l.color}};font-size:12px;font-weight:700;cursor:pointer">{{l.label}}</button></sc-for>
+</div>
 <div style="margin:auto auto 0;width:{{gridW}}px;display:grid;grid-template-columns:repeat(5,{{cs}}px);gap:6px">
 <sc-for list="{{cells}}" as="c" hint-placeholder-count="30">
 <div onClick="{{c.tap}}" style="width:{{cs}}px;height:{{cs}}px;box-sizing:border-box;border-radius:12px;background:{{c.bg}};border:2px solid {{c.border}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:{{cf}}px;color:{{c.color}};cursor:{{c.cur}};transition:background .25s,border-color .25s;animation:{{c.anim}}">{{c.ch}}</div>
@@ -101,14 +104,29 @@ button{font-family:inherit}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-const W = UZ.C.WORDS;
-const day = Math.floor(Date.now() / 86400000);
-this.daily = UZ.s.wordleDone !== new Date().toISOString().slice(0, 10);
-this.secret = this.daily ? W[day % W.length] : UZ.C.pick(W);
+this.level = UZ.s.wordleLevel ?? 1;
+this.pickSecret();
 this.state = { guesses: [], slots: ['', '', '', '', ''], pos: 0, msg: '', done: false, secs: 0, hints: [] };
 this.t0 = Date.now();
 }
+// слово дня своё для каждого уровня; уровни грузятся с сайта, до этого запасной список
+pickSecret() {
+const W = (UZ.C.WORDLE_LEVELS && UZ.C.WORDLE_LEVELS[this.level]) || UZ.C.WORDS;
+const day = Math.floor(Date.now() / 86400000);
+const key = new Date().toISOString().slice(0, 10) + ':' + this.level;
+this.daily = UZ.s.wordleDone !== key;
+this.secret = this.daily ? W[(day * 7 + this.level * 131) % W.length] : UZ.C.pick(W);
+}
+setLevel(i) {
+if (i === this.level) return;
+if (this.state.guesses.length && !this.state.done) { this.setState({ msg: 'Сначала доиграй это слово' }); return; }
+this.level = i; UZ.s.wordleLevel = i; UZ.save();
+this.pickSecret();
+this.t0 = Date.now();
+this.setState({ guesses: [], slots: ['', '', '', '', ''], pos: 0, msg: ['Лёгкие слова', 'Средние слова', 'Сложные слова'][i], done: false, secs: 0, hints: [] });
+}
 componentDidMount() {
+UZ.C.wordleLevelsP.then(() => { if (!this.state.guesses.length && !this.state.done) { this.pickSecret(); this.forceUpdate(); } });
 UZ.C.loadWords().then((d) => { this.dict = d; });
 this.onKey = (e) => {
 const k = e.key;
@@ -146,7 +164,7 @@ const guesses = s.guesses.concat([cur]);
 const win = cur === this.secret;
 const lose = !win && guesses.length >= 6;
 this.setState({ guesses, slots: ['', '', '', '', ''], pos: 0, done: win || lose, secs: Math.round((Date.now() - this.t0) / 1000), msg: win ? 'Узнал с ' + guesses.length + '-й попытки!' : (lose ? 'Не угадал' : '') });
-if (win || lose) { if (this.daily) { UZ.s.wordleDone = new Date().toISOString().slice(0, 10); } const pts = win ? 7 - guesses.length : 0; UZ.roundDone({ ok: win, pts, answer: this.secret, mode: 'Слово дня', game: 'Вордли' }); }
+if (win || lose) { if (this.daily) { UZ.s.wordleDone = new Date().toISOString().slice(0, 10) + ':' + this.level; } if (win && this.level === 2) UZ.achBump('wordleHard'); const pts = win ? 7 - guesses.length : 0; UZ.roundDone({ ok: win, pts, answer: this.secret, mode: 'Слово дня', game: 'Вордли' }); }
 } else if (key === 'BACK') {
 const slots = s.slots.slice();
 let pos = s.pos;
@@ -245,6 +263,7 @@ const slots = s.slots.slice();
 if (!slots[i]) slots[i] = this.secret[i];
 this.setState({ hints: [...hinted, i], slots, msg: (i + 1) + '-я буква: ' + this.secret[i] });
 } },
+levels: ['Лёгкий', 'Средний', 'Сложный'].map((label, i) => ({ label, bg: this.level === i ? '#232A2E' : 'transparent', color: this.level === i ? '#F0F3F3' : '#8C9698', pick: () => this.setLevel(i) })),
 isDone: s.done, notDone: !s.done, lost, word: this.secret, answerCells: this.secret.split('').map((ch, i) => ({ ch, d: i * 0.08 })),
 timeText: Math.floor(s.secs / 60) + ':' + String(s.secs % 60).padStart(2, '0'), again: () => UZ.next('Wordle'),
 nextWord: (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; const p = (x) => String(x).padStart(2, '0'); return (this.daily ? 'Новое слово дня через ' : 'Тренировка. Новое слово дня через ') + p(Math.floor(ms / 3600000)) + ':' + p(Math.floor(ms / 60000) % 60) + ':' + p(Math.floor(ms / 1000) % 60); })(), accent, cells, kb, cs, cf: Math.round(cs * 0.48), gridW: cs * 5 + 24, msg: s.msg || (s.guesses.length ? '' : 'Угадай слово из 5 букв за 6 попыток'), msgColor: s.msg ? (good ? accent : (s.done ? '#FDA4AF' : '#FBBF24')) : '#8C9698' };

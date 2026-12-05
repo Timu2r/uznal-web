@@ -145,7 +145,7 @@ return {
 accent, tabs, items, bannerTiles, banner: b, frame: C.frameView(C.FRAMES[s.frame] || C.FRAMES[0]),
 nickColor: nicks[s.nickC].c, nick: s.nick, nickText: s.nick || 'Без ника',
 onNick: (e) => this.setState({ nick: e.target.value }),
-save: (e) => { e.preventDefault(); const st = this.state; Object.assign(UZ.s.profile, { frame: st.frame, banner: st.banner, nickC: st.nickC, fx: st.fx, nick: (st.nick || '').trim() || UZ.s.profile.nick }); UZ.save(); UZ.vibrate('success'); UZ.go('Profile'); }
+save: (e) => { e.preventDefault(); const st = this.state; if (st.frame !== UZ.s.profile.frame && st.banner !== UZ.s.profile.banner) UZ.achMax('stylist', 1); Object.assign(UZ.s.profile, { frame: st.frame, banner: st.banner, nickC: st.nickC, fx: st.fx, nick: (st.nick || '').trim() || UZ.s.profile.nick }); UZ.save(); UZ.vibrate('success'); UZ.go('Profile'); }
 };
 }
 }

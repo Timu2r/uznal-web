@@ -62,9 +62,10 @@ button{font-family:inherit}
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{myPts}}</div>
 </div>
 <sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
-<nav style="position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;background:rgba(38,44,48,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:6px;gap:4px;box-sizing:border-box">
+<nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.5);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
+<div aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:calc(5px + (100% - 10px) / 4 * {{navPos}});width:calc((100% - 10px) / 4);border-radius:26px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1);transition:left .45s cubic-bezier(.3,1.3,.5,1);animation:{{navLens}}"></div>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" style="flex:1;height:52px;border-radius:26px;background:{{n.iosBg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:{{n.color}};text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
@@ -79,7 +80,7 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 0, grown: false }; }
+constructor(props) { super(props); this.navPos = UZ.navFrom(1); if (this.navPos !== 1) setTimeout(() => { this.navPos = 1; this.navMoved = true; this.forceUpdate(); }, 50); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 0, grown: false }; }
 componentDidMount() { this.t = setTimeout(() => this.setState({ grown: true }), 120); }
 componentWillUnmount() { clearTimeout(this.t); }
 pickTab(i) {
@@ -102,37 +103,33 @@ return v;
 }
 _rv() {
 const accent = this.props.accent ?? '#2DD4BF';
-const platform = this.props.platform ?? 'ios';
+const platform = UZ.isIOS() ? 'ios' : 'android';
 const tabs = ['Друзья', 'Все', 'Неделя'].map((label, i) => ({
 label,
 bg: this.state.tab === i ? '#232A2E' : 'transparent',
 color: this.state.tab === i ? '#F0F3F3' : '#8C9698',
 pick: () => this.pickTab(i)
 }));
-const sets = [
-[2480, 2110, 1890, 1705, 1610, 1480, 1390],
-[9820, 9410, 8975, 8600, 8240, 7990, 7710],
-[640, 590, 555, 520, 470, 455, 430]
-];
-const pts = sets[this.state.tab];
+// настоящий рейтинг: пока сервера нет, в нём только ты (UZ.board заполнится, когда подключим общий рейтинг)
 const fmt = (n) => n.toLocaleString('ru-RU');
+const todayLbl = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+const myPts = this.state.tab === 2 ? UZ.s.history.filter((h) => h.when === todayLbl && h.v > 0).reduce((a, h) => a + h.v, 0) : UZ.s.points;
+const myName = (UZ.s.profile && UZ.s.profile.nick) || 'Ты';
+const list = ((UZ.board && UZ.board[this.state.tab]) || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const meta = [
 { rank: '2', pos: 1, size: 60, h: 92, ring: '#CBD5E1', block: '#14181B', blockBorder: '#2A3236' },
 { rank: '1', pos: 0, size: 74, h: 124, ring: '#FBBF24', block: '#211B0D', blockBorder: '#4D3D14', first: true },
 { rank: '3', pos: 2, size: 56, h: 70, ring: '#FB923C', block: '#1F160F', blockBorder: '#4A2E19' }
 ];
-const podium = meta.map((m) => ({
-...m, first: !!m.first,
-name: this.names[m.pos], initial: this.names[m.pos][0],
-points: fmt(pts[m.pos]),
-h: g ? m.h : 8
-}));
-const rows = [3, 4, 5, 6].map((i) => ({ rank: String(i + 1), name: this.names[i], initial: this.names[i][0], points: fmt(pts[i]) }));
-const myPts = this.state.tab === 2 ? UZ.s.history.filter((h) => h.when === new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) && h.v > 0).reduce((a, h) => a + h.v, 0) : UZ.s.points;
-const above = pts.filter((p) => p > myPts);
-const myRank = above.length + 1 + (above.length >= 7 ? 6 : 0);
-const gap = above.length ? above[above.length - 1] - myPts + 1 : 0;
+const podium = meta.map((m) => {
+const e = list[m.pos];
+return { ...m, first: !!m.first, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', initial: e ? (e.name || '?')[0].toUpperCase() : '?', points: e ? fmt(e.pts) : '—', h: g ? m.h : 8 };
+});
+const rows = list.slice(3, 10).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, initial: (e.name || '?')[0].toUpperCase(), points: fmt(e.pts) }));
+const myIdx = list.findIndex((e) => e.me);
+const myRank = myIdx + 1;
+const gap = myIdx > 0 ? list[myIdx - 1].pts - myPts + 1 : 0;
 const items = [
 ['Играть', (this.props.newYear ? 'MainNY.dc.html' : 'Main.dc.html'), 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
 ['Рейтинг', (this.props.newYear ? 'NYTop.dc.html' : 'Top.dc.html'), 'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3'],
@@ -145,8 +142,8 @@ color: i === 1 ? accent : '#B9C2C4',
 iosBg: i === 1 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 1 ? '#0F2E2A' : 'transparent'
 }));
-const extra = { myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : 'Ты на первом месте!' };
-return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android' });
+const extra = { myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : (list.length === 1 ? 'Пока в рейтинге только ты. Зови друзей!' : 'Ты на первом месте!') };
+return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 1, navLens: this.navMoved ? 'uzLens .5s ease' : 'none' });
 }
 }
 </script>

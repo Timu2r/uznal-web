@@ -215,6 +215,7 @@ const r = await fetch(url, { method: 'POST', headers, body });
 const j = await r.json().catch(() => ({}));
 if (!r.ok) { this.setState({ sending: false, msg: j.error || 'Не получилось отправить', ok: false }); return; }
 UZ.vibrate('success');
+UZ.achMax('author', 1); UZ.save();
 const reset = s.tab === 0 ? { plTitle: '', plQ: '', plFound: [], plTracks: [] } : s.tab === 1 ? { mName: '', mO1: '', mO2: '', mO3: '', fileInfo: '' } : { gQ: '', gFound: [], gPick: null };
 if (s.tab === 1) { this.file = null; const box = document.getElementById('au-preview'); if (box) box.innerHTML = ''; const el = document.getElementById('au-file'); if (el) el.value = ''; }
 this.setState({ ...reset, sending: false, msg: 'Отправлено! Проверим и напишем тебе в Telegram', ok: true });

@@ -435,7 +435,12 @@ const km = pin ? UZ.C.distKm(pin, s.spot) : 0;
 const gained = pin ? this.pts(km) : 0;
 if (skipped) this.setState({ pin: null, skipped: true });
 this.setState({ view: 'done', km, gained, used: this.limit - s.t });
-UZ.roundDone({ ok: gained >= 3, pts: gained, answer: s.spot.city + ', ' + s.spot.country, mode: 'Где ты?', game: 'Где ты?' });
+UZ.roundDone({ ok: gained >= 3, pts: gained, answer: (s.spot.city ? s.spot.city + ', ' : '') + s.spot.country, mode: 'Где ты?', game: 'Где ты?' });
+// достижения: точность метки и страны, где угадал
+if (pin && km < 1) UZ.achBump('geo1');
+if (pin && km < 25) UZ.achBump('geo25');
+if (gained >= 3 && !UZ.s.ach.geo.includes(s.spot.country)) { UZ.s.ach.geo.push(s.spot.country); UZ.achMax('countries', UZ.s.ach.geo.length); }
+UZ.save();
 const spot = s.spot;
 (spot.addrP || UZ.C.geoAddress(spot.lat, spot.lng)).then((addr) => { if (this.state.spot === spot) this.setState({ addr }); });
 }
