@@ -80,9 +80,11 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.navPos = UZ.navFrom(1); if (this.navPos !== 1) setTimeout(() => { this.navPos = 1; this.navMoved = true; this.forceUpdate(); }, 50); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 0, grown: false }; }
-componentDidMount() { this.t = setTimeout(() => this.setState({ grown: true }), 120); }
-componentWillUnmount() { clearTimeout(this.t); }
+constructor(props) { super(props); this.navPos = UZ.navFrom(1); if (this.navPos !== 1) setTimeout(() => { this.navPos = 1; this.navMoved = true; this.forceUpdate(); }, 50); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 1, grown: false }; }
+componentDidMount() { this.t = setTimeout(() => this.setState({ grown: true }), 120);
+// общий рейтинг: сначала отправляем свои очки, потом берём таблицу с сервера
+UZ.topPush().then(() => UZ.topLoad()).then((j) => { if (j && !this.gone) { this.top = j; this.forceUpdate(); } }); }
+componentWillUnmount() { clearTimeout(this.t); this.gone = true; }
 pickTab(i) {
 clearTimeout(this.t);
 this.setState({ tab: i, grown: false });
@@ -113,12 +115,19 @@ pick: () => this.pickTab(i)
 // настоящий рейтинг: пока сервера нет, в нём только ты (UZ.board заполнится, когда подключим общий рейтинг)
 const fmt = (n) => n.toLocaleString('ru-RU');
 const todayLbl = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
-const myPts = this.state.tab === 2 ? UZ.s.history.filter((h) => h.when === todayLbl && h.v > 0).reduce((a, h) => a + h.v, 0) : UZ.s.points;
+const myPts = this.state.tab === 2 ? UZ.topWeek() : UZ.s.points;
 const myName = (UZ.s.profile && UZ.s.profile.nick) || 'Ты';
 // аватарка: своя из Telegram, у остальных та, что придёт вместе с рейтингом
 const V = UZ.view ? UZ.view() : {}, myPhoto = V.photo || '';
+// строки с сервера: «Друзья» пока показывают всех игроков, «Неделя» очки с понедельника
+const TP = this.top, myId = UZ.tgId();
+let srv = null;
+if (TP) {
+srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.photo ? TP.url + '/ava/' + r.id : '' }));
+srv.push({ name: myName, pts: myPts, me: true });
+}
 const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { photoBg: 'url(' + u + ')', photoTxt: '' } : { photoBg: 'none', photoTxt: e ? (e.name || '?')[0].toUpperCase() : '?' }; };
-const list = ((UZ.board && UZ.board[this.state.tab]) || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
+const list = (srv || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const meta = [
 { rank: '2', pos: 1, size: 60, h: 92, ring: '#CBD5E1', block: '#14181B', blockBorder: '#2A3236' },
