@@ -38,7 +38,7 @@ button{font-family:inherit}
 <sc-for list="{{podium}}" as="p" hint-placeholder-count="4">
 <div style="display:flex;flex-direction:column;align-items:center">
 <sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:2px"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg></sc-if>
-<div style="width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:#181D20;border:2.5px solid {{p.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{p.ring}}">{{p.initial}}</div>
+<div style="width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:#181D20;border:2.5px solid {{p.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div>
 <div style="margin-top:6px;font-size:13px;font-weight:600;white-space:nowrap">{{p.name}}</div>
 <div style="font-size:12px;color:#8C9698">{{p.points}}</div>
 <div style="margin-top:8px;width:100%;height:{{p.h}}px;border-radius:16px 16px 6px 6px;background:{{p.block}};border:1px solid {{p.blockBorder}};border-bottom:none;box-sizing:border-box;display:flex;justify-content:center;padding-top:10px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;color:{{p.ring}};transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden">{{p.rank}}</div>
@@ -49,7 +49,7 @@ button{font-family:inherit}
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
 <div style="display:flex;align-items:center;gap:12px;height:52px;box-sizing:border-box;padding:0 14px;border-radius:16px;background:#121618;border:1px solid #232A2E">
 <div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:#6F7A7D">{{r.rank}}</div>
-<div style="width:32px;height:32px;border-radius:50%;background:#181D20;border:1px solid #2A3236;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#B9C2C4">{{r.initial}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#181D20;border:1px solid #2A3236;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#B9C2C4;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
 <div style="flex:1;font-size:15px;font-weight:600">{{r.name}}</div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{r.points}}</div>
 </div>
@@ -57,7 +57,7 @@ button{font-family:inherit}
 </div>
 <div style="margin:10px 20px 0;display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 14px;border-radius:18px;background:#0F2E2A;border:1.5px solid {{accent}}">
 <div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:{{accent}}">{{myRank}}</div>
-<div style="width:32px;height:32px;border-radius:50%;background:#07090A;border:1.5px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5EEAD4">{{uz.initial}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#07090A;border:1.5px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div>
 <div style="flex:1"><div style="font-size:15px;font-weight:600">Ты</div><div style="font-size:11px;color:#8FD9CC">{{myGap}}</div></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{myPts}}</div>
 </div>
@@ -115,6 +115,9 @@ const fmt = (n) => n.toLocaleString('ru-RU');
 const todayLbl = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
 const myPts = this.state.tab === 2 ? UZ.s.history.filter((h) => h.when === todayLbl && h.v > 0).reduce((a, h) => a + h.v, 0) : UZ.s.points;
 const myName = (UZ.s.profile && UZ.s.profile.nick) || 'Ты';
+// аватарка: своя из Telegram, у остальных та, что придёт вместе с рейтингом
+const V = UZ.view ? UZ.view() : {}, myPhoto = V.photo || '';
+const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { photoBg: 'url(' + u + ')', photoTxt: '' } : { photoBg: 'none', photoTxt: e ? (e.name || '?')[0].toUpperCase() : '?' }; };
 const list = ((UZ.board && UZ.board[this.state.tab]) || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const meta = [
@@ -124,9 +127,9 @@ const meta = [
 ];
 const podium = meta.map((m) => {
 const e = list[m.pos];
-return { ...m, first: !!m.first, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', initial: e ? (e.name || '?')[0].toUpperCase() : '?', points: e ? fmt(e.pts) : '—', h: g ? m.h : 8 };
+return { ...m, first: !!m.first, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', initial: e ? (e.name || '?')[0].toUpperCase() : '?', points: e ? fmt(e.pts) : '—', h: g ? m.h : 8, ...ph(e) };
 });
-const rows = list.slice(3, 10).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, initial: (e.name || '?')[0].toUpperCase(), points: fmt(e.pts) }));
+const rows = list.slice(3, 10).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, initial: (e.name || '?')[0].toUpperCase(), points: fmt(e.pts), ...ph(e) }));
 const myIdx = list.findIndex((e) => e.me);
 const myRank = myIdx + 1;
 const gap = myIdx > 0 ? list[myIdx - 1].pts - myPts + 1 : 0;
@@ -142,7 +145,8 @@ color: i === 1 ? accent : '#B9C2C4',
 iosBg: i === 1 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 1 ? '#0F2E2A' : 'transparent'
 }));
-const extra = { myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : (list.length === 1 ? 'Пока в рейтинге только ты. Зови друзей!' : 'Ты на первом месте!') };
+const mp = ph({ me: true, name: V.name || myName });
+const extra = { myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoTxt || V.initial || 'Т', myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : (list.length === 1 ? 'Пока в рейтинге только ты. Зови друзей!' : 'Ты на первом месте!') };
 return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 1, navLens: this.navMoved ? 'uzLens .5s ease' : 'none' });
 }
 }
