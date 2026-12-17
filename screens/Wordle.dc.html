@@ -129,7 +129,11 @@ this.lang = UZ.s.wordleLang || 'ru';
 this.L = null;
 this.pickSecret();
 // при входе сразу окно выбора языка и сложности
-this.state = { guesses: [], slots: ['', '', '', '', ''], pos: 0, msg: '', done: false, secs: 0, hints: [], setup: true, sLang: this.lang, sLevel: this.level, langsOpen: !['ru', 'en'].includes(this.lang), first: true };
+// с главной приходят язык и сложность: игра стартует сразу, окно не показываем
+const P = UZ.params || {};
+this.auto = P.wlang ? { lang: P.wlang, level: P.wlevel ?? this.level } : null;
+if (this.auto && this.auto.lang === 'ru') { this.lang = 'ru'; this.level = this.auto.level; this.pickSecret(); }
+this.state = { guesses: [], slots: ['', '', '', '', ''], pos: 0, msg: '', done: false, secs: 0, hints: [], setup: !this.auto, sLang: this.lang, sLevel: this.level, langsOpen: !['ru', 'en'].includes(this.lang), first: !this.auto };
 this.t0 = Date.now();
 }
 // слово дня своё для каждого уровня; уровни грузятся с сайта, до этого запасной список
@@ -162,6 +166,7 @@ this.t0 = Date.now();
 this.setState({ setup: false, first: false, guesses: [], slots: ['', '', '', '', ''], pos: 0, msg: '', done: false, secs: 0, hints: [] });
 }
 componentDidMount() {
+if (this.auto) this.startWith(this.auto.lang, this.auto.level);
 UZ.C.wordleLevelsP.then(() => { if (!this.state.guesses.length && !this.state.done) { this.pickSecret(); this.forceUpdate(); } });
 UZ.C.loadWords().then((d) => { this.dict = d; });
 this.onKey = (e) => {
@@ -309,8 +314,8 @@ this.setState({ hints: [...hinted, i], slots, msg: (i + 1) + '-я буква: ' 
 setupOpen: !!s.setup, canClose: true,
 setupLabel: (UZ.C.WORDLE_LANGS.find((x) => x[0] === this.lang) || ['', 'Русский'])[1] + ' · ' + ['Лёгкий', 'Средний', 'Сложный'][this.level],
 openSetup: () => { if (s.guesses.length && !s.done) { this.setState({ msg: 'Сначала доиграй это слово' }); return; } this.setState({ setup: true, sLang: this.lang, sLevel: this.level }); },
-// окно закрывается тапом мимо и крестиком; при первом входе игра стартует с прошлыми языком и сложностью
-closeSetup: () => { if (s.first) this.startWith(this.lang, this.level); else this.setState({ setup: false }); },
+// окно закрывается тапом мимо и крестиком; если игра ещё не началась, закрытие возвращает на главную
+closeSetup: () => { if (s.first) UZ.back(); else this.setState({ setup: false }); },
 toggleLangs: () => this.setState({ langsOpen: !s.langsOpen }),
 langMoreLabel: s.langsOpen ? 'Скрыть другие языки' : 'Другие языки (' + (UZ.C.WORDLE_LANGS.length - 2) + ')', langRot: s.langsOpen ? 180 : 0, langGridD: s.langsOpen ? 'grid' : 'none',
 langMain: UZ.C.WORDLE_LANGS.slice(0, 2).map(([c, name]) => ({ name, border: s.sLang === c ? accent : '#232A2E', bg: s.sLang === c ? 'rgba(45,212,191,.12)' : '#121618', pick: () => this.setState({ sLang: c }) })),

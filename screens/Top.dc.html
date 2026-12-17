@@ -155,7 +155,7 @@ iosBg: i === 1 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 1 ? '#0F2E2A' : 'transparent'
 }));
 const mp = ph({ me: true, name: V.name || myName });
-const extra = { myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoTxt || V.initial || 'Т', myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : (list.length === 1 ? 'Пока в рейтинге только ты. Зови друзей!' : 'Ты на первом месте!') };
+const extra = { myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : (list.length === 1 ? 'Пока в рейтинге только ты. Зови друзей!' : 'Ты на первом месте!') };
 return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 1, navLens: this.navMoved ? 'uzLens .5s ease' : 'none' });
 }
 }

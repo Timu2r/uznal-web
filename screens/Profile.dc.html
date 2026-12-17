@@ -105,21 +105,21 @@ button{font-family:inherit}
 </div>
 <sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeHist}}" style="position:fixed;inset:0;z-index:60;background:rgba(3,4,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:uzFade .2s ease both"></div>
-<div role="dialog" aria-modal="true" aria-label="История очков" style="position:fixed;left:max(12px,calc(50% - 228px));right:max(12px,calc(50% - 228px));bottom:calc(12px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));z-index:61;max-height:calc(100% - 60px);display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:28px;padding:20px 18px 14px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzSheet .34s cubic-bezier(.2,.9,.3,1) both">
+<div role="dialog" aria-modal="true" aria-label="История очков" style="position:fixed;left:max(16px,calc(50% - 200px));right:max(16px,calc(50% - 200px));top:50%;transform:translateY(-50%);z-index:61;height:min(480px,calc(100% - 120px));display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:24px;padding:16px 16px 10px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzModal .3s cubic-bezier(.2,.9,.3,1.2) both">
 <div style="display:flex;align-items:center;justify-content:space-between;flex:none">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase">История очков</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">История очков</div>
 <button onClick="{{closeHist}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
-<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none">
-<sc-for list="{{histSum}}" as="h" hint-placeholder-count="3"><div style="border-radius:14px;background:#161B1E;padding:9px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.1;color:{{h.c}}">{{h.v}}</div><div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase">{{h.l}}</div></div></sc-for>
+<div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none">
+<sc-for list="{{histSum}}" as="h" hint-placeholder-count="3"><div style="border-radius:14px;background:#161B1E;padding:7px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;line-height:1.1;color:{{h.c}}">{{h.v}}</div><div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase">{{h.l}}</div></div></sc-for>
 </div>
-<div style="margin-top:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0">
+<div style="margin-top:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0">
 <sc-for list="{{histRows}}" as="h" hint-placeholder-count="6"><div>
 <div style="display:{{h.dHead}};margin-top:10px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">{{h.day}}</div>
-<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #182023">
-<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">{{h.t}}</span><span style="display:{{h.dSub}};margin-top:2px;font-size:11px;color:#8C9698;line-height:1.3">{{h.d}}</span></span>
+<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #182023">
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{h.t}}</span><span style="display:{{h.dSub}};margin-top:2px;font-size:11px;color:#8C9698;line-height:1.3">{{h.d}}</span></span>
 <span style="font-size:11px;color:#6F7A7D">{{h.time}}</span>
-<span style="width:48px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:{{h.color}}">{{h.v}}</span>
+<span style="width:44px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{h.color}}">{{h.v}}</span>
 </div>
 </div></sc-for>
 <div style="display:{{histEmptyD}};padding:28px 0;text-align:center;font-size:13px;color:#8C9698">Пока пусто. Сыграй раунд, и здесь появятся очки.</div>

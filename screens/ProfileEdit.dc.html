@@ -39,7 +39,7 @@ input::placeholder{color:#6F7A7D}
 </div>
 <div style="padding:0 14px 14px;margin-top:-34px;display:flex;align-items:flex-end;gap:12px;position:relative">
 <div style="width:72px;height:72px;flex:none;border-radius:50%;position:relative;box-shadow:{{frame.glow}};transition:box-shadow .3s"><div style="position:absolute;inset:0;border-radius:50%;background:{{frame.ring}};animation:{{frame.anim}}"></div><div style="position:absolute;inset:{{frame.w}};border-radius:50%;background:#07090A;padding:2px;box-sizing:border-box">
-<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:#5EEAD4">{{uz.initial}}</div></div>
+<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:#5EEAD4;background-image:{{avaBg}};background-size:cover;background-position:center">{{avaTxt}}</div></div>
 </div>
 <div style="padding-bottom:4px;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;text-transform:uppercase;color:{{nickColor}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{nickText}}</div>
@@ -82,6 +82,8 @@ renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
 v.ny = ny;
+const uzv = UZ.view();
+v.avaBg = uzv.photo ? 'url(' + uzv.photo + ')' : 'none'; v.avaTxt = uzv.photo ? '' : uzv.initial;
 v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
 v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
 const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];

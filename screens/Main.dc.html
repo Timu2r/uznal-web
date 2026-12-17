@@ -36,7 +36,7 @@ button{font-family:inherit}
 
 <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:{{headPad}}">
 <a href="{{L.profile}}" aria-label="Профиль" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F0F3F3">
-<div style="width:40px;height:40px;border-radius:50%;background:#0F2E2A;border:1.5px solid #2DD4BF;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5EEAD4;overflow:hidden">{{uz.initial}}</div>
+<div style="width:40px;height:40px;border-radius:50%;background:#0F2E2A;border:1.5px solid #2DD4BF;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5EEAD4;overflow:hidden;background-image:{{avaBg}};background-size:cover;background-position:center;box-sizing:border-box">{{avaTxt}}</div>
 <div><div style="font-size:15px;font-weight:700">{{uz.name}}</div><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#8C9698;text-transform:uppercase">Уровень {{uz.level}}</div></div>
 </a>
 <div style="display:flex;gap:6px;align-items:center">
@@ -104,6 +104,29 @@ button{font-family:inherit}
 </nav>
 </sc-if>
 
+<sc-if value="{{wordleOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeWordle}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.78)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="Вордли" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;overflow-y:auto;background:#101416;border-radius:28px;border:1px solid #1F2629;padding:18px 16px 16px;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+<button onClick="{{closeWordle}}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="display:flex;align-items:center;gap:12px;padding-right:40px">
+<span style="width:44px;height:44px;border-radius:14px;background:#0F2216;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1z"/></svg></span>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Вордли</div><div style="margin-top:3px;font-size:13px;color:#8C9698">Выбери язык и сложность</div></div>
+</div>
+<div style="margin-top:16px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Язык слов</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{wLangMain}}" as="l" hint-placeholder-count="2"><button onClick="{{l.pick}}" style="height:48px;border-radius:16px;border:1.5px solid {{l.border}};background:{{l.bg}};color:#F0F3F3;font-size:15px;font-weight:800;cursor:pointer">{{l.name}}</button></sc-for>
+</div>
+<button onClick="{{wToggle}}" style="margin-top:8px;width:100%;height:36px;border-radius:12px;border:none;background:transparent;color:#8C9698;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{wMoreLabel}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{wRot}}deg)"><path d="M6 9l6 6 6-6"/></svg></button>
+<div style="display:{{wGridD}};grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{wLangOther}}" as="l" hint-placeholder-count="0"><button onClick="{{l.pick}}" style="height:40px;border-radius:12px;border:1.5px solid {{l.border}};background:{{l.bg}};color:#F0F3F3;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px">{{l.name}}</button></sc-for>
+</div>
+<div style="margin-top:16px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Сложность</div>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{wLvCards}}" as="v" hint-placeholder-count="3"><button onClick="{{v.pick}}" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;border:1.5px solid {{v.border}};background:{{v.bg}};color:#F0F3F3;text-align:left;cursor:pointer"><span style="display:flex;gap:3px;flex:none"><span style="width:6px;height:16px;border-radius:2px;background:{{v.b1}}"></span><span style="width:6px;height:16px;border-radius:2px;background:{{v.b2}}"></span><span style="width:6px;height:16px;border-radius:2px;background:{{v.b3}}"></span></span><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:800">{{v.name}}</span><span style="display:block;margin-top:1px;font-size:12px;color:#8C9698">{{v.sub}}</span></span></button></sc-for>
+</div>
+<button onClick="{{wPlay}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(45,212,191,.25)">Играть</button>
+</div>
+</sc-if>
 <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeSheet}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.78)"></div>
 <div data-uz-modal role="dialog" aria-modal="true" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;background:#101416;border-radius:28px;border:1px solid #1F2629;padding:18px 16px 16px;box-shadow:0 30px 70px rgba(0,0,0,.6)">
@@ -206,6 +229,7 @@ const accent = this.props.accent ?? '#2DD4BF';
 const platform = UZ.isIOS() ? 'ios' : 'android';
 const ny = this.props.newYear ?? false;
 const s = this.state;
+const uzv = UZ.view();
 const P = (f) => (ny ? 'NY' + f : f) + '.dc.html';
 const L = { profile: P('Profile'), settings: P('Settings'), prizes: ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html' };
 const order = [5, 6, 9, 1, 10, 2, 13, 0, 14, 4, 7, 8, 3, 11, 12, 15];
@@ -257,7 +281,7 @@ G('Музыка', 'Чарты и плейлисты', 'MusicHub', '#A78BFA', '#1
 G('Мемы', 'Видео, картинка, звук', '#', '#FBBF24', '#221C0E', IC.meme, { open: open('memes'), badge: '3 режима' }),
 G('Игры', 'Видео, кадр, саундтрек', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '3 режима' }),
 G('Где ты?', 'Место по панораме', 'PlacesSetup', '#38BDF8', '#0E1C26', IC.pin),
-G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня' })
+G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня', open: (e) => { if (e && e.preventDefault) e.preventDefault(); const lg = UZ.s.wordleLang || 'ru'; this.setState({ wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } })
 ];
 const sh = s.sheet ? sheets[s.sheet] : sheets.music;
 const sheet = { ...sh, options: sh.options.map((o, oi) => ({ d: 0.06 + oi * 0.05, name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ.go(o[2], { mode: s.sheet }); } })) };
@@ -283,6 +307,15 @@ titleMargin: ny ? '12px 20px 0' : '22px 20px 0',
 gridMargin: ny ? '12px 20px 0' : '18px 20px 0',
 cardH: ny ? 96 : 108,
 sheetOpen: !!s.sheet, closeSheet: () => this.setState({ sheet: null }),
+avaBg: uzv.photo ? 'url(' + uzv.photo + ')' : 'none', avaTxt: uzv.photo ? '' : uzv.initial,
+// окно Вордли открывается здесь, на главной; игра стартует только по кнопке «Играть»
+wordleOpen: !!s.wordle, closeWordle: () => this.setState({ wordle: false }),
+wToggle: () => this.setState({ wMore: !s.wMore }),
+wMoreLabel: s.wMore ? 'Скрыть другие языки' : 'Другие языки (' + (UZ.C.WORDLE_LANGS.length - 2) + ')', wRot: s.wMore ? 180 : 0, wGridD: s.wMore ? 'grid' : 'none',
+wLangMain: UZ.C.WORDLE_LANGS.slice(0, 2).map(([c, name]) => ({ name, border: s.wLang === c ? accent : '#232A2E', bg: s.wLang === c ? 'rgba(45,212,191,.12)' : '#121618', pick: () => this.setState({ wLang: c }) })),
+wLangOther: UZ.C.WORDLE_LANGS.slice(2).map(([c, name]) => ({ name, border: s.wLang === c ? accent : '#1E2427', bg: s.wLang === c ? 'rgba(45,212,191,.12)' : '#0F1315', pick: () => this.setState({ wLang: c }) })),
+wLvCards: [['Лёгкий', 'Частые слова, для разминки'], ['Средний', 'Слова посложнее'], ['Сложный', 'Редкие слова, для знатоков']].map(([name, sub], i) => ({ name, sub, border: s.wLevel === i ? accent : '#232A2E', bg: s.wLevel === i ? 'rgba(45,212,191,.10)' : '#121618', b1: accent, b2: i >= 1 ? accent : '#2A3236', b3: i >= 2 ? accent : '#2A3236', pick: () => this.setState({ wLevel: i }) })),
+wPlay: () => { const lang = s.wLang || 'ru', level = s.wLevel ?? 1; this.setState({ wordle: false }); UZ.session = null; UZ.go('Wordle', { wlang: lang, wlevel: level }); },
 streakOpen: s.panel === 'streak', pointsOpen: s.panel === 'points',
 openStreak: () => this.setState({ panel: 'streak' }), openPoints: () => this.setState({ panel: 'points' }), closePanel: () => this.setState({ panel: null }),
 toggleRemind: () => { UZ.s.remindBattle = !UZ.s.remindBattle; UZ.save(); UZ.vibrate(); this.setState({ remind: UZ.s.remindBattle }); },
