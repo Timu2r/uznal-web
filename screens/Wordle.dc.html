@@ -206,10 +206,10 @@ const guesses = s.guesses.concat([cur]);
 const win = cur === this.secret;
 const lose = !win && guesses.length >= 6;
 const secs = Math.round((Date.now() - this.t0) / 1000);
-// очки за победу: 3 за угаданное слово, +1 быстрее минуты, +1 меньше чем за 5 попыток
-const fast = secs < 60, few = guesses.length < 5;
+// очки за победу: 3 за угаданное слово, +1 за 30 секунд и быстрее, +1 меньше чем за 5 попыток
+const fast = secs <= 30, few = guesses.length < 5;
 const pts = win ? 3 + (fast ? 1 : 0) + (few ? 1 : 0) : 0;
-const note = win ? ['Угадал +3', fast ? 'быстрее минуты +1' : '', few ? 'меньше 5 попыток +1' : ''].filter(Boolean).join(', ') : '';
+const note = win ? ['Угадал +3', fast ? 'за 30 секунд +1' : '', few ? 'меньше 5 попыток +1' : ''].filter(Boolean).join(', ') : '';
 this.setState({ guesses, slots: ['', '', '', '', ''], pos: 0, done: win || lose, secs, msg: win ? 'Узнал с ' + guesses.length + '-й попытки! +' + pts : (lose ? 'Не угадал' : '') });
 if (win || lose) { if (this.daily) { UZ.s.wordleDone = new Date().toISOString().slice(0, 10) + ':' + this.level + (this.lang === 'ru' ? '' : ':' + this.lang); } if (win && this.level === 2) UZ.achBump('wordleHard'); UZ.roundDone({ ok: win, pts, answer: this.secret, note, mode: 'Слово дня', game: 'Вордли' }); }
 } else if (key === 'BACK') {
