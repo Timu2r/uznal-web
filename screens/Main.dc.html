@@ -221,7 +221,7 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.navPos = UZ.navFrom(0); if (this.navPos !== 0) setTimeout(() => { this.navPos = 0; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { step: 0, sheet: null, panel: null, remind: UZ.s.remindBattle }; }
+constructor(props) { super(props); this.navPos = UZ.navFrom(0); if (this.navPos !== 0) setTimeout(() => { this.navPos = 0; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { step: 0, sheet: null, panel: null, remind: UZ.s.remindBattle }; if ((UZ.params || {}).wordle) { const lg = UZ.s.wordleLang || 'ru'; Object.assign(this.state, { wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } }
 componentDidMount() { this.timer = setInterval(() => this.setState(s => ({ step: (s.step + 1) % 22 })), 700); }
 componentWillUnmount() { clearInterval(this.timer); }
 renderVals() {

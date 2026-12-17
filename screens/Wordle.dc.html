@@ -134,6 +134,8 @@ const P = UZ.params || {};
 this.auto = P.wlang ? { lang: P.wlang, level: P.wlevel ?? this.level } : null;
 if (this.auto && this.auto.lang === 'ru') { this.lang = 'ru'; this.level = this.auto.level; this.pickSecret(); }
 this.state = { guesses: [], slots: ['', '', '', '', ''], pos: 0, msg: '', done: false, secs: 0, hints: [], setup: !this.auto, sLang: this.lang, sLevel: this.level, langsOpen: !['ru', 'en'].includes(this.lang), first: !this.auto };
+// без выбранного языка игру не открываем: окно выбора живёт на главной
+if (!this.auto) setTimeout(() => UZ.go('Main', { wordle: 1 }), 0);
 this.t0 = Date.now();
 }
 // слово дня своё для каждого уровня; уровни грузятся с сайта, до этого запасной список
