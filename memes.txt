@@ -255,31 +255,22 @@ s|en|Sigma|sigma.mp3
 s|en|Finish him!|finish-him.mp3
 s|en|ICQ: о-оу|message-1.mp3
 v|en|Gangnam Style|PSY|Gangnam Style|1467937858|
-v|en|Despacito|Luis Fonsi|Despacito|1444879986|
 v|en|Шрек: All Star|Smash Mouth|All Star|1502453979|ru
 v|en|What Is Love|Haddaway|What Is Love|1760378536|
 v|en|Caramelldansen|Caramella Girls|Caramelldansen|648905306|
 v|en|Barbie Girl|Aqua|Barbie Girl|1445728309|
 v|en|Макарена|Los del Río|Macarena|1516523066|
-v|en|Thriller|Michael Jackson|Thriller|273048822|
-v|en|Smooth Criminal|Michael Jackson|Smooth Criminal|405410806|
 v|en|Dragostea Din Tei|O-Zone|Dragostea Din Tei|207781653|
 v|en|Танец с гробом|Tony Igy|Astronomia|1534963462|
 v|en|Sandstorm|Darude|Sandstorm|273766102|
-v|en|Hey Ya!|OutKast|Hey Ya|262916643|
-v|en|APT.|ROSÉ|APT.|1774570775|
 v|en|Wellerman|Nathan Evans|Wellerman|1562320209|
 v|en|Cotton Eye Joe|Rednex|Cotton Eye Joe|637859230|
 v|en|Party Rock Anthem|LMFAO|Party Rock Anthem|1445741432|
 v|en|Old Town Road|Lil Nas X|Old Town Road|1464010872|
-v|en|Mr. Blue Sky|Electric Light Orchestra|Mr. Blue Sky|608448576|
 v|ru|Skibidi|Little Big|Skibidi|1439091321|
 v|ru|UNO|Little Big|UNO|1502986819|ru
 v|ru|Плачу на техно|Cream Soda|Плачу на техно|1506990856|ru
-v|ru|Розовое вино|Элджей|Розовое вино|1891252513|ru
 v|ru|Малиновая лада|GAYAZOV$ BROTHER$|Малиновая лада|1595855215|ru
 v|ru|Sigma Boy|Betsy|Sigma Boy|1822269185|
-v|ru|За деньги да|INSTASAMKA|За деньги да|1681148566|
 v|ru|Ягода малинка|Хабиб|Ягода малинка|1546861669|
-v|ru|Девочка с каре|MUKKA|Девочка с каре|1478573772|
 v|ru|Пчеловод|RASA|Пчеловод|1477635508|ru
