@@ -67,10 +67,10 @@
 
 <div style="margin:26px 20px 12px;display:flex;align-items:baseline;justify-content:space-between">
 <div style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8C9698">Плейлисты</div>
-<div style="font-size:11px;color:#5F6A6D">листай →</div>
+<div style="font-size:11px;color:#5F6A6D">{{plCount}}</div>
 </div>
 <sc-if value="{{plEmpty}}" hint-placeholder-val="{{false}}"><div style="margin:0 20px;font-size:13px;color:#5F6A6D">Не удалось загрузить, проверь интернет</div></sc-if>
-<div class="uzh-row">
+<div class="uzh-row" style="display:{{plRowD}}">
 <sc-for list="{{playlists}}" as="p" hint-placeholder-count="5">
 <a href="#" onClick="{{p.go}}" style="flex:none;width:124px;scroll-snap-align:start;text-decoration:none;color:#F0F3F3">
 <div class="{{p.sk}}" style="width:124px;height:124px;border-radius:18px;background-color:#121618;background-image:{{p.bg}};background-size:cover;background-position:center;box-shadow:0 10px 24px rgba(0,0,0,.35)"></div>
@@ -79,10 +79,20 @@
 </a>
 </sc-for>
 </div>
+<div style="display:{{plGridD}};margin:0 20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px">
+<sc-for list="{{playlistsAll}}" as="p" hint-placeholder-count="0">
+<a href="#" onClick="{{p.go}}" style="min-width:0;text-decoration:none;color:#F0F3F3">
+<div class="{{p.sk}}" style="width:100%;aspect-ratio:1;height:auto;border-radius:18px;background-color:#121618;background-image:{{p.bg}};background-size:cover;background-position:center;box-shadow:0 10px 24px rgba(0,0,0,.35)"></div>
+<div style="margin-top:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.title}}</div>
+<div style="margin-top:1px;font-size:11px;color:#8C9698">{{p.sub}}</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{plMore}}" hint-placeholder-val="{{true}}"><button onClick="{{togglePl}}" style="margin:14px 20px 0;width:calc(100% - 40px);height:44px;border-radius:14px;border:1.5px solid #1E2427;background:#0F1315;color:#F0F3F3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{plBtn}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{plRot}}deg)"><path d="M6 9l6 6 6-6"/></svg></button></sc-if>
 
-<div style="margin:24px 20px 12px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8C9698">Исполнители</div>
+<div style="margin:24px 20px 12px;display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8C9698">Исполнители</div><div style="font-size:11px;color:#5F6A6D">{{arCount}}</div></div>
 <sc-if value="{{arEmpty}}" hint-placeholder-val="{{false}}"><div style="margin:0 20px;font-size:13px;color:#5F6A6D">Не удалось загрузить, проверь интернет</div></sc-if>
-<div class="uzh-row">
+<div class="uzh-row" style="display:{{arRowD}}">
 <sc-for list="{{artists}}" as="a" hint-placeholder-count="6">
 <a href="#" onClick="{{a.go}}" style="flex:none;width:80px;scroll-snap-align:start;text-decoration:none;color:#F0F3F3;text-align:center">
 <div class="{{a.sk}}" style="width:76px;height:76px;margin:0 auto;border-radius:50%;background-color:#121618;background-image:{{a.bg}};background-size:cover;background-position:center;border:2px solid #1A2023"></div>
@@ -90,6 +100,15 @@
 </a>
 </sc-for>
 </div>
+<div style="display:{{arGridD}};margin:0 20px;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px">
+<sc-for list="{{artistsAll}}" as="a" hint-placeholder-count="0">
+<a href="#" onClick="{{a.go}}" style="min-width:0;text-decoration:none;color:#F0F3F3;text-align:center">
+<div class="{{a.sk}}" style="width:72px;height:72px;margin:0 auto;border-radius:50%;background-color:#121618;background-image:{{a.bg}};background-size:cover;background-position:center;border:2px solid #1A2023"></div>
+<div style="margin-top:7px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{a.title}}</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{arMore}}" hint-placeholder-val="{{true}}"><button onClick="{{toggleAr}}" style="margin:14px 20px 0;width:calc(100% - 40px);height:44px;border-radius:14px;border:1.5px solid #1E2427;background:#0F1315;color:#F0F3F3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{arBtn}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{arRot}}deg)"><path d="M6 9l6 6 6-6"/></svg></button></sc-if>
 
 <div style="margin:24px 20px 12px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8C9698">Другие режимы</div>
 <div style="margin:0 20px;display:flex;flex-direction:column;gap:10px">
@@ -107,7 +126,7 @@
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { playlists: null, artists: null, now: Date.now() };
+this.state = { playlists: null, artists: null, now: Date.now(), plOpen: false, arOpen: false };
 }
 componentDidMount() {
 UZ.C.playlistShelf().then((playlists) => this.setState({ playlists })).catch(() => this.setState({ playlists: [] }));
@@ -132,6 +151,8 @@ const IC = {
   cover: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 15a2 2 0 1 0 0.01 0M11 15V8l5-1',
   shuffle: 'M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4'
 };
+const plCard = (p) => ({ title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) });
+const arCard = (a) => ({ title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) });
 return {
   homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
   dailyIcon: dDone ? 'M20 6 9 17l-5-5' : 'M6 4.5v15l13-7.5z',
@@ -146,8 +167,17 @@ return {
   playChart: go({ kind: 'chart' }),
   plEmpty: !!s.playlists && !s.playlists.length, arEmpty: !!s.artists && !s.artists.length,
   faces: (s.artists || []).slice(0, 3).map((a) => ({ bg: a.cover ? 'url(' + a.cover + ')' : 'none' })),
-  playlists: sk(s.playlists, 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
-  artists: sk(s.artists, 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
+  plRowD: s.plOpen ? 'none' : 'flex', plGridD: s.plOpen ? 'grid' : 'none', arRowD: s.arOpen ? 'none' : 'flex', arGridD: s.arOpen ? 'grid' : 'none',
+  plMore: !!s.playlists && s.playlists.length > 8, arMore: !!s.artists && s.artists.length > 10,
+  plBtn: s.plOpen ? 'Свернуть' : 'Показать все ' + ((s.playlists || []).length), arBtn: s.arOpen ? 'Свернуть' : 'Показать всех ' + ((s.artists || []).length),
+  plRot: s.plOpen ? 180 : 0, arRot: s.arOpen ? 180 : 0,
+  plCount: s.playlists && s.playlists.length ? s.playlists.length + ' шт' : '', arCount: s.artists && s.artists.length ? s.artists.length + ' шт' : '',
+  togglePl: () => { this.setState({ plOpen: !s.plOpen }); UZ.vibrate('light'); },
+  toggleAr: () => { this.setState({ arOpen: !s.arOpen }); UZ.vibrate('light'); },
+  playlistsAll: s.plOpen ? (s.playlists || []).map(plCard) : [],
+  artistsAll: s.arOpen ? (s.artists || []).map(arCard) : [],
+  playlists: sk(s.playlists && s.playlists.slice(0, 8), 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
+  artists: sk(s.artists && s.artists.slice(0, 10), 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
     { name: 'Обложка + звук', sub: 'Играет трек, выбираешь обложку из 4', c: '#A78BFA', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } }
   ]
