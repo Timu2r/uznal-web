@@ -121,7 +121,7 @@ const fx = [
 ];
 const cur = [frames, banners, nicks, fx][s.tab];
 const key = ['frame', 'banner', 'nickC', 'fx'][s.tab];
-const items = cur.map((it, i) => {
+const items = cur.map((it, i) => ({ it, i })).filter((x) => !(x.it.hidden && s[key] !== x.i)).map(({ it, i }) => {
 const on = s[key] === i;
 // закрытые рамки и баннеры можно купить в магазине
 const lockTag = it.price ? it.price + ' Stars' : 'Закрыто';
