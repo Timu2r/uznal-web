@@ -70,7 +70,7 @@ input::placeholder{color:#6F7A7D}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { scope: 0, country: 0, cq: '', city: '', level: 0 }; }
+constructor(props) { super(props); this.state = { scope: 0, country: 0, cq: '', city: '', level: 0 }; try { if (UZ.yKey) UZ.ymaps().catch(() => {}); if (UZ.mlyToken) UZ.mapillary().catch(() => {}); } catch (e) { /* прогрев карт */ } }
 // прогреваем Google Карты, пока выбираешь режим: скрипты панорамы попадут в кэш и первая загрузится быстрее
 componentDidMount() {
 if (document.getElementById('uz-warm')) return;
