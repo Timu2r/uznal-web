@@ -1,0 +1,21 @@
+name: charts
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/charts.mjs
+      - run: |
+          git config user.name "uznal-charts"
+          git config user.email "actions@users.noreply.github.com"
+          git add charts.json
+          git diff --cached --quiet || (git commit -m "Чарт: обновление" && git push)
