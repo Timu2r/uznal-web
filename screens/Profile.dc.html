@@ -59,6 +59,11 @@ button{font-family:inherit}
 </div>
 </sc-for>
 </div>
+<button onClick="{{openHist}}" aria-label="История очков" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:1.5px solid #1B2124;background:#121618;color:#F0F3F3;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
+<span style="width:32px;height:32px;flex:none;border-radius:10px;background:#0F2E2A;color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">История очков</span><span style="display:block;margin-top:1px;font-size:11px;color:#8C9698">{{histSub}}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F7A7D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+</button>
 <div style="margin:18px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Достижения</div>
 <div style="font-size:12px;font-weight:700;color:#8C9698"><span style="color:{{accent}}">{{achGot}}</span> из {{achTotal}}</div>
@@ -98,6 +103,29 @@ button{font-family:inherit}
 </div>
 <div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:11px;color:#8C9698"><span style="display:flex;color:#8C9698"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Каждую заявку проверяем вручную</div>
 </div>
+<sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeHist}}" style="position:fixed;inset:0;z-index:60;background:rgba(3,4,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:uzFade .2s ease both"></div>
+<div role="dialog" aria-modal="true" aria-label="История очков" style="position:fixed;left:max(12px,calc(50% - 228px));right:max(12px,calc(50% - 228px));bottom:calc(12px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));z-index:61;max-height:calc(100% - 60px);display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:28px;padding:20px 18px 14px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzSheet .34s cubic-bezier(.2,.9,.3,1) both">
+<div style="display:flex;align-items:center;justify-content:space-between;flex:none">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase">История очков</div>
+<button onClick="{{closeHist}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none">
+<sc-for list="{{histSum}}" as="h" hint-placeholder-count="3"><div style="border-radius:14px;background:#161B1E;padding:9px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.1;color:{{h.c}}">{{h.v}}</div><div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase">{{h.l}}</div></div></sc-for>
+</div>
+<div style="margin-top:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0">
+<sc-for list="{{histRows}}" as="h" hint-placeholder-count="6"><div>
+<div style="display:{{h.dHead}};margin-top:10px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">{{h.day}}</div>
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #182023">
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">{{h.t}}</span><span style="display:{{h.dSub}};margin-top:2px;font-size:11px;color:#8C9698;line-height:1.3">{{h.d}}</span></span>
+<span style="font-size:11px;color:#6F7A7D">{{h.time}}</span>
+<span style="width:48px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:{{h.color}}">{{h.v}}</span>
+</div>
+</div></sc-for>
+<div style="display:{{histEmptyD}};padding:28px 0;text-align:center;font-size:13px;color:#8C9698">Пока пусто. Сыграй раунд, и здесь появятся очки.</div>
+</div>
+</div>
+</sc-if>
 <div style="height:112px"></div>
 <sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
 <nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.5);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
@@ -134,6 +162,19 @@ v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
 v.addPlaylist = () => UZ.go('Author', { tab: 'playlist' });
 v.addMeme = () => UZ.go('Author', { tab: 'meme' });
 v.addGame = () => UZ.go('Author', { tab: 'game' });
+// история очков: отдельная панель
+const HS = UZ.s.history || [];
+const todayLbl = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+const earned = (f) => HS.filter((h) => h.v > 0 && f(h)).reduce((a, h) => a + h.v, 0);
+const fmtV = (x) => (x > 0 ? '+' : '−') + Math.abs(x);
+v.histOpen = !!(this.state && this.state.histOpen);
+v.openHist = () => this.setState({ histOpen: true });
+v.closeHist = () => this.setState({ histOpen: false });
+v.histSub = HS.length ? 'Сегодня ' + fmtV(earned((h) => h.when === todayLbl) || 0).replace('−0', '+0') + ', записей ' + HS.length : 'Пока пусто';
+v.histSum = [{ v: '+' + earned((h) => h.when === todayLbl), l: 'Сегодня', c: '#2DD4BF' }, { v: '+' + earned(() => true), l: 'Заработано', c: '#F0F3F3' }, { v: '−' + HS.filter((h) => h.v < 0).reduce((a, h) => a - h.v, 0), l: 'Потрачено', c: '#F87171' }];
+let lastDay = '';
+v.histRows = HS.map((h) => { const day = h.when || ''; const head = day !== lastDay; lastDay = day; return { day: day === todayLbl ? 'Сегодня' : day, dHead: head ? 'block' : 'none', t: h.t, d: h.d || '', dSub: h.d ? 'block' : 'none', time: h.ts ? new Date(h.ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '', v: fmtV(h.v), color: h.v < 0 ? '#F87171' : '#2DD4BF' }; });
+v.histEmptyD = HS.length ? 'none' : 'block';
 return v;
 }
 _rv() {

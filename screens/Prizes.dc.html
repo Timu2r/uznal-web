@@ -26,7 +26,7 @@ button{font-family:inherit}
 <div style="margin-top:6px;font-size:13px;color:#8C9698">Очки дают только за игру. Купить их нельзя.</div>
 </div>
 <div style="margin-top:18px;position:relative;height:164px;overflow:hidden;background:#0B0E0F;border-top:1px solid #161B1D;border-bottom:1px solid #161B1D">
-<div style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translateX({{x}}px);transition:{{transition}}">
+<div id="uz-reel" style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translateX({{x}}px);transition:{{transition}};will-change:transform">
 <sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
 <div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:18px;background:{{c.bg}};border:1.5px solid {{c.border}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
 <img src="{{c.full}}" alt="" style="display:{{c.dFull}};position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -93,8 +93,30 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { x: 195 - 55, anim: false, spinning: false, done: false, pick: 0, balance: UZ.s.points }; }
-componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+constructor(props) { super(props); this.state = { spinning: false, done: false, pick: 0, win: -1, balance: UZ.s.points }; this.pos = 195 - 55 - 3 * 120; this.mode = 'idle'; }
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); this.mode = 'off'; }
+// лента живёт сама: в покое медленно листается по кругу, по «Крутить» разгоняется с того же места и долго тормозит
+// одна плитка = 120px, рисунок ленты повторяется каждые 24 плитки, поэтому в покое её можно незаметно перематывать
+setPos(x) { this.pos = x; const el = document.getElementById('uz-reel'); if (el) el.style.transform = 'translateX(' + x.toFixed(1) + 'px)'; }
+center() { return (195 - 55 - this.pos) / 120; }
+loop(now) {
+if (this.mode === 'off') return;
+const dt = Math.min(64, now - (this.last || now)); this.last = now;
+if (this.mode === 'idle') {
+let x = this.pos - this.v0 * dt;
+if (this.state.win < 0) while ((195 - 55 - x) / 120 >= 27) x += 24 * 120;
+this.setPos(x);
+} else if (this.mode === 'spin') {
+const t = now - this.sp.t0, { ta, td, v0, vm, k, x0, x1 } = this.sp;
+let d;
+if (t < ta) d = v0 * t + (vm - v0) * t * t / (2 * ta);
+else if (t < ta + td) { const u = (t - ta) / td; d = (v0 + vm) / 2 * ta + vm * td / (k + 1) * (1 - Math.pow(1 - u, k + 1)); }
+else d = x0 - x1;
+this.setPos(Math.max(x1, x0 - d));
+if (t >= ta + td) { this.mode = 'stop'; this.setState({ spinning: false, done: true }); }
+}
+this.raf = requestAnimationFrame((n) => this.loop(n));
+}
 // призы: мелкие полезные награды почаще, украшения нужной редкости выбираются случайно из тех, что ещё не открыты
 prizes() {
 const C = UZ.C, own = UZ.s.owned || {};
@@ -128,6 +150,8 @@ const list = [
 return list.filter((p) => p && p.name);
 }
 componentDidMount() {
+this.v0 = 0.05; this.last = 0;
+this.raf = requestAnimationFrame((n) => this.loop(n));
 // живые модели подарков на фоне: сначала картинка, потом анимация
 const G = UZ.C.NFT_GIFTS;
 [['uz-nft-a', 'plushpepe-11'], ['uz-nft-b', 'astralshard-222'], ['uz-nft-c', 'iongem-11']].forEach(([id, slug], k) => {
@@ -153,20 +177,21 @@ const list = this.L || (this.L = this.prizes());
 const total = list.reduce((a, p) => a + p.w, 0);
 let r = Math.random() * total, pick = 0;
 for (let i = 0; i < list.length; i++) { r -= list[i].w; if (r <= 0) { pick = i; break; } }
-this.setState({ x: 195 - 55, anim: false, spinning: true, done: false, pick, nft: Math.floor(Math.random() * UZ.C.NFT_GIFTS.length), amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
+// выигрышная плитка ставится далеко впереди текущей позиции, лента до неё доезжает, не останавливаясь
+const c = this.center(), win = Math.ceil(c) + 32 + Math.floor(Math.random() * 7);
+const jitter = Math.round(Math.random() * 60 - 30);
+const x0 = this.pos, x1 = 195 - 55 - win * 120 + jitter, ta = 700, td = 5200, k = 2.6, v0 = this.v0;
+const vm = (x0 - x1 - v0 * ta / 2) / (ta / 2 + td / (k + 1));
+this.sp = { t0: performance.now(), ta, td, v0, vm, k, x0, x1 }; this.mode = 'spin';
+this.setState({ win, spinning: true, done: false, pick, nft: Math.floor(Math.random() * UZ.C.NFT_GIFTS.length), amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
 if (free) { UZ.s.freeSpin = new Date().toISOString().slice(0, 10); UZ.save(); } else UZ.spend(100, 'Рулетка призов');
 UZ.achBump('spins'); if (list[pick].rarity === 'Легендарный') UZ.achBump('legend'); UZ.save();
-this.t1 = setTimeout(() => {
-const jitter = Math.round(Math.random() * 50 - 25);
-this.setState({ x: 195 - (34 * 120 + 55) + jitter, anim: true });
-this.t2 = setTimeout(() => this.setState({ spinning: false, done: true }), 4500);
-}, 60);
 }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const list = this.L || (this.L = this.prizes());
-const seq = [0, 3, 1, 6, 2, 11, 5, 4, 9, 0, 12, 1, 7, 16, 3, 8, 2, 10, 0, 15, 5, 6, 1, 14].map((k) => Math.min(k, list.length - 1));
+const seq = [0, 3, 1, 6, 2, 11, 5, 4, 9, 13, 12, 1, 7, 16, 3, 8, 2, 10, 0, 15, 5, 6, 1, 14].map((k) => Math.min(k, list.length - 1));
 const G = UZ.C.NFT_GIFTS;
 const rgba = (h, a) => 'rgba(' + [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)).join(',') + ',' + a + ')';
 // плитка: фон своей редкости; Stars и Premium с настоящими значками, NFT во всю плитку
@@ -176,10 +201,10 @@ return { ...p, name: g ? 'NFT-подарок' : p.name, bg: 'linear-gradient(160
 full: g ? UZ.C.nftImg(g[1], big ? 'large' : 'medium') : '', img: p.img || '', dFull: g ? 'block' : 'none', dImg: !g && p.img ? 'block' : 'none', dIcon: !g && !p.img && p.icon ? 'block' : 'none', dName: g ? 'none' : 'block',
 dRing: p.ring ? 'block' : 'none', ring: p.ring || 'transparent', dBan: p.bannerBg ? 'block' : 'none', banBg: p.bannerBg || 'transparent' };
 };
-const reel = Array.from({ length: 40 }, (_, i) => {
-const win = i === 34;
+const reel = Array.from({ length: 80 }, (_, i) => {
+const win = i === s.win;
 const p = win ? list[s.pick] : list[seq[i % seq.length]];
-const d = deco(p, win ? (s.nft || 0) : i * 7 + 3, false);
+const d = deco(p, win ? (s.nft || 0) : (i % seq.length) * 7 + 3, false);
 return { ...d, border: s.done && win ? p.color : rgba(p.color, 0.42) };
 });
 const odds = [['Обычный', '70%', '#94A3B8'], ['Редкий', '22%', '#38BDF8'], ['Эпик', '7%', '#A78BFA'], ['Легенда', '1%', '#FBBF24']].map((o) => ({ name: o[0], pct: o[1], color: o[2] }));
@@ -187,7 +212,7 @@ const freeNow = UZ.s.freeSpin !== new Date().toISOString().slice(0, 10);
 const can = !s.spinning && (freeNow || s.balance >= 100);
 return {
 accent, reel, odds, balance: s.balance.toLocaleString('ru-RU'),
-x: s.x, transition: s.anim ? 'transform 4.3s cubic-bezier(.08,.6,.12,1)' : 'none',
+x: this.pos.toFixed(1), transition: 'none',
 btnLabel: s.spinning ? 'Крутится…' : (freeNow ? 'Крутить бесплатно' : (s.balance >= 100 ? 'Крутить за 100 очков' : 'Не хватает очков')),
 freeText: freeNow ? 'Сегодня одна прокрутка бесплатно' : (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; return 'Бесплатная прокрутка раз в день · следующая через ' + String(Math.floor(ms / 3600000)).padStart(2, '0') + ':' + String(Math.floor(ms / 60000) % 60).padStart(2, '0'); })(),
 btnBg: can ? accent : '#181D20', btnColor: can ? '#062B26' : '#6F7A7D',
@@ -201,7 +226,7 @@ if (w.hints) UZ.s.bonusHints = (UZ.s.bonusHints || 0) + w.hints;
 if (w.freeze) UZ.s.streak.freeze = (UZ.s.streak.freeze || 0) + w.freeze;
 if (w.points) UZ.addPoints(w.points, 'Рулетка');
 UZ.achMax('owned', Object.keys(UZ.s.owned || {}).length);
-this.L = this.prizes(); UZ.save(); UZ.vibrate('success'); this.setState({ done: false, balance: UZ.s.points }); }
+this.L = this.prizes(); UZ.save(); UZ.vibrate('success'); let x = this.pos; while ((195 - 55 - x) / 120 >= 27) x += 24 * 120; this.pos = x; this.mode = 'idle'; this.setState({ done: false, win: -1, balance: UZ.s.points }); }
 };
 }
 }

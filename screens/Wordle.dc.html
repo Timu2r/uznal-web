@@ -77,11 +77,11 @@ button{font-family:inherit}
 </div>
 </sc-if>
 <sc-if value="{{setupOpen}}" hint-placeholder-val="{{false}}">
-<div style="position:fixed;inset:0;z-index:44;background:rgba(3,4,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:uzFade .2s ease both"></div>
+<div onClick="{{closeSetup}}" style="position:fixed;inset:0;z-index:44;background:rgba(3,4,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:uzFade .2s ease both"></div>
 <div role="dialog" aria-modal="true" aria-label="Новая игра" style="position:fixed;left:max(12px,calc(50% - 228px));right:max(12px,calc(50% - 228px));bottom:calc(12px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));z-index:45;max-height:calc(100% - 40px);overflow-y:auto;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:28px;padding:20px 18px 18px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzSheet .34s cubic-bezier(.2,.9,.3,1) both">
 <div style="display:flex;align-items:center;justify-content:space-between">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase">Новая игра</div>
-<sc-if value="{{canClose}}" hint-placeholder-val="{{false}}"><button onClick="{{closeSetup}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></sc-if>
+<sc-if value="{{canClose}}" hint-placeholder-val="{{true}}"><button onClick="{{closeSetup}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></sc-if>
 </div>
 <div style="margin-top:16px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Язык слов</div>
 <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -200,8 +200,13 @@ if ((this.lang === 'ru' ? (this.dict && this.dict.size && !this.dict.has(w)) : (
 const guesses = s.guesses.concat([cur]);
 const win = cur === this.secret;
 const lose = !win && guesses.length >= 6;
-this.setState({ guesses, slots: ['', '', '', '', ''], pos: 0, done: win || lose, secs: Math.round((Date.now() - this.t0) / 1000), msg: win ? 'Узнал с ' + guesses.length + '-й попытки!' : (lose ? 'Не угадал' : '') });
-if (win || lose) { if (this.daily) { UZ.s.wordleDone = new Date().toISOString().slice(0, 10) + ':' + this.level + (this.lang === 'ru' ? '' : ':' + this.lang); } if (win && this.level === 2) UZ.achBump('wordleHard'); const pts = win ? 7 - guesses.length : 0; UZ.roundDone({ ok: win, pts, answer: this.secret, mode: 'Слово дня', game: 'Вордли' }); }
+const secs = Math.round((Date.now() - this.t0) / 1000);
+// очки за победу: 3 за угаданное слово, +1 быстрее минуты, +1 меньше чем за 5 попыток
+const fast = secs < 60, few = guesses.length < 5;
+const pts = win ? 3 + (fast ? 1 : 0) + (few ? 1 : 0) : 0;
+const note = win ? ['Угадал +3', fast ? 'быстрее минуты +1' : '', few ? 'меньше 5 попыток +1' : ''].filter(Boolean).join(', ') : '';
+this.setState({ guesses, slots: ['', '', '', '', ''], pos: 0, done: win || lose, secs, msg: win ? 'Узнал с ' + guesses.length + '-й попытки! +' + pts : (lose ? 'Не угадал' : '') });
+if (win || lose) { if (this.daily) { UZ.s.wordleDone = new Date().toISOString().slice(0, 10) + ':' + this.level + (this.lang === 'ru' ? '' : ':' + this.lang); } if (win && this.level === 2) UZ.achBump('wordleHard'); UZ.roundDone({ ok: win, pts, answer: this.secret, note, mode: 'Слово дня', game: 'Вордли' }); }
 } else if (key === 'BACK') {
 const slots = s.slots.slice();
 let pos = s.pos;
@@ -301,10 +306,11 @@ const slots = s.slots.slice();
 if (!slots[i]) slots[i] = this.secret[i];
 this.setState({ hints: [...hinted, i], slots, msg: (i + 1) + '-я буква: ' + this.secret[i] });
 } },
-setupOpen: !!s.setup, canClose: !s.first,
+setupOpen: !!s.setup, canClose: true,
 setupLabel: (UZ.C.WORDLE_LANGS.find((x) => x[0] === this.lang) || ['', 'Русский'])[1] + ' · ' + ['Лёгкий', 'Средний', 'Сложный'][this.level],
 openSetup: () => { if (s.guesses.length && !s.done) { this.setState({ msg: 'Сначала доиграй это слово' }); return; } this.setState({ setup: true, sLang: this.lang, sLevel: this.level }); },
-closeSetup: () => this.setState({ setup: false }),
+// окно закрывается тапом мимо и крестиком; при первом входе игра стартует с прошлыми языком и сложностью
+closeSetup: () => { if (s.first) this.startWith(this.lang, this.level); else this.setState({ setup: false }); },
 toggleLangs: () => this.setState({ langsOpen: !s.langsOpen }),
 langMoreLabel: s.langsOpen ? 'Скрыть другие языки' : 'Другие языки (' + (UZ.C.WORDLE_LANGS.length - 2) + ')', langRot: s.langsOpen ? 180 : 0, langGridD: s.langsOpen ? 'grid' : 'none',
 langMain: UZ.C.WORDLE_LANGS.slice(0, 2).map(([c, name]) => ({ name, border: s.sLang === c ? accent : '#232A2E', bg: s.sLang === c ? 'rgba(45,212,191,.12)' : '#121618', pick: () => this.setState({ sLang: c }) })),
