@@ -101,7 +101,7 @@ const C = UZ.C, own = UZ.s.owned || {};
 const R = ['Обычный', 'Обычный', 'Редкий', 'Эпический', 'Легендарный'];
 const COL = ['#94A3B8', '#94A3B8', '#38BDF8', '#A78BFA', '#FBBF24'];
 const pickDeco = (r) => {
-const pool = [...C.FRAMES.filter((f) => f.r === r && !f.free && !f.hidden).map((f) => ({ ...f, kind: 'Рамка' })), ...C.BANNERS.filter((b) => b.r === r && !b.free).map((b) => ({ ...b, kind: 'Баннер' }))];
+const pool = [...C.FRAMES.filter((f) => f.r === r && !f.free && !f.hidden).map((f) => ({ ...f, kind: 'Рамка' })), ...C.BANNERS.filter((b) => b.r === r && !b.free && !b.hidden).map((b) => ({ ...b, kind: 'Баннер' }))];
 const fresh = pool.filter((x) => !own[x.id]);
 const d = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
 return d ? { name: d.kind + ' «' + d.name + '»', rarity: R[r], color: COL[r], cta: 'Надеть', deco: d.id, ring: d.kind === 'Рамка' ? d.ring : '', bannerBg: d.kind === 'Баннер' ? d.bg : '', icon: '' } : null;
