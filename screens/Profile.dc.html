@@ -59,9 +59,9 @@ button{font-family:inherit}
 </div>
 </sc-for>
 </div>
-<button onClick="{{openHist}}" aria-label="История очков" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:1.5px solid #1B2124;background:#121618;color:#F0F3F3;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
+<button onClick="{{openHist}}" aria-label="История" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:1.5px solid #1B2124;background:#121618;color:#F0F3F3;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
 <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#0F2E2A;color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">История очков</span><span style="display:block;margin-top:1px;font-size:11px;color:#8C9698">{{histSub}}</span></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">История</span><span style="display:block;margin-top:1px;font-size:11px;color:#8C9698">{{histSub}}</span></span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F7A7D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
 </button>
 <div style="margin:18px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
@@ -105,24 +105,28 @@ button{font-family:inherit}
 </div>
 <sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeHist}}" style="position:fixed;inset:0;z-index:60;background:rgba(3,4,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:uzFade .2s ease both"></div>
-<div role="dialog" aria-modal="true" aria-label="История очков" style="position:fixed;left:max(16px,calc(50% - 200px));right:max(16px,calc(50% - 200px));top:50%;transform:translateY(-50%);z-index:61;height:min(480px,calc(100% - 120px));display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:24px;padding:16px 16px 10px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzModal .3s cubic-bezier(.2,.9,.3,1.2) both">
+<div role="dialog" aria-modal="true" aria-label="История" style="position:fixed;left:max(16px,calc(50% - 200px));right:max(16px,calc(50% - 200px));top:50%;transform:translateY(-50%);z-index:61;height:min(480px,calc(100% - 120px));display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:24px;padding:16px 16px 10px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzModal .3s cubic-bezier(.2,.9,.3,1.2) both">
 <div style="display:flex;align-items:center;justify-content:space-between;flex:none">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">История очков</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">История</div>
 <button onClick="{{closeHist}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
-<div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none">
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#161B1E;border-radius:14px;padding:3px;flex:none">
+<sc-for list="{{histTabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="height:32px;border-radius:11px;border:none;background:{{t.bg}};color:{{t.color}};font-size:12px;font-weight:800;cursor:pointer;transition:background .2s">{{t.name}}</button></sc-for>
+</div>
+<div style="margin-top:8px;display:{{histSumD}};grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none">
 <sc-for list="{{histSum}}" as="h" hint-placeholder-count="3"><div style="border-radius:14px;background:#161B1E;padding:7px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;line-height:1.1;color:{{h.c}}">{{h.v}}</div><div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase">{{h.l}}</div></div></sc-for>
 </div>
 <div style="margin-top:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0">
-<sc-for list="{{histRows}}" as="h" hint-placeholder-count="6"><div>
+<sc-for list="{{histRows}}" as="h" hint-placeholder-count="6"><div onClick="{{h.open}}" style="cursor:{{h.cur}}">
 <div style="display:{{h.dHead}};margin-top:10px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">{{h.day}}</div>
 <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #182023">
+<span style="display:{{h.coverD}};width:40px;height:40px;flex:none;border-radius:10px;background:#181D20 {{h.cover}} center/cover"></span>
 <span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{h.t}}</span><span style="display:{{h.dSub}};margin-top:2px;font-size:11px;color:#8C9698;line-height:1.3">{{h.d}}</span></span>
 <span style="font-size:11px;color:#6F7A7D">{{h.time}}</span>
 <span style="width:44px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{h.color}}">{{h.v}}</span>
 </div>
 </div></sc-for>
-<div style="display:{{histEmptyD}};padding:28px 0;text-align:center;font-size:13px;color:#8C9698">Пока пусто. Сыграй раунд, и здесь появятся очки.</div>
+<div style="display:{{histEmptyD}};padding:28px 0;text-align:center;font-size:13px;color:#8C9698">{{histEmpty}}</div>
 </div>
 </div>
 </sc-if>
@@ -171,10 +175,22 @@ v.histOpen = !!(this.state && this.state.histOpen);
 v.openHist = () => this.setState({ histOpen: true });
 v.closeHist = () => this.setState({ histOpen: false });
 v.histSub = HS.length ? 'Сегодня ' + fmtV(earned((h) => h.when === todayLbl) || 0).replace('−0', '+0') + ', записей ' + HS.length : 'Пока пусто';
+const tab = (this.state && this.state.histTab) || 0;
+v.histTabs = ['Очки', 'Stars', 'Песни'].map((name, i) => ({ name, bg: tab === i ? '#F0F3F3' : 'transparent', color: tab === i ? '#07090A' : '#B9C2C4', pick: () => this.setState({ histTab: i }) }));
+v.histSumD = tab === 0 ? 'grid' : 'none';
 v.histSum = [{ v: '+' + earned((h) => h.when === todayLbl), l: 'Сегодня', c: '#2DD4BF' }, { v: '+' + earned(() => true), l: 'Заработано', c: '#F0F3F3' }, { v: '−' + HS.filter((h) => h.v < 0).reduce((a, h) => a - h.v, 0), l: 'Потрачено', c: '#F87171' }];
+const dayOf = (ts) => ts ? new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) : '';
+const tm = (ts) => ts ? new Date(ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
 let lastDay = '';
-v.histRows = HS.map((h) => { const day = h.when || ''; const head = day !== lastDay; lastDay = day; return { day: day === todayLbl ? 'Сегодня' : day, dHead: head ? 'block' : 'none', t: h.t, d: h.d || '', dSub: h.d ? 'block' : 'none', time: h.ts ? new Date(h.ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '', v: fmtV(h.v), color: h.v < 0 ? '#F87171' : '#2DD4BF' }; });
-v.histEmptyD = HS.length ? 'none' : 'block';
+const head = (day) => { const h = day !== lastDay; lastDay = day; return { day: day === todayLbl ? 'Сегодня' : day, dHead: h ? 'block' : 'none' }; };
+const base = { coverD: 'none', cover: '', open: () => {}, cur: 'default' };
+let rows = [];
+if (tab === 0) rows = HS.map((h) => ({ ...base, ...head(h.when || ''), t: h.t, d: h.d || '', dSub: h.d ? 'block' : 'none', time: tm(h.ts), v: fmtV(h.v), color: h.v < 0 ? '#F87171' : '#2DD4BF' }));
+if (tab === 1) rows = (UZ.s.starsHist || []).map((h) => ({ ...base, ...head(dayOf(h.ts)), t: h.t, d: '', dSub: 'none', time: tm(h.ts), v: (h.v > 0 ? '+' : '−') + Math.abs(h.v) + ' ★', color: h.v < 0 ? '#F87171' : '#FBBF24' }));
+if (tab === 2) rows = (UZ.s.songs || []).map((x) => ({ ...head(dayOf(x.ts)), coverD: 'block', cover: x.cover ? "url('" + x.cover + "')" : '', cur: 'pointer', open: () => UZ.listen(x), t: x.title, d: x.artist, dSub: 'block', time: tm(x.ts), v: x.ok ? '✓' : '✕', color: x.ok ? '#2DD4BF' : '#6F7A7D' }));
+v.histRows = rows;
+v.histEmptyD = rows.length ? 'none' : 'block';
+v.histEmpty = ['Пока пусто. Сыграй раунд, и здесь появятся очки.', 'Пока пусто. Здесь будут пополнения и траты Stars.', 'Пока пусто. Угадай песню, и она появится здесь.'][tab];
 return v;
 }
 _rv() {

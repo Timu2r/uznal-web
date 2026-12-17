@@ -157,7 +157,7 @@ begin(preview) {
 if (!preview) { this.setState({ loading: false, playing: true }); return; }
 UZ.play(preview, 20, () => this.setState({ playing: false }), () => this.setState({ loading: false, playing: true }), () => this.setState({ loading: false, playing: false }));
 }
-finish(ok, p) { const it = this.state.items[this.right]; UZ.roundDone({ ok, pts: p, answer: it.name, img: it.img, mode: 'Картинка + звук', game: this.state.mode === 'games' ? 'Игры' : (this.state.mode === 'music' ? 'Музыка' : 'Мемы') }); }
+finish(ok, p) { const it = this.state.items[this.right]; if (this.state.mode === 'music' && it) UZ.songAdd({ title: it.name, artist: it.sub, cover: it.img, preview: this.state.preview || '' }, ok); UZ.roundDone({ ok, pts: p, answer: it.name, img: it.img, mode: 'Картинка + звук', game: this.state.mode === 'games' ? 'Игры' : (this.state.mode === 'music' ? 'Музыка' : 'Мемы') }); }
 pts(t) { return t > 15 ? 3 : t > 8 ? 2 : t > 0 ? 1 : 0; }
 choose(i) {
 const s = this.state;
