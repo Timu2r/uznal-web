@@ -1,0 +1,39 @@
+// Плавность: слабые устройства, пауза анимаций при прокрутке, заранее загруженные экраны
+(() => {
+  const html = document.documentElement;
+  const mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
+  if (mem <= 4 || cores <= 4) html.classList.add('uz-weak');
+
+  const css = document.createElement('style');
+  css.textContent = [
+    '.uz-sheet,.uz-modal{will-change:transform,opacity;backface-visibility:hidden}',
+    '.uz-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
+    '#root>[data-uz-root]{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}',
+    '#root nav{transform:translateZ(0)}',
+    'html.uz-weak #root nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(22,26,28,.97)!important}',
+    'html.uz-weak .g{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(12,16,18,.9)!important}',
+    'html.uz-weak.uz-scroll #root *,html.uz-weak.uz-scroll #root *:before{animation-play-state:paused!important}'
+  ].join('');
+  document.head.appendChild(css);
+
+  // пока листают, на слабых телефонах вечные анимации стоят на паузе
+  let t = 0;
+  document.addEventListener('scroll', () => {
+    if (!html.classList.contains('uz-weak')) return;
+    if (!t) html.classList.add('uz-scroll');
+    clearTimeout(t);
+    t = setTimeout(() => { t = 0; html.classList.remove('uz-scroll'); }, 160);
+  }, { capture: true, passive: true });
+
+  // экраны грузим заранее по одному, когда телефон свободен, чтобы панели открывались сразу
+  const list = ['Profile', 'Shop', 'Top', 'Prizes', 'Wordle', 'MusicHub', 'Settings', 'Achievements', 'ProfileEdit', 'Round', 'RoundMusic', 'RoundVideo', 'MemeSound', 'Rebus', 'Emoji', 'Spin', 'Result', 'PlacesSetup', 'Places', 'Author', 'MusicBattle'];
+  const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 400));
+  const next = () => {
+    const UZ = window.UZ;
+    if (!UZ || !UZ.prefetch) return setTimeout(next, 500);
+    const name = list.shift();
+    if (!name) return;
+    Promise.resolve(UZ.prefetch(name)).catch(() => {}).then(() => idle(next));
+  };
+  setTimeout(() => idle(next), 1200);
+})();
