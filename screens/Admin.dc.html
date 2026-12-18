@@ -198,6 +198,15 @@ const base = { kind, id: '', name: '', r: 2, price: 20, img: '', c1: kind === 'f
 this.setState({ ed: Object.assign(base, d || {}, { kind }), edMsg: '' });
 }
 setEd(k, v) { this.setState({ ed: Object.assign({}, this.state.ed, { [k]: v }) }); }
+// для предпросмотра короткая ссылка blob: вместо картинки целиком в стиле, иначе каждое движение ползунка перерисовывает мегабайты
+prevUrl() {
+if (this.pvSrc !== this.dataUrl) {
+if (this.pvUrl) { try { URL.revokeObjectURL(this.pvUrl); } catch (e) {} }
+this.pvSrc = this.dataUrl; this.pvUrl = this.dataUrl;
+try { const m = this.dataUrl.match(/^data:([^;]+);base64,(.*)$/); if (m) { const b = atob(m[2]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); this.pvUrl = URL.createObjectURL(new Blob([a], { type: m[1] })); } } catch (e) {}
+}
+return this.pvUrl;
+}
 pickImg() {
 const i = document.createElement('input');
 i.type = 'file'; i.accept = 'image/png,image/jpeg,image/webp,image/gif'; i.style.display = 'none';
@@ -422,7 +431,7 @@ const tu = u.photo_url ? 'url("' + u.photo_url + '") center/cover' : 'linear-gra
 let pv = {};
 if (ed) {
 const t = Object.assign({}, ed, { img: ed.img === 'new' ? 'X' : ed.img });
-const swap = (x) => (this.dataUrl ? String(x).replace('url(./X)', 'url("' + this.dataUrl + '")') : String(x));
+const swap = (x) => (this.dataUrl ? String(x).replace('url(./X)', 'url("' + this.prevUrl() + '")') : String(x));
 if (ed.kind === 'f') { const v = UZ.frameOf(t); pv = { ring: swap(v.ring), w: (ed.w || 4) + 'px', glow: v.glow || 'none', anim: ed.spin ? 'uzSpin 6s linear infinite' : 'none', ava: tu }; }
 else { const v = UZ.bannerOf(t); pv = { bg: swap(v.bg), ava: tu }; }
 }
