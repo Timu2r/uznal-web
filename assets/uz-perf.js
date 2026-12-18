@@ -6,6 +6,8 @@
 
   const css = document.createElement('style');
   css.textContent = [
+    // анимация входа экрана не должна оставаться на нём: иначе окна с position:fixed встают посреди длинной страницы
+    '#root>[data-uz-root]{animation-fill-mode:backwards!important}',
     '.uz-sheet,.uz-modal{will-change:transform,opacity;backface-visibility:hidden}',
     '.uz-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
     '#root>[data-uz-root]{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}',
