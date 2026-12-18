@@ -16,11 +16,8 @@
 @keyframes uzgspin{to{transform:rotate(360deg)}}
 /* у Яндекса прячем только ссылку «Открыть в Яндекс Картах»: она показывает ответ. Логотип и условия остаются */
 #uz-sv-0 [class*="panorama-gotoymaps"],#uz-sv-1 [class*="panorama-gotoymaps"]{display:none!important}
-/* Mapillary: свои стрелки перехода и их место над нижней панелью; подпись автора снимка остаётся по лицензии */
-.uzg-pano .mapillary-direction-perspective{translate:0 -92px}
-.uzg-pano .mapillary-direction-arrow-step,.uzg-pano .mapillary-direction-arrow-inactive{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgNTguNzciPjxwYXRoIGQ9Ik0xNCA0NiBMNTAgMTIgTDg2IDQ2IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoNCwxOCwxNSwuNzUpIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTQgNDYgTDUwIDEyIEw4NiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkRENEJGIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=") center/contain no-repeat!important}
-.uzg-pano .mapillary-direction-arrow-spherical{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgNTguNzciPjxwYXRoIGQ9Ik0xNCA0NiBMNTAgMTIgTDg2IDQ2IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoNCwxOCwxNSwuNzUpIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTQgNDYgTDUwIDEyIEw4NiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjBGM0YzIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=") center/contain no-repeat!important}
-.uzg-pano .mapillary-direction-circle:hover,.uzg-pano .mapillary-direction-circle-sequence:hover,.uzg-pano .mapillary-direction-circle-highlight,.uzg-pano .mapillary-direction-circle-sequence-highlight,.uzg-pano .mapillary-direction-turn-circle:hover{background:rgba(45,212,191,.22)!important}
+/* Mapillary: стрелки перехода подняты над окошком карты; подпись автора снимка остаётся по лицензии */
+.uzg-pano .mapillary-direction-perspective{translate:0 -150px}
 @media (min-width:720px){
 .uzg-sheet{left:auto;right:16px;bottom:16px;width:460px;height:min(540px,calc(100% - 110px));border-radius:22px;border:1px solid #1E3A40}
 }
@@ -62,8 +59,17 @@
 </div>
 
 <sc-if value="{{exploring}}" hint-placeholder-val="{{true}}">
-<div style="position:absolute;left:16px;right:16px;bottom:calc(42px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:10px;pointer-events:none">
-<button onClick="{{useHint}}" aria-label="{{hintAria}}" class="g" style="position:relative;width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;flex:none;opacity:{{hintOp}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-7px;right:-7px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #0E1A1F;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;gap:2px;text-transform:none">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
+<div style="position:absolute;left:16px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:10px">
+<button onClick="{{useHint}}" aria-label="{{hintAria}}" class="g" style="position:relative;width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{hintOp}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-7px;right:-7px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #0E1A1F;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;gap:2px;text-transform:none">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
+<button onClick="{{skip}}" aria-label="Пропустить место" class="g" style="width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button>
+</div>
+<div onClick="{{openMap}}" role="button" aria-label="Открыть карту" class="g" style="position:absolute;right:16px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:5;width:170px;padding:6px;border-radius:18px;cursor:pointer;box-sizing:border-box">
+<div style="position:relative;width:156px;height:96px;border-radius:12px;overflow:hidden;background:#0E1A1F">
+<div id="uz-mini" class="uzg-mini" data-uz-keep="1" style="position:absolute;inset:0;pointer-events:none"></div>
+</div>
+<div style="margin-top:6px;height:30px;border-radius:12px;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;text-transform:uppercase">{{miniLabel}}</div>
+</div>
+</sc-if></span></button>
 <button onClick="{{skip}}" aria-label="Пропустить место" class="g" style="width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button>
 <div style="flex:1"></div>
 <button onClick="{{openMap}}" aria-label="Открыть карту и поставить метку" style="pointer-events:auto;flex:none;height:48px;padding:0 18px 0 14px;border:none;border-radius:24px;background:{{accent}};color:#062B26;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 16px rgba(45,212,191,.25);font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>{{miniLabel}}</button>
@@ -227,8 +233,8 @@ if (band) band.style.transform = 'translateX(' + (85 - (this.heading + 360) * 1.
 }
 componentWillUnmount() {
 clearInterval(this.iv);
-if (this.gmap) { this.gmap.remove(); this.gmap = null; }
-if (this.mini) { this.mini.remove(); this.mini = null; }
+if (this.gmap) { this.gmap.remove(); this.gmap = null; this.gmapView = null; }
+if (this.mini) { this.mini.remove(); this.mini = null; this.miniSized = false; }
 for (const k of [0, 1]) this.clearView(k);
 const w = window.Telegram && window.Telegram.WebApp;
 if (this.state.fs && w && w.exitFullscreen) try { w.exitFullscreen(); } catch (e) {}
@@ -251,16 +257,15 @@ try { const r = await Promise.race([this.ym.panorama.locate([lat, lng], { layer:
 }
 // Mapillary: случайный снимок рядом с точкой, сначала круговые
 async mFind(lat, lng) {
-const d = 0.008;
-const u = 'https://graph.mapillary.com/images?access_token=' + encodeURIComponent(UZ.mlyToken) + '&fields=id,computed_geometry,geometry,is_pano&limit=40&bbox=' + [lng - d, lat - d, lng + d, lat + d].map((x) => x.toFixed(6)).join(',');
+const d = 0.012;
+const u = 'https://graph.mapillary.com/images?access_token=' + encodeURIComponent(UZ.mlyToken) + '&is_pano=true&fields=id,computed_geometry,geometry,is_pano&limit=40&bbox=' + [lng - d, lat - d, lng + d, lat + d].map((x) => x.toFixed(6)).join(',');
 try {
 const ctl = new AbortController();
 const tm = setTimeout(() => ctl.abort(), 6000);
 const j = await fetch(u, { signal: ctl.signal }).then((r) => r.json()).finally(() => clearTimeout(tm));
-const list = (j.data || []).filter((x) => x.computed_geometry || x.geometry);
-if (!list.length) return null;
-const pano = list.filter((x) => x.is_pano);
-const from = pano.length ? pano : list;
+// только круговые панорамы на 360: обычные фото с телефона или машины не берём
+const from = (j.data || []).filter((x) => x.is_pano && (x.computed_geometry || x.geometry));
+if (!from.length) return null;
 const x = from[Math.floor(Math.random() * from.length)];
 const c = (x.computed_geometry || x.geometry).coordinates;
 return { id: x.id, lat: c[1], lng: c[0] };
@@ -307,7 +312,7 @@ return { ...raw, src: 'e' };
 // первый найденный из пачки, не дожидаясь остальных
 const first = (ps) => new Promise((res) => { let left = ps.length; ps.forEach((p) => p.then((v) => { if (v) res(v); else if (--left === 0) res(null); }, () => { if (--left === 0) res(null); })); });
 let spot = null;
-const rounds = this.useM ? 6 : 3;
+const rounds = this.useM ? 8 : 3;
 for (let i = 0; i < rounds && !spot; i++) {
 // после двух пустых пачек в стране берём места в крупных городах: там снимков больше
 const big = i >= 2 && this.useM && this.opts.scope === 1;
@@ -415,11 +420,11 @@ const [c, z] = this.home();
 this.mini = L.map(mi, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false }).setView(c, Math.max(0, z - 1));
 this.tiles().addTo(this.mini);
 this.miniLayer = L.layerGroup().addTo(this.mini);
-} else if (!mi && this.mini) { this.mini.remove(); this.mini = null; }
+} else if (!mi && this.mini) { this.mini.remove(); this.mini = null; this.miniSized = false; }
 if (this.mini) {
 this.miniLayer.clearLayers();
 if (s.pin) { L.circleMarker([s.pin.lat, s.pin.lng], { radius: 5, color: '#07090A', weight: 2, fillColor: '#2DD4BF', fillOpacity: 1 }).addTo(this.miniLayer); }
-setTimeout(() => this.mini && this.mini.invalidateSize(), 50);
+if (!this.miniSized) { this.miniSized = true; setTimeout(() => this.mini && this.mini.invalidateSize(), 50); }
 }
 const el = root && root.querySelector('#uz-gmap');
 if (el && (s.view === 'map' || s.view === 'done')) {
@@ -431,7 +436,8 @@ m.on('click', (e) => { if (this.state.view !== 'map') return; const ll = e.latln
 this.gmap = m;
 this.layer = L.layerGroup().addTo(m);
 }
-setTimeout(() => this.gmap && this.gmap.invalidateSize(), 60);
+// размер карты пересчитываем только когда она появилась, а не каждую секунду таймера: иначе щипок дёргается
+if (this.gmapView !== s.view) { this.gmapView = s.view; setTimeout(() => this.gmap && this.gmap.invalidateSize(), 60); }
 this.layer.clearLayers();
 const pinIcon = (color) => L.divIcon({ className: '', iconSize: [26, 34], iconAnchor: [13, 33], html: '<svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33s11-11.5 11-20A11 11 0 002 13c0 8.5 11 20 11 20z" fill="' + color + '" stroke="#07090A" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#07090A"/></svg>' });
 if (s.pin) L.marker([s.pin.lat, s.pin.lng], { icon: pinIcon('#2DD4BF'), interactive: false }).addTo(this.layer);
