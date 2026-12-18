@@ -103,6 +103,13 @@ button{font-family:inherit}
 </div>
 <div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:11px;color:#8C9698"><span style="display:flex;color:#8C9698"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Каждую заявку проверяем вручную</div>
 </div>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{false}}">
+<button onClick="{{openAdmin}}" style="margin:14px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;border:1.5px dashed #3A2E12;background:#14110A;color:#F0F3F3;text-align:left;cursor:pointer">
+<span style="width:40px;height:40px;flex:none;border-radius:12px;background:#2A2210;color:#FBBF24;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">Админ-панель</span><span style="display:block;margin-top:1px;font-size:11px;color:#8C9698">Видна только тебе</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C9698" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</sc-if>
 <sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeHist}}" style="position:fixed;inset:0;z-index:60;background:rgba(3,4,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:uzFade .2s ease both"></div>
 <div role="dialog" aria-modal="true" aria-label="История" style="position:fixed;left:max(16px,calc(50% - 200px));right:max(16px,calc(50% - 200px));top:50%;transform:translateY(-50%);z-index:61;height:min(480px,calc(100% - 120px));display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:24px;padding:16px 16px 10px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzModal .3s cubic-bezier(.2,.9,.3,1.2) both">
@@ -166,6 +173,8 @@ v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
 v.addPlaylist = () => UZ.go('Author', { tab: 'playlist' });
 v.addMeme = () => UZ.go('Author', { tab: 'meme' });
 v.addGame = () => UZ.go('Author', { tab: 'game' });
+v.isAdmin = UZ.isAdmin();
+v.openAdmin = () => UZ.go('Admin');
 // история очков: отдельная панель
 const HS = UZ.s.history || [];
 const todayLbl = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });

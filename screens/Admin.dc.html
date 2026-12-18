@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Админ-панель</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#07090A}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;padding:16px 20px 40px;position:relative;overflow-y:auto;scrollbar-width:none">
+<div style="display:flex;align-items:center;gap:10px">
+<a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Админ-панель</div>
+<div style="margin-top:4px;font-size:12px;color:#8C9698">Меняет только твой профиль на этом телефоне</div>
+</div>
+</div>
+
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{stats}}" as="x" hint-placeholder-count="3"><div style="border-radius:14px;background:#121618;padding:9px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.1;color:{{x.c}}">{{x.v}}</div><div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8C9698">{{x.l}}</div></div></sc-for>
+</div>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="margin-top:20px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">{{g.title}}</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{g.items}}" as="b" hint-placeholder-count="4"><button onClick="{{b.run}}" style="min-height:52px;border-radius:14px;border:1px solid {{b.border}};background:{{b.bg}};color:{{b.color}};padding:8px 12px;text-align:left;font-size:13px;font-weight:700;line-height:1.25;cursor:pointer">{{b.label}}<span style="display:block;margin-top:2px;font-size:11px;font-weight:500;color:#8C9698">{{b.sub}}</span></button></sc-for>
+</div>
+</sc-for>
+
+<div style="margin-top:20px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Сведения</div>
+<div style="margin-top:8px;border-radius:16px;background:#121618;padding:6px 14px">
+<sc-for list="{{info}}" as="i" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #182023;font-size:12px"><span style="color:#8C9698">{{i.k}}</span><span style="font-weight:700;text-align:right;word-break:break-all">{{i.v}}</span></div></sc-for>
+</div>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;max-width:calc(100% - 40px);padding:11px 16px;border-radius:14px;background:#F0F3F3;color:#07090A;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:uzFade .2s ease both">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { toast: '', info: {} };
+if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
+}
+componentDidMount() {
+// проверка серверов
+UZ.apiBase(true).then((u) => this.setState({ info: Object.assign({}, this.state.info, { api: u || 'не отвечает' }) }));
+UZ.topBase().then((u) => this.setState({ info: Object.assign({}, this.state.info, { top: u || 'нет' }) }));
+}
+say(t) { this.setState({ toast: t }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); UZ.vibrate('success'); }
+act(fn, msg) { return () => { fn(); UZ.save(); this.say(msg); }; }
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF';
+const S = UZ.s, C = UZ.C, u = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user) || {};
+const today = new Date().toISOString().slice(0, 10);
+const btn = (label, sub, run, kind) => ({ label, sub, run, bg: kind === 'danger' ? '#1A0F10' : '#121618', border: kind === 'danger' ? '#3A1A1C' : '#1E2427', color: kind === 'danger' ? '#FCA5A5' : '#F0F3F3' });
+const stars = (n) => this.act(() => { S.stars = Math.max(0, S.stars + n); UZ.starsLog(n, 'Админ: начисление'); }, (n > 0 ? '+' : '') + n + ' Stars');
+const pts = (n) => this.act(() => UZ.addPoints(n, 'Админ', 'начислено вручную'), '+' + n + ' очков');
+const groups = [
+{ title: 'Валюта', items: [
+btn('+100 Stars', 'на баланс', stars(100)),
+btn('+1000 Stars', 'на баланс', stars(1000)),
+btn('+100 очков', 'в рейтинг тоже', pts(100)),
+btn('+1000 очков', 'в рейтинг тоже', pts(1000)),
+btn('Обнулить Stars', 'баланс станет 0', this.act(() => { UZ.starsLog(-S.stars, 'Админ: обнуление'); S.stars = 0; }, 'Stars обнулены'), 'danger')
+] },
+{ title: 'Открыть всё', items: [
+btn('Все достижения', C.ACH.length + ' штук', this.act(() => { for (const d of C.ACH) if (!S.ach.got[d.id]) S.ach.got[d.id] = Date.now(); }, 'Все достижения открыты')),
+btn('Все рамки и баннеры', 'включая скрытые', this.act(() => { const o = Object.assign({}, S.owned); for (const f of C.FRAMES) o[f.id] = true; for (const b of C.BANNERS) o[b.id] = true; S.owned = o; }, 'Всё украшение открыто')),
+btn('+10 подсказок', 'не сгорают', this.act(() => { S.bonusHints = (S.bonusHints || 0) + 10; }, '+10 подсказок')),
+btn('+3 заморозки серии', 'для серии дней', this.act(() => { S.streak.freeze = (S.streak.freeze || 0) + 3; }, '+3 заморозки'))
+] },
+{ title: 'Сбросить', items: [
+btn('Подсказки на сегодня', 'снова 2 бесплатных', this.act(() => { S.hints = { day: '', used: 0 }; }, 'Подсказки сброшены')),
+btn('Слово дня Вордли', 'можно сыграть ещё раз', this.act(() => { S.wordleDone = ''; }, 'Вордли сброшен')),
+btn('Повторы песен и мемов', 'всё снова как новое', this.act(() => { try { Object.keys(localStorage).filter((k) => /^uznal-(played|played-ids|mine-seen|games-seen|memes-seen-)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) {} }, 'Списки «уже было» очищены')),
+btn('Достижения', 'закрыть все обратно', this.act(() => { S.ach.got = {}; }, 'Достижения закрыты'), 'danger'),
+btn('Историю', 'очки, Stars, песни', this.act(() => { S.history = []; S.starsHist = []; S.songs = []; }, 'История очищена'), 'danger')
+] },
+{ title: 'Переходы', items: [
+btn('Рулетка', 'открыть', () => UZ.go('Prizes')),
+btn('Магазин', 'открыть', () => UZ.go('Shop')),
+btn('Стать автором', 'проверить заявки', () => UZ.go('Author', { tab: 'meme' })),
+btn('Все достижения', 'список', () => UZ.go('Achievements'))
+] }
+];
+const I = this.state.info;
+return {
+accent,
+stats: [{ v: S.stars, l: 'Stars', c: '#FBBF24' }, { v: S.points, l: 'Очки', c: accent }, { v: Object.keys(S.ach.got).length + '/' + C.ACH.length, l: 'Достижения', c: '#F0F3F3' }],
+groups,
+info: [
+{ k: 'Telegram ID', v: String(u.id || 'нет (не в Telegram)') },
+{ k: 'Ник', v: u.username ? '@' + u.username : 'нет' },
+{ k: 'Платформа', v: (window.Telegram && Telegram.WebApp && Telegram.WebApp.platform) || 'браузер' },
+{ k: 'Версия игры', v: String(UZ.version || '') },
+{ k: 'Сервер бота', v: I.api === undefined ? 'проверяю…' : I.api },
+{ k: 'Сервер рейтинга', v: I.top === undefined ? 'проверяю…' : I.top },
+{ k: 'Сегодня', v: today }
+],
+toastOn: !!this.state.toast, toast: this.state.toast
+};
+}
+}
+</script>
+</body>
+</html>
