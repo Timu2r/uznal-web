@@ -17,6 +17,7 @@
 <div style="flex:1;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Админ-панель</div>
 <div style="margin-top:4px;font-size:12px;color:#8C9698">Кнопки сверху меняют только твой профиль, разделы ниже меняют игру для всех</div>
+<div style="margin-top:3px;font-size:11px;color:#55605F">Сборка {{build}}</div>
 </div>
 </div>
 
@@ -479,7 +480,7 @@ const tabs = ['Шансы', 'Украшения', 'Музыка', 'Плейли�
 const preset = (name, o) => ({ name, on: () => this.setState({ odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, o) }) });
 return {
 accent,
-tabs, tOdds: st.tab === 0, tDeco: st.tab === 1, tMusic: st.tab === 2, tPl: st.tab === 3,
+build: window.UZ_BUILD || 'старая', tabs, tOdds: st.tab === 0, tDeco: st.tab === 1, tMusic: st.tab === 2, tPl: st.tab === 3,
 presets: [preset('Обычно', {}), preset('Щедро', { epic: 2, legend: 3 }), preset('Праздник', { rare: 1.5, epic: 3, legend: 5 })],
 q: st.q, onQ: (e) => this.onQ(e.target.value), lnk: st.lnk, onLnk: (e) => this.setState({ lnk: e.target.value }), addLnk: () => this.addLink(), addFiles: () => this.pickFiles(), lnkMsg: st.lnkMsg, lnkMsgD: st.lnkMsg ? 'block' : 'none', found, picked, hasPicked: picked.length > 0,
 pickedLabel: st.tab === 3 ? 'В плейлисте: ' + picked.length + (picked.length < 5 ? ' из 5 минимум' : '') : 'Выбрано: ' + picked.length,
