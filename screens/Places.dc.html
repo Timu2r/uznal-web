@@ -63,16 +63,11 @@
 <button onClick="{{useHint}}" aria-label="{{hintAria}}" class="g" style="position:relative;width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{hintOp}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-7px;right:-7px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #0E1A1F;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;gap:2px;text-transform:none">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
 <button onClick="{{skip}}" aria-label="Пропустить место" class="g" style="width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button>
 </div>
-<div onClick="{{openMap}}" role="button" aria-label="Открыть карту" class="g" style="position:absolute;right:16px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:5;width:170px;padding:6px;border-radius:18px;cursor:pointer;box-sizing:border-box">
+<div id="uz-minibox" onClick="{{openMap}}" role="button" aria-label="Открыть карту. Окошко можно перетащить" class="g" style="position:absolute;right:16px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:5;width:170px;padding:6px;border-radius:18px;cursor:pointer;box-sizing:border-box;touch-action:none;transform:{{miniTf}}">
 <div style="position:relative;width:156px;height:96px;border-radius:12px;overflow:hidden;background:#0E1A1F">
 <div id="uz-mini" class="uzg-mini" data-uz-keep="1" style="position:absolute;inset:0;pointer-events:none"></div>
 </div>
 <div style="margin-top:6px;height:30px;border-radius:12px;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;text-transform:uppercase">{{miniLabel}}</div>
-</div>
-</sc-if></span></button>
-<button onClick="{{skip}}" aria-label="Пропустить место" class="g" style="width:48px;height:48px;padding:0;border-radius:50%;color:#F0F3F3;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button>
-<div style="flex:1"></div>
-<button onClick="{{openMap}}" aria-label="Открыть карту и поставить метку" style="pointer-events:auto;flex:none;height:48px;padding:0 18px 0 14px;border:none;border-radius:24px;background:{{accent}};color:#062B26;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 16px rgba(45,212,191,.25);font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;white-space:nowrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>{{miniLabel}}</button>
 </div>
 </sc-if>
 
@@ -174,6 +169,37 @@ this.limit = [180, 60, 30][this.opts.level] || 180;
 this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], used: 0, fs: false };
 }
 componentDidMount() {
+// окошко карты можно перетащить в любое место; короткий тап открывает карту
+const mp = UZ.s.miniPos || [0, 0];
+this.mx = mp[0]; this.my = mp[1];
+this.onMiniDown = (e) => {
+const box = e.target.closest && e.target.closest('#uz-minibox');
+if (!box) return;
+const root = box.offsetParent || document.body;
+const rr = root.getBoundingClientRect(), br = box.getBoundingClientRect();
+this.drag = { box, x: e.clientX, y: e.clientY, mx: this.mx, my: this.my, moved: false,
+minX: this.mx - (br.left - rr.left - 8), maxX: this.mx + (rr.right - br.right - 8), minY: this.my - (br.top - rr.top - 70), maxY: this.my + (rr.bottom - br.bottom - 8) };
+try { box.setPointerCapture(e.pointerId); } catch (er) {}
+};
+this.onMiniMove = (e) => {
+const d = this.drag; if (!d) return;
+const dx = e.clientX - d.x, dy = e.clientY - d.y;
+if (!d.moved && Math.hypot(dx, dy) < 8) return;
+d.moved = true;
+this.mx = Math.max(d.minX, Math.min(d.maxX, d.mx + dx));
+this.my = Math.max(d.minY, Math.min(d.maxY, d.my + dy));
+d.box.style.transform = 'translate(' + this.mx + 'px,' + this.my + 'px)';
+e.preventDefault();
+};
+this.onMiniUp = () => {
+const d = this.drag; if (!d) return;
+this.drag = null;
+if (d.moved) { this.miniDragged = Date.now(); UZ.s.miniPos = [Math.round(this.mx), Math.round(this.my)]; UZ.save(); this.forceUpdate(); }
+};
+document.addEventListener('pointerdown', this.onMiniDown, true);
+document.addEventListener('pointermove', this.onMiniMove, { passive: false });
+document.addEventListener('pointerup', this.onMiniUp, true);
+document.addEventListener('pointercancel', this.onMiniUp, true);
 const warm = document.getElementById('uz-warm');
 if (warm) setTimeout(() => warm.remove(), 3000);
 this.iv = setInterval(() => {
@@ -233,11 +259,41 @@ if (band) band.style.transform = 'translateX(' + (85 - (this.heading + 360) * 1.
 }
 componentWillUnmount() {
 clearInterval(this.iv);
+document.removeEventListener('pointerdown', this.onMiniDown, true);
+document.removeEventListener('pointermove', this.onMiniMove);
+document.removeEventListener('pointerup', this.onMiniUp, true);
+document.removeEventListener('pointercancel', this.onMiniUp, true);
 if (this.gmap) { this.gmap.remove(); this.gmap = null; this.gmapView = null; }
 if (this.mini) { this.mini.remove(); this.mini = null; this.miniSized = false; }
 for (const k of [0, 1]) this.clearView(k);
 const w = window.Telegram && window.Telegram.WebApp;
 if (this.state.fs && w && w.exitFullscreen) try { w.exitFullscreen(); } catch (e) {}
+}
+async tapGo(v, to) {
+if (this.tapBusy) return;
+this.tapBusy = true;
+try {
+const [img, at] = await Promise.all([v.getImage(), v.getPosition()]);
+const m = (a, b) => { const k = Math.PI / 180, x = (b.lng - a.lng) * Math.cos((a.lat + b.lat) / 2 * k), y = b.lat - a.lat; return Math.sqrt(x * x + y * y) * 111320; };
+let tgt = to;
+const far = m(at, to);
+if (far > 45) { const f = 45 / far; tgt = { lng: at.lng + (to.lng - at.lng) * f, lat: at.lat + (to.lat - at.lat) * f }; }
+const d = 0.0006;
+const u = 'https://graph.mapillary.com/images?access_token=' + encodeURIComponent(UZ.mlyToken) + '&is_pano=true&fields=id,computed_geometry,geometry&limit=30&bbox=' + [tgt.lng - d, tgt.lat - d, tgt.lng + d, tgt.lat + d].map((x) => x.toFixed(6)).join(',');
+const j = await (await fetch(u)).json();
+let best = null, bd = 1e9;
+for (const x of j.data || []) {
+const g = (x.computed_geometry || x.geometry || {}).coordinates;
+if (!g || x.id === (img && img.id)) continue;
+const p = { lng: g[0], lat: g[1] };
+const fromMe = m(at, p);
+if (fromMe < 3 || fromMe > 80) continue;
+const dd = m(tgt, p);
+if (dd < bd) { bd = dd; best = x.id; }
+}
+if (best && bd < 30) await v.moveTo(best);
+} catch (e) { /* не нашлось панорамы рядом */ }
+this.tapBusy = false;
 }
 frame(i) { return document.getElementById('uz-pano-' + i); }
 elFor(i, src) { return src === 'e' ? this.frame(i) : document.getElementById('uz-sv-' + i); }
@@ -343,6 +399,9 @@ setTimeout(done, 1400);
 const v = new this.mly.Viewer({ accessToken: UZ.mlyToken, container: el, imageId: spot.mid, component: { cover: false, bearing: false, sequence: false, zoom: false, spatial: false, tag: false, popup: false, marker: false, slider: false, keyboard: true } });
 v.on('bearing', (e) => { job.h = e.bearing; if (this.curJob === job) this.setHeading(e.bearing); });
 v.on('image', () => setTimeout(done, 400));
+// тап по дороге: переходим к ближайшей круговой панораме у точки, куда нажали
+v.on('mousedown', (e) => { this.mDown = e.pixelPoint; });
+v.on('click', (e) => { const d = this.mDown, oe = e.originalEvent, tg = oe && oe.target; if ((tg && tg.closest && tg.closest('[class*="mapillary-direction"]')) || !e.lngLat || (d && Math.hypot(e.pixelPoint[0] - d[0], e.pixelPoint[1] - d[1]) > 10)) return; this.tapGo(v, e.lngLat); });
 this.views[i] = { t: 'm', o: v };
 job.heading = () => job.h;
 setTimeout(done, 8000);
@@ -544,7 +603,8 @@ helpSteps: [
 { n: '4', t: '«Подсказка» откроет часть света, страну или район: 2 в день бесплатно, дальше по 5 звёзд. «Пропуск» сразу покажет ответ, очков за место не будет.' }
 ],
 openHelp: () => this.setState({ helpOpen: true }), closeHelp: () => this.setState({ helpOpen: false }), helpOpen: !!s.helpOpen,
-openMap: () => this.setState({ view: 'map' }),
+openMap: () => { if (this.miniDragged && Date.now() - this.miniDragged < 400) return; this.setState({ view: 'map' }); },
+miniTf: 'translate(' + (this.mx || 0) + 'px,' + (this.my || 0) + 'px)',
 closeMap: () => this.setState({ view: 'explore' }),
 zoomIn: () => this.gmap && this.gmap.zoomIn(),
 zoomOut: () => this.gmap && this.gmap.zoomOut(),

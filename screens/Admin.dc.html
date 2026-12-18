@@ -16,7 +16,7 @@
 <a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Админ-панель</div>
-<div style="margin-top:4px;font-size:12px;color:#8C9698">Меняет только твой профиль на этом телефоне</div>
+<div style="margin-top:4px;font-size:12px;color:#8C9698">Кнопки сверху меняют только твой профиль, разделы ниже меняют игру для всех</div>
 </div>
 </div>
 
@@ -31,10 +31,68 @@
 </div>
 </sc-for>
 
+<div style="margin-top:20px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Шансы рулетки для всех</div>
+<div style="margin-top:8px;border-radius:16px;background:#121618;padding:10px 14px 14px">
+<sc-for list="{{oddsRows}}" as="o" hint-placeholder-count="4">
+<label style="display:block;padding:6px 0"><span style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span style="color:{{o.color}}">{{o.name}}</span><span>×{{o.m}} · {{o.pct}}</span></span>
+<input type="range" min="0" max="10" step="0.5" value="{{o.m}}" onChange="{{o.on}}" style="width:100%;margin:2px 0 0;accent-color:{{accent}}"></label>
+</sc-for>
+<div style="margin-top:6px;font-size:11px;color:#8C9698;line-height:1.35">×1 значит как обычно, ×0 убирает эту редкость из рулетки</div>
+<div style="display:flex;gap:8px;margin-top:10px"><button onClick="{{saveOdds}}" style="flex:1;min-height:44px;border-radius:14px;border:none;background:{{accent}};color:#062B26;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer">Сохранить для всех</button><button onClick="{{resetOdds}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">Как было</button></div>
+</div>
+
+<div style="margin-top:20px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Свои рамки и баннеры</div>
+<div style="margin-top:8px;display:flex;gap:8px"><button onClick="{{newFrame}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">+ Рамка</button><button onClick="{{newBanner}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">+ Баннер</button></div>
+<sc-for list="{{decoList}}" as="d" hint-placeholder-count="2">
+<div style="margin-top:8px;display:flex;align-items:center;gap:10px;border-radius:14px;background:#121618;padding:8px 10px">
+<div style="width:{{d.pw}};height:36px;flex:none;border-radius:{{d.pr}};background:{{d.bg}};position:relative"><div style="display:{{d.dIn}};position:absolute;inset:{{d.w}};border-radius:50%;background:#0B0E0F"></div></div>
+<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{d.name}}</div><div style="font-size:11px;color:#8C9698">{{d.sub}}</div></div>
+<button onClick="{{d.edit}}" style="height:34px;border-radius:10px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 10px;font-size:12px;font-weight:700">Изменить</button>
+<button onClick="{{d.del}}" aria-label="Убрать" style="height:34px;border-radius:10px;border:1px solid #3A1A1C;background:#1A0F10;color:#FCA5A5;padding:0 10px;font-size:12px;font-weight:700">Убрать</button>
+</div>
+</sc-for>
+
+<div style="margin-top:20px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Плейлисты и музыка</div>
+<div style="margin-top:8px;border-radius:16px;background:#121618;padding:12px;display:flex;flex-direction:column;gap:8px">
+<input value="{{plTitle}}" onChange="{{onPlTitle}}" maxlength="60" placeholder="Название плейлиста" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit">
+<input value="{{plLink}}" onChange="{{onPlLink}}" placeholder="Ссылка на плейлист Deezer" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit">
+<textarea value="{{plSongs}}" onChange="{{onPlSongs}}" rows="4" placeholder="Или песни, по одной в строке: Исполнитель - Название" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit;height:96px;padding:10px 12px;resize:vertical"></textarea>
+<div style="display:flex;gap:8px"><button onClick="{{addPlaylist}}" style="flex:1;min-height:44px;border-radius:14px;border:none;background:{{accent}};color:#062B26;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer">Добавить плейлист</button><button onClick="{{addSongs}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">Песни в «Плейлист Тимура»</button></div>
+</div>
+<sc-for list="{{plList}}" as="pl" hint-placeholder-count="2">
+<div style="margin-top:8px;display:flex;align-items:center;gap:10px;border-radius:14px;background:#121618;padding:10px 12px">
+<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{pl.title}}</div><div style="font-size:11px;color:#8C9698">{{pl.sub}}</div></div>
+<button onClick="{{pl.del}}" style="height:34px;border-radius:10px;border:1px solid #3A1A1C;background:#1A0F10;color:#FCA5A5;padding:0 10px;font-size:12px;font-weight:700">Убрать</button>
+</div>
+</sc-for>
+<div style="margin-top:8px;font-size:11px;color:#8C9698;line-height:1.35">Мемы, ребусы и игры добавляются через «Стать автором»: заявка приходит тебе в бота.</div>
+
 <div style="margin-top:20px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8C9698">Сведения</div>
 <div style="margin-top:8px;border-radius:16px;background:#121618;padding:6px 14px">
 <sc-for list="{{info}}" as="i" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #182023;font-size:12px"><span style="color:#8C9698">{{i.k}}</span><span style="font-weight:700;text-align:right;word-break:break-all">{{i.v}}</span></div></sc-for>
 </div>
+
+<sc-if value="{{edOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeEd}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.78)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="{{edTitle}}" style="position:absolute;left:12px;right:12px;top:50%;z-index:41;box-sizing:border-box;overflow-y:auto;background:#101416;border-radius:26px;border:1px solid #1F2629;padding:16px 14px 14px;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">{{edTitle}}</div>
+<div style="margin-top:12px;border-radius:18px;background:#07090A;padding:14px;display:flex;justify-content:center">
+<sc-if value="{{edFrame}}" hint-placeholder-val="{{true}}"><div style="width:104px;height:104px;border-radius:50%;position:relative;box-shadow:{{pv.glow}}"><div style="position:absolute;inset:0;border-radius:50%;background:{{pv.ring}};animation:{{pv.anim}}"></div><div style="position:absolute;inset:{{pv.w}};border-radius:50%;background:#07090A;padding:3px;box-sizing:border-box"><div style="width:100%;height:100%;border-radius:50%;background:{{pv.ava}}"></div></div></div></sc-if>
+<sc-if value="{{edBanner}}" hint-placeholder-val="{{false}}"><div style="width:100%;height:120px;border-radius:20px;background:{{pv.bg}};display:flex;align-items:flex-end;padding:12px;box-sizing:border-box"><div style="width:46px;height:46px;border-radius:50%;background:{{pv.ava}};border:3px solid #07090A"></div></div></sc-if>
+</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+<input value="{{ed.name}}" onChange="{{onName}}" maxlength="30" placeholder="Название" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{rarRows}}" as="r" hint-placeholder-count="4"><button onClick="{{r.on}}" style="height:36px;border-radius:10px;border:1px solid {{r.border}};background:{{r.bg}};color:{{r.color}};font-size:11px;font-weight:800">{{r.name}}</button></sc-for></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#8C9698">Цена в Stars<input type="number" inputmode="numeric" min="0" value="{{ed.price}}" onChange="{{onPrice}}" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit;flex:1"></label>
+<div style="display:flex;gap:8px"><button onClick="{{pickImg}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">{{imgLabel}}</button><button onClick="{{dropImg}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;display:{{dropShow}}">Без картинки</button></div>
+<div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#8C9698"><label style="display:flex;align-items:center;gap:6px">Цвет 1<input type="color" value="{{ed.c1}}" onChange="{{onC1}}" style="width:40px;height:30px;border:none;background:none"></label><label style="display:flex;align-items:center;gap:6px">Цвет 2<input type="color" value="{{ed.c2}}" onChange="{{onC2}}" style="width:40px;height:30px;border:none;background:none"></label></div>
+<sc-for list="{{sliders}}" as="sl" hint-placeholder-count="4"><label style="display:block;font-size:12px;color:#8C9698">{{sl.name}}: <b style="color:#F0F3F3">{{sl.v}}{{sl.u}}</b><input type="range" min="{{sl.min}}" max="{{sl.max}}" step="1" value="{{sl.v}}" onChange="{{sl.on}}" style="width:100%;margin:2px 0 0;accent-color:{{accent}}"></label></sc-for>
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="2"><button onClick="{{t.on}}" style="height:38px;border-radius:12px;border:1px solid #1E2427;background:{{t.bg}};color:#F0F3F3;font-size:13px;font-weight:700;text-align:left;padding:0 12px">{{t.mark}} {{t.name}}</button></sc-for>
+<div style="font-size:12px;color:#FCA5A5;min-height:0">{{edMsg}}</div>
+<div style="display:flex;gap:8px"><button onClick="{{saveEd}}" style="flex:1;min-height:44px;border-radius:14px;border:none;background:{{accent}};color:#062B26;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer">{{saveLabel}}</button><button onClick="{{closeEd}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">Отмена</button></div>
+</div>
+</div>
+</sc-if>
 
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
 <div role="status" style="position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;max-width:calc(100% - 40px);padding:11px 16px;border-radius:14px;background:#F0F3F3;color:#07090A;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:uzFade .2s ease both">{{toast}}</div>
@@ -45,14 +103,75 @@
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { toast: '', info: {} };
+this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [] };
 if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
 }
+componentWillUnmount() { this.gone = true; }
 componentDidMount() {
+this.loadPls();
 // проверка серверов
 UZ.apiBase(true).then((u) => this.setState({ info: Object.assign({}, this.state.info, { api: u || 'не отвечает' }) }));
 UZ.topBase().then((u) => this.setState({ info: Object.assign({}, this.state.info, { top: u || 'нет' }) }));
 }
+cfgCopy() { return JSON.parse(JSON.stringify(UZ.adminCfg ? UZ.adminCfg() : { odds: {}, frames: [], banners: [] })); }
+async run(fn, okMsg) {
+if (this.state.busy) return;
+this.setState({ busy: true });
+try { const r = await fn(); if (okMsg) this.say(typeof okMsg === 'function' ? okMsg(r) : okMsg); }
+catch (e) { this.say(e && e.message ? e.message : 'Не получилось'); }
+this.setState({ busy: false });
+}
+openEd(kind, d) {
+this.dataUrl = '';
+const base = { kind, id: '', name: '', r: 2, price: 20, img: '', c1: kind === 'f' ? '#2DD4BF' : '#1E3A5F', c2: kind === 'f' ? '#0B0E0F' : '#0B0E0F', scale: 100, x: 50, y: 50, w: 4, glow: false, spin: false, hidden: false };
+this.setState({ ed: Object.assign(base, d || {}, { kind }), edMsg: '' });
+}
+setEd(k, v) { this.setState({ ed: Object.assign({}, this.state.ed, { [k]: v }) }); }
+pickImg() {
+const i = document.createElement('input');
+i.type = 'file'; i.accept = 'image/png,image/jpeg,image/webp,image/gif'; i.style.display = 'none';
+document.body.appendChild(i);
+i.addEventListener('change', () => {
+const f = i.files && i.files[0]; i.remove();
+if (!f) return;
+const rd = new FileReader();
+rd.onload = () => {
+const url = String(rd.result || '');
+if (f.size <= 2.4 * 1024 * 1024 || f.type === 'image/gif') { this.dataUrl = url; this.setEd('img', 'new'); return; }
+// большая картинка: уменьшаем до 1024 точек, прозрачность сохраняется
+const im = new Image();
+im.onload = () => { const k = Math.min(1, 1024 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); this.dataUrl = c.toDataURL('image/webp', 0.9); this.setEd('img', 'new'); };
+im.src = url;
+};
+rd.readAsDataURL(f);
+});
+i.click();
+}
+async saveEd() {
+const e = this.state.ed;
+if (!e || this.state.busy) return;
+if (e.name.trim().length < 2) { this.setState({ edMsg: 'Напиши название' }); return; }
+this.setState({ busy: true, edMsg: '' });
+try {
+const d = Object.assign({}, e, { name: e.name.trim() });
+if (this.dataUrl) { const j = await UZ.adminPost('/admin-file', { data: this.dataUrl }); d.img = j.file; this.dataUrl = ''; }
+else if (d.img === 'new') d.img = '';
+delete d.kind;
+const c = this.cfgCopy(), key = e.kind === 'f' ? 'frames' : 'banners', list = c[key] || [];
+if (!d.id) d.id = Date.now().toString(36);
+const at = list.findIndex((x) => x.id === d.id);
+if (at >= 0) list[at] = d; else list.push(d);
+c[key] = list;
+const r = await UZ.adminSaveCfg(c);
+this.setState({ ed: null, busy: false });
+this.say(r.live ? 'Сохранено. У игроков появится через пару минут' : 'Сохранено на сервере, на сайт попадёт с GITHUB_TOKEN');
+} catch (err) { this.setState({ busy: false, edMsg: err && err.message ? err.message : 'Не получилось' }); }
+}
+delDeco(key, id) {
+this.run(async () => { const c = this.cfgCopy(); c[key] = (c[key] || []).filter((x) => x.id !== id); await UZ.adminSaveCfg(c); }, 'Убрано');
+}
+tracksOf(t) { return String(t || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const m = l.split(/\s+[-–—]\s+|\|/); return m.length >= 2 ? [m[0].trim(), m.slice(1).join(' ').trim()] : null; }).filter(Boolean); }
+loadPls() { fetch('./community.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((j) => { if (!this.gone) this.setState({ pls: Array.isArray(j && j.playlists) ? j.playlists : [] }); }).catch(() => {}); }
 say(t) { this.setState({ toast: t }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); UZ.vibrate('success'); }
 act(fn, msg) { return () => { fn(); UZ.save(); this.say(msg); }; }
 renderVals() {
@@ -91,6 +210,31 @@ btn('Все достижения', 'список', () => UZ.go('Achievements'))
 ] }
 ];
 const I = this.state.info;
+const st = this.state, ed = st.ed;
+// шансы: обычный 70, редкий 22, эпик 7, легенда 1 при множителе 1
+const OB = [['common', 'Обычный', 70, '#94A3B8'], ['rare', 'Редкий', 22, '#38BDF8'], ['epic', 'Эпический', 7, '#A78BFA'], ['legend', 'Легендарный', 1, '#FBBF24']];
+const osum = OB.reduce((a, o) => a + o[2] * st.odds[o[0]], 0) || 1;
+const oddsRows = OB.map((o) => { const v = o[2] * st.odds[o[0]] / osum * 100; return { name: o[1], color: o[3], m: st.odds[o[0]], pct: (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%', on: (e) => this.setState({ odds: Object.assign({}, st.odds, { [o[0]]: Number(e.target.value) }) }) }; });
+const RN = ['', 'Обычный', 'Редкий', 'Эпик', 'Легенда'], RC = ['', '#94A3B8', '#38BDF8', '#A78BFA', '#FBBF24'];
+const cfg = UZ.adminCfg ? UZ.adminCfg() : { frames: [], banners: [] };
+const decoList = [...(cfg.frames || []).map((d) => ({ d, k: 'frames' })), ...(cfg.banners || []).map((d) => ({ d, k: 'banners' }))].map(({ d, k }) => {
+const f = k === 'frames', v = f ? UZ.frameOf(d) : UZ.bannerOf(d);
+return { name: d.name, sub: (f ? 'Рамка' : 'Баннер') + ' · ' + RN[d.r] + ' · ' + (d.price ? d.price + ' Stars' : 'бесплатно') + (d.hidden ? ' · скрыта' : ''), bg: f ? v.ring : v.bg, pw: f ? '36px' : '56px', pr: f ? '50%' : '10px', dIn: f ? 'block' : 'none', w: Math.round((d.w || 4) * 0.4) + 'px',
+edit: () => this.openEd(f ? 'f' : 'b', d), del: () => this.delDeco(k, d.id) };
+});
+const tu = u.photo_url ? 'url("' + u.photo_url + '") center/cover' : 'linear-gradient(135deg,' + accent + ',#0F2E2A)';
+let pv = {};
+if (ed) {
+const t = Object.assign({}, ed, { img: ed.img === 'new' ? 'X' : ed.img });
+const swap = (x) => (this.dataUrl ? String(x).replace('url(./X)', 'url("' + this.dataUrl + '")') : String(x));
+if (ed.kind === 'f') { const v = UZ.frameOf(t); pv = { ring: swap(v.ring), w: (ed.w || 4) + 'px', glow: v.glow || 'none', anim: ed.spin ? 'uzSpin 6s linear infinite' : 'none', ava: tu }; }
+else { const v = UZ.bannerOf(t); pv = { bg: swap(v.bg), ava: tu }; }
+}
+const sl = (k, name, min, max, u2) => ({ name, min, max, v: ed ? ed[k] : 0, u: u2, on: (e) => this.setEd(k, Number(e.target.value)) });
+const sliders = !ed ? [] : [...(ed.img ? [sl('scale', 'Размер картинки', 20, 400, '%'), sl('x', 'Сдвиг по горизонтали', -100, 200, '%'), sl('y', 'Сдвиг по вертикали', -100, 200, '%')] : []), ...(ed.kind === 'f' ? [sl('w', 'Толщина рамки', 2, 14, ' px')] : [])];
+const tg = (k, name) => ({ name, mark: ed && ed[k] ? '✓' : '○', bg: ed && ed[k] ? '#0F2E2A' : '#121618', on: () => this.setEd(k, !(ed && ed[k])) });
+const toggles = !ed ? [] : [...(ed.kind === 'f' ? [tg('glow', 'Свечение'), tg('spin', 'Вращается')] : []), tg('hidden', 'Скрыть из магазина')];
+
 return {
 accent,
 stats: [{ v: S.stars, l: 'Stars', c: '#FBBF24' }, { v: S.points, l: 'Очки', c: accent }, { v: Object.keys(S.ach.got).length + '/' + C.ACH.length, l: 'Достижения', c: '#F0F3F3' }],
@@ -104,7 +248,36 @@ info: [
 { k: 'Сервер рейтинга', v: I.top === undefined ? 'проверяю…' : I.top },
 { k: 'Сегодня', v: today }
 ],
-toastOn: !!this.state.toast, toast: this.state.toast
+toastOn: !!this.state.toast, toast: this.state.toast,
+oddsRows,
+saveOdds: () => this.run(async () => { const c = this.cfgCopy(); c.odds = Object.assign({}, st.odds); return UZ.adminSaveCfg(c); }, (r) => (r && r.live ? 'Шансы сохранены для всех' : 'Сохранено на сервере, на сайт попадёт с GITHUB_TOKEN')),
+resetOdds: () => this.setState({ odds: { common: 1, rare: 1, epic: 1, legend: 1 } }),
+newFrame: () => this.openEd('f'), newBanner: () => this.openEd('b'), decoList,
+edOpen: !!ed, edFrame: !!ed && ed.kind === 'f', edBanner: !!ed && ed.kind === 'b', edTitle: !ed ? '' : ed.kind === 'f' ? (ed.id ? 'Изменить рамку' : 'Новая рамка') : (ed.id ? 'Изменить баннер' : 'Новый баннер'),
+ed: ed || { name: '', price: 0, c1: '#000000', c2: '#000000' }, pv, sliders, toggles, edMsg: st.edMsg,
+rarRows: [1, 2, 3, 4].map((r) => ({ name: RN[r], color: ed && ed.r === r ? '#07090A' : RC[r], bg: ed && ed.r === r ? RC[r] : '#121618', border: ed && ed.r === r ? RC[r] : '#1E2427', on: () => this.setEd('r', r) })),
+onName: (e) => this.setEd('name', e.target.value), onPrice: (e) => this.setEd('price', Math.max(0, Math.round(Number(e.target.value) || 0))),
+onC1: (e) => this.setEd('c1', e.target.value), onC2: (e) => this.setEd('c2', e.target.value),
+pickImg: () => this.pickImg(), dropImg: () => { this.dataUrl = ''; this.setEd('img', ''); }, imgLabel: ed && ed.img ? 'Другая картинка' : 'Выбрать картинку', dropShow: ed && ed.img ? 'block' : 'none',
+saveEd: () => this.saveEd(), saveLabel: st.busy ? 'Сохраняю…' : 'Сохранить', closeEd: () => { this.dataUrl = ''; this.setState({ ed: null }); },
+plTitle: st.plTitle, plLink: st.plLink, plSongs: st.plSongs,
+onPlTitle: (e) => this.setState({ plTitle: e.target.value }), onPlLink: (e) => this.setState({ plLink: e.target.value }), onPlSongs: (e) => this.setState({ plSongs: e.target.value }),
+addPlaylist: () => this.run(async () => {
+const m = String(st.plLink).match(/playlist\/(\d+)/) || String(st.plLink).trim().match(/^(\d{4,})$/);
+const tracks = this.tracksOf(st.plSongs);
+if (st.plTitle.trim().length < 2) throw new Error('Напиши название плейлиста');
+if (!m && tracks.length < 5) throw new Error('Вставь ссылку Deezer или хотя бы 5 песен');
+const j = await UZ.adminPost('/admin-music', { op: 'playlist', title: st.plTitle.trim(), deezer: m ? Number(m[1]) : 0, tracks: m ? [] : tracks });
+this.setState({ plTitle: '', plLink: '', plSongs: '', pls: [...st.pls, j.item] });
+}, 'Плейлист добавлен, в игре появится через пару минут'),
+addSongs: () => this.run(async () => {
+const tracks = this.tracksOf(st.plSongs);
+if (!tracks.length) throw new Error('Напиши песни: Исполнитель - Название');
+const j = await UZ.adminPost('/admin-music', { op: 'songs', tracks });
+this.setState({ plSongs: '' });
+return j;
+}, (j) => 'Добавлено песен: ' + (j && j.added || 0)),
+plList: st.pls.map((p) => ({ title: p.title, sub: (p.deezer ? 'Deezer' : (p.tracks || []).length + ' песен') + (p.author ? ' · ' + p.author : ''), del: () => this.run(async () => { await UZ.adminPost('/admin-music', { op: 'del', id: p.id }); this.setState({ pls: this.state.pls.filter((x) => x.id !== p.id) }); }, 'Плейлист убран') }))
 };
 }
 }
