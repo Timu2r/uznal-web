@@ -43,7 +43,7 @@
 <sc-for list="{{oddsRows}}" as="o" hint-placeholder-count="4">
 <div style="margin-top:14px">
 <div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:{{o.color}}"></span><span style="flex:1;font-size:14px;font-weight:700">{{o.name}}</span><span style="font-size:12px;font-weight:700;color:#8C9698;background:#181D20;border-radius:8px;padding:3px 7px">×{{o.m}}</span><span style="min-width:62px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:{{o.color}}">{{o.pct}}</span></div>
-<input class="adm-rng" type="range" min="0" max="10" step="0.5" value="{{o.m}}" onChange="{{o.on}}" aria-label="{{o.name}}" style="margin-top:8px;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,{{o.color}} {{o.fill}}%,#1E2427 {{o.fill}}%)">
+<div style="margin-top:4px"><div data-rng="{{o.key}}" data-min="0" data-max="10" data-step="0.5" data-uz-gesture role="slider" tabindex="0" aria-label="{{o.name}}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{o.m}}" style="position:relative;height:40px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent"><div data-rng-track style="position:absolute;left:13px;right:13px;top:0;bottom:0;pointer-events:none"><div style="position:absolute;left:-13px;right:-13px;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:#1E2427"></div><div style="position:absolute;left:-13px;top:50%;height:8px;margin-top:-4px;border-radius:99px;width:calc({{o.fill}}% + 13px);background:{{o.color}}"></div><div style="position:absolute;top:50%;left:{{o.fill}}%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#F0F3F3;box-shadow:0 0 0 5px rgba(240,243,243,.10),0 3px 10px rgba(0,0,0,.55);pointer-events:none"><div style="position:absolute;inset:8px;border-radius:50%;background:{{o.color}}"></div></div></div></div></div>
 </div>
 </sc-for>
 <div style="margin-top:12px;font-size:11px;color:#6F7A7D;line-height:1.4">Действуют только у тебя на этом телефоне, другим игрокам шансы не меняются. ×1 как обычно, ×0 убирает редкость из рулетки.</div>
@@ -152,7 +152,7 @@
 <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#8C9698">Цена в Stars<input type="number" inputmode="numeric" min="0" value="{{ed.price}}" onChange="{{onPrice}}" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit;flex:1"></label>
 <div style="display:flex;gap:8px"><button onClick="{{pickImg}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">{{imgLabel}}</button><button onClick="{{dropImg}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;display:{{dropShow}}">Без картинки</button></div>
 <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#8C9698"><label style="display:flex;align-items:center;gap:6px">Цвет 1<input type="color" value="{{ed.c1}}" onChange="{{onC1}}" style="width:40px;height:30px;border:none;background:none"></label><label style="display:flex;align-items:center;gap:6px">Цвет 2<input type="color" value="{{ed.c2}}" onChange="{{onC2}}" style="width:40px;height:30px;border:none;background:none"></label></div>
-<sc-for list="{{sliders}}" as="sl" hint-placeholder-count="4"><label style="display:block;font-size:12px;color:#8C9698">{{sl.name}}: <b style="color:#F0F3F3">{{sl.v}}{{sl.u}}</b><input type="range" min="{{sl.min}}" max="{{sl.max}}" step="1" value="{{sl.v}}" onChange="{{sl.on}}" style="width:100%;margin:2px 0 0;accent-color:{{accent}}"></label></sc-for>
+<sc-for list="{{sliders}}" as="sl" hint-placeholder-count="4"><div style="padding:2px 0 0"><div style="display:flex;justify-content:space-between;font-size:12px;color:#8C9698"><span>{{sl.name}}</span><b style="color:#F0F3F3;font-variant-numeric:tabular-nums">{{sl.v}}{{sl.u}}</b></div><div data-rng="{{sl.key}}" data-min="{{sl.min}}" data-max="{{sl.max}}" data-step="1" data-uz-gesture role="slider" tabindex="0" aria-label="{{sl.name}}" aria-valuemin="{{sl.min}}" aria-valuemax="{{sl.max}}" aria-valuenow="{{sl.v}}" style="position:relative;height:40px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent"><div data-rng-track style="position:absolute;left:13px;right:13px;top:0;bottom:0;pointer-events:none"><div style="position:absolute;left:-13px;right:-13px;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:#1E2427"></div><div style="position:absolute;left:-13px;top:50%;height:8px;margin-top:-4px;border-radius:99px;width:calc({{sl.pct}}% + 13px);background:{{accent}}"></div><div style="position:absolute;top:50%;left:{{sl.pct}}%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#F0F3F3;box-shadow:0 0 0 5px rgba(240,243,243,.10),0 3px 10px rgba(0,0,0,.55);pointer-events:none"><div style="position:absolute;inset:8px;border-radius:50%;background:{{accent}}"></div></div></div></div></div></sc-for>
 <sc-for list="{{toggles}}" as="t" hint-placeholder-count="2"><button onClick="{{t.on}}" style="height:38px;border-radius:12px;border:1px solid #1E2427;background:{{t.bg}};color:#F0F3F3;font-size:13px;font-weight:700;text-align:left;padding:0 12px">{{t.mark}} {{t.name}}</button></sc-for>
 <div style="font-size:12px;color:#FCA5A5;min-height:0">{{edMsg}}</div>
 <div style="display:flex;gap:8px"><button onClick="{{saveEd}}" style="flex:1;min-height:44px;border-radius:14px;border:none;background:{{accent}};color:#062B26;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer">{{saveLabel}}</button><button onClick="{{closeEd}}" style="flex:1;min-height:44px;border-radius:14px;border:1px solid #1E2427;background:#121618;color:#F0F3F3;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer">Отмена</button></div>
@@ -172,13 +172,42 @@ super(props);
 this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], lnk: '', lnkMsg: '', tab: 0, q: '', found: [], mPicked: [], pPicked: [] };
 if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
 }
-componentWillUnmount() { this.gone = true; clearTimeout(this.tq); }
+componentWillUnmount() { this.gone = true; clearTimeout(this.tq); if (this.rngOff) this.rngOff(); }
+rngSet(key, v) {
+const [t, k] = key.split(':');
+if (t === 'ed') { if (this.state.ed && this.state.ed[k] !== v) this.setEd(k, v); }
+else if (t === 'od') { if (this.state.odds[k] !== v) this.setState({ odds: Object.assign({}, this.state.odds, { [k]: v }) }); }
+}
+rngBind() {
+// свои ползунки: тянем пальцем, страница и окно при этом не листаются
+const val = (el, x) => {
+const tr = document.querySelector('[data-rng="' + el.key + '"] [data-rng-track]'); if (!tr) return;
+const r = tr.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (x - r.left) / (r.width || 1)));
+let v = el.min + p * (el.max - el.min); v = Math.round(v / el.step) * el.step; v = Math.round(Math.max(el.min, Math.min(el.max, v)) * 100) / 100;
+this.rngSet(el.key, v);
+};
+let cur = null, raf = 0, lx = 0;
+const info = (n) => ({ key: n.getAttribute('data-rng'), min: Number(n.getAttribute('data-min')), max: Number(n.getAttribute('data-max')), step: Number(n.getAttribute('data-step')) || 1 });
+const start = (n, x, id) => { cur = info(n); cur.id = id; lx = x; val(cur, x); if (navigator.vibrate) try { navigator.vibrate(5); } catch (_) {} };
+const move = (x) => { lx = x; if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (cur) val(cur, lx); }); };
+const end = () => { if (cur) { if (raf) { cancelAnimationFrame(raf); raf = 0; } val(cur, lx); } cur = null; };
+const pd = (e) => { const n = e.target && e.target.closest && e.target.closest('[data-rng]'); if (!n) return; e.preventDefault(); start(n, e.clientX, e.pointerId); };
+const pm = (e) => { if (!cur || (cur.id != null && e.pointerId !== cur.id)) return; e.preventDefault(); move(e.clientX); };
+const pc = (e) => { if (cur && e.pointerType === 'touch') { cur.id = null; return; } end(); };
+const ts = (e) => { const n = e.target && e.target.closest && e.target.closest('[data-rng]'); if (!n) return; e.preventDefault(); if (!cur) start(n, e.touches[0].clientX, null); };
+const tm = (e) => { if (!cur) return; e.preventDefault(); if (cur.id == null) move(e.touches[0].clientX); };
+const kd = (e) => { const n = e.target && e.target.closest && e.target.closest('[data-rng]'); if (!n) return; const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (!d) return; e.preventDefault(); const i = info(n); const now = Number(n.getAttribute('aria-valuenow')) || 0; this.rngSet(i.key, Math.max(i.min, Math.min(i.max, Math.round((now + d * i.step) * 100) / 100))); };
+const L = [[document, 'pointerdown', pd], [window, 'pointermove', pm], [window, 'pointerup', end], [window, 'pointercancel', pc], [document, 'touchstart', ts], [window, 'touchmove', tm], [window, 'touchend', end], [window, 'touchcancel', end], [document, 'keydown', kd]];
+L.forEach(([o, n, f]) => o.addEventListener(n, f, { capture: true, passive: false }));
+this.rngOff = () => L.forEach(([o, n, f]) => o.removeEventListener(n, f, { capture: true, passive: false }));
+}
 onQ(q) {
 this.setState({ q }); clearTimeout(this.tq);
 if (q.trim().length < 2) { this.setState({ found: [] }); return; }
 this.tq = setTimeout(() => UZ.C.searchTracks(q).then((l) => { if (!this.gone && this.state.q === q) this.setState({ found: (l || []).slice(0, 8) }); }).catch(() => {}), 350);
 }
 componentDidMount() {
+this.rngBind();
 this.loadPls();
 // проверка серверов
 UZ.apiBase(true).then((u) => this.setState({ info: Object.assign({}, this.state.info, { api: u || 'не отвечает' }) }));
@@ -419,7 +448,7 @@ const st = this.state, ed = st.ed;
 // шансы: обычный 70, редкий 22, эпик 7, легенда 1 при множителе 1
 const OB = [['common', 'Обычный', 70, '#94A3B8'], ['rare', 'Редкий', 22, '#38BDF8'], ['epic', 'Эпический', 7, '#A78BFA'], ['legend', 'Легендарный', 1, '#FBBF24']];
 const osum = OB.reduce((a, o) => a + o[2] * st.odds[o[0]], 0) || 1;
-const oddsRows = OB.map((o) => { const v = o[2] * st.odds[o[0]] / osum * 100; return { name: o[1], color: o[3], m: st.odds[o[0]], fill: st.odds[o[0]] * 10, bar: Math.max(0.5, v), pct: (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%', on: (e) => this.setState({ odds: Object.assign({}, st.odds, { [o[0]]: Number(e.target.value) }) }) }; });
+const oddsRows = OB.map((o) => { const v = o[2] * st.odds[o[0]] / osum * 100; return { key: 'od:' + o[0], name: o[1], color: o[3], m: st.odds[o[0]], fill: st.odds[o[0]] * 10, bar: Math.max(0.5, v), pct: (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%', on: (e) => this.setState({ odds: Object.assign({}, st.odds, { [o[0]]: Number(e.target.value) }) }) }; });
 const RN = ['', 'Обычный', 'Редкий', 'Эпик', 'Легенда'], RC = ['', '#94A3B8', '#38BDF8', '#A78BFA', '#FBBF24'];
 const cfg = UZ.adminCfg ? UZ.adminCfg() : { frames: [], banners: [] };
 const decoList = [...(cfg.frames || []).map((d) => ({ d, k: 'frames' })), ...(cfg.banners || []).map((d) => ({ d, k: 'banners' }))].map(({ d, k }) => {
@@ -435,7 +464,7 @@ const swap = (x) => (this.dataUrl ? String(x).replace('url(./X)', 'url("' + this
 if (ed.kind === 'f') { const v = UZ.frameOf(t); pv = { ring: swap(v.ring), w: (ed.w || 4) + 'px', glow: v.glow || 'none', anim: ed.spin ? 'uzSpin 6s linear infinite' : 'none', ava: tu }; }
 else { const v = UZ.bannerOf(t); pv = { bg: swap(v.bg), ava: tu }; }
 }
-const sl = (k, name, min, max, u2) => ({ name, min, max, v: ed ? ed[k] : 0, u: u2, on: (e) => this.setEd(k, Number(e.target.value)) });
+const sl = (k, name, min, max, u2) => { const v = ed ? Number(ed[k]) || 0 : 0; return { key: 'ed:' + k, name, min, max, v, u: u2, pct: Math.max(0, Math.min(100, (v - min) / (max - min) * 100)) }; };
 const sliders = !ed ? [] : [...(ed.img ? [sl('scale', 'Размер картинки', 20, 400, '%'), sl('x', 'Сдвиг по горизонтали', -100, 200, '%'), sl('y', 'Сдвиг по вертикали', -100, 200, '%')] : []), ...(ed.kind === 'f' ? [sl('w', 'Толщина рамки', 2, 14, ' px')] : [])];
 const tg = (k, name) => ({ name, mark: ed && ed[k] ? '✓' : '○', bg: ed && ed[k] ? '#0F2E2A' : '#121618', on: () => this.setEd(k, !(ed && ed[k])) });
 const toggles = !ed ? [] : [...(ed.kind === 'f' ? [tg('glow', 'Свечение'), tg('spin', 'Вращается')] : []), tg('hidden', 'Скрыть из магазина')];

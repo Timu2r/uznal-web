@@ -12,6 +12,11 @@
     // пока открыто окно, страница под ним не листается; само окно не передаёт прокрутку странице
     'html.uz-lock #root,html.uz-lock #root>[data-uz-root]{overflow:hidden!important}',
     '.uz-sheet,.uz-modal{overscroll-behavior:contain}',
+    // окна не залезают под кнопки Telegram сверху и под полоску снизу
+    ':root{--uzST:0px;--uzSB:var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--uzVH:var(--uz-h,var(--tg-viewport-stable-height,100vh))}',
+    'html.uz-full{--uzST:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}',
+    '.uz-modal{top:calc(var(--uz-top,0px) + var(--uzST) + (var(--uzVH) - var(--uzST) - var(--uzSB)) / 2)!important;max-height:calc(var(--uzVH) - var(--uzST) - var(--uzSB) - 24px)!important}',
+    '.uz-sheet{max-height:calc(var(--uzVH) - var(--uzST) - 12px)!important}',
     '.uz-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
     '#root>[data-uz-root]{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}',
     '#root nav{transform:translateZ(0)}',
