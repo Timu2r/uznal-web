@@ -36,6 +36,14 @@
       apply(); return true;
     }
     UZ.adminCfg = function () { return cfg; };
+    // шансы рулетки админа хранятся только на его телефоне и действуют только у него
+    var OK = 'uznal-admin-odds';
+    UZ.localOdds = function (o) {
+      if (o === undefined) { try { return JSON.parse(localStorage.getItem(OK) || 'null'); } catch (e) { return null; } }
+      try { if (o) localStorage.setItem(OK, JSON.stringify(o)); else localStorage.removeItem(OK); } catch (e) {}
+      return o;
+    };
+    UZ.oddsNow = function () { return UZ.localOdds() || cfg.odds || {}; };
     apply();
     fetch('./admin.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(take).catch(function () {});
     UZ.apiBase().then(function (u) { return u ? fetch(u + '/admin-cfg').then(function (r) { return r.ok ? r.json() : null; }) : null; }).then(take).catch(function () {});

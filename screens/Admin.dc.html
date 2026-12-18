@@ -46,7 +46,7 @@
 <input class="adm-rng" type="range" min="0" max="10" step="0.5" value="{{o.m}}" onChange="{{o.on}}" aria-label="{{o.name}}" style="margin-top:8px;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,{{o.color}} {{o.fill}}%,#1E2427 {{o.fill}}%)">
 </div>
 </sc-for>
-<div style="margin-top:12px;font-size:11px;color:#6F7A7D;line-height:1.4">×1 как обычно, ×0 убирает редкость из рулетки. Цифры справа показывают итоговый шанс.</div>
+<div style="margin-top:12px;font-size:11px;color:#6F7A7D;line-height:1.4">Действуют только у тебя на этом телефоне, другим игрокам шансы не меняются. ×1 как обычно, ×0 убирает редкость из рулетки.</div>
 <div style="display:flex;gap:8px;margin-top:12px"><button onClick="{{saveOdds}}" style="flex:1;min-height:48px;border-radius:24px;border:none;background:{{accent}};color:#062B26;padding:8px 14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;cursor:pointer">Сохранить</button><button onClick="{{resetOdds}}" style="flex:1;min-height:48px;border-radius:24px;border:1px solid #232A2E;background:#121618;color:#F0F3F3;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;flex:none;padding:0 18px">Сброс</button></div>
 </div>
 </sc-if>
@@ -163,7 +163,7 @@
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], tab: 0, q: '', found: [], mPicked: [], pPicked: [] };
+this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], tab: 0, q: '', found: [], mPicked: [], pPicked: [] };
 if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
 }
 componentWillUnmount() { this.gone = true; clearTimeout(this.tq); }
@@ -329,8 +329,8 @@ info: [
 ],
 toastOn: !!this.state.toast, toast: this.state.toast,
 oddsRows,
-saveOdds: () => this.run(async () => { const c = this.cfgCopy(); c.odds = Object.assign({}, st.odds); return UZ.adminSaveCfg(c); }, (r) => (r && r.live ? 'Шансы сохранены для всех' : 'Сохранено на сервере, на сайт попадёт с GITHUB_TOKEN')),
-resetOdds: () => this.setState({ odds: { common: 1, rare: 1, epic: 1, legend: 1 } }),
+saveOdds: () => { UZ.localOdds(Object.assign({}, st.odds)); this.say('Шансы сохранены на этом телефоне'); },
+resetOdds: () => { UZ.localOdds(null); this.setState({ odds: { common: 1, rare: 1, epic: 1, legend: 1 } }); this.say('Шансы сброшены'); },
 newFrame: () => this.openEd('f'), newBanner: () => this.openEd('b'), decoList,
 edOpen: !!ed, edFrame: !!ed && ed.kind === 'f', edBanner: !!ed && ed.kind === 'b', edTitle: !ed ? '' : ed.kind === 'f' ? (ed.id ? 'Изменить рамку' : 'Новая рамка') : (ed.id ? 'Изменить баннер' : 'Новый баннер'),
 ed: ed || { name: '', price: 0, c1: '#000000', c2: '#000000' }, pv, sliders, toggles, edMsg: st.edMsg,

@@ -170,7 +170,7 @@ const list = [
 { name: 'NFT-подарок', rarity: 'Легендарный', color: '#FBBF24', cta: 'Забрать подарок', nft: true, icon: '', w: 0.05 }
 ];
 // шансы, которые выставил админ: множитель для каждой редкости (1 = как обычно)
-const M = (UZ.adminCfg && UZ.adminCfg().odds) || {};
+const M = (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {};
 const KEY = { 'Обычный': 'common', 'Редкий': 'rare', 'Эпический': 'epic', 'Легендарный': 'legend' };
 return list.filter((p) => p && p.name).map((p) => { const m = Number(M[KEY[p.rarity]]); return Number.isFinite(m) && m >= 0 ? { ...p, w: p.w * m } : p; });
 }
@@ -204,9 +204,9 @@ let r = Math.random() * total, pick = 0;
 for (let i = 0; i < list.length; i++) { r -= list[i].w; if (r <= 0) { pick = i; break; } }
 // выигрышная плитка ставится далеко впереди текущей позиции, лента до неё доезжает, не останавливаясь
 if (this.mode === 'idleA') { this.pos = this.curX(); if (this.idleA) { this.idleA.cancel(); this.idleA = null; } this.setPos(this.pos); this.mode = 'idle'; }
-const c = this.center(), win = Math.ceil(c) + 22 + Math.floor(Math.random() * 7);
+const c = this.center(), win = Math.ceil(c) + 26 + Math.floor(Math.random() * 5);
 const jitter = Math.round(Math.random() * 60 - 30);
-const x0 = this.pos, x1 = 195 - 55 - win * 120 + jitter, ta = 600, td = 4600, k = 2.6, v0 = this.v0;
+const x0 = this.pos, x1 = 195 - 55 - win * 120 + jitter, ta = 700, td = 6600, k = 2.6, v0 = this.v0;
 const vm = (x0 - x1 - v0 * ta / 2) / (ta / 2 + td / (k + 1));
 this.sp = { t0: performance.now(), ta, td, v0, vm, k, x0, x1 }; this.mode = 'spin';
 const el = document.getElementById('uz-reel');
