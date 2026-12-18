@@ -72,6 +72,9 @@
 <div style="font-size:14px;font-weight:800">Песни в «Плейлист Тимура»</div>
 <div style="margin-top:3px;margin-bottom:10px;font-size:12px;color:#8C9698">Найди песни и отметь, потом добавь разом. Они попадут в игру по музыке.</div>
 <input value="{{q}}" onChange="{{onQ}}" placeholder="Найди песню или исполнителя" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 14px;font-size:14px;font-family:inherit;outline:none">
+<div style="margin-top:8px;display:flex;gap:6px"><input value="{{lnk}}" onChange="{{onLnk}}" placeholder="Или ссылка: Spotify, Яндекс, YouTube, Deezer" style="flex:1;min-width:0;box-sizing:border-box;height:44px;border-radius:14px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit;outline:none"><button onClick="{{addLnk}}" style="height:44px;flex:none;border-radius:14px;border:none;background:#232A2E;color:#F0F3F3;padding:0 12px;font-size:13px;font-weight:700;cursor:pointer">Добавить</button></div>
+<button onClick="{{addFiles}}" style="margin-top:6px;width:100%;height:44px;border-radius:14px;border:1px dashed #2A3236;background:transparent;color:#CFD6D8;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Из файлов: MP3 или список .txt</button>
+<div style="display:{{lnkMsgD}};margin-top:6px;font-size:12px;color:#8C9698;line-height:1.4">{{lnkMsg}}</div>
 <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{found}}" as="r" hint-placeholder-count="0">
 <button onClick="{{r.toggle}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:none;background:#121618;color:#F0F3F3;text-align:left;cursor:pointer">
@@ -99,6 +102,9 @@
 <input value="{{plTitle}}" onChange="{{onPlTitle}}" maxlength="60" placeholder="Название, например «Хиты лета»" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 14px;font-size:14px;font-family:inherit;outline:none">
 <input value="{{plLink}}" onChange="{{onPlLink}}" placeholder="Ссылка на плейлист Deezer" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 14px;font-size:14px;font-family:inherit;outline:none;margin-top:8px;margin-bottom:10px">
 <input value="{{q}}" onChange="{{onQ}}" placeholder="Найди песню или исполнителя" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 14px;font-size:14px;font-family:inherit;outline:none">
+<div style="margin-top:8px;display:flex;gap:6px"><input value="{{lnk}}" onChange="{{onLnk}}" placeholder="Или ссылка: Spotify, Яндекс, YouTube, Deezer" style="flex:1;min-width:0;box-sizing:border-box;height:44px;border-radius:14px;border:1px solid #1E2427;background:#0B0E0F;color:#F0F3F3;padding:0 12px;font-size:14px;font-family:inherit;outline:none"><button onClick="{{addLnk}}" style="height:44px;flex:none;border-radius:14px;border:none;background:#232A2E;color:#F0F3F3;padding:0 12px;font-size:13px;font-weight:700;cursor:pointer">Добавить</button></div>
+<button onClick="{{addFiles}}" style="margin-top:6px;width:100%;height:44px;border-radius:14px;border:1px dashed #2A3236;background:transparent;color:#CFD6D8;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Из файлов: MP3 или список .txt</button>
+<div style="display:{{lnkMsgD}};margin-top:6px;font-size:12px;color:#8C9698;line-height:1.4">{{lnkMsg}}</div>
 <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{found}}" as="r" hint-placeholder-count="0">
 <button onClick="{{r.toggle}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:none;background:#121618;color:#F0F3F3;text-align:left;cursor:pointer">
@@ -163,7 +169,7 @@
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], tab: 0, q: '', found: [], mPicked: [], pPicked: [] };
+this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], lnk: '', lnkMsg: '', tab: 0, q: '', found: [], mPicked: [], pPicked: [] };
 if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
 }
 componentWillUnmount() { this.gone = true; clearTimeout(this.tq); }
@@ -234,6 +240,131 @@ this.say(r.live ? 'Сохранено. У игроков появится чер
 }
 delDeco(key, id) {
 this.run(async () => { const c = this.cfgCopy(); c[key] = (c[key] || []).filter((x) => x.id !== id); await UZ.adminSaveCfg(c); }, 'Убрано');
+}
+// JSONP: Deezer и noembed отдают данные так, без запросов с другого сайта
+jp(url) {
+return new Promise((ok, no) => {
+const c = '__uzadm' + Date.now() + Math.floor(Math.random() * 1000), sc = document.createElement('script');
+const fin = () => { clearTimeout(t); delete window[c]; sc.remove(); };
+const t = setTimeout(() => { fin(); no(new Error('timeout')); }, 8000);
+window[c] = (d) => { fin(); ok(d); };
+sc.onerror = () => { fin(); no(new Error('net')); };
+sc.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + c;
+document.head.appendChild(sc);
+});
+}
+// «Исполнитель - Название» из подписи видео или имени файла, без «(Official Video)» и т.п.
+splitName(x) {
+const t = String(x || '').replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[_]+/g, ' ').replace(/\s*[\(\[][^\)\]]*(official|video|audio|lyric|клип|премьера|mv|hd|4k)[^\)\]]*[\)\]]/gi, '').replace(/^\d{1,3}[\s.\-)]+/, '').trim();
+const m = t.split(/\s+[-–—]\s+/);
+return m.length >= 2 ? { artist: m[0].trim(), title: m.slice(1).join(' - ').trim() } : (t ? { artist: '', title: t } : null);
+}
+// уточняем через поиск Deezer: так песня точно найдётся в игре
+async canon(t) {
+if (!t || !t.title) return null;
+try {
+const l = await UZ.C.searchTracks((t.artist ? t.artist + ' ' : '') + t.title);
+if (l && l[0]) return { artist: l[0].artist, title: l[0].title, ok: true };
+} catch (e) {}
+return t.artist ? { artist: t.artist, title: t.title, ok: false } : null;
+}
+async fromLink(u) {
+const dz = u.match(/deezer\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?track\/(\d+)/i);
+if (dz) { const d = await this.jp('https://api.deezer.com/track/' + dz[1] + '?output=jsonp'); if (d && d.title) return { artist: d.artist && d.artist.name, title: d.title, ok: true }; }
+try {
+const r = await fetch('https://api.song.link/v1-alpha.1/links?url=' + encodeURIComponent(u));
+if (r.ok) {
+const j = await r.json(), E = j.entitiesByUniqueId || {};
+const e = E[j.entityUniqueId] || Object.values(E).find((x) => x && x.title && x.artistName);
+if (e && e.title) return this.canon({ artist: e.artistName || '', title: e.title });
+}
+} catch (e) {}
+if (/youtu\.?be/i.test(u)) {
+const d = await this.jp('https://noembed.com/embed?url=' + encodeURIComponent(u)).catch(() => null);
+const n = d && this.splitName(d.title);
+if (n) return this.canon(n.artist ? n : { artist: d.author_name ? String(d.author_name).replace(/\s*-\s*Topic$/i, '') : '', title: n.title });
+}
+return null;
+}
+addTracks(list) {
+const st = this.state, pk = st.tab === 3 ? 'pPicked' : 'mPicked', cur = st[pk];
+const have = new Set(cur.map((t) => (t.artist + '|' + t.title).toLowerCase()));
+const add = [];
+for (const t of list) { const k = (t.artist + '|' + t.title).toLowerCase(); if (t.artist && t.title && !have.has(k)) { have.add(k); add.push({ artist: t.artist, title: t.title }); } }
+this.setState({ [pk]: [...cur, ...add].slice(0, 300) });
+return add.length;
+}
+async addLink() {
+const u = this.state.lnk.trim();
+if (!/^https?:\/\//i.test(u)) { this.setState({ lnkMsg: 'Вставь ссылку на песню, она начинается с https://' }); return; }
+this.setState({ lnkMsg: 'Ищу песню по ссылке…' });
+const t = await this.fromLink(u).catch(() => null);
+if (this.gone) return;
+if (!t) { this.setState({ lnkMsg: 'Не смог узнать песню по этой ссылке. Найди её поиском выше' }); return; }
+const n = this.addTracks([t]);
+this.setState({ lnk: '', lnkMsg: (n ? 'Добавил: ' : 'Уже в списке: ') + t.artist + ' - ' + t.title + (t.ok ? '' : '. В Deezer её нет, в игре может не играть') });
+}
+// теги MP3 (ID3v2): название и исполнитель
+id3(buf) {
+const u = new Uint8Array(buf);
+if (u.length < 10 || u[0] !== 73 || u[1] !== 68 || u[2] !== 51 || u[3] < 3) return null;
+const ss = (i) => ((u[i] & 127) << 21) | ((u[i + 1] & 127) << 14) | ((u[i + 2] & 127) << 7) | (u[i + 3] & 127);
+const v = u[3], end = Math.min(u.length, 10 + ss(6));
+let p = 10;
+if (u[5] & 64) p += v === 4 ? ss(10) : 4 + ((u[10] << 24) | (u[11] << 16) | (u[12] << 8) | u[13]);
+const dec = (a, e) => {
+try {
+let s;
+if (e === 1) s = new TextDecoder(a[0] === 254 && a[1] === 255 ? 'utf-16be' : 'utf-16le').decode(a[0] === 254 || a[0] === 255 ? a.subarray(2) : a);
+else if (e === 2) s = new TextDecoder('utf-16be').decode(a);
+else if (e === 3) s = new TextDecoder('utf-8').decode(a);
+else s = new TextDecoder(a.some((x) => x > 127) ? 'windows-1251' : 'latin1').decode(a);
+return s.replace(/\u0000+/g, ' ').trim();
+} catch (er) { return ''; }
+};
+const out = {};
+while (p + 10 <= end) {
+const id = String.fromCharCode(u[p], u[p + 1], u[p + 2], u[p + 3]);
+if (!/^[A-Z0-9]{4}$/.test(id)) break;
+const sz = v === 4 ? ss(p + 4) : (u[p + 4] << 24) | (u[p + 5] << 16) | (u[p + 6] << 8) | u[p + 7];
+if (sz <= 0 || p + 10 + sz > end) break;
+if (id === 'TIT2' || id === 'TPE1') out[id] = dec(u.subarray(p + 11, p + 10 + sz), u[p + 10]);
+p += 10 + sz;
+}
+return out.TIT2 ? { title: out.TIT2, artist: (out.TPE1 || '').split(/\s*[\/;]\s*/)[0] } : null;
+}
+readF(b, kind) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); if (kind === 'text') r.readAsText(b); else r.readAsArrayBuffer(b); }); }
+pickFiles() {
+const i = document.createElement('input');
+i.type = 'file'; i.multiple = true; i.accept = 'audio/*,.mp3,.m4a,.txt,.csv,.m3u,.m3u8'; i.style.display = 'none';
+document.body.appendChild(i);
+i.addEventListener('change', async () => {
+const files = Array.from(i.files || []).slice(0, 100); i.remove();
+if (!files.length) return;
+this.setState({ lnkMsg: 'Читаю файлы…' });
+const raw = [];
+for (const f of files) {
+if (/\.(txt|csv|m3u8?)$/i.test(f.name) || /^text\//.test(f.type)) {
+const txt = await this.readF(f, 'text').catch(() => '');
+txt.split(/\r?\n/).forEach((l) => { l = l.trim().replace(/^#EXTINF:[^,]*,/i, ''); if (!l || l[0] === '#' || /^(https?:|file:|[a-z]:\\|\/)/i.test(l)) return; let n = null; if (/\s[-–—]\s|\|/.test(l)) { const m = l.split(/\s+[-–—]\s+|\s*\|\s*/); n = { artist: m[0].trim(), title: m.slice(1).join(' ').trim() }; } else { const m = l.split(/\s*[;\t,]\s*/); if (m.length >= 2) n = { artist: m[0].trim(), title: m.slice(1).join(' ').trim() }; } if (n && n.artist && n.title) raw.push(n); });
+} else {
+const buf = await this.readF(f.slice(0, 512 * 1024), 'buf').catch(() => null);
+const n = (buf && this.id3(buf)) || this.splitName(f.name);
+if (n) raw.push(n);
+}
+}
+const list = [];
+let miss = 0, k = 0;
+for (const t of raw.slice(0, 300)) {
+if (this.gone) return;
+this.setState({ lnkMsg: 'Проверяю песни в Deezer: ' + (++k) + ' из ' + Math.min(raw.length, 300) });
+const c = await this.canon(t);
+if (c) { list.push(c); if (!c.ok) miss++; } else miss++;
+}
+const n = this.addTracks(list);
+this.setState({ lnkMsg: raw.length ? 'Добавил ' + n + ' из ' + raw.length + (miss ? '. Не нашёл в Deezer: ' + miss + ', такие в игре могут не играть' : '') : 'В файлах не нашёл названий песен. В MP3 нужны теги или имя вида «Исполнитель - Название»' });
+});
+i.click();
 }
 tracksOf(t) { return String(t || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const m = l.split(/\s+[-–—]\s+|\|/); return m.length >= 2 ? [m[0].trim(), m.slice(1).join(' ').trim()] : null; }).filter(Boolean); }
 loadPls() { fetch('./community.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((j) => { if (!this.gone) this.setState({ pls: Array.isArray(j && j.playlists) ? j.playlists : [] }); }).catch(() => {}); }
@@ -306,13 +437,13 @@ const found = st.found.map((t) => { const k = t.artist + '|' + t.title, has = pS
 toggle: () => this.setState({ [pk]: has ? pList.filter((x) => x.artist + '|' + x.title !== k) : [...pList, { artist: t.artist, title: t.title }].slice(0, 300) }) }; });
 const picked = pList.map((t, i) => ({ label: t.artist + ' - ' + t.title, remove: () => this.setState({ [pk]: pList.filter((_, j) => j !== i) }) }));
 const nSongs = st.mPicked.length + this.tracksOf(st.plSongs).length;
-const tabs = ['Шансы', 'Украшения', 'Музыка', 'Плейлисты'].map((label, i) => ({ label, bg: st.tab === i ? '#232A2E' : 'transparent', color: st.tab === i ? '#F0F3F3' : '#8C9698', pick: () => this.setState({ tab: i, q: '', found: [] }) }));
+const tabs = ['Шансы', 'Украшения', 'Музыка', 'Плейлисты'].map((label, i) => ({ label, bg: st.tab === i ? '#232A2E' : 'transparent', color: st.tab === i ? '#F0F3F3' : '#8C9698', pick: () => this.setState({ tab: i, q: '', found: [], lnk: '', lnkMsg: '' }) }));
 const preset = (name, o) => ({ name, on: () => this.setState({ odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, o) }) });
 return {
 accent,
 tabs, tOdds: st.tab === 0, tDeco: st.tab === 1, tMusic: st.tab === 2, tPl: st.tab === 3,
 presets: [preset('Обычно', {}), preset('Щедро', { epic: 2, legend: 3 }), preset('Праздник', { rare: 1.5, epic: 3, legend: 5 })],
-q: st.q, onQ: (e) => this.onQ(e.target.value), found, picked, hasPicked: picked.length > 0,
+q: st.q, onQ: (e) => this.onQ(e.target.value), lnk: st.lnk, onLnk: (e) => this.setState({ lnk: e.target.value }), addLnk: () => this.addLink(), addFiles: () => this.pickFiles(), lnkMsg: st.lnkMsg, lnkMsgD: st.lnkMsg ? 'block' : 'none', found, picked, hasPicked: picked.length > 0,
 pickedLabel: st.tab === 3 ? 'В плейлисте: ' + picked.length + (picked.length < 5 ? ' из 5 минимум' : '') : 'Выбрано: ' + picked.length,
 addSongsLabel: nSongs ? 'Добавить ' + nSongs + ' ' + (nSongs % 10 === 1 && nSongs % 100 !== 11 ? 'песню' : nSongs % 10 >= 2 && nSongs % 10 <= 4 && (nSongs % 100 < 10 || nSongs % 100 >= 20) ? 'песни' : 'песен') : 'Добавить песни',
 decoEmpty: decoList.length ? 'none' : 'block',
