@@ -79,11 +79,11 @@ button{font-family:inherit}
 </div>
 <sc-if value="{{showWin}}" hint-placeholder-val="{{false}}">
 <div onClick="{{close}}" style="position:absolute;inset:0;background:rgba(5,6,7,.82);display:flex;align-items:center;justify-content:center;padding:24px">
-<div style="width:100%;border-radius:26px;background:#121618;border:2px solid {{win.color}};padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<div style="width:100%;border-radius:26px;background:{{win.panel}};padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
 <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">Тебе выпало</div>
-<div style="width:120px;height:120px;border-radius:26px;background:#0B0E0F;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><span style="display:{{win.dRing}};width:84px;height:84px;border-radius:50%;background:{{win.ring}};padding:6px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#0F2E2A"></span></span><span style="display:{{win.dBan}};width:104px;height:52px;border-radius:12px;background:{{win.banBg}}"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
+<div style="width:120px;height:120px;border-radius:26px;background:{{win.bg}};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><span style="display:{{win.dRing}};width:84px;height:84px;border-radius:50%;background:{{win.ring}};padding:6px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#0F2E2A"></span></span><span style="display:{{win.dBan}};width:104px;height:52px;border-radius:12px;background:{{win.banBg}}"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{win.name}}</div>
-<div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{{win.color}}">{{win.rarity}}</div>
+<div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:{{win.pillColor}};background:{{win.pillBg}};border-radius:999px;padding:5px 11px">{{win.rarity}}</div>
 <button style="margin-top:8px;width:100%;height:52px;border-radius:26px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{win.cta}}</button>
 <div style="font-size:12px;color:#6F7A7D">Нажми на фон, чтобы закрыть</div>
 </div>
@@ -94,13 +94,30 @@ button{font-family:inherit}
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { spinning: false, done: false, pick: 0, win: -1, balance: UZ.s.points }; this.pos = 195 - 55 - 3 * 120; this.mode = 'idle'; }
-componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); this.mode = 'off'; }
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); this.mode = 'off'; if (this.idleA) this.idleA.cancel(); if (this.spinA) this.spinA.cancel(); }
+// медленное листание в покое тоже анимацией браузера: 24 плитки за круг, потом незаметно с начала
+startIdle() {
+const el = document.getElementById('uz-reel');
+if (!el || !el.animate) return false;
+if (this.idleA) this.idleA.cancel();
+const A = 195 - 55 - 3 * 120, P = 24 * 120, v = 0.05;
+let x = this.pos; while (x < A - P) x += P; while (x > A) x -= P;
+this.setPos(x);
+this.idleA = el.animate([{ transform: 'translate3d(' + A + 'px,0,0)' }, { transform: 'translate3d(' + (A - P) + 'px,0,0)' }], { duration: P / v, iterations: Infinity });
+this.idleA.currentTime = (A - x) / v;
+this.mode = 'idleA';
+return true;
+}
+curX() {
+const el = document.getElementById('uz-reel');
+try { const m = new DOMMatrixReadOnly(getComputedStyle(el).transform); return m.m41; } catch (e) { return this.pos; }
+}
 // лента живёт сама: в покое медленно листается по кругу, по «Крутить» разгоняется с того же места и долго тормозит
 // одна плитка = 120px, рисунок ленты повторяется каждые 24 плитки, поэтому в покое её можно незаметно перематывать
 setPos(x) { this.pos = x; const el = document.getElementById('uz-reel'); if (el) el.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)'; }
 center() { return (195 - 55 - this.pos) / 120; }
 loop(now) {
-if (this.mode === 'off') return;
+if (this.mode === 'off' || this.mode === 'idleA' || this.mode === 'waapi') { this.raf = 0; return; }
 const dt = Math.min(64, now - (this.last || now)); this.last = now;
 if (this.mode === 'idle') {
 let x = this.pos - this.v0 * dt;
@@ -159,7 +176,7 @@ return list.filter((p) => p && p.name).map((p) => { const m = Number(M[KEY[p.rar
 }
 componentDidMount() {
 this.v0 = 0.05; this.last = 0;
-this.raf = requestAnimationFrame((n) => this.loop(n));
+if (!this.startIdle()) this.raf = requestAnimationFrame((n) => this.loop(n));
 // живые модели подарков на фоне: сначала картинка, потом анимация
 const G = UZ.C.NFT_GIFTS;
 [['uz-nft-a', 'plushpepe-11'], ['uz-nft-b', 'astralshard-222'], ['uz-nft-c', 'iongem-11']].forEach(([id, slug], k) => {
@@ -186,11 +203,25 @@ const total = list.reduce((a, p) => a + p.w, 0);
 let r = Math.random() * total, pick = 0;
 for (let i = 0; i < list.length; i++) { r -= list[i].w; if (r <= 0) { pick = i; break; } }
 // выигрышная плитка ставится далеко впереди текущей позиции, лента до неё доезжает, не останавливаясь
+if (this.mode === 'idleA') { this.pos = this.curX(); if (this.idleA) { this.idleA.cancel(); this.idleA = null; } this.setPos(this.pos); this.mode = 'idle'; }
 const c = this.center(), win = Math.ceil(c) + 22 + Math.floor(Math.random() * 7);
 const jitter = Math.round(Math.random() * 60 - 30);
 const x0 = this.pos, x1 = 195 - 55 - win * 120 + jitter, ta = 600, td = 4600, k = 2.6, v0 = this.v0;
 const vm = (x0 - x1 - v0 * ta / 2) / (ta / 2 + td / (k + 1));
 this.sp = { t0: performance.now(), ta, td, v0, vm, k, x0, x1 }; this.mode = 'spin';
+const el = document.getElementById('uz-reel');
+if (el && el.animate) {
+// лента едет на видеокарте: плавно даже когда страница занята; сначала перерисовка плиток, потом старт
+this.mode = 'waapi';
+if (this.idleA) { this.idleA.cancel(); this.idleA = null; }
+el.style.transform = 'translate3d(' + Math.round(x0) + 'px,0,0)';
+requestAnimationFrame(() => {
+if (this.mode !== 'waapi') return;
+const a = el.animate([{ transform: 'translate3d(' + Math.round(x0) + 'px,0,0)' }, { transform: 'translate3d(' + Math.round(x1) + 'px,0,0)' }], { duration: ta + td, easing: 'cubic-bezier(.16,.62,.12,1)', fill: 'forwards' });
+this.spinA = a;
+a.onfinish = () => { if (this.mode !== 'waapi') return; this.setPos(x1); a.cancel(); this.spinA = null; this.mode = 'stop'; this.setState({ spinning: false, done: true }); };
+});
+} else if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame((n) => this.loop(n)); }
 this.setState({ win, spinning: true, done: false, pick, nft: Math.floor(Math.random() * UZ.C.NFT_GIFTS.length), amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
 if (free) { UZ.s.freeSpin = new Date().toISOString().slice(0, 10); UZ.save(); } else UZ.spend(100, 'Рулетка призов');
 UZ.achBump('spins'); if (list[pick].rarity === 'Легендарный') UZ.achBump('legend'); UZ.save();
@@ -229,7 +260,7 @@ x: Math.round(this.pos), transition: 'none',
 btnLabel: s.spinning ? 'Крутится…' : (freeNow ? 'Крутить бесплатно' : (s.balance >= 100 ? 'Крутить за 100 очков' : 'Не хватает очков')),
 freeText: freeNow ? 'Сегодня одна прокрутка бесплатно' : (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; return 'Бесплатная прокрутка раз в день · следующая через ' + String(Math.floor(ms / 3600000)).padStart(2, '0') + ':' + String(Math.floor(ms / 60000) % 60).padStart(2, '0'); })(),
 btnBg: can ? accent : '#181D20', btnColor: can ? '#062B26' : '#6F7A7D',
-showWin: s.done, win: (() => { const p = list[s.pick]; const d = deco(p, s.nft || 0, true); return p.stars ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
+showWin: s.done, win: (() => { const p = list[s.pick]; const plain = (p.rarity || 'Обычный') === 'Обычный'; const d = Object.assign(deco(p, s.nft || 0, true), { panel: plain ? '#121618' : 'radial-gradient(120% 80% at 50% 0%,' + rgba(p.color, 0.38) + ',#121618 70%)', pillBg: plain ? '#1E2427' : p.color, pillColor: plain ? '#C3CBCD' : '#0B0E0F' }); return p.stars ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
 starImg: UZ.C.TG_STAR, premImg: UZ.C.TG_PREMIUM,
 starFloat: [[62, -6, 46, 1, 4.2, 0], [84, 30, 22, .8, 3.6, -1], [44, 8, 16, .55, 5, -2], [74, 62, 14, .45, 4.6, -.5], [92, -8, 12, .4, 3.2, -1.5], [34, 40, 10, .3, 5.4, -2.5]].map(([x, y, s2, o, d, dl]) => ({ x, y, s: s2, o, d, dl, ps: (UZ.weakDevice && UZ.weakDevice()) ? 'paused' : 'running' })),
 premFloat: [[60, -6, 48, 1, 4.4, -.6], [86, 34, 20, .75, 3.8, -1.2], [42, 6, 15, .5, 5.2, -2], [72, 64, 13, .45, 4.4, 0], [93, -6, 11, .4, 3.4, -1.7], [32, 42, 10, .3, 5.6, -2.8]].map(([x, y, s2, o, d, dl]) => ({ x, y, s: s2, o, d, dl, ps: (UZ.weakDevice && UZ.weakDevice()) ? 'paused' : 'running' })),
@@ -239,7 +270,7 @@ if (w.hints) UZ.s.bonusHints = (UZ.s.bonusHints || 0) + w.hints;
 if (w.freeze) UZ.s.streak.freeze = (UZ.s.streak.freeze || 0) + w.freeze;
 if (w.points) UZ.addPoints(w.points, 'Рулетка');
 UZ.achMax('owned', Object.keys(UZ.s.owned || {}).length);
-this.L = this.prizes(); UZ.save(); UZ.vibrate('success'); let x = this.pos; while ((195 - 55 - x) / 120 >= 27) x += 24 * 120; this.pos = x; this.mode = 'idle'; this.setState({ done: false, win: -1, balance: UZ.s.points }); }
+this.L = this.prizes(); UZ.save(); UZ.vibrate('success'); let x = this.pos; while ((195 - 55 - x) / 120 >= 27) x += 24 * 120; this.pos = x; this.mode = 'idle'; this.setState({ done: false, win: -1, balance: UZ.s.points }); if (!this.startIdle() && !this.raf) this.raf = requestAnimationFrame((n) => this.loop(n)); }
 };
 }
 }
