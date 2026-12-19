@@ -42,17 +42,38 @@ for (const [k, g] of G) { const ids = await genre(g); if (ids.length >= 15) { co
 // мировой топ
 const world = await listOf(await feed('us', 'songs', 100), 'us');
 if (world.length >= 30) lists.world = world;
-// исполнители: по местам в чарте и альбомах
+// исполнители: сначала все, кто есть в чартах (Россия, жанры, мир), потом большой список известных артистов
 const score = new Map();
-lists.chart.forEach((id, i) => { const t = T.get(id); score.set(t.aid, (score.get(t.aid) || 0) + (100 - i)); });
-albums.forEach((a, i) => { const t = T.get(a.t[0]); score.set(t.aid, (score.get(t.aid) || 0) + (50 - i)); });
-const top = [...score.entries()].sort((x, y) => y[1] - x[1]).slice(0, 24).map((x) => x[0]);
-const artists = [];
-for (const aid of top) {
-  const r = (await get(`https://itunes.apple.com/lookup?id=${aid}&entity=song&limit=60&country=${CC}`))?.results || [];
+const bump = (id, v) => { const t = T.get(id); if (t && t.aid) score.set(t.aid, (score.get(t.aid) || 0) + v); };
+lists.chart.forEach((id, i) => bump(id, 300 - i));
+albums.forEach((a, i) => bump(a.t[0], 150 - i));
+for (const k of Object.keys(lists)) if (k !== 'chart' && k !== 'fresh') lists[k].forEach((id, i) => bump(id, 60 - i / 2));
+const fromCharts = [...score.entries()].sort((x, y) => y[1] - x[1]).map((x) => x[0]).slice(0, 90);
+const MUST = [
+  'Miyagi & Andy Panda', 'MACAN', 'Zivert', 'Баста', 'Скриптонит', 'INSTASAMKA', 'Xcho', 'JONY', 'HammAli & Navai', 'Егор Крид', 'Клава Кока', 'ANNA ASTI',
+  'Artik & Asti', 'Мари Краймбрери', 'NILETTO', 'Dabro', 'Kizaru', 'Big Baby Tape', 'Oxxxymiron', 'MORGENSHTERN', 'SHAMAN', 'Мот', 'Элджей', 'FEDUK',
+  'Rauf & Faik', 'Тимати', 'Polina Gagarina', 'Дима Билан', 'Ани Лорак', 'Валерий Меладзе', 'Леонид Агутин', 'Сергей Лазарев', 'Монеточка', 'Земфира',
+  'Кино', 'Король и Шут', 'Би-2', 'Звери', 'Сплин', 'Пикник', 'Ленинград', 'Руки Вверх!', 'Boulevard Depo', 'Pharaoh', 'Платина', 'Mayot', 'OG Buda',
+  'Мэйби Бэйби', 'Ваня Дмитриенко', 'Tanir & Tyomcha', 'Andro', "Ramil'", 'The Limba', 'Кравц', 'Ицык Цыпер', 'Тима Белорусских', 'Ёлка', 'Нервы', 'Макс Корж',
+  'The Weeknd', 'Taylor Swift', 'Drake', 'Billie Eilish', 'Ed Sheeran', 'Dua Lipa', 'Eminem', 'Imagine Dragons', 'Coldplay', 'Rihanna', 'Bruno Mars',
+  'Ariana Grande', 'Post Malone', 'Travis Scott', 'Lady Gaga', 'Michael Jackson', 'Queen', 'Linkin Park', 'Arctic Monkeys', 'Sabrina Carpenter',
+  'Doja Cat', 'SZA', 'Bad Bunny', 'Kendrick Lamar', 'Harry Styles', 'Olivia Rodrigo', 'Adele', 'Shakira', 'Rammstein', 'Daft Punk', 'Lana Del Rey',
+  'Justin Bieber', 'Beyoncé', 'Maroon 5', 'Metallica', 'Nirvana', 'The Beatles', 'Twenty One Pilots', 'Kanye West', 'Måneskin', 'Tones and I'
+];
+const ids = [...fromCharts];
+for (const name of MUST) {
+  const r = (await get(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&entity=musicArtist&limit=3&country=${CC}`))?.results || [];
   await sleep(1300);
-  const name = r.find((x) => x.wrapperType === 'artist')?.artistName || T.get([...T.values()].find((t) => t.aid === aid)?.id + '')?.a;
-  const tr = r.filter((x) => x.artistId === aid).map(add).filter(Boolean);
+  const low = name.toLowerCase();
+  const hit = r.find((x) => (x.artistName || '').toLowerCase() === low) || r[0];
+  if (hit && !ids.includes(hit.artistId)) ids.push(hit.artistId);
+}
+const artists = [];
+for (const aid of ids) {
+  const r = (await get(`https://itunes.apple.com/lookup?id=${aid}&entity=song&limit=40&country=${CC}`))?.results || [];
+  await sleep(1300);
+  const name = r.find((x) => x.wrapperType === 'artist')?.artistName;
+  const tr = r.filter((x) => x.artistId === aid).map(add).filter(Boolean).slice(0, 25);
   if (tr.length >= 8) { const first = T.get(lists.chart.find((id) => T.get(id).aid === aid) || tr[0]); artists.push({ id: aid, name: name || first.a, cv: first.cv, t: tr }); }
 }
 const data = { updated: new Date().toISOString(), source: 'Apple Music', tracks: Object.fromEntries(T), lists, albums, artists };
