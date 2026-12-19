@@ -74,6 +74,8 @@ for (const aid of ids) {
   await sleep(1300);
   const name = r.find((x) => x.wrapperType === 'artist')?.artistName;
   const tr = r.filter((x) => x.artistId === aid).map(add).filter(Boolean).slice(0, 25);
+  // не артисты, а фоновые звуки, колыбельные и сборники
+  if (/шум|для детей|колыбел|сказк|white noise|lullab|sleep|relax|academy|звуки природы/i.test(name || '')) continue;
   if (tr.length >= 8) { const first = T.get(lists.chart.find((id) => T.get(id).aid === aid) || tr[0]); artists.push({ id: aid, name: name || first.a, cv: first.cv, t: tr }); }
 }
 const data = { updated: new Date().toISOString(), source: 'Apple Music', tracks: Object.fromEntries(T), lists, albums, artists };
