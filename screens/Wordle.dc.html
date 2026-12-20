@@ -61,7 +61,7 @@ button{font-family:inherit}
 <sc-for list="{{kb}}" as="row" hint-placeholder-count="3">
 <div style="display:flex;justify-content:center;gap:5px">
 <sc-for list="{{row}}" as="k" hint-placeholder-count="11">
-<button class="{{k.cls}}" data-l="{{k.label}}" onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:{{k.flex}};min-width:0;max-width:{{k.max}}px;height:47px;padding:0;box-sizing:border-box;border-radius:9px;border:1px solid {{k.edge}};background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-size:{{k.fs}}px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer">{{k.label}}<sc-if value="{{k.icon}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM12 9l6 6M18 9l-6 6"/></svg></sc-if></button>
+<button class="{{k.cls}}" data-l="{{k.label}}" onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex:none;min-width:0;width:{{k.w}};height:47px;padding:0;box-sizing:border-box;border-radius:9px;border:1px solid {{k.edge}};background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-size:{{k.fs}}px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer">{{k.label}}<sc-if value="{{k.icon}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM12 9l6 6M18 9l-6 6"/></svg></sc-if></button>
 </sc-for>
 </div>
 </sc-for>
@@ -286,17 +286,22 @@ for (let i = 0; i < 5; i++) cells.push({ ch: '', bg: '#0B0D0E', border: '#181D20
 }
 const rows = this.lang !== 'ru' && this.L ? this.L.kb : ['ЁЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'];
 this.kbSet = new Set(rows.join('').split(''));
+// все буквы одной ширины: ширина = доля самого длинного ряда; ОК и стирание одинаковые и закрывают остаток нижнего ряда
+const last = rows.length - 1;
+const cols = Math.max(...rows.map((r, i) => r.length + (i === last ? 3 : 0)));
+const unitW = (n) => 'calc((100% - ' + (cols - 1) * 5 + 'px) / ' + cols + ' * ' + n + ' + ' + (n - 1) * 5 + 'px)';
+const wideN = (cols - rows[last].length) / 2;
 const kb = rows.map((row, ri) => {
 const keys = row.split('').map((ch) => {
 const p = keyPaint[best[ch === 'Ё' ? 'Е' : ch] || 'none'];
-return { label: ch, cls: 'uzk uzk-l', icon: false, aria: ch, flex: 1, max: 40, fs: 22, bg: p[0], sh: p[1], color: p[2], edge: p[3], press: () => this.press(ch) };
+return { label: ch, cls: 'uzk uzk-l', icon: false, aria: ch, w: unitW(1), fs: 22, bg: p[0], sh: p[1], color: p[2], edge: p[3], press: () => this.press(ch) };
 });
 if (ri === rows.length - 1) {
 // как на айфоне: по краям широкие служебные клавиши, слева проверка, справа стирание
 const full = s.slots.every(Boolean);
 const okp = full ? keyPaint.hit : keyPaint.fn;
-keys.unshift({ label: 'ОК', cls: 'uzk', icon: false, aria: 'Проверить слово', flex: 1.45, max: 58, fs: 17, bg: okp[0], sh: okp[1], color: okp[2], edge: okp[3], press: () => this.press('ENTER') });
-keys.push({ label: '', cls: 'uzk', icon: true, aria: 'Стереть букву', flex: 1.45, max: 58, fs: 17, bg: keyPaint.fn[0], sh: keyPaint.fn[1], color: keyPaint.fn[2], edge: keyPaint.fn[3], press: () => this.press('BACK') });
+keys.unshift({ label: 'ОК', cls: 'uzk', icon: false, aria: 'Проверить слово', w: unitW(wideN), fs: 17, bg: okp[0], sh: okp[1], color: okp[2], edge: okp[3], press: () => this.press('ENTER') });
+keys.push({ label: '', cls: 'uzk', icon: true, aria: 'Стереть букву', w: unitW(wideN), fs: 17, bg: keyPaint.fn[0], sh: keyPaint.fn[1], color: keyPaint.fn[2], edge: keyPaint.fn[3], press: () => this.press('BACK') });
 }
 return keys;
 });
