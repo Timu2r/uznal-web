@@ -4,14 +4,10 @@
   const html = document.documentElement;
   const NEUTRAL = ['#121618', '#181D20', '#232A2E', '#161B1E', '#0F1315', '#0E1214', '#1E2427', 'rgba(18,22,24,.85)', 'rgb(18, 22, 24)', 'rgb(24, 29, 32)'];
   const glassBg = 'linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035)),rgba(16,20,22,.55)';
-  const B = '#root button';
+  // в «Достижениях» и в окне «История» стекла нет
+  const B = '#root:not([data-screen="Achievements"]) button:not([role="dialog"][aria-label="История"] *)';
   const css = [
-    // нижняя панель: сильнее размытие и насыщенность, светлый край сверху, блик
-    '#root nav{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),rgba(20,24,26,.46)!important;backdrop-filter:blur(22px) saturate(190%)!important;-webkit-backdrop-filter:blur(22px) saturate(190%)!important;border:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 0 .5px rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.45)!important}',
-    '#root nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 100% at 50% -35%,rgba(255,255,255,.18),rgba(255,255,255,0) 58%)}',
-    // линза под выбранной вкладкой
-    '#root nav>div[aria-hidden]{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.2),0 4px 14px rgba(0,0,0,.25)!important}',
-    'html.uz-weak #root nav{background:rgba(26,31,34,.96)!important}',
+    // нижнюю панель не трогаем: остаётся прежняя (новую сделаем по видео-примеру)
     // тёмные кнопки становятся стеклянными
     NEUTRAL.map((c) => B + '[style*="background:' + c + '"]').join(',') + '{background:' + glassBg + '!important;border-color:rgba(255,255,255,.09)!important}',
     // светлая линия сверху и мягкий блик у всех непрозрачных кнопок без своей тени
@@ -19,7 +15,7 @@
     // цветные кнопки: блик ярче
     B + '[style*="background:#2DD4BF"]:not([style*="box-shadow"]),' + B + '[style*="background:rgb(45, 212, 191)"]:not([style*="box-shadow"]){box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 14px 18px -12px rgba(255,255,255,.4),inset 0 -2px 6px rgba(0,0,0,.14),0 6px 18px rgba(45,212,191,.18)}',
     '#root button,#root a,#root [data-uz-click]{-webkit-tap-highlight-color:transparent}',
-    '.uz-glow{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .25s ease;mix-blend-mode:screen;overflow:hidden}',
+    '.uz-glow{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .25s ease;overflow:hidden}',
     '.uz-glow.on{opacity:1;transition:opacity .08s ease}'
   ].join('');
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -34,7 +30,7 @@
   const SEL = 'button, a[href], [role="button"], [role="tab"], [data-uz-click]';
   const pick = (t) => {
     const el = t && t.closest && t.closest(SEL);
-    if (!el || !el.closest('#root') || el.closest('[data-rng],[data-uz-gesture],.leaflet-container,.mapillary-js')) return null;
+    if (!el || !el.closest('#root') || el.closest('#root[data-screen="Achievements"],[role="dialog"][aria-label="История"]') || el.closest('[data-rng],[data-uz-gesture],.leaflet-container,.mapillary-js')) return null;
     if (el.classList.contains('uz-backdrop') || el.disabled || el.getAttribute('aria-disabled') === 'true') return null;
     const r = el.getBoundingClientRect();
     if (!r.width || r.height > 260 || r.width * r.height > innerWidth * 220) return null;
@@ -73,7 +69,7 @@
     raf = 0; if (!cur) return;
     const r = cur.el.getBoundingClientRect();
     const br = getComputedStyle(cur.el).borderRadius;
-    glow.style.cssText = 'width:' + r.width + 'px;height:' + r.height + 'px;transform:translate(' + r.left + 'px,' + r.top + 'px);border-radius:' + br + ';background:radial-gradient(circle at ' + (px - r.left) + 'px ' + (py - r.top) + 'px,rgba(255,255,255,.24),rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 72%)';
+    glow.style.cssText = 'width:' + r.width + 'px;height:' + r.height + 'px;transform:translate(' + r.left + 'px,' + r.top + 'px);border-radius:' + br + ';background:radial-gradient(circle at ' + (px - r.left) + 'px ' + (py - r.top) + 'px,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,0) 72%)';
   };
   const target = (x, y) => {
     const { r, el } = cur, w = r.width, h = r.height;
