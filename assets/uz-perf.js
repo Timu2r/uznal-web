@@ -2,7 +2,11 @@
 (() => {
   const html = document.documentElement;
   const mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
-  if (mem <= 4 || cores <= 4) html.classList.add('uz-weak');
+  // iPhone и iPad занижают число ядер для приватности, поэтому их не считаем слабыми:
+  // иначе на iPhone пропадало стекло нижней панели и размытие
+  const tgp = window.Telegram && Telegram.WebApp && Telegram.WebApp.platform;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || tgp === 'ios';
+  if (!ios && (mem <= 4 || cores <= 4)) html.classList.add('uz-weak');
 
   const css = document.createElement('style');
   css.textContent = [

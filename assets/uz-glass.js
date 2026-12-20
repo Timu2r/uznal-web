@@ -9,10 +9,12 @@
   const css = [
     // нижняя панель как таб-бар Telegram на iOS: почти прозрачное стекло, под ним видно ленту,
     // светлый ободок по краю, лёгкое размытие (маленький радиус дешевле для телефона)
-    'html:not(.uz-weak) #root nav{background:rgba(16,19,21,.32)!important;backdrop-filter:blur(5px) saturate(170%) brightness(1.05)!important;-webkit-backdrop-filter:blur(5px) saturate(170%) brightness(1.05)!important;border:none!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),inset 0 1px 1px rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 16px 1px rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.4)!important}',
-    // выбранная вкладка: тёмная стеклянная капсула с тонким ободком, без серой заливки
-    '#root nav>div[aria-hidden]{background:rgba(0,0,0,.26)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 1px rgba(255,255,255,.14),inset 0 0 10px rgba(255,255,255,.04)!important}',
-    '#root nav a{text-shadow:0 1px 2px rgba(0,0,0,.45)}',
+    '#root nav{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(24,28,31,.30)!important;backdrop-filter:blur(6px) saturate(180%) brightness(1.15)!important;-webkit-backdrop-filter:blur(6px) saturate(180%) brightness(1.15)!important;border:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.17),inset 0 1.5px 1px -.5px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 18px 2px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.45)!important}',
+    // выбранная вкладка: тёмная стеклянная капсула с ободком, как в Telegram
+    '#root nav>div[aria-hidden]{background:rgba(0,0,0,.34)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),inset 0 1px 1px rgba(255,255,255,.18),inset 0 0 12px rgba(255,255,255,.05)!important}',
+    // невыбранные вкладки белые, как в Telegram
+    '#root nav a[style*="color:#B9C2C4"]{color:#F4F6F6!important}',
+    '#root nav a{text-shadow:0 1px 2px rgba(0,0,0,.5)}',
     // тёмные кнопки становятся стеклянными
     NEUTRAL.map((c) => B + '[style*="background:' + c + '"]').join(',') + '{background:' + glassBg + '!important;border-color:rgba(255,255,255,.09)!important}',
     // светлая линия сверху и мягкий блик у всех непрозрачных кнопок без своей тени
