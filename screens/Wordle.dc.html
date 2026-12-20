@@ -177,7 +177,7 @@ if (k === 'Enter') this.press('ENTER');
 else if (k === 'Backspace') this.press('BACK');
 else if (k === 'ArrowLeft') this.setState({ pos: Math.max(0, this.state.pos - 1) });
 else if (k === 'ArrowRight') this.setState({ pos: Math.min(4, this.state.pos + 1) });
-else if (this.lang === 'ru' && /^[а-яёА-ЯЁ]$/.test(k)) this.press(k.toUpperCase().replace('Ё', 'Е'));
+else if (this.lang === 'ru' && /^[а-яёА-ЯЁ]$/.test(k)) this.press(k.toUpperCase());
 else if (this.lang !== 'ru' && k.length === 1) { const u = k.toLocaleUpperCase(this.lang); if (this.kbSet && this.kbSet.has(u)) this.press(u); }
 };
 window.addEventListener('keydown', this.onKey);
@@ -189,7 +189,10 @@ window.addEventListener('resize', this.onResize);
 }
 componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); document.removeEventListener('touchstart', this.onTouch); }
 score(g) {
-const secret = this.secret;
+// Ё и Е считаются одной буквой: слова в словаре записаны через Е
+const E = (x) => String(x).replace(/Ё/g, 'Е');
+g = E(g);
+const secret = E(this.secret);
 const res = Array(5).fill('miss');
 const left = {};
 for (let i = 0; i < 5; i++) { if (g[i] === secret[i]) res[i] = 'hit'; else left[secret[i]] = (left[secret[i]] || 0) + 1; }
@@ -203,9 +206,9 @@ const cur = s.slots.join('');
 if (key === 'ENTER') {
 if (cur.length < 5) { this.setState({ msg: 'Нужно слово из 5 букв', bad: (s.bad || 0) + 1 }); UZ.vibrate('error'); return; }
 const w = cur.toLowerCase().replace(/ё/g, 'е');
-if ((this.lang === 'ru' ? (this.dict && this.dict.size && !this.dict.has(w)) : (this.L && !this.L.valid.has(cur))) && cur !== this.secret) { this.setState({ msg: 'Такого слова нет', bad: (s.bad || 0) + 1 }); UZ.vibrate('error'); return; }
+if ((this.lang === 'ru' ? (this.dict && this.dict.size && !this.dict.has(w)) : (this.L && !this.L.valid.has(cur))) && cur.replace(/Ё/g, 'Е') !== String(this.secret).replace(/Ё/g, 'Е')) { this.setState({ msg: 'Такого слова нет', bad: (s.bad || 0) + 1 }); UZ.vibrate('error'); return; }
 const guesses = s.guesses.concat([cur]);
-const win = cur === this.secret;
+const win = cur.replace(/Ё/g, 'Е') === String(this.secret).replace(/Ё/g, 'Е');
 const lose = !win && guesses.length >= 6;
 const secs = Math.round((Date.now() - this.t0) / 1000);
 // очки за победу: 3 за угаданное слово, +1 за 30 секунд и быстрее, +1 меньше чем за 5 попыток
@@ -267,7 +270,8 @@ const res = this.score(g);
 for (let i = 0; i < 5; i++) {
 const p = paint[res[i]];
 cells.push({ ch: g[i], bg: p[0], border: p[1], color: p[2], cur: 'default', tap: () => {}, anim: 'none' });
-if (!best[g[i]] || rank[res[i]] > rank[best[g[i]]]) best[g[i]] = res[i];
+const L = g[i] === 'Ё' ? 'Е' : g[i];
+if (!best[L] || rank[res[i]] > rank[best[L]]) best[L] = res[i];
 }
 } else if (r === s.guesses.length && !s.done) {
 for (let i = 0; i < 5; i++) {
@@ -280,11 +284,11 @@ cells.push({ ch: ch || known[i] || '', bg: '#0E1113', border: i === s.pos ? acce
 for (let i = 0; i < 5; i++) cells.push({ ch: '', bg: '#0B0D0E', border: '#181D20', color: '#F0F3F3', cur: 'default', tap: () => {}, anim: 'none' });
 }
 }
-const rows = this.lang !== 'ru' && this.L ? this.L.kb : ['ЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'];
+const rows = this.lang !== 'ru' && this.L ? this.L.kb : ['ЁЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'];
 this.kbSet = new Set(rows.join('').split(''));
 const kb = rows.map((row, ri) => {
 const keys = row.split('').map((ch) => {
-const p = keyPaint[best[ch] || 'none'];
+const p = keyPaint[best[ch === 'Ё' ? 'Е' : ch] || 'none'];
 return { label: ch, cls: 'uzk uzk-l', icon: false, aria: ch, flex: 1, max: 40, fs: 22, bg: p[0], sh: p[1], color: p[2], edge: p[3], press: () => this.press(ch) };
 });
 if (ri === rows.length - 1) {
