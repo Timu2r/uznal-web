@@ -7,7 +7,12 @@
   // в «Достижениях» и в окне «История» стекла нет
   const B = '#root:not([data-screen="Achievements"]) button:not([role="dialog"][aria-label="История"] *)';
   const css = [
-    // нижнюю панель не трогаем: остаётся прежняя (новую сделаем по видео-примеру)
+    // нижняя панель как таб-бар Telegram на iOS: почти прозрачное стекло, под ним видно ленту,
+    // светлый ободок по краю, лёгкое размытие (маленький радиус дешевле для телефона)
+    'html:not(.uz-weak) #root nav{background:rgba(16,19,21,.32)!important;backdrop-filter:blur(5px) saturate(170%) brightness(1.05)!important;-webkit-backdrop-filter:blur(5px) saturate(170%) brightness(1.05)!important;border:none!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),inset 0 1px 1px rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 16px 1px rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.4)!important}',
+    // выбранная вкладка: тёмная стеклянная капсула с тонким ободком, без серой заливки
+    '#root nav>div[aria-hidden]{background:rgba(0,0,0,.26)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 1px rgba(255,255,255,.14),inset 0 0 10px rgba(255,255,255,.04)!important}',
+    '#root nav a{text-shadow:0 1px 2px rgba(0,0,0,.45)}',
     // тёмные кнопки становятся стеклянными
     NEUTRAL.map((c) => B + '[style*="background:' + c + '"]').join(',') + '{background:' + glassBg + '!important;border-color:rgba(255,255,255,.09)!important}',
     // светлая линия сверху и мягкий блик у всех непрозрачных кнопок без своей тени
