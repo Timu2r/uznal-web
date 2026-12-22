@@ -89,6 +89,8 @@ const o = [];
 for (let i = 0; i < 36; i++) { let k; do { k = Math.floor(Math.random() * 4); } while (k === o[i - 1] || (i === this.WIN - 1 && k === this.pick)); o.push(i === this.WIN ? this.pick : k); }
 if (o[this.WIN + 1] === this.pick) o[this.WIN + 1] = (this.pick + 1) % 4;
 this.order = o;
+this.img = [];
+this.used = [];
 const opt = [[['RoundMusic', {}, 'Трек по звуку'], ['MemeSound', { mode: 'music' }, 'Обложка и звук']], [['Round', { mode: 'memes' }, 'Мем по картинке'], ['RoundVideo', { mode: 'memes' }, 'Мем по видео'], ['MemeSound', { mode: 'memes' }, 'Мем по звуку']], [['Round', { mode: 'games' }, 'Игра по кадру'], ['MemeSound', { mode: 'games' }, 'Игра по музыке']], [['Places', {}, 'Угадай место на карте']]][this.pick];
 this.game = UZ.C.pick(opt);
 this.state = { x: this.at(2), anim: false, done: false, art: null };
@@ -97,10 +99,11 @@ this.state = { x: this.at(2), anim: false, done: false, art: null };
 at(i) { return Math.round(this.W / 2 - (i * this.STEP + this.cw / 2)); }
 componentDidMount() {
 // картинки обычно уже загружены; дольше секунды не ждём, докрасятся на ходу
-const art = UZ.C.catArt().then((a) => { if (!this.gone) this.setState({ art: a }); });
+this.offArt = UZ.C.onArt((a) => { if (!this.gone) this.setState({ art: a }); });
+const art = UZ.C.catArt();
 Promise.race([art, new Promise((r) => setTimeout(r, 1100))]).then(() => { if (!this.gone) this.t1 = setTimeout(() => this.spin(), 120); });
 }
-componentWillUnmount() { this.gone = true; clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); }
+componentWillUnmount() { this.gone = true; this.offArt && this.offArt(); clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); }
 spin() {
 const jitter = Math.round((Math.random() - 0.5) * this.cw * 0.5);
 this.setState({ x: this.at(this.WIN) + jitter, anim: true });
@@ -125,9 +128,8 @@ renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, S = UZ.session || { round: 1, total: 10, score: 0, results: [] };
 const ny = this.props.newYear ?? false;
 const cats = [['Музыка', 'music', '#BF5AF2', 'linear-gradient(160deg,#4A2A5E,#1B1024)'], ['Мемы', 'memes', '#FFD60A', 'linear-gradient(160deg,#6B5A10,#221C05)'], ['Игры', 'games', '#FF375F', 'linear-gradient(160deg,#6B1E31,#22080F)'], ['Места', 'places', '#0A84FF', 'linear-gradient(160deg,#154A80,#071A2E)']];
-const used = [0, 0, 0, 0];
 const reel = this.order.map((k, i) => {
-const c = cats[k], L = (s.art && s.art[c[1]]) || [], img = L.length ? "url('" + L[used[k]++ % L.length] + "')" : 'none', win = i === this.WIN;
+const c = cats[k], L = (s.art && s.art[c[1]]) || [], url = (this.img[i] = this.img[i] || (L.length ? L[(this.used[k] = (this.used[k] || 0) + 1) % L.length] : '')), img = url ? "url('" + url + "')" : 'none', win = i === this.WIN;
 return { name: c[0], base: c[3], img, pic: k !== 0, vin: k === 0, vAnim: k === 0 && s.done && win ? 'uzVinyl 4s linear infinite' : 'none', op: s.done && !win ? 0.32 : 1, sc: s.done ? (win ? 1.07 : 0.94) : 1, ring: s.done && win ? '0 0 0 3px ' + accent : '0 0 0 0 transparent' };
 });
 const won = cats[this.pick], n = Math.abs(S.score) % 100, n1 = n % 10;

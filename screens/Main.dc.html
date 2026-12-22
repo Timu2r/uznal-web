@@ -125,6 +125,11 @@ button{font-family:inherit}
 <sc-for list="{{wLvCards}}" as="v" hint-placeholder-count="3"><button onClick="{{v.pick}}" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border:0;background:transparent;color:#FFFFFF;text-align:left;cursor:pointer;--l:{{v.line}}" class="uz-row uz-cell"><span style="display:flex;gap:3px;flex:none"><span style="width:6px;height:16px;border-radius:2px;background:{{v.b1}}"></span><span style="width:6px;height:16px;border-radius:2px;background:{{v.b2}}"></span><span style="width:6px;height:16px;border-radius:2px;background:{{v.b3}}"></span></span><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">{{v.name}}</span><span style="display:block;margin-top:1px;font-size:13px;color:#98989F">{{v.sub}}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:{{v.on}}"><path d="M20 6 9 17l-5-5"/></svg></button></sc-for>
 </div>
 <button onClick="{{wPlay}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer;">Играть</button>
+<div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F">Угадывать вдвоём</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button onClick="{{wFriend}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 6px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>С другом</button>
+<button onClick="{{wFind}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 6px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3"/></svg>Найти пару</button>
+</div>
 </div>
 </sc-if>
 <sc-if value="{{battleOpen}}" hint-placeholder-val="{{false}}">
@@ -259,7 +264,7 @@ document.querySelectorAll('[data-tile]').forEach((el) => { el.style.opacity = sh
 }, 700);
 }
 shownTiles() { const order = [5, 6, 9, 1, 10, 2, 13, 0, 14, 4, 7, 8, 3, 11, 12, 15]; return new Set(order.slice(0, Math.min((this.step || 0) + 3, 16))); }
-componentWillUnmount() { clearInterval(this.timer); }
+componentWillUnmount() { clearInterval(this.timer); this.offArt && this.offArt(); }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
 const platform = UZ.isIOS() ? 'ios' : 'android';
@@ -350,12 +355,14 @@ wMoreLabel: s.wMore ? 'Скрыть другие языки' : 'Другие я�
 wLangMain: UZ.C.WORDLE_LANGS.slice(0, 2).map(([c, name]) => ({ name, border: s.wLang === c ? accent : 'transparent', bg: s.wLang === c ? '#636366' : 'transparent', pick: () => this.setState({ wLang: c }) })),
 wLangOther: UZ.C.WORDLE_LANGS.slice(2).map(([c, name]) => ({ name, border: s.wLang === c ? accent : 'transparent', bg: s.wLang === c ? '#636366' : '#2C2C2E', pick: () => this.setState({ wLang: c }) })),
 wLvCards: [['Лёгкий', 'Частые слова, для разминки'], ['Средний', 'Слова посложнее'], ['Сложный', 'Редкие слова, для знатоков']].map(([name, sub], i) => ({ name, sub, on: s.wLevel === i ? 1 : 0, line: i ? 'rgba(84,84,88,.6)' : 'transparent', b1: accent, b2: i >= 1 ? accent : '#48484A', b3: i >= 2 ? accent : '#48484A', pick: () => this.setState({ wLevel: i }) })),
+wFriend: () => { this.setState({ wordle: false }); UZ.D.start(s.wLang || 'ru', s.wLevel ?? 1, 'friend'); },
+wFind: () => { this.setState({ wordle: false }); UZ.D.start(s.wLang || 'ru', s.wLevel ?? 1, 'find'); },
 wPlay: () => { const lang = s.wLang || 'ru', level = s.wLevel ?? 1; this.setState({ wordle: false }); UZ.session = null; UZ.go('Wordle', { wlang: lang, wlevel: level }); },
 streakOpen: s.panel === 'streak', pointsOpen: s.panel === 'points',
 openStreak: () => this.setState({ panel: 'streak' }), openPoints: () => this.setState({ panel: 'points' }), closePanel: () => this.setState({ panel: null }),
 battleOpen: !!s.battle, closeBattle: () => this.setState({ battle: null }),
 battleSub: (() => { const w = UZ.s.battle; return w && w.w + w.l + w.d ? 'Побед: ' + w.w + ', поражений: ' + w.l : 'Кто узнает больше?'; })(),
-openBattle: () => { UZ.vibrate(); this.setState({ battle: { m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 } }); UZ.C.catArt().then((a) => this.setState({ art: a })); },
+openBattle: () => { UZ.vibrate(); this.setState({ battle: { m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 } }); this.offArt && this.offArt(); this.offArt = UZ.C.onArt((a) => this.setState({ art: a })); },
 bModes: (() => {
 const A = s.art || { music: [], memes: [], games: [], places: [] }, u = (x) => x ? "url('" + x + "')" : 'none';
 const W = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><rect width="120" height="110" fill="#0E1615"/>' + ['УЗНАЛ', 'ВОРДЛ', 'СЛОВО'].map((w, r) => [...w].map((c, i) => { const f = r === 0 ? '#2DD4BF' : (r + i) % 3 === 0 ? '#D97706' : '#2A3337'; return '<rect x="' + (6 + i * 22) + '" y="' + (8 + r * 22) + '" width="19" height="19" rx="4" fill="' + f + '"/><text x="' + (15.5 + i * 22) + '" y="' + (22 + r * 22) + '" font-family="Arial" font-weight="800" font-size="12" text-anchor="middle" fill="' + (f === '#2DD4BF' ? '#062B26' : '#fff') + '">' + c + '</text>'; }).join('')).join('') + '</svg>').replace(/'/g, '%27') + "\")";
