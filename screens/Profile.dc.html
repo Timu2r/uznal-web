@@ -8,16 +8,16 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#000000}
+body{margin:0;background:#07090A}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button{font-family:inherit}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
 <sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
 <div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
 <sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
@@ -29,111 +29,111 @@ button{font-family:inherit}
 <div style="position:absolute;right:-6px;top:-6px;display:grid;grid-template-columns:repeat(9,22px);gap:5px;opacity:.9">
 <sc-for list="{{bannerTiles}}" as="b" hint-placeholder-count="45"><div style="width:22px;height:22px;border-radius:5px;background:{{b.c}};opacity:{{b.o}}"></div></sc-for>
 </div>
-<a href="{{settingsHref}}" aria-label="Настройки" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(7,9,10,.55);color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></a>
+<a href="{{settingsHref}}" aria-label="Настройки" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(7,9,10,.55);color:#F0F3F3;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></a>
 </div>
 <div style="padding:0 20px;margin-top:-44px;display:flex;align-items:flex-end;gap:14px;position:relative">
-<div style="width:88px;height:88px;flex:none;border-radius:50%;position:relative;box-shadow:{{frame.glow}};transition:box-shadow .3s"><div style="position:absolute;inset:0;border-radius:50%;background:{{frame.ring}};animation:{{frame.anim}}"></div><div style="position:absolute;inset:{{frame.w}};border-radius:50%;background:#000000;padding:3px;box-sizing:border-box">
-<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:30px;letter-spacing:-.018em;color:#5EEAD4;background-image:{{photoBg}};background-size:cover;background-position:center">{{photoTxt}}</div></div>
+<div style="width:88px;height:88px;flex:none;border-radius:50%;position:relative;box-shadow:{{frame.glow}};transition:box-shadow .3s"><div style="position:absolute;inset:0;border-radius:50%;background:{{frame.ring}};animation:{{frame.anim}}"></div><div style="position:absolute;inset:{{frame.w}};border-radius:50%;background:#07090A;padding:3px;box-sizing:border-box">
+<div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;color:#5EEAD4;background-image:{{photoBg}};background-size:cover;background-position:center">{{photoTxt}}</div></div>
 </div>
 <div style="flex:1;padding-bottom:6px;min-width:0">
-<div style="font-weight:700;font-size:24px;letter-spacing:-.018em;line-height:1.15;color:{{nickColor}}">{{uz.name}}</div>
-<div style="margin-top:4px;font-size:13px;color:#98989F">{{subline}}</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;color:{{nickColor}}">{{uz.name}}</div>
+<div style="margin-top:4px;font-size:12px;color:#8C9698">{{subline}}</div>
 </div>
 </div>
 <div style="margin:14px 20px 0">
 <div style="display:flex;justify-content:space-between;align-items:baseline">
-<div style="font-weight:600;font-size:15px;letter-spacing:-.012em;">Уровень {{uz.level}}</div>
-<div style="font-size:12px;color:#98989F">{{uz.xp}} / 100 опыта</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase">Уровень {{uz.level}}</div>
+<div style="font-size:11px;color:#8C9698">{{uz.xp}} / 100 опыта</div>
 </div>
-<div style="margin-top:6px;height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden"><div style="width:{{uz.xpPct}}%;height:6px;background:{{accent}}"></div></div>
+<div style="margin-top:6px;height:6px;border-radius:3px;background:#181D20;overflow:hidden"><div style="width:{{uz.xpPct}}%;height:6px;background:{{accent}}"></div></div>
 </div>
 <div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<a href="{{editHref}}" style="height:44px;box-sizing:border-box;border-radius:22px;border:0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;letter-spacing:0;text-decoration:none;background:rgba(120,120,128,.24)">Изменить</a>
-<button onClick="{{invite}}" style="height:44px;border-radius:22px;border:none;background:{{accent}};color:#062B26;font-weight:600;font-size:13px;letter-spacing:0;cursor:pointer">Позвать друга</button>
+<a href="{{editHref}}" style="height:44px;box-sizing:border-box;border-radius:22px;border:1.5px solid #232A2E;color:#F0F3F3;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;text-transform:uppercase;text-decoration:none">Изменить</a>
+<button onClick="{{invite}}" style="height:44px;border-radius:22px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;text-transform:uppercase;cursor:pointer">Позвать друга</button>
 </div>
 <div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
 <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
-<div style="border-radius:14px;background:#1C1C1E;padding:10px 6px;text-align:center">
-<div style="font-weight:700;font-size:18px;letter-spacing:-.012em;line-height:1.1">{{s.v}}</div>
-<div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F;line-height:1.2">{{s.l}}</div>
+<div style="border-radius:14px;background:#121618;padding:10px 6px;text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1">{{s.v}}</div>
+<div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase;line-height:1.2">{{s.l}}</div>
 </div>
 </sc-for>
 </div>
-<button onClick="{{openHist}}" aria-label="История" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:0;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
-<span style="width:32px;height:32px;flex:none;border-radius:9px;background-color:{{accent}};background-image:var(--uz-ic);color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">История</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">{{histSub}}</span></span>
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+<button onClick="{{openHist}}" aria-label="История" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:1.5px solid #1B2124;background:#121618;color:#F0F3F3;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
+<span style="width:32px;height:32px;flex:none;border-radius:10px;background:#0F2E2A;color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">История</span><span style="display:block;margin-top:1px;font-size:11px;color:#8C9698">{{histSub}}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F7A7D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
 </button>
 <div style="margin:18px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
-<div style="font-weight:700;font-size:18px;letter-spacing:-.012em;">Достижения</div>
-<div style="font-size:13px;font-weight:600;color:#98989F"><span style="color:{{accent}}">{{achGot}}</span> из {{achTotal}}</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Достижения</div>
+<div style="font-size:12px;font-weight:700;color:#8C9698"><span style="color:{{accent}}">{{achGot}}</span> из {{achTotal}}</div>
 </div>
 <div style="margin:10px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:{{f.bg}};border:1.5px solid {{f.border}};padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:{{f.glow}};transition:background .3s,border-color .3s">
 <img src="{{f.art}}" alt="" width="84" height="84" style="flex:none;width:84px;height:84px">
 <div style="flex:1;min-width:0">
-<div style="font-size:12px;font-weight:600;color:{{f.color}}">{{f.tier}}</div>
-<div style="margin-top:2px;font-weight:700;font-size:22px;letter-spacing:-.015em;line-height:1.15;">{{f.name}}</div>
-<div style="margin-top:5px;font-size:13px;color:#D1D1D6;line-height:1.35">{{f.desc}}</div>
+<div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{{f.color}}">{{f.tier}}</div>
+<div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase">{{f.name}}</div>
+<div style="margin-top:5px;font-size:12px;color:#B9C2C4;line-height:1.35">{{f.desc}}</div>
 <div style="margin-top:6px;display:flex;align-items:center;gap:8px">
-<div style="flex:1;height:5px;border-radius:3px;background:#3A3A3C;overflow:hidden"><div style="width:{{f.pct}}%;height:5px;background:{{f.color}}"></div></div>
-<div style="font-size:12px;font-weight:600;color:#98989F">{{f.status}}</div>
+<div style="flex:1;height:5px;border-radius:3px;background:#232A2E;overflow:hidden"><div style="width:{{f.pct}}%;height:5px;background:{{f.color}}"></div></div>
+<div style="font-size:11px;font-weight:700;color:#8C9698">{{f.status}}</div>
 </div>
 </div>
 </div>
 <div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <sc-for list="{{ach}}" as="a" hint-placeholder-count="6">
-<button onClick="{{a.pick}}" aria-label="{{a.name}}" style="height:108px;border-radius:22px;background:#1C1C1E;border:1.5px solid {{a.border}};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FFFFFF;cursor:pointer">
+<button onClick="{{a.pick}}" aria-label="{{a.name}}" style="height:108px;border-radius:18px;background:#121618;border:1.5px solid {{a.border}};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#F0F3F3;cursor:pointer">
 <img src="{{a.art}}" alt="" width="58" height="58" style="width:58px;height:58px;opacity:{{a.opacity}}">
-<span style="font-size:12px;font-weight:600;text-align:center;line-height:1.15">{{a.name}}</span>
-<span style="width:80%;height:4px;border-radius:2px;background:#3A3A3C;overflow:hidden"><span style="display:block;width:{{a.pct}}%;height:4px;background:{{a.color}}"></span></span>
+<span style="font-size:11px;font-weight:700;text-align:center;line-height:1.15">{{a.name}}</span>
+<span style="width:80%;height:4px;border-radius:2px;background:#232A2E;overflow:hidden"><span style="display:block;width:{{a.pct}}%;height:4px;background:{{a.color}}"></span></span>
 </button>
 </sc-for>
 </div>
-<a href="Achievements.dc.html" style="margin:8px 20px 0;height:44px;border-radius:22px;border:0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;text-decoration:none;background:rgba(120,120,128,.24)">Все достижения<span style="color:#98989F;font-weight:600">{{achGot}} из {{achTotal}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
-<div style="margin:22px 20px 0;font-weight:700;font-size:18px;letter-spacing:-.012em;">Стать автором</div>
-<div style="margin:10px 20px 0;border-radius:22px;background:#1C1C1E;border:0;padding:14px">
+<a href="Achievements.dc.html" style="margin:8px 20px 0;height:44px;border-radius:22px;border:1.5px solid #232A2E;color:#F0F3F3;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;text-decoration:none">Все достижения<span style="color:#8C9698;font-weight:600">{{achGot}} из {{achTotal}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+<div style="margin:22px 20px 0;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Стать автором</div>
+<div style="margin:10px 20px 0;border-radius:22px;background:#121618;border:1.5px solid #1B2124;padding:14px">
 <div style="display:flex;gap:12px;align-items:flex-start">
-<span style="width:44px;height:44px;flex:none;border-radius:12px;background-color:{{accent}};background-image:var(--uz-ic);color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.497.497 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span>
-<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600">Добавь своё в игру</div><div style="margin-top:3px;font-size:13px;color:#D1D1D6;line-height:1.4">Присылай плейлисты, мемы и игры прямо отсюда. Лучшие попадут в игру с твоим именем.</div></div>
+<span style="width:44px;height:44px;flex:none;border-radius:14px;background:#0F2E2A;color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.497.497 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span>
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">Добавь своё в игру</div><div style="margin-top:3px;font-size:12px;color:#B9C2C4;line-height:1.4">Присылай плейлисты, мемы и игры прямо отсюда. Лучшие попадут в игру с твоим именем.</div></div>
 </div>
 <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-<button onClick="{{addPlaylist}}" aria-label="Прислать: плейлист" style="height:76px;border-radius:16px;background:#2C2C2E;border:0;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Плейлист</button>
-<button onClick="{{addMeme}}" aria-label="Прислать: мем" style="height:76px;border-radius:16px;background:#2C2C2E;border:0;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span>Мем</button>
-<button onClick="{{addGame}}" aria-label="Прислать: игра" style="height:76px;border-radius:16px;background:#2C2C2E;border:0;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Игра</button>
+<button onClick="{{addPlaylist}}" aria-label="Прислать: плейлист" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Плейлист</button>
+<button onClick="{{addMeme}}" aria-label="Прислать: мем" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span>Мем</button>
+<button onClick="{{addGame}}" aria-label="Прислать: игра" style="height:76px;border-radius:16px;background:#181D20;border:1px solid #232A2E;color:#F0F3F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;cursor:pointer"><span style="color:{{accent}};display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Игра</button>
 </div>
-<div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:12px;color:#98989F"><span style="display:flex;color:#98989F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Каждую заявку проверяем вручную</div>
+<div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:11px;color:#8C9698"><span style="display:flex;color:#8C9698"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Каждую заявку проверяем вручную</div>
 </div>
 <sc-if value="{{isAdmin}}" hint-placeholder-val="{{false}}">
-<button onClick="{{openAdmin}}" style="margin:14px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;border:1.5px dashed #3A2E12;background:rgba(255,214,10,.1);color:#FFFFFF;text-align:left;cursor:pointer">
-<span style="width:40px;height:40px;flex:none;border-radius:11px;background-color:#FFD60A;background-image:var(--uz-ic);color:#FFD60A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Админ-панель</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">Видна только тебе</span></span>
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+<button onClick="{{openAdmin}}" style="margin:14px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;border:1.5px dashed #3A2E12;background:#14110A;color:#F0F3F3;text-align:left;cursor:pointer">
+<span style="width:40px;height:40px;flex:none;border-radius:12px;background:#2A2210;color:#FBBF24;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">Админ-панель</span><span style="display:block;margin-top:1px;font-size:11px;color:#8C9698">Видна только тебе</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C9698" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </button>
 </sc-if>
 <sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
-<div onClick="{{closeHist}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
-<div role="dialog" aria-modal="true" aria-label="История" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;height:min(560px,calc(100% - 120px));display:flex;flex-direction:column;box-sizing:border-box;background:#1C1C1E;border:0;border-radius:34px;padding:18px 16px 10px" data-uz-modal>
+<div onClick="{{closeHist}}" style="position:fixed;inset:0;z-index:60;background:rgba(3,4,5,.82);animation:uzFade .2s ease both"></div>
+<div role="dialog" aria-modal="true" aria-label="История" style="position:fixed;left:max(16px,calc(50% - 200px));right:max(16px,calc(50% - 200px));top:50%;transform:translateY(-50%);z-index:61;height:min(480px,calc(100% - 120px));display:flex;flex-direction:column;box-sizing:border-box;background:#101416;border:1px solid #1F2629;border-radius:24px;padding:16px 16px 10px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:uzModal .3s cubic-bezier(.2,.9,.3,1.2) both">
 <div style="display:flex;align-items:center;justify-content:space-between;flex:none">
-<div style="font-weight:700;font-size:20px;letter-spacing:-.015em;">История</div>
-<button onClick="{{closeHist}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#2C2C2E;color:#D1D1D6;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">История</div>
+<button onClick="{{closeHist}}" aria-label="Закрыть" style="width:34px;height:34px;border-radius:50%;border:none;background:#181D20;color:#B9C2C4;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
-<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#2C2C2E;border-radius:14px;padding:3px;flex:none">
-<sc-for list="{{histTabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="height:32px;border-radius:11px;border:none;background:{{t.bg}};color:{{t.color}};font-size:13px;font-weight:600;cursor:pointer;transition:background .2s">{{t.name}}</button></sc-for>
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#161B1E;border-radius:14px;padding:3px;flex:none">
+<sc-for list="{{histTabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="height:32px;border-radius:11px;border:none;background:{{t.bg}};color:{{t.color}};font-size:12px;font-weight:800;cursor:pointer;transition:background .2s">{{t.name}}</button></sc-for>
 </div>
 <div style="margin-top:8px;display:{{histSumD}};grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none">
-<sc-for list="{{histSum}}" as="h" hint-placeholder-count="3"><div style="border-radius:14px;background:#2C2C2E;padding:7px 6px;text-align:center"><div style="font-weight:600;font-size:15px;letter-spacing:-.012em;line-height:1.1;color:{{h.c}}">{{h.v}}</div><div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F;">{{h.l}}</div></div></sc-for>
+<sc-for list="{{histSum}}" as="h" hint-placeholder-count="3"><div style="border-radius:14px;background:#161B1E;padding:7px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;line-height:1.1;color:{{h.c}}">{{h.v}}</div><div style="margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#8C9698;text-transform:uppercase">{{h.l}}</div></div></sc-for>
 </div>
 <div style="margin-top:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0">
 <sc-for list="{{histRows}}" as="h" hint-placeholder-count="6"><div onClick="{{h.open}}" style="cursor:{{h.cur}}">
-<div style="display:{{h.dHead}};margin-top:10px;font-size:15px;font-weight:600;color:#98989F;">{{h.day}}</div>
-<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:.5px solid rgba(84,84,88,.6)">
-<span style="display:{{h.coverD}};width:40px;height:40px;flex:none;border-radius:10px;background:#2C2C2E {{h.cover}} center/cover"></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{h.t}}</span><span style="display:{{h.dSub}};margin-top:2px;font-size:12px;color:#98989F;line-height:1.3">{{h.d}}</span></span>
-<span style="font-size:12px;color:#8E8E93">{{h.time}}</span>
-<span style="width:44px;text-align:right;font-weight:600;font-size:15px;letter-spacing:-.012em;color:{{h.color}}">{{h.v}}</span>
+<div style="display:{{h.dHead}};margin-top:10px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8C9698;text-transform:uppercase">{{h.day}}</div>
+<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #182023">
+<span style="display:{{h.coverD}};width:40px;height:40px;flex:none;border-radius:10px;background:#181D20 {{h.cover}} center/cover"></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{h.t}}</span><span style="display:{{h.dSub}};margin-top:2px;font-size:11px;color:#8C9698;line-height:1.3">{{h.d}}</span></span>
+<span style="font-size:11px;color:#6F7A7D">{{h.time}}</span>
+<span style="width:44px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{h.color}}">{{h.v}}</span>
 </div>
 </div></sc-for>
-<div style="display:{{histEmptyD}};padding:28px 0;text-align:center;font-size:13px;color:#98989F">{{histEmpty}}</div>
+<div style="display:{{histEmptyD}};padding:28px 0;text-align:center;font-size:13px;color:#8C9698">{{histEmpty}}</div>
 </div>
 </div>
 </sc-if>
@@ -142,20 +142,20 @@ button{font-family:inherit}
 <nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
 <div aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:calc(5px + (100% - 10px) / 4 * {{navPos}});width:calc((100% - 10px) / 4);border-radius:26px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1);transition:left .45s cubic-bezier(.3,1.3,.5,1);animation:{{navLens}}"></div>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
 <sc-if value="{{android}}" hint-placeholder-val="{{false}}">
-<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#1C1C1E;border-top:.5px solid rgba(84,84,88,.6);display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#121618;border-top:1px solid #1B2124;display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.navPos = UZ.navFrom(3); if (this.navPos !== 3) setTimeout(() => { this.navPos = 3; this.navMoved = true; this.forceUpdate(); }, 50); const p = UZ.s.profile; this.state = { tab: 0, frame: p.frame, banner: p.banner, nick: p.nickC, fx: p.fx, sel: 0 }; }
 renderVals() {
@@ -164,7 +164,7 @@ const ny = this.props.newYear ?? false;
 v.ny = ny;
 v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
 v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
-const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
+const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
 v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
 v.prizesHref = ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html';
 v.settingsHref = ny ? 'NYSettings.dc.html' : 'Settings.dc.html';
@@ -185,18 +185,18 @@ v.openHist = () => this.setState({ histOpen: true });
 v.closeHist = () => this.setState({ histOpen: false });
 v.histSub = HS.length ? 'Сегодня ' + fmtV(earned((h) => h.when === todayLbl) || 0).replace('−0', '+0') + ', записей ' + HS.length : 'Пока пусто';
 const tab = (this.state && this.state.histTab) || 0;
-v.histTabs = ['Очки', 'Stars', 'Песни'].map((name, i) => ({ name, bg: tab === i ? '#636366' : 'transparent', color: tab === i ? '#FFFFFF' : '#98989F', pick: () => this.setState({ histTab: i }) }));
+v.histTabs = ['Очки', 'Stars', 'Песни'].map((name, i) => ({ name, bg: tab === i ? '#F0F3F3' : 'transparent', color: tab === i ? '#07090A' : '#B9C2C4', pick: () => this.setState({ histTab: i }) }));
 v.histSumD = tab === 0 ? 'grid' : 'none';
-v.histSum = [{ v: '+' + earned((h) => h.when === todayLbl), l: 'Сегодня', c: '#2DD4BF' }, { v: '+' + earned(() => true), l: 'Заработано', c: '#FFFFFF' }, { v: '−' + HS.filter((h) => h.v < 0).reduce((a, h) => a - h.v, 0), l: 'Потрачено', c: '#FF453A' }];
+v.histSum = [{ v: '+' + earned((h) => h.when === todayLbl), l: 'Сегодня', c: '#2DD4BF' }, { v: '+' + earned(() => true), l: 'Заработано', c: '#F0F3F3' }, { v: '−' + HS.filter((h) => h.v < 0).reduce((a, h) => a - h.v, 0), l: 'Потрачено', c: '#F87171' }];
 const dayOf = (ts) => ts ? new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) : '';
 const tm = (ts) => ts ? new Date(ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
 let lastDay = '';
 const head = (day) => { const h = day !== lastDay; lastDay = day; return { day: day === todayLbl ? 'Сегодня' : day, dHead: h ? 'block' : 'none' }; };
 const base = { coverD: 'none', cover: '', open: () => {}, cur: 'default' };
 let rows = [];
-if (tab === 0) rows = HS.map((h) => ({ ...base, ...head(h.when || ''), t: h.t, d: h.d || '', dSub: h.d ? 'block' : 'none', time: tm(h.ts), v: fmtV(h.v), color: h.v < 0 ? '#FF453A' : '#2DD4BF' }));
-if (tab === 1) rows = (UZ.s.starsHist || []).map((h) => ({ ...base, ...head(dayOf(h.ts)), t: h.t, d: '', dSub: 'none', time: tm(h.ts), v: (h.v > 0 ? '+' : '−') + Math.abs(h.v) + ' ★', color: h.v < 0 ? '#FF453A' : '#FFD60A' }));
-if (tab === 2) rows = (UZ.s.songs || []).map((x) => ({ ...head(dayOf(x.ts)), coverD: 'block', cover: x.cover ? "url('" + x.cover + "')" : '', cur: 'pointer', open: () => UZ.listen(x), t: x.title, d: x.artist, dSub: 'block', time: tm(x.ts), v: x.ok ? '✓' : '✕', color: x.ok ? '#2DD4BF' : '#8E8E93' }));
+if (tab === 0) rows = HS.map((h) => ({ ...base, ...head(h.when || ''), t: h.t, d: h.d || '', dSub: h.d ? 'block' : 'none', time: tm(h.ts), v: fmtV(h.v), color: h.v < 0 ? '#F87171' : '#2DD4BF' }));
+if (tab === 1) rows = (UZ.s.starsHist || []).map((h) => ({ ...base, ...head(dayOf(h.ts)), t: h.t, d: '', dSub: 'none', time: tm(h.ts), v: (h.v > 0 ? '+' : '−') + Math.abs(h.v) + ' ★', color: h.v < 0 ? '#F87171' : '#FBBF24' }));
+if (tab === 2) rows = (UZ.s.songs || []).map((x) => ({ ...head(dayOf(x.ts)), coverD: 'block', cover: x.cover ? "url('" + x.cover + "')" : '', cur: 'pointer', open: () => UZ.listen(x), t: x.title, d: x.artist, dSub: 'block', time: tm(x.ts), v: x.ok ? '✓' : '✕', color: x.ok ? '#2DD4BF' : '#6F7A7D' }));
 v.histRows = rows;
 v.histEmptyD = rows.length ? 'none' : 'block';
 v.histEmpty = ['Пока пусто. Сыграй раунд, и здесь появятся очки.', 'Пока пусто. Здесь будут пополнения и траты Stars.', 'Пока пусто. Угадай песню, и она появится здесь.'][tab];
@@ -207,39 +207,39 @@ const accent = this.props.accent ?? '#2DD4BF';
 const platform = UZ.isIOS() ? 'ios' : 'android';
 const s = this.state;
 const frames = [
-{ name: 'Без рамки', color: '#3A3A3C', style: 'solid', glow: 'none', tag: 'Базовая', tagColor: '#8E8E93' },
+{ name: 'Без рамки', color: '#232A2E', style: 'solid', glow: 'none', tag: 'Базовая', tagColor: '#6F7A7D' },
 { name: 'Неон', color: accent, style: 'solid', glow: '0 0 16px rgba(45,212,191,.45)', tag: 'Обычная', tagColor: '#94A3B8' },
-{ name: 'Золото', color: '#FFD60A', style: 'double', glow: '0 0 14px rgba(251,191,36,.35)', tag: 'Легенда', tagColor: '#FFD60A', locked: true },
-{ name: 'Искры', color: '#BF5AF2', style: 'dashed', glow: 'none', tag: 'Эпик', tagColor: '#BF5AF2' }
+{ name: 'Золото', color: '#FBBF24', style: 'double', glow: '0 0 14px rgba(251,191,36,.35)', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Искры', color: '#A78BFA', style: 'dashed', glow: 'none', tag: 'Эпик', tagColor: '#A78BFA' }
 ];
 const banners = [
-{ name: 'Тёмный', bg: '#1C1C1E', tile: '#3A3A3C', tag: 'Базовый', tagColor: '#8E8E93' },
+{ name: 'Тёмный', bg: '#101416', tile: '#1E2427', tag: 'Базовый', tagColor: '#6F7A7D' },
 { name: 'Бирюза', bg: '#0C2724', tile: accent, tag: 'Обычный', tagColor: '#94A3B8' },
-{ name: 'Ночной город', bg: '#0C1B2A', tile: '#0A84FF', tag: 'Редкий', tagColor: '#0A84FF' },
-{ name: 'Закат', bg: '#2A140F', tile: '#FF9F0A', tag: 'Эпик', tagColor: '#BF5AF2', locked: true }
+{ name: 'Ночной город', bg: '#0C1B2A', tile: '#38BDF8', tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Закат', bg: '#2A140F', tile: '#FB923C', tag: 'Эпик', tagColor: '#A78BFA', locked: true }
 ];
 const nicks = [
-{ name: 'Белый', c: '#FFFFFF', tag: 'Базовый', tagColor: '#8E8E93' },
-{ name: 'Бирюза', c: accent, tag: 'Редкий', tagColor: '#0A84FF' },
-{ name: 'Золото', c: '#FFD60A', tag: 'Легенда', tagColor: '#FFD60A', locked: true },
-{ name: 'Сирень', c: '#DA8FFF', tag: 'Редкий', tagColor: '#0A84FF', locked: true }
+{ name: 'Белый', c: '#F0F3F3', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Бирюза', c: accent, tag: 'Редкий', tagColor: '#38BDF8' },
+{ name: 'Золото', c: '#FBBF24', tag: 'Легенда', tagColor: '#FBBF24', locked: true },
+{ name: 'Сирень', c: '#C4B5FD', tag: 'Редкий', tagColor: '#38BDF8', locked: true }
 ];
 const fx = [
-{ name: 'Нет', tag: 'Базовый', tagColor: '#8E8E93' },
-{ name: 'Искры', tag: 'Эпик', tagColor: '#BF5AF2' },
-{ name: 'Конфетти', tag: 'Редкий', tagColor: '#0A84FF', locked: true },
-{ name: 'Молнии', tag: 'Легенда', tagColor: '#FFD60A', locked: true }
+{ name: 'Нет', tag: 'Базовый', tagColor: '#6F7A7D' },
+{ name: 'Искры', tag: 'Эпик', tagColor: '#A78BFA' },
+{ name: 'Конфетти', tag: 'Редкий', tagColor: '#38BDF8', locked: true },
+{ name: 'Молнии', tag: 'Легенда', tagColor: '#FBBF24', locked: true }
 ];
 const cur = [frames, banners, nicks, fx][s.tab];
 const key = ['frame', 'banner', 'nick', 'fx'][s.tab];
 const items = cur.map((it, i) => {
 const on = s[key] === i;
 return {
-name: it.name, tag: it.locked ? 'Закрыто' : (on ? 'Надето' : it.tag), tagColor: it.locked ? '#8E8E93' : (on ? accent : it.tagColor),
+name: it.name, tag: it.locked ? 'Закрыто' : (on ? 'Надето' : it.tag), tagColor: it.locked ? '#6F7A7D' : (on ? accent : it.tagColor),
 border: on ? accent : 'transparent', opacity: it.locked ? 0.5 : 1,
 radius: s.tab === 1 ? '10px' : '50%',
 swatch: s.tab === 1 ? it.bg : (s.tab === 2 ? it.c : '#0F2E2A'),
-ring: s.tab === 0 ? it.color : (s.tab === 1 ? it.tile : '#3A3A3C'), ringStyle: s.tab === 0 ? it.style : 'solid',
+ring: s.tab === 0 ? it.color : (s.tab === 1 ? it.tile : '#232A2E'), ringStyle: s.tab === 0 ? it.style : 'solid',
 lock: '',
 pick: () => { if (!it.locked) this.setState({ [key]: i }); }
 };
@@ -248,15 +248,15 @@ const b = UZ.C.BANNERS[s.banner] || UZ.C.BANNERS[0];
 const pattern = [0, .5, 0, .8, .2, 0, .6, 0, .3, .4, 0, .9, 0, .5, .2, 0, .7, 0, 0, .3, .6, 0, .4, 1, 0, .2, .5, .2, 0, .5, 0, .7, .3, 0, .6, 0, .8, 0, .4, 0, .5, 0, .2, .7, 0];
 const bannerTiles = pattern.map((o) => ({ c: b.tile || 'transparent', o: o * 0.55 }));
 const tabs = ['Рамки', 'Баннеры', 'Ник', 'Эффекты'].map((label, i) => ({
-label, bg: s.tab === i ? '#636366' : 'transparent', color: s.tab === i ? '#FFFFFF' : '#98989F',
+label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698',
 pick: () => this.setState({ tab: i })
 }));
 const V = UZ.view();
 const stats = [[V.pointsFmt, 'Очков'], [String(V.streak), 'Дней подряд'], [V.acc + '%', 'Угадано'], [String(V.played), 'Игр']].map((x) => ({ v: x[0], l: x[1] }));
 const badges = [
 { name: 'Полсекунды', color: accent, icon: 'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z', opacity: 1 },
-{ name: 'Меломан', color: '#BF5AF2', icon: 'M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 1 },
-{ name: '5 стран', color: '#8E8E93', icon: 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 0.5 }
+{ name: 'Меломан', color: '#A78BFA', icon: 'M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 1 },
+{ name: '5 стран', color: '#6F7A7D', icon: 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 0.5 }
 ];
 // достижения из общего списка; наверху лучшие: полученные, по редкости
 const AL = UZ.C.achList(UZ.s.ach.c, UZ.s.ach.got);
@@ -264,10 +264,10 @@ const TI = UZ.C.ACH_TIERS;
 const dt = (ms) => new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 const view = AL.slice(0, 7).map((x) => ({
 name: x.title, desc: x.text, art: x.art,
-color: x.done ? TI[x.tier][3] : '#8E8E93',
+color: x.done ? TI[x.tier][3] : '#6F7A7D',
 tier: x.secret ? 'Скрытое' : x.done ? TI[x.tier][0] + (x.when ? ' · получено ' + dt(x.when) : '') : TI[x.tier][0] + ' · не получено',
 pct: x.pct, status: x.done ? 'Готово' : x.have + ' / ' + x.need,
-bg: x.done ? 'linear-gradient(135deg,' + x.hue + '22,#1C1C1E 70%)' : '#1C1C1E', border: x.done ? TI[x.tier][3] + '88' : 'transparent',
+bg: x.done ? 'linear-gradient(135deg,' + x.hue + '22,#121618 70%)' : '#121618', border: x.done ? TI[x.tier][3] + '88' : '#232A2E',
 glow: 'none'
 }));
 const f = view[s.sel] || view[0];
@@ -280,7 +280,7 @@ const navItems = [
 ];
 const nav = navItems.map((it, i) => ({
 label: it[0], href: it[1], icon: it[2],
-color: i === 3 ? accent : '#D1D1D6',
+color: i === 3 ? accent : '#B9C2C4',
 iosBg: i === 3 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 3 ? '#0F2E2A' : 'transparent'
 }));
