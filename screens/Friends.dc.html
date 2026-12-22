@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Друзья</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#000000}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;padding:16px 20px 24px;position:relative;overflow:hidden">
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{back}}" aria-label="Назад" style="width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Друзья</div>
+<div style="margin-top:4px;font-size:13px;color:#98989F">{{sub}}</div>
+</div>
+</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:8px">
+<button onClick="{{share}}" style="height:52px;border-radius:26px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;opacity:{{linkOp}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M19 8v6M22 11h-6"/></svg>Добавить друга</button>
+<button onClick="{{copy}}" aria-label="Скопировать ссылку" style="width:52px;height:52px;padding:0;border-radius:26px;border:0;background:#1C1C1E;color:{{copyC}};display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{linkOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{copyIcon}}"/></svg></button>
+</div>
+<div style="margin-top:10px;font-size:13px;line-height:1.4;color:{{hintC}}">{{hint}}</div>
+
+<sc-if value="{{hasReq}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:22px;font-size:15px;font-weight:600;color:#98989F">Заявки</div>
+<div style="margin-top:8px;border-radius:22px;overflow:hidden;background:#1C1C1E">
+<sc-for list="{{req}}" as="p" hint-placeholder-count="1"><div class="uz-cell" style="--l:{{p.line}};display:flex;align-items:center;gap:12px;padding:9px 12px"><span style="flex:none;width:42px;height:42px;border-radius:50%;background:{{p.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{p.ch}}</span><span style="flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span><button onClick="{{p.yes}}" style="flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:{{accent}};color:#062B26;font-size:14px;font-weight:700;cursor:pointer">Принять</button><button onClick="{{p.no}}" aria-label="Отклонить" style="flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(120,120,128,.24);color:#D1D1D6;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{hasList}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:22px;font-size:15px;font-weight:600;color:#98989F">Мои друзья</div>
+<div style="margin-top:8px;border-radius:22px;overflow:hidden;background:#1C1C1E">
+<sc-for list="{{list}}" as="p" hint-placeholder-count="4"><button onClick="{{p.open}}" class="uz-row uz-cell" style="--l:{{p.line}};width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px;border:0;background:transparent;color:#FFFFFF;text-align:left;cursor:pointer"><span style="position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:{{p.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{p.ch}}<span style="position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;box-sizing:border-box;border-radius:50%;border:2.5px solid #1C1C1E;background:#30D158;opacity:{{p.on}}"></span></span><span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span><span style="display:block;margin-top:2px;font-size:13px;color:{{p.sc}}">{{p.status}}</span></span><span style="flex:none;height:34px;padding:0 14px;border-radius:17px;background:rgba(45,212,191,.15);color:{{accent}};font-size:14px;font-weight:600;display:flex;align-items:center">Позвать</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:clamp(28px,8vh,72px);text-align:center">
+<svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#48484A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+<div style="margin-top:14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">{{emptyT}}</div>
+<div style="margin:8px auto 0;max-width:280px;font-size:14px;line-height:1.45;color:#98989F">{{emptyD}}</div>
+<sc-if value="{{retry}}" hint-placeholder-val="{{false}}"><button onClick="{{reload}}" style="margin-top:16px;height:44px;padding:0 22px;border:0;border-radius:22px;background:#1C1C1E;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">{{retryLbl}}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasRec}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:22px;font-size:15px;font-weight:600;color:#98989F">Недавно играли</div>
+<div style="margin-top:8px;border-radius:22px;overflow:hidden;background:#1C1C1E">
+<sc-for list="{{rec}}" as="p" hint-placeholder-count="2"><div class="uz-cell" style="--l:{{p.line}};display:flex;align-items:center;gap:12px;padding:9px 12px"><span style="flex:none;width:42px;height:42px;border-radius:50%;background:{{p.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{p.ch}}</span><span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span><span style="display:block;margin-top:2px;font-size:13px;color:#98989F">{{p.when}}</span></span><button onClick="{{p.ask}}" style="flex:none;height:34px;padding:0 14px;border:0;border-radius:17px;background:rgba(120,120,128,.24);color:{{p.c}};font-size:14px;font-weight:600;cursor:pointer">{{p.lbl}}</button></div></sc-for>
+</div>
+</sc-if>
+<div style="height:40px"></div>
+
+<sc-if value="{{palOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{close}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
+<div role="dialog" aria-modal="true" aria-label="{{pal.name}}" style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#1C1C1E;border-radius:34px 34px 0 0;padding:10px 18px 18px">
+<div style="width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.3);margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:14px">
+<span style="position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:{{pal.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:27px">{{pal.ch}}<span style="position:absolute;right:1px;bottom:1px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:3px solid #1C1C1E;background:#30D158;opacity:{{pal.on}}"></span></span>
+<div style="flex:1;min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{pal.name}}</div><div style="margin-top:4px;font-size:14px;color:#98989F">{{pal.line}}</div></div>
+</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:22px;background:rgba(120,120,128,.24)">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="2"><button onClick="{{k.pick}}" aria-pressed="{{k.sel}}" style="height:40px;border-radius:20px;border:0;background:{{k.bg}};color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">{{k.name}}</button></sc-for>
+</div>
+<sc-if value="{{isB}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" aria-pressed="{{m.sel}}" style="height:42px;border-radius:21px;border:0;background:{{m.bg}};color:{{m.c}};font-size:14px;font-weight:600;cursor:pointer">{{m.name}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isD}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;height:90px;display:flex;align-items:center;font-size:14px;line-height:1.45;color:#98989F">Одно слово и шесть попыток на двоих. Ходите по очереди, видите буквы друг друга и советуете слова.</div></sc-if>
+<div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F">Сложность</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:20px;background:rgba(120,120,128,.24)">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.sel}}" style="height:36px;border-radius:18px;border:0;background:{{l.bg}};color:#FFFFFF;font-size:14px;font-weight:600;cursor:pointer">{{l.name}}</button></sc-for>
+</div>
+<button onClick="{{play}}" style="margin-top:18px;width:100%;height:54px;border-radius:27px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Позвать</button>
+<button onClick="{{remove}}" style="margin-top:4px;width:100%;height:44px;border:0;background:transparent;color:#FF453A;font-size:15px;font-weight:600;cursor:pointer">{{removeLbl}}</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pal: null, kind: 'b', mode: UZ.s.bMode || 'random', level: UZ.s.bLevel ?? 1, msg: '', sure: false, copied: false, busy: false }; }
+componentDidMount() {
+this.fF = () => { if (!this.gone) this.forceUpdate(); };
+UZ.F.onChange = this.fF;
+UZ.F.load(UZ.F.state === 'sleep');
+this.iv = setInterval(() => { if (!document.hidden && UZ.F.state === 'ok') UZ.F.load(); }, 7000);
+}
+componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (UZ.F.onChange === this.fF) UZ.F.onChange = null; }
+async act(name, p, ok) { const n = await UZ.F.send(name, { id: p.id }); if (this.gone) return; UZ.vibrate(n === null ? 'error' : 'light'); this.setState({ msg: n === null ? 'Сервер не ответил, попробуй ещё раз' : (ok || ''), good: n !== null }); }
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF', s = this.state, F = UZ.F, D = F.data, up = F.state === 'ok';
+const face = (p) => ({ ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg: p.photo ? "url('" + p.photo + "') center/cover #251D3D" : '#251D3D' });
+const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c); };
+const ago = (t) => { if (!t) return ''; const m = Math.floor((Date.now() - t) / 60000); return m < 2 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.floor(m / 60) + ' ч назад' : m < 2880 ? 'вчера' : pl(Math.floor(m / 1440), 'день', 'дня', 'дней') + ' назад'; };
+const line = (i) => (i ? 'rgba(84,84,88,.6)' : 'transparent');
+const n = D.friends.length, p = s.pal && (D.friends.find((x) => x.id === s.pal) || null), has = !!D.code;
+const seg = (on) => (on ? '#636366' : 'transparent');
+const none = !n && !D.req.length;
+return {
+accent, back: () => UZ.back(),
+sub: n ? pl(n, 'друг', 'друга', 'друзей') + (F.online() ? ', в сети ' + F.online() : '') : 'Зови на батл и угадывай вместе',
+linkOp: has ? 1 : 0.4,
+share: () => { if (!F.share()) this.setState({ good: false, msg: F.state === 'guest' ? 'Друзья работают, когда игра открыта в Telegram' : 'Ссылка появится, когда сервер проснётся' }); },
+copy: () => { if (!has) return; try { navigator.clipboard.writeText(F.link()); } catch (e) { /* нет буфера */ } UZ.vibrate('success'); this.setState({ copied: true }); setTimeout(() => { if (!this.gone) this.setState({ copied: false }); }, 1800); },
+copyC: s.copied ? accent : '#FFFFFF', copyIcon: s.copied ? 'M20 6 9 17l-5-5' : 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+hint: s.msg || (F.state === 'sleep' && !none ? 'Сервер сейчас спит: список сохранён, но позвать друга пока не получится' : 'Отправь другу ссылку. Он откроет её, и вы сразу станете друзьями'), hintC: s.msg ? (s.good ? accent : '#FFD60A') : F.state === 'sleep' && !none ? '#FFD60A' : '#98989F',
+hasReq: D.req.length > 0, req: D.req.map((x, i) => ({ ...face(x), name: x.name, line: line(i), yes: () => this.act('ok', x, x.name + ' теперь у тебя в друзьях'), no: () => this.act('no', x) })),
+hasList: n > 0, list: F.sorted().map((x, i) => ({ ...face(x), name: x.name, line: line(i), on: up && x.on ? 1 : 0, sc: up && x.on ? '#30D158' : '#98989F', status: (up && x.on ? 'В сети' : x.seen ? 'В игре ' + ago(x.seen) : 'Не в сети') + (x.wpts ? ' · ' + x.wpts + ' за неделю' : ''), open: () => this.setState({ pal: x.id, sure: false }) })),
+empty: none, emptyT: F.state === 'load' ? 'Загружаем' : F.state === 'sleep' ? 'Сервер спит' : F.state === 'guest' ? 'Открой в Telegram' : 'Пока никого',
+emptyD: F.state === 'load' ? 'Секунду' : F.state === 'sleep' ? 'Список друзей появится, когда он включится' : F.state === 'guest' ? 'Друзья привязаны к твоему Telegram, в браузере их не видно' : 'Добавь первого друга, и его можно будет позвать в игру одной кнопкой',
+retry: F.state === 'sleep', retryLbl: s.busy ? 'Проверяем…' : 'Проверить ещё раз', reload: async () => { if (s.busy) return; this.setState({ busy: true }); await F.load(true); if (!this.gone) this.setState({ busy: false }); },
+hasRec: up && D.rec.length > 0, rec: D.rec.slice(0, 6).map((x, i) => ({ ...face(x), name: x.name, line: line(i), when: ago(x.t), lbl: x.sent ? 'Отправлено' : 'В друзья', c: x.sent ? '#8E8E93' : '#FFFFFF', ask: () => { if (!x.sent) this.act('ask', x, 'Заявка отправлена: ' + x.name); } })),
+palOpen: !!p, close: () => this.setState({ pal: null }),
+pal: p ? { ...face(p), name: p.name, on: up && p.on ? 1 : 0, line: (up && p.on ? 'В сети' : p.seen ? 'В игре ' + ago(p.seen) : 'Не в сети') + ' · ' + pl(p.pts, 'очко', 'очка', 'очков') } : { name: '', ch: '', bg: '', on: 0, line: '' },
+kinds: [['b', 'Батл 1 на 1'], ['d', 'Вордли вдвоём']].map(([k, name]) => ({ name, sel: s.kind === k, bg: seg(s.kind === k), pick: () => this.setState({ kind: k }) })),
+isB: s.kind === 'b', isD: s.kind === 'd',
+modes: UZ.B.MODES.map((m) => ({ name: m.name, sel: s.mode === m.k, bg: s.mode === m.k ? accent : '#2C2C2E', c: s.mode === m.k ? '#062B26' : '#FFFFFF', pick: () => this.setState({ mode: m.k }) })),
+levels: UZ.B.LEVELS.map((name, i) => ({ name, sel: s.level === i, bg: seg(s.level === i), pick: () => this.setState({ level: i }) })),
+play: () => { if (!p) return; if (s.kind === 'b') { UZ.s.bMode = s.mode; UZ.s.bLevel = s.level; UZ.save(); } this.setState({ pal: null }); F.play(p, s.kind, s.mode, s.level); },
+removeLbl: s.sure ? 'Точно удалить? Нажми ещё раз' : 'Удалить из друзей',
+remove: () => { if (!p) return; if (!s.sure) { this.setState({ sure: true }); return; } this.setState({ pal: null, sure: false }); this.act('del', p, p.name + ' больше не в друзьях'); }
+};
+}
+}
+</script>
+</body>
+</html>

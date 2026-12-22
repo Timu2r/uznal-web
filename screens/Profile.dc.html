@@ -59,6 +59,13 @@ button{font-family:inherit}
 </div>
 </sc-for>
 </div>
+<button onClick="{{openFriends}}" aria-label="Друзья" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:0;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
+<span class="uz-ic" style="--c:#A78BFA;width:32px;height:32px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Друзья</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">{{friendsSub}}</span></span>
+<sc-for list="{{friendsAva}}" as="p" hint-placeholder-count="3"><span style="flex:none;width:28px;height:28px;margin-left:-20px;border-radius:50%;box-shadow:0 0 0 2px #1C1C1E;background:{{p.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{p.ch}}</span></sc-for>
+<sc-if value="{{friendsNew}}" hint-placeholder-val="{{false}}"><span style="flex:none;min-width:22px;height:22px;box-sizing:border-box;padding:0 6px;border-radius:11px;background:#FF453A;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">{{friendsNew}}</span></sc-if>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+</button>
 <button onClick="{{openHist}}" aria-label="История" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:0;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
 <span class="uz-ic" style="--c:{{accent}};width:32px;height:32px;flex:none;border-radius:10px;color:{{accent}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
 <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">История</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">{{histSub}}</span></span>
@@ -158,6 +165,8 @@ button{font-family:inherit}
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.navPos = UZ.navFrom(3); if (this.navPos !== 3) setTimeout(() => { this.navPos = 3; this.navMoved = true; this.forceUpdate(); }, 50); const p = UZ.s.profile; this.state = { tab: 0, frame: p.frame, banner: p.banner, nick: p.nickC, fx: p.fx, sel: 0 }; }
+componentDidMount() { this.fF = () => { if (!this.gone) this.forceUpdate(); }; UZ.F.onChange = this.fF; }
+componentWillUnmount() { this.gone = true; if (UZ.F.onChange === this.fF) UZ.F.onChange = null; }
 renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
@@ -175,6 +184,12 @@ v.addMeme = () => UZ.go('Author', { tab: 'meme' });
 v.addGame = () => UZ.go('Author', { tab: 'game' });
 v.isAdmin = UZ.isAdmin();
 v.openAdmin = () => UZ.go('Admin');
+// друзья
+const FD = UZ.F.data, fN = FD.friends.length, fOn = UZ.F.online();
+v.openFriends = () => UZ.go('Friends');
+v.friendsSub = FD.req.length ? 'Новая заявка в друзья' : fN ? fN + ' ' + (fN % 10 === 1 && fN % 100 !== 11 ? 'друг' : fN % 10 >= 2 && fN % 10 <= 4 && (fN % 100 < 12 || fN % 100 > 14) ? 'друга' : 'друзей') + (fOn ? ', в сети ' + fOn : '') : 'Добавь и зови в игру';
+v.friendsNew = FD.req.length ? String(FD.req.length) : '';
+v.friendsAva = FD.req.length ? [] : UZ.F.sorted().slice(0, 3).map((p) => ({ ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg: p.photo ? "url('" + p.photo + "') center/cover #251D3D" : '#251D3D' }));
 // история очков: отдельная панель
 const HS = UZ.s.history || [];
 const todayLbl = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
@@ -286,7 +301,7 @@ mdBg: i === 3 ? '#0F2E2A' : 'transparent'
 }));
 return {
 accent, tabs, items, stats, badges, nav, bannerTiles, f, ach, achGot: AL.filter((x) => x.done).length, achTotal: AL.length,
-invite: () => { const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || {}; const link = 'https://t.me/uznal_game?start=ref_' + (u.id || 0); const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Го угадывать треки и мемы по кусочкам в «Узнал?»'); const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); },
+invite: () => { if (UZ.F.share()) return; const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || {}; const link = 'https://t.me/uznal_game?start=ref_' + (u.id || 0); const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Го угадывать треки и мемы по кусочкам в «Узнал?»'); const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); },
 photoBg: V.photo ? 'url(' + V.photo + ')' : 'none', photoTxt: V.photo ? '' : V.initial,
 subline: (V.username ? V.username + ' · ' : '') + 'в игре с ' + new Date(UZ.s.since || Date.now()).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''),
 banner: b, frame: UZ.C.frameView(UZ.C.FRAMES[s.frame] || UZ.C.FRAMES[0]), nickColor: nicks[s.nick].c,

@@ -35,6 +35,12 @@ body{margin:0;background:#000000}
 </div>
 <sc-if value="{{room}}" hint-placeholder-val="{{false}}">
 <div style="display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{hasPals}}" hint-placeholder-val="{{false}}">
+<div style="text-align:center;font-size:13px;font-weight:600;color:#98989F">Позвать из друзей</div>
+<div style="margin-bottom:6px;display:flex;justify-content:center;gap:6px">
+<sc-for list="{{pals}}" as="p" hint-placeholder-count="4"><button onClick="{{p.call}}" aria-label="{{p.aria}}" style="width:68px;padding:6px 0;border:0;background:transparent;color:#FFFFFF;cursor:pointer"><span style="position:relative;display:flex;width:48px;height:48px;margin:0 auto;border-radius:50%;background:{{p.bg}};color:#A78BFA;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:19px">{{p.ch}}<span style="position:absolute;right:0;bottom:0;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid #000000;background:#30D158;opacity:{{p.on}}"></span></span><span style="display:block;margin-top:5px;font-size:12px;color:#D1D1D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span></button></sc-for>
+</div>
+</sc-if>
 <button onClick="{{share}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Отправить приглашение</button>
 <button onClick="{{copy}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">{{copyLbl}}</button>
 </div>
@@ -123,7 +129,7 @@ return {
 accent, setLabel: mode.name + ' · ' + UZ.B.LEVELS[b.level] + ' · ' + b.n + (b.n === 3 ? ' раунда' : ' раундов'), top: b.phase !== 'vs',
 searching: b.phase === 'search' || b.phase === 'room' || b.phase === 'load', room: b.phase === 'room' && !!b.id, vs: b.phase === 'vs' || b.phase === 'play', error: err, final: fin,
 sTitle: b.phase === 'load' ? 'Готовим раунды' : b.phase === 'room' ? 'Ждём друга' : 'Ищем соперника',
-sText: err ? b.msg : b.phase === 'load' ? 'Соперник на месте, начинаем' : b.phase === 'room' ? (b.id ? 'Отправь приглашение. Батл начнётся, как только друг зайдёт' : 'Создаём батл…') : b.msg ? b.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
+sText: err ? b.msg : b.phase === 'load' ? 'Соперник на месте, начинаем' : b.phase === 'room' ? (b.id ? UZ.F.note || 'Отправь приглашение. Батл начнётся, как только друг зайдёт' : 'Создаём батл…') : b.msg ? b.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
 me: { ch: V.photo ? '' : V.initial, name: V.name, bg: pic(V.photo, '#0F2E2A'), sub: 'Серия ' + V.streak + ' дн., ' + V.pointsFmt + ' очков', ring: out === 'win' ? accent : '#3A3A3C' },
 op: { ch: o.bot || o.photo ? '' : (o.name[0] || '?').toUpperCase(), name: o.name, bot: !!o.bot, bg: pic(o.photo, '#2E1B12'), sub: o.bot ? (b.msg || 'Компьютерный соперник') : 'Живой соперник', ring: out === 'lose' ? '#FF9F0A' : '#3A3A3C' },
 vsText: this.state.cd || 'VS', vsSize: this.state.cd ? 58 : 44, vsAnim: this.state.cd ? 'uzCd' + this.state.cd + ' .5s cubic-bezier(.2,.9,.3,1) both' : 'uzVsC .5s ease .3s both',
@@ -136,6 +142,7 @@ reNote: b.re && !o.re ? 'Ждём, что ответит ' + o.name : (o.re && !
 reLbl: wait ? 'Ждём соперника' : b.re ? 'Реванш отправлен' : o.bot || o.left ? 'Ещё батл' : 'Реванш', reBg: wait || b.re ? '#2C2C2E' : accent, reC: wait || b.re ? '#8E8E93' : '#062B26',
 rematch: () => { if (!wait && !b.re) UZ.B.rematch(); },
 again: () => UZ.B.start(b.mode, b.level, 'find'),
+hasPals: UZ.F.data.friends.length > 0 && UZ.F.state === 'ok', pals: UZ.F.sorted().slice(0, 5).map((p) => ({ name: p.name, aria: 'Позвать: ' + p.name, on: p.on ? 1 : 0, ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg: p.photo ? "url('" + p.photo + "') center/cover #251D3D" : '#251D3D', call: () => UZ.F.invite(p, 'b', b.id) })),
 share: () => UZ.B.share(), copyLbl: this.state.copied ? 'Скопировано' : 'Скопировать ссылку',
 copy: () => { try { navigator.clipboard.writeText(UZ.B.link()); } catch (e) { /* нет буфера */ } UZ.vibrate('success'); this.setState({ copied: true }); },
 home: () => UZ.go('Main')
