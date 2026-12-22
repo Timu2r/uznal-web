@@ -9,31 +9,31 @@
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#07090A}</style>
+<style>body{margin:0;background:#000000}</style>
 </helmet>
-<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;padding:16px 20px 24px;position:relative;overflow:hidden">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;padding:16px 20px 24px;position:relative;overflow:hidden">
 <div style="display:flex;align-items:center;gap:10px">
-<a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Достижения</div>
-<div style="margin-top:4px;font-size:12px;color:#8C9698"><span style="color:{{accent}};font-weight:700">{{got}}</span> из {{total}} · {{hiddenLine}}</div>
+<div style="margin-top:4px;font-size:13px;color:#98989F"><span style="color:{{accent}};font-weight:600">{{got}}</span> из {{total}} · {{hiddenLine}}</div>
 </div>
 </div>
-<div style="margin-top:14px;height:6px;border-radius:3px;background:#181D20;overflow:hidden"><div style="width:{{pct}}%;height:6px;border-radius:3px;background:{{accent}}"></div></div>
+<div style="margin-top:14px;height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden"><div style="width:{{pct}}%;height:6px;border-radius:3px;background:{{accent}}"></div></div>
 <div style="margin-top:14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="flex:none;height:34px;border-radius:17px;border:1.5px solid {{t.border}};background:{{t.bg}};color:{{t.color}};padding:0 13px;font-size:13px;font-weight:700;cursor:pointer">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="flex:none;height:34px;border-radius:17px;border:1.5px solid {{t.border}};background:{{t.bg}};color:{{t.color}};padding:0 13px;font-size:13px;font-weight:600;cursor:pointer">{{t.label}}</button></sc-for>
 </div>
 <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{rows}}" as="a" hint-placeholder-count="6">
-<div style="border-radius:18px;background:{{a.bg}};border:1.5px solid {{a.border}};padding:10px 12px;display:flex;align-items:center;gap:12px">
+<div style="border-radius:22px;background:{{a.bg}};border:1.5px solid {{a.border}};padding:10px 12px;display:flex;align-items:center;gap:12px">
 <img src="{{a.art}}" alt="" width="62" height="62" style="flex:none;width:62px;height:62px;opacity:{{a.op}}">
 <div style="flex:1;min-width:0">
-<div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:{{a.tierColor}}">{{a.tierLine}}</div>
+<div style="font-size:12px;font-weight:600;color:{{a.tierColor}}">{{a.tierLine}}</div>
 <div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.05;text-transform:uppercase">{{a.title}}</div>
-<div style="margin-top:3px;font-size:12px;color:#B9C2C4;line-height:1.35">{{a.text}}</div>
+<div style="margin-top:3px;font-size:13px;color:#D1D1D6;line-height:1.35">{{a.text}}</div>
 <div style="margin-top:6px;display:flex;align-items:center;gap:8px">
-<div style="flex:1;height:5px;border-radius:3px;background:#232A2E;overflow:hidden"><div style="width:{{a.pct}}%;height:5px;background:{{a.bar}}"></div></div>
-<div style="font-size:11px;font-weight:700;color:#8C9698;white-space:nowrap">{{a.status}}</div>
+<div style="flex:1;height:5px;border-radius:3px;background:#3A3A3C;overflow:hidden"><div style="width:{{a.pct}}%;height:5px;background:{{a.bar}}"></div></div>
+<div style="font-size:12px;font-weight:600;color:#98989F;white-space:nowrap">{{a.status}}</div>
 </div>
 </div>
 </div>
@@ -42,7 +42,7 @@
 <div style="height:40px"></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { tab: 0 }; }
 renderVals() {
@@ -57,13 +57,13 @@ const dt = (ms) => new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', mo
 const rows = all.filter(F[s.tab][1]).map((a) => ({
 art: a.art, title: a.title, text: a.text, op: a.done ? 1 : 0.7,
 tierLine: a.secret ? 'Скрытое' : TI[a.tier][0] + (a.done && a.when ? ' · ' + dt(a.when) : ''),
-tierColor: a.done ? TI[a.tier][3] : '#6F7A7D',
+tierColor: a.done ? TI[a.tier][3] : '#8E8E93',
 pct: a.secret ? 0 : a.pct, bar: a.done ? TI[a.tier][3] : accent,
 status: a.done ? 'Получено' : a.secret ? '???' : a.have + ' / ' + a.need,
-bg: a.done ? 'linear-gradient(135deg,' + a.hue + '1F,#121618 65%)' : '#121618',
-border: a.done ? TI[a.tier][3] + '66' : '#1B2124'
+bg: a.done ? 'linear-gradient(135deg,' + a.hue + '1F,#1C1C1E 65%)' : '#1C1C1E',
+border: a.done ? TI[a.tier][3] + '66' : 'transparent'
 }));
-const tabs = F.map((t, i) => ({ label: t[0], pick: () => this.setState({ tab: i }), bg: s.tab === i ? '#F0F3F3' : 'transparent', color: s.tab === i ? '#07090A' : '#B9C2C4', border: s.tab === i ? '#F0F3F3' : '#232A2E' }));
+const tabs = F.map((t, i) => ({ label: t[0], pick: () => this.setState({ tab: i }), bg: s.tab === i ? '#FFFFFF' : 'rgba(120,120,128,.24)', color: s.tab === i ? '#000000' : '#D1D1D6', border: s.tab === i ? '#FFFFFF' : 'transparent' }));
 return { accent, got, total: all.length, pct: Math.round(got / all.length * 100), hiddenLine: secret ? secret + ' скрытых ждут' : 'все скрытые открыты', tabs, rows };
 }
 }

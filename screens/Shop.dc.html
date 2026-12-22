@@ -10,7 +10,7 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#07090A}
+body{margin:0;background:#000000}
 a{color:#2DD4BF}
 button{font-family:inherit}
 .scr::-webkit-scrollbar{display:none}
@@ -18,7 +18,7 @@ button{font-family:inherit}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
+<div style="width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
 <sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
 <div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
 <sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
@@ -29,55 +29,55 @@ button{font-family:inherit}
 
 <div style="display:flex;align-items:center;justify-content:space-between;padding:{{headPad}};flex:none">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;line-height:1;text-transform:uppercase">Магазин</div>
-<div style="display:flex;align-items:center;gap:6px;height:34px;box-sizing:border-box;background:#1C170A;border:1px solid #4A3A12;border-radius:999px;padding:0 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px">{{balance}}</span><span style="font-size:11px;color:#C9A64A">Stars</span></div>
+<div style="display:flex;align-items:center;gap:6px;height:34px;box-sizing:border-box;background:rgba(255,214,10,.13);border:0;border-radius:999px;padding:0 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px">{{balance}}</span><span style="font-size:12px;color:#C9A64A">Stars</span></div>
 </div>
-<div style="padding:0 20px;flex:none;font-size:13px;color:#8C9698">Украшения и бонусы за Telegram Stars</div>
+<div style="padding:0 20px;flex:none;font-size:13px;color:#98989F">Украшения и бонусы за Telegram Stars</div>
 <div style="margin-top:14px;padding:0 20px;flex:none;display:flex;gap:6px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="height:34px;border-radius:17px;border:1.5px solid {{t.border}};background:{{t.bg}};color:{{t.color}};padding:0 13px;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s">{{t.t}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="height:34px;border-radius:17px;border:1.5px solid {{t.border}};background:{{t.bg}};color:{{t.color}};padding:0 13px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s">{{t.t}}</button></sc-for>
 </div>
 
 <div class="scr" style="flex:1;overflow-y:auto;padding:18px 20px 110px;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18px);mask-image:linear-gradient(180deg,transparent 0,#000 18px)">
 <sc-if value="{{showHero}}" hint-placeholder-val="{{true}}">
-<button onClick="{{openPack}}" style="width:100%;text-align:left;border-radius:22px;border:1.5px solid #4A3A12;background:#14110A;padding:0;overflow:hidden;cursor:pointer;color:#F0F3F3;position:relative">
-<div style="height:72px;background:linear-gradient(120deg,#3B2A0A,#14110A 70%);position:relative;overflow:hidden">
+<button onClick="{{openPack}}" style="width:100%;text-align:left;border-radius:22px;border:0;background:rgba(255,214,10,.1);padding:0;overflow:hidden;cursor:pointer;color:#FFFFFF;position:relative">
+<div style="height:72px;background:linear-gradient(120deg,#3B2A0A,rgba(255,214,10,.1) 70%);position:relative;overflow:hidden">
 <div style="position:absolute;right:-6px;top:-6px;display:grid;grid-template-columns:repeat(9,18px);gap:4px">
-<sc-for list="{{heroTiles}}" as="h" hint-placeholder-count="27"><div style="width:18px;height:18px;border-radius:4px;background:#FBBF24;opacity:{{h}}"></div></sc-for>
+<sc-for list="{{heroTiles}}" as="h" hint-placeholder-count="27"><div style="width:18px;height:18px;border-radius:4px;background:#FFD60A;opacity:{{h}}"></div></sc-for>
 </div>
-<span style="position:absolute;left:14px;top:12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1C1405;background:#FBBF24;border-radius:999px;padding:4px 9px">−45% · 2 дня</span>
+<span style="position:absolute;left:14px;top:12px;font-size:12px;font-weight:600;color:#000000;background:#FFD60A;border-radius:999px;padding:4px 9px">−45% · 2 дня</span>
 </div>
 <div style="padding:12px 14px 14px;display:flex;align-items:center;gap:12px">
-<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">Набор новичка</span><span style="display:block;margin-top:3px;font-size:12px;color:#B9C2C4">Золотая рамка, баннер «Золото» и 5 подсказок</span></span>
-<span style="text-align:right"><span style="display:block;font-size:12px;color:#6F7A7D;text-decoration:line-through">90</span><span style="display:flex;align-items:center;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#FBBF24"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>49</span></span>
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">Набор новичка</span><span style="display:block;margin-top:3px;font-size:13px;color:#D1D1D6">Золотая рамка, баннер «Золото» и 5 подсказок</span></span>
+<span style="text-align:right"><span style="display:block;font-size:13px;color:#8E8E93;text-decoration:line-through">90</span><span style="display:flex;align-items:center;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#FFD60A"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>49</span></span>
 </div>
 </button>
 </sc-if>
 
 <sc-for list="{{groups}}" as="gr" hint-placeholder-count="3">
-<div style="margin-top:18px;display:flex;align-items:baseline;justify-content:space-between"><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">{{gr.title}}</span><span style="font-size:12px;color:#6F7A7D">{{gr.note}}</span></div>
+<div style="margin-top:18px;display:flex;align-items:baseline;justify-content:space-between"><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">{{gr.title}}</span><span style="font-size:13px;color:#8E8E93">{{gr.note}}</span></div>
 <div style="margin-top:10px;display:grid;grid-template-columns:repeat({{gr.cols}},minmax(0,1fr));gap:8px">
 <sc-for list="{{gr.items}}" as="it" hint-placeholder-count="3">
-<button onClick="{{it.open}}" style="border-radius:18px;border:1.5px solid {{it.border}};background:#121618;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:#F0F3F3;min-width:0">
+<button onClick="{{it.open}}" style="border-radius:22px;border:1.5px solid {{it.border}};background:#1C1C1E;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:#FFFFFF;min-width:0">
 <sc-if value="{{it.isFrame}}" hint-placeholder-val="{{true}}">
-<span style="width:56px;height:56px;box-sizing:border-box;border-radius:50%;padding:{{it.fw}};box-shadow:{{it.glow}};background:{{it.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:2px;box-sizing:border-box;background:#07090A"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#5EEAD4">Т</span></span></span>
+<span style="width:56px;height:56px;box-sizing:border-box;border-radius:50%;padding:{{it.fw}};box-shadow:{{it.glow}};background:{{it.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:2px;box-sizing:border-box;background:#000000"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#5EEAD4">Т</span></span></span>
 </sc-if>
 <sc-if value="{{it.isBanner}}" hint-placeholder-val="{{false}}">
 <span style="width:100%;height:56px;border-radius:12px;background:{{it.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-3px;top:-3px;display:grid;grid-template-columns:repeat(7,12px);gap:3px"><sc-for list="{{it.tiles}}" as="tt" hint-placeholder-count="21"><span style="width:12px;height:12px;border-radius:3px;background:{{it.tile}};opacity:{{tt}}"></span></sc-for></span></span>
 </sc-if>
 <sc-if value="{{it.isBonus}}" hint-placeholder-val="{{false}}">
-<span style="width:56px;height:56px;border-radius:18px;background:{{it.tint}};display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{it.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"/></svg></span>
+<span style="width:56px;height:56px;border-radius:22px;background:{{it.tint}};display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{it.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"/></svg></span>
 </sc-if>
 <span style="font-size:13px;font-weight:600;text-align:center;line-height:1.2">{{it.name}}</span>
-<span style="height:28px;box-sizing:border-box;border-radius:14px;background:{{it.priceBg}};color:{{it.priceColor}};display:flex;align-items:center;gap:4px;padding:0 10px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px"><sc-if value="{{it.notOwned}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if>{{it.priceLabel}}</span>
+<span style="height:28px;box-sizing:border-box;border-radius:14px;background:{{it.priceBg}};color:{{it.priceColor}};display:flex;align-items:center;gap:4px;padding:0 10px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px"><sc-if value="{{it.notOwned}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if>{{it.priceLabel}}</span>
 </button>
 </sc-for>
 </div>
 <sc-if value="{{gr.hasMore}}" hint-placeholder-val="{{false}}">
-<button onClick="{{gr.toggle}}" style="margin-top:8px;width:100%;height:42px;border-radius:21px;border:1.5px solid #232A2E;background:transparent;color:#F0F3F3;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{gr.moreLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{gr.moreRot}})"><path d="M6 9l6 6 6-6"/></svg></button>
+<button onClick="{{gr.toggle}}" style="margin-top:8px;width:100%;height:42px;border-radius:21px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{gr.moreLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{gr.moreRot}})"><path d="M6 9l6 6 6-6"/></svg></button>
 </sc-if>
 </sc-for>
-<div style="margin-top:18px;border-radius:16px;background:#101416;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C9698" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 16v-4M12 8h.01"/></svg>
-<span style="font-size:12px;line-height:1.45;color:#8C9698">Оплата через Telegram Stars. Очки за Stars не продаются: их дают только за игру.</span>
+<div style="margin-top:18px;border-radius:16px;background:#1C1C1E;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 16v-4M12 8h.01"/></svg>
+<span style="font-size:13px;line-height:1.45;color:#98989F">Оплата через Telegram Stars. Очки за Stars не продаются: их дают только за игру.</span>
 </div>
 </div>
 
@@ -85,44 +85,44 @@ button{font-family:inherit}
 <nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
 <div aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:calc(5px + (100% - 10px) / 4 * {{navPos}});width:calc((100% - 10px) / 4);border-radius:26px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1);transition:left .45s cubic-bezier(.3,1.3,.5,1);animation:{{navLens}}"></div>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
 <sc-if value="{{android}}" hint-placeholder-val="{{false}}">
-<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#121618;border-top:1px solid #1B2124;display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box;z-index:20">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#1C1C1E;border-top:.5px solid rgba(84,84,88,.6);display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box;z-index:20">
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
 
 <sc-if value="{{buyOpen}}" hint-placeholder-val="{{false}}">
-<div onClick="{{closeBuy}}" style="position:absolute;inset:0;z-index:40;background:rgba(3,4,5,.74)"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#101416;border-radius:28px 28px 0 0;border-top:1px solid #1F2629;padding:10px 20px 26px;box-shadow:0 -20px 40px rgba(0,0,0,.5)">
-<div style="width:40px;height:4px;border-radius:2px;background:#2A3236;margin:0 auto"></div>
+<div onClick="{{closeBuy}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#1C1C1E;border-radius:34px 34px 0 0;border-top:.5px solid rgba(84,84,88,.6);padding:10px 20px 26px;">
+<div style="width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.3);margin:0 auto"></div>
 <div style="margin-top:18px;display:flex;justify-content:center">
 <sc-if value="{{sel.isFrame}}" hint-placeholder-val="{{true}}">
-<span style="width:96px;height:96px;box-sizing:border-box;border-radius:50%;padding:{{sel.fw}};box-shadow:{{sel.glow}};background:{{sel.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:3px;box-sizing:border-box;background:#07090A"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#5EEAD4">Т</span></span></span>
+<span style="width:96px;height:96px;box-sizing:border-box;border-radius:50%;padding:{{sel.fw}};box-shadow:{{sel.glow}};background:{{sel.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:3px;box-sizing:border-box;background:#000000"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#5EEAD4">Т</span></span></span>
 </sc-if>
 <sc-if value="{{sel.isBanner}}" hint-placeholder-val="{{false}}">
-<span style="width:100%;height:96px;border-radius:18px;background:{{sel.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-4px;top:-4px;display:grid;grid-template-columns:repeat(12,20px);gap:5px"><sc-for list="{{sel.bigTiles}}" as="tt" hint-placeholder-count="48"><span style="width:20px;height:20px;border-radius:5px;background:{{sel.tile}};opacity:{{tt}}"></span></sc-for></span></span>
+<span style="width:100%;height:96px;border-radius:22px;background:{{sel.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-4px;top:-4px;display:grid;grid-template-columns:repeat(12,20px);gap:5px"><sc-for list="{{sel.bigTiles}}" as="tt" hint-placeholder-count="48"><span style="width:20px;height:20px;border-radius:5px;background:{{sel.tile}};opacity:{{tt}}"></span></sc-for></span></span>
 </sc-if>
 <sc-if value="{{sel.isBonus}}" hint-placeholder-val="{{false}}">
 <span style="width:88px;height:88px;border-radius:26px;background:{{sel.tint}};display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{sel.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.icon}}"/></svg></span>
 </sc-if>
 </div>
-<div style="margin-top:14px;text-align:center;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8C9698">{{sel.kind}}</div>
+<div style="margin-top:14px;text-align:center;font-size:12px;font-weight:600;color:#98989F">{{sel.kind}}</div>
 <div style="margin-top:4px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{sel.name}}</div>
-<div style="margin-top:6px;text-align:center;font-size:14px;line-height:1.45;color:#B9C2C4">{{sel.desc}}</div>
+<div style="margin-top:6px;text-align:center;font-size:15px;line-height:1.45;color:#D1D1D6">{{sel.desc}}</div>
 <sc-if value="{{notBought}}" hint-placeholder-val="{{true}}">
-<button onClick="{{buy}}" style="margin-top:18px;width:100%;height:56px;border-radius:28px;border:none;background:#FBBF24;color:#1C1405;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Купить за<svg width="18" height="18" viewBox="0 0 24 24" fill="#1C1405" stroke="#1C1405" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>{{sel.price}}</button>
-<div style="margin-top:10px;text-align:center;font-size:12px;color:#6F7A7D">Откроется оплата Telegram</div>
+<button onClick="{{buy}}" style="margin-top:18px;width:100%;height:56px;border-radius:34px;border:none;background:#FFD60A;color:#000000;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Купить за<svg width="18" height="18" viewBox="0 0 24 24" fill="#000000" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>{{sel.price}}</button>
+<div style="margin-top:10px;text-align:center;font-size:13px;color:#8E8E93">Откроется оплата Telegram</div>
 </sc-if>
 <sc-if value="{{bought}}" hint-placeholder-val="{{false}}">
-<div style="margin-top:16px;border-radius:16px;background:#0F2E2A;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#5EEAD4;font-size:14px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M16 9l-5.5 5.5L8 12"/></svg>{{sel.done}}</div>
+<div style="margin-top:16px;border-radius:16px;background:#0F2E2A;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#5EEAD4;font-size:15px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M16 9l-5.5 5.5L8 12"/></svg>{{sel.done}}</div>
 <div style="margin-top:12px;display:flex;gap:8px">
-<button onClick="{{closeBuy}}" style="flex:1;height:54px;border-radius:27px;border:1.5px solid #232A2E;background:#121618;color:#F0F3F3;font-size:15px;font-weight:700;cursor:pointer">Закрыть</button>
+<button onClick="{{closeBuy}}" style="flex:1;height:54px;border-radius:27px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">Закрыть</button>
 <a href="{{editHref}}" style="flex:1;height:54px;border-radius:27px;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;text-decoration:none">{{sel.cta}}</a>
 </div>
 </sc-if>
@@ -130,7 +130,7 @@ button{font-family:inherit}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.navPos = UZ.navFrom(2); if (this.navPos !== 2) setTimeout(() => { this.navPos = 2; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { tab: 0, sel: UZ.params.sel || null, bought: Object.assign({}, UZ.s.owned), balance: UZ.s.stars }; }
 renderVals() {
@@ -153,9 +153,9 @@ const pat = (n, seed) => Array.from({ length: n }, (_, i) => [0.9, 0.25, 0.6, 0.
 const ITEMS = [
 ...UZ.C.FRAMES.filter((f) => f.price && !f.hidden).sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)).map((f) => ({ id: f.id, g: 'frames', kind: 'Рамка', name: f.name, price: f.price, ring: f.ring, fw: (f.w || 3) + 'px', glow: f.glow || 'none', desc: 'Рамка вокруг аватарки: ' + UZ.C.RARITY[f.r][0].toLowerCase() + (f.spin ? ', медленно вращается.' : '.') + ' Видно в профиле и в рейтинге.' })),
 ...UZ.C.BANNERS.filter((b) => b.price && !b.hidden).sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)).map((b) => ({ id: b.id, g: 'banners', kind: 'Баннер', name: b.name, price: b.price, bg: b.bg, tile: b.tile || 'transparent', desc: 'Шапка профиля: ' + UZ.C.RARITY[b.r][0].toLowerCase() + '.' })),
-{ id: 'h1', g: 'bonus', kind: 'Бонус', name: '5 подсказок', price: 15, icon: IC.bulb, color: '#FBBF24', tint: '#221C0E', desc: 'Подсказка убирает лишний вариант или открывает букву.', done: 'Подсказки добавлены: теперь их 5', cta: 'Играть' },
-{ id: 'h2', g: 'bonus', kind: 'Бонус', name: 'Заморозка серии', price: 10, icon: IC.snow, color: '#7DD3FC', tint: '#0E1C26', desc: 'Пропустишь день, а серия не сгорит.', done: 'Заморозка добавлена', cta: 'Играть' },
-{ id: 'h3', g: 'bonus', kind: 'Бонус', name: 'Без рекламы', price: 99, icon: IC.ban, color: '#F87171', tint: '#2A1214', desc: '30 дней без рекламы между раундами.', done: 'Реклама отключена на 30 дней', cta: 'Играть' }
+{ id: 'h1', g: 'bonus', kind: 'Бонус', name: '5 подсказок', price: 15, icon: IC.bulb, color: '#FFD60A', tint: 'rgba(255,214,10,.16)', desc: 'Подсказка убирает лишний вариант или открывает букву.', done: 'Подсказки добавлены: теперь их 5', cta: 'Играть' },
+{ id: 'h2', g: 'bonus', kind: 'Бонус', name: 'Заморозка серии', price: 10, icon: IC.snow, color: '#64D2FF', tint: 'rgba(10,132,255,.2)', desc: 'Пропустишь день, а серия не сгорит.', done: 'Заморозка добавлена', cta: 'Играть' },
+{ id: 'h3', g: 'bonus', kind: 'Бонус', name: 'Без рекламы', price: 99, icon: IC.ban, color: '#FF453A', tint: 'rgba(255,69,58,.18)', desc: '30 дней без рекламы между раундами.', done: 'Реклама отключена на 30 дней', cta: 'Играть' }
 ];
 const owned = Object.assign({}, s.bought);
 const deco = (it) => Object.assign({}, it, {
@@ -164,8 +164,8 @@ tiles: pat(21, it.id.length + it.price), bigTiles: pat(48, it.price),
 border: owned[it.id] && it.g !== 'bonus' ? '#1E3A36' : 'transparent',
 notOwned: !(owned[it.id] && it.g !== 'bonus'),
 priceLabel: owned[it.id] && it.g !== 'bonus' ? 'Есть' : String(it.price),
-priceBg: owned[it.id] && it.g !== 'bonus' ? '#0F2E2A' : '#1C170A',
-priceColor: owned[it.id] && it.g !== 'bonus' ? '#5EEAD4' : '#FBBF24',
+priceBg: owned[it.id] && it.g !== 'bonus' ? '#0F2E2A' : 'rgba(255,214,10,.13)',
+priceColor: owned[it.id] && it.g !== 'bonus' ? '#5EEAD4' : '#FFD60A',
 done: it.done || 'Готово! Уже в «Мои украшения»', cta: it.cta || 'Надеть',
 open: () => this.setState({ sel: it.id })
 });
@@ -182,14 +182,14 @@ return { title: g[1], cols: g[2], note: list.length + ' шт · ' + g[3], items:
 hasMore: !cur && list.length > cut, moreLabel: open ? 'Свернуть' : 'Показать все ' + list.length, moreRot: open ? '180deg' : '0deg',
 toggle: () => this.setState({ open: Object.assign({}, s.open, { [g[0]]: !open }) }) };
 });
-const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => this.setState({ tab: i }), bg: s.tab === i ? '#F0F3F3' : 'transparent', color: s.tab === i ? '#07090A' : '#B9C2C4', border: s.tab === i ? '#F0F3F3' : '#232A2E' }));
-const pack = { id: 'pack', g: 'bonus', kind: 'Набор', name: 'Набор новичка', price: 49, icon: IC.gift, color: '#FBBF24', tint: '#221C0E', desc: 'Золотая рамка, баннер «Золото» и 5 подсказок. Отдельно стоит 90 Stars.', done: 'Набор твой! Рамка и баннер уже в профиле', cta: 'Надеть' };
+const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => this.setState({ tab: i }), bg: s.tab === i ? '#FFFFFF' : 'rgba(120,120,128,.24)', color: s.tab === i ? '#000000' : '#D1D1D6', border: s.tab === i ? '#FFFFFF' : 'transparent' }));
+const pack = { id: 'pack', g: 'bonus', kind: 'Набор', name: 'Набор новичка', price: 49, icon: IC.gift, color: '#FFD60A', tint: 'rgba(255,214,10,.16)', desc: 'Золотая рамка, баннер «Золото» и 5 подсказок. Отдельно стоит 90 Stars.', done: 'Набор твой! Рамка и баннер уже в профиле', cta: 'Надеть' };
 const selRaw = s.sel === 'pack' ? pack : (ITEMS.find((i) => i.id === s.sel) || ITEMS[0]);
 const sel = deco(selRaw);
 const isBought = !!s.bought[selRaw.id];
 const items = [['Играть', ny ? 'MainNY.dc.html' : 'Main.dc.html', IC.home], ['Рейтинг', P('Top'), IC.trophy], ['Магазин', P('Shop'), IC.bag], ['Профиль', P('Profile'), IC.user]];
-const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], color: i === 2 ? accent : '#B9C2C4', iosBg: i === 2 ? 'rgba(255,255,255,.12)' : 'transparent', mdBg: i === 2 ? '#0F2E2A' : 'transparent' }));
-const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], color: i === 2 ? accent : '#D1D1D6', iosBg: i === 2 ? 'rgba(255,255,255,.12)' : 'transparent', mdBg: i === 2 ? '#0F2E2A' : 'transparent' }));
+const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
 return {
 accent, ny, groups, tabs, nav, sel, balance: s.balance,
 showHero: !cur,
@@ -199,7 +199,7 @@ openPack: () => this.setState({ sel: 'pack' }),
 closeBuy: () => this.setState({ sel: null }),
 buy: () => { if (this.state.balance < selRaw.price) { UZ.vibrate('error'); return; } const bought = Object.assign({}, this.state.bought, { [selRaw.id]: true }, selRaw.id === 'pack' ? { 'f-gold': true, 'b-gold': true } : {}); const balance = this.state.balance - selRaw.price; UZ.s.owned = bought; UZ.s.stars = balance; UZ.starsLog(-selRaw.price, 'Покупка: ' + selRaw.name); UZ.achMax('owned', Object.keys(bought).length); UZ.save(); UZ.vibrate('success'); this.setState({ bought, balance }); },
 editHref: selRaw.g === 'bonus' && selRaw.id !== 'pack' ? (ny ? 'MainNY.dc.html' : 'Main.dc.html') : P('ProfileEdit'),
-bg: ny ? '#060A0D' : '#07090A',
+bg: ny ? '#000000' : '#000000',
 headPad: ny ? '30px 20px 6px' : '18px 20px 6px',
 flakes: Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) })),
 bulbs: Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; }),

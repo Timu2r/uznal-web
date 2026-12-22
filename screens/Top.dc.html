@@ -10,14 +10,14 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#07090A}
+body{margin:0;background:#000000}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button{font-family:inherit}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;position:relative;overflow:hidden">
 <sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
 <div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
 <sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
@@ -27,58 +27,58 @@ button{font-family:inherit}
 </sc-if>
 <div style="padding:22px 20px 0;display:flex;align-items:baseline;justify-content:space-between">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px">Рейтинг</div>
-<div style="font-size:12px;color:#8C9698">Обновится через 2 ч</div>
+<div style="font-size:13px;color:#98989F">Обновится через 2 ч</div>
 </div>
-<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#121618;border:1px solid #232A2E;border-radius:22px;padding:4px">
+<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1C1C1E;border:0;border-radius:22px;padding:4px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-<button onClick="{{t.pick}}" style="height:40px;border-radius:18px;border:none;background:{{t.bg}};color:{{t.color}};font-size:14px;font-weight:600;cursor:pointer;transition:background .2s">{{t.label}}</button>
+<button onClick="{{t.pick}}" style="height:40px;border-radius:22px;border:none;background:{{t.bg}};color:{{t.color}};font-size:15px;font-weight:600;cursor:pointer;transition:background .2s">{{t.label}}</button>
 </sc-for>
 </div>
 <div style="margin:16px 20px 0;height:272px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end">
 <sc-for list="{{podium}}" as="p" hint-placeholder-count="4">
 <div style="display:flex;flex-direction:column;align-items:center">
-<sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:2px"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg></sc-if>
-<div style="width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:#181D20;border:2.5px solid {{p.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div>
+<sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:2px"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg></sc-if>
+<div style="width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:#2C2C2E;border:2.5px solid {{p.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div>
 <div style="margin-top:6px;font-size:13px;font-weight:600;white-space:nowrap">{{p.name}}</div>
-<div style="font-size:12px;color:#8C9698">{{p.points}}</div>
+<div style="font-size:13px;color:#98989F">{{p.points}}</div>
 <div style="margin-top:8px;width:100%;height:{{p.h}}px;border-radius:16px 16px 6px 6px;background:{{p.block}};border:1px solid {{p.blockBorder}};border-bottom:none;box-sizing:border-box;display:flex;justify-content:center;padding-top:10px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;color:{{p.ring}};transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden">{{p.rank}}</div>
 </div>
 </sc-for>
 </div>
 <div style="margin:12px 20px 0;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
-<div style="display:flex;align-items:center;gap:12px;height:52px;box-sizing:border-box;padding:0 14px;border-radius:16px;background:#121618;border:1px solid #232A2E">
-<div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:#6F7A7D">{{r.rank}}</div>
-<div style="width:32px;height:32px;border-radius:50%;background:#181D20;border:1px solid #2A3236;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#B9C2C4;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
+<div style="display:flex;align-items:center;gap:12px;height:52px;box-sizing:border-box;padding:0 14px;border-radius:16px;background:#1C1C1E;border:0">
+<div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:#8E8E93">{{r.rank}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#2C2C2E;border:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#D1D1D6;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
 <div style="flex:1;font-size:15px;font-weight:600">{{r.name}}</div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{r.points}}</div>
 </div>
 </sc-for>
 </div>
-<div style="margin:10px 20px 0;display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 14px;border-radius:18px;background:#0F2E2A;border:1.5px solid {{accent}}">
+<div style="margin:10px 20px 0;display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 14px;border-radius:22px;background:#0F2E2A;border:1.5px solid {{accent}}">
 <div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:{{accent}}">{{myRank}}</div>
-<div style="width:32px;height:32px;border-radius:50%;background:#07090A;border:1.5px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div>
-<div style="flex:1"><div style="font-size:15px;font-weight:600">Ты</div><div style="font-size:11px;color:#8FD9CC">{{myGap}}</div></div>
+<div style="width:32px;height:32px;border-radius:50%;background:#000000;border:1.5px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div>
+<div style="flex:1"><div style="font-size:15px;font-weight:600">Ты</div><div style="font-size:12px;color:#8FD9CC">{{myGap}}</div></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{myPts}}</div>
 </div>
 <sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
 <nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
 <div aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:calc(5px + (100% - 10px) / 4 * {{navPos}});width:calc((100% - 10px) / 4);border-radius:26px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1);transition:left .45s cubic-bezier(.3,1.3,.5,1);animation:{{navLens}}"></div>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
 <sc-if value="{{android}}" hint-placeholder-val="{{false}}">
-<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#121618;border-top:1px solid #1B2124;display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#1C1C1E;border-top:.5px solid rgba(84,84,88,.6);display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box">
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
-<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
 </sc-for>
 </nav>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#A78BFA"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.navPos = UZ.navFrom(1); if (this.navPos !== 1) setTimeout(() => { this.navPos = 1; this.navMoved = true; this.forceUpdate(); }, 50); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 1, grown: false }; }
 componentDidMount() { this.t = setTimeout(() => this.setState({ grown: true }), 120);
@@ -96,7 +96,7 @@ const ny = this.props.newYear ?? false;
 v.ny = ny;
 v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
 v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
-const bc = ['#F43F5E', '#FBBF24', '#2DD4BF', '#4ADE80'];
+const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
 v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
 v.prizesHref = ny ? 'PrizesNY.dc.html' : 'Prizes.dc.html';
 v.editHref = ny ? 'NYProfileEdit.dc.html' : 'ProfileEdit.dc.html';
@@ -108,8 +108,8 @@ const accent = this.props.accent ?? '#2DD4BF';
 const platform = UZ.isIOS() ? 'ios' : 'android';
 const tabs = ['Друзья', 'Все', 'Неделя'].map((label, i) => ({
 label,
-bg: this.state.tab === i ? '#232A2E' : 'transparent',
-color: this.state.tab === i ? '#F0F3F3' : '#8C9698',
+bg: this.state.tab === i ? '#636366' : 'transparent',
+color: this.state.tab === i ? '#FFFFFF' : '#98989F',
 pick: () => this.pickTab(i)
 }));
 // настоящий рейтинг: пока сервера нет, в нём только ты (UZ.board заполнится, когда подключим общий рейтинг)
@@ -130,9 +130,9 @@ const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { phot
 const list = (srv || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const meta = [
-{ rank: '2', pos: 1, size: 60, h: 92, ring: '#CBD5E1', block: '#14181B', blockBorder: '#2A3236' },
-{ rank: '1', pos: 0, size: 74, h: 124, ring: '#FBBF24', block: '#211B0D', blockBorder: '#4D3D14', first: true },
-{ rank: '3', pos: 2, size: 56, h: 70, ring: '#FB923C', block: '#1F160F', blockBorder: '#4A2E19' }
+{ rank: '2', pos: 1, size: 60, h: 92, ring: '#CBD5E1', block: '#2C2C2E', blockBorder: 'transparent' },
+{ rank: '1', pos: 0, size: 74, h: 124, ring: '#FFD60A', block: '#211B0D', blockBorder: '#4D3D14', first: true },
+{ rank: '3', pos: 2, size: 56, h: 70, ring: '#FF9F0A', block: '#1F160F', blockBorder: '#4A2E19' }
 ];
 const podium = meta.map((m) => {
 const e = list[m.pos];
@@ -150,7 +150,7 @@ const items = [
 ];
 const nav = items.map((it, i) => ({
 label: it[0], href: it[1], icon: it[2],
-color: i === 1 ? accent : '#B9C2C4',
+color: i === 1 ? accent : '#D1D1D6',
 iosBg: i === 1 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 1 ? '#0F2E2A' : 'transparent'
 }));
