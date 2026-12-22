@@ -29,7 +29,7 @@ button{font-family:inherit}
 <sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
 </div>
 </sc-if>
-<div style="display:flex;align-items:center;gap:8px">
+<div class="uz-hd" style="display:flex;align-items:center;gap:8px">
 <a href="{{homeHref}}" aria-label="Выйти" style="width:40px;height:40px;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
 <button onClick="{{useHint}}" aria-label="{{hintAria}}" style="position:relative;width:40px;height:40px;padding:0;border-radius:50%;background:#121618;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{hintOp}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-5px;right:-5px;height:18px;min-width:18px;box-sizing:border-box;padding:0 5px;border-radius:9px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #07090A;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center;gap:2px">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
 <div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1.1px;white-space:nowrap;color:#8C9698;text-transform:uppercase;cursor:pointer">{{wTitle}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
@@ -89,7 +89,7 @@ button{font-family:inherit}
 </div>
 <div style="margin-top:16px;font-size:15px;font-weight:600;color:#98989F">Язык слов</div>
 <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:20px;background:rgba(120,120,128,.24)">
-<sc-for list="{{langMain}}" as="l" hint-placeholder-count="2"><button onClick="{{l.pick}}" style="height:36px;border-radius:18px;border:0;background:{{l.bg}};color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">{{l.name}}</button></sc-for>
+<sc-for list="{{langMain}}" as="l" hint-placeholder-count="2"><button onClick="{{l.pick}}" style="height:36px;border-radius:18px;border:0;background:{{l.bg}};color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">{{l.name}}</button></sc-for>
 </div>
 <button onClick="{{toggleLangs}}" style="margin-top:8px;width:100%;height:36px;border-radius:12px;border:none;background:transparent;color:#98989F;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{langMoreLabel}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{langRot}}deg)"><path d="M6 9l6 6 6-6"/></svg></button>
 <div style="display:{{langGridD}};grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
@@ -348,11 +348,14 @@ keys.push({ label: '', cls: 'uzk', icon: true, aria: 'Стереть букву'
 }
 return keys;
 });
-const H = (s.vh || window.innerHeight || 812) - (this.fix || this.duo ? 66 : 0);
+// свободное место: без выреза, кнопок Телеграма и полосы счёта
+const R = document.getElementById('root'), rs = R ? getComputedStyle(R) : null;
+const H = R && R.clientHeight ? R.clientHeight - parseFloat(rs.paddingTop) - parseFloat(rs.paddingBottom) : (window.innerHeight || 812), pair = !!(this.fix || this.duo), ph = pair && document.documentElement.classList.contains('uz-ph');
 // на компьютере окно низкое, а печатают на настоящей клавиатуре: экранные клавиши ниже, клетки крупнее
 const mouse = !('ontouchstart' in window) || !!(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches);
 const low = mouse && H < 760;
-const cs = Math.max(low ? 32 : 40, Math.min(this.duo ? 54 : 58, Math.floor((H - (low ? 326 : 410) + (this.duo ? 28 : 0)) / 6)));
+const tiny = !low && H < 590;
+const cs = Math.max(low || ph ? 32 : 40, Math.min(this.duo || ph ? 54 : 58, Math.floor((H - (low ? 326 : tiny ? 318 : ph ? 342 : 410) + (pair && !ph ? 28 : 0) + 36) / 6) - 6));
 const good = s.done && s.guesses[s.guesses.length - 1] === this.secret;
 const lost = s.done && !good;
 const hi = UZ.hintInfo();
@@ -385,11 +388,11 @@ startGame: () => this.startWith(s.sLang, s.sLevel),
 levels: ['Лёгкий', 'Средний', 'Сложный'].map((label, i) => ({ label, bg: this.level === i ? '#232A2E' : 'transparent', color: this.level === i ? '#F0F3F3' : '#8C9698', pick: () => this.setLevel(i) })),
 isDone: s.done, notDone: !s.done, lost, word: this.secret, answerCells: this.secret.split('').map((ch, i) => ({ ch, d: i * 0.08 })),
 timeText: Math.floor(s.secs / 60) + ':' + String(s.secs % 60).padStart(2, '0'), again: () => { if (this.duo) UZ.D.again(); else UZ.next('Wordle'); }, againLbl: this.duo ? (D && D.next ? 'Минутку…' : mate.left ? 'Новая игра' : 'Ещё слово') : this.fix ? 'Дальше' : 'Сыграть ещё', wTitle: this.duo ? 'Вордли · вдвоём' : this.fix ? 'Вордли · батл' : 'Вордли · слово дня',
-solo: !this.duo, msgH: this.duo ? 30 : 22,
+solo: !this.duo && !this.fix, msgH: this.duo ? 30 : 22,
 tip: this.duo && mine && !s.done && !s.msg && [...(mate.adv || '')].length === 5 ? mate.adv : '', noTip: !(this.duo && mine && !s.done && !s.msg && [...(mate.adv || '')].length === 5), tipWho: mate.name + ' советует',
 takeTip: () => { const slots = mate.adv.split(''); this.setState({ slots, pos: 4, msg: '' }); UZ.D.setDraft(slots); },
 tags: this.duo && !mate.left ? UZ.D.rows().map((x, i) => { const me = D && x.by === D.side; return { ch: me ? 'Я' : (mate.name[0] || '?').toUpperCase(), name: me ? 'Твоё слово' : 'Слово напарника', y: i * (cs + 6) + cs / 2 - 10, bg: me ? '#0F2E2A' : '#251D3D', c: me ? accent : '#A78BFA' }; }) : [],
-nextWord: (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; const p = (x) => String(x).padStart(2, '0'); return this.duo ? 'Слов угадано вместе: ' + (D ? D.won + ' из ' + D.total : 0) : this.fix ? 'Дальше следующее слово' : (this.daily ? 'Новое слово дня через ' : 'Тренировка. Новое слово дня через ') + p(Math.floor(ms / 3600000)) + ':' + p(Math.floor(ms / 60000) % 60) + ':' + p(Math.floor(ms / 1000) % 60); })(), accent, cells, kb, cs, kh: low ? 36 : 47, kbGap: low ? 6 : 10, kbPad: low ? '8px 0 12px' : '12px 0 calc(26px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))', cf: Math.round(cs * 0.48), gridW: cs * 5 + 24, msg: s.msg || (this.duo ? (s.done ? '' : mine ? 'Твой ход' : D && D.adv ? 'Твой совет: ' + D.adv.padEnd(5, '·') : 'Ходит ' + mate.name + ', можешь подсказать') : s.guesses.length ? '' : 'Угадай слово из 5 букв за 6 попыток'), msgColor: this.duo && !s.msg ? (mine ? accent : '#A78BFA') : s.msg ? (good ? accent : (s.done ? '#FDA4AF' : '#FBBF24')) : '#8C9698' };
+nextWord: (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; const p = (x) => String(x).padStart(2, '0'); return this.duo ? 'Слов угадано вместе: ' + (D ? D.won + ' из ' + D.total : 0) : this.fix ? 'Дальше следующее слово' : (this.daily ? 'Новое слово дня через ' : 'Тренировка. Новое слово дня через ') + p(Math.floor(ms / 3600000)) + ':' + p(Math.floor(ms / 60000) % 60) + ':' + p(Math.floor(ms / 1000) % 60); })(), accent, cells, kb, cs, kh: low ? 36 : tiny ? 40 : 47, kbGap: low ? 6 : 10, kbPad: low ? '8px 0 12px' : '12px 0 calc(26px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))', cf: Math.round(cs * 0.48), gridW: cs * 5 + 24, msg: s.msg || (this.duo ? (s.done ? '' : mine ? 'Твой ход' : D && D.adv ? 'Твой совет: ' + D.adv.padEnd(5, '·') : 'Ходит ' + mate.name + ', можешь подсказать') : s.guesses.length ? '' : this.fix ? '5 букв, 6 попыток' : 'Угадай слово из 5 букв за 6 попыток'), msgColor: this.duo && !s.msg ? (mine ? accent : '#A78BFA') : s.msg ? (good ? accent : (s.done ? '#FDA4AF' : '#FBBF24')) : '#8C9698' };
 }
 }
 </script>

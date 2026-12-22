@@ -60,8 +60,8 @@ button{font-family:inherit}
 </sc-for>
 </div>
 <div style="margin-top:auto;padding-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<button onClick="{{more}}" style="height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">{{moreLabel}}</button>
-<button onClick="{{giveUp}}" style="height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#98989F;font-size:15px;font-weight:600;cursor:pointer">Не знаю</button>
+<button onClick="{{more}}" style="height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">{{moreLabel}}</button>
+<button onClick="{{giveUp}}" style="height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#98989F;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">Не знаю</button>
 </div>
 <sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>

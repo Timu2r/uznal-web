@@ -42,7 +42,7 @@ body{margin:0;background:#000000}
 </div>
 </sc-if>
 <button onClick="{{share}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Отправить приглашение</button>
-<button onClick="{{copy}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">{{copyLbl}}</button>
+<button onClick="{{copy}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">{{copyLbl}}</button>
 </div>
 </sc-if>
 </sc-if>
@@ -68,7 +68,7 @@ body{margin:0;background:#000000}
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <button onClick="{{again}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Найти соперника</button>
-<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">В меню</button>
+<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">В меню</button>
 </div>
 </sc-if>
 
@@ -78,22 +78,22 @@ body{margin:0;background:#000000}
 <div style="margin-top:6px;font-size:15px;color:#98989F">{{fText}}</div>
 </div>
 <div style="margin-top:clamp(12px,3vh,24px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px">
-<div style="display:flex;flex-direction:column;align-items:center;min-width:0"><div style="width:72px;height:72px;border-radius:50%;background:{{me.bg}};box-shadow:0 0 0 3px {{me.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:{{accent}}">{{me.ch}}</div><div style="margin-top:9px;max-width:100%;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Ты</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;min-width:0"><div style="width:clamp(56px,8.6vh,74px);height:clamp(56px,8.6vh,74px);border-radius:50%;background:{{me.bg}};box-shadow:0 0 0 3px {{me.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:{{accent}}">{{me.ch}}</div><div style="margin-top:9px;max-width:100%;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Ты</div></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:46px;line-height:1;font-variant-numeric:tabular-nums">{{sc}}</div>
-<div style="display:flex;flex-direction:column;align-items:center;min-width:0"><div style="width:72px;height:72px;border-radius:50%;background:{{op.bg}};box-shadow:0 0 0 3px {{op.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#FF9F0A">{{op.ch}}<sc-if value="{{op.bot}}" hint-placeholder-val="{{false}}"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8M4 10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></sc-if></div><div style="margin-top:9px;max-width:100%;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{op.name}}</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;min-width:0"><div style="width:clamp(56px,8.6vh,74px);height:clamp(56px,8.6vh,74px);border-radius:50%;background:{{op.bg}};box-shadow:0 0 0 3px {{op.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#FF9F0A">{{op.ch}}<sc-if value="{{op.bot}}" hint-placeholder-val="{{false}}"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8M4 10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></sc-if></div><div style="margin-top:9px;max-width:100%;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{op.name}}</div></div>
 </div>
 <sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
 <div style="margin-top:clamp(12px,3vh,24px);border-radius:22px;background:#1C1C1E;padding:4px 16px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
-<div class="uz-cell" style="--l:{{r.line}};display:grid;grid-template-columns:56px 1fr 56px;align-items:center;height:clamp(32px,5.2vh,42px);text-align:center"><span style="text-align:left;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{r.ac}}">{{r.a}}</span><span style="font-size:14px;color:#D1D1D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</span><span style="text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{r.bc}}">{{r.b}}</span></div>
+<div class="uz-cell" style="--l:{{r.line}};display:grid;grid-template-columns:56px 1fr 56px;align-items:center;height:clamp(28px,4.7vh,42px);text-align:center"><span style="text-align:left;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{r.ac}}">{{r.a}}</span><span style="font-size:14px;color:#D1D1D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</span><span style="text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{r.bc}}">{{r.b}}</span></div>
 </sc-for>
 </div>
 </sc-if>
 <div aria-hidden="true" style="flex:1 0 14px"></div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-if value="{{reNote}}" hint-placeholder-val="{{false}}"><div style="text-align:center;font-size:14px;color:#D1D1D6">{{reNote}}</div></sc-if>
-<button onClick="{{rematch}}" style="height:56px;border-radius:28px;border:0;background:{{reBg}};color:{{reC}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{reLbl}}</button>
-<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">В меню</button>
+<sc-if value="{{showRe}}" hint-placeholder-val="{{true}}"><button onClick="{{rematch}}" style="height:56px;border-radius:28px;border:0;background:{{reBg}};color:{{reC}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{reLbl}}</button></sc-if>
+<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">В меню</button>
 </div>
 </sc-if>
 </div>
@@ -139,6 +139,7 @@ sc: my + ':' + op,
 rows: b.pack.map((r, i) => { const x = b.res[i], y = o.res[i], q = (z) => z ? (z.ok ? '+' + z.p : '0') : (o.left ? '' : '…'); return { name: NAMES[r.s] || '', a: q(x), b: q(y), ac: x && x.ok ? accent : '#8E8E93', bc: y && y.ok ? '#FF9F0A' : '#8E8E93', line: i ? 'rgba(84,84,88,.6)' : 'transparent' }; }),
 hasRows: b.res.length + o.res.length > 0,
 reNote: wait ? 'Можно выйти, итог появится в истории батлов' : b.re && !o.re ? 'Ждём, что ответит ' + o.name : (o.re && !b.re ? o.name + ' хочет реванш' : ''),
+showRe: !wait,
 reLbl: wait ? 'Ждём соперника' : b.out === 'void' ? 'Ещё батл' : b.re ? 'Реванш отправлен' : o.bot || o.left ? 'Ещё батл' : 'Реванш', reBg: wait || b.re ? '#2C2C2E' : accent, reC: wait || b.re ? '#8E8E93' : '#062B26',
 rematch: () => { if (!wait && !b.re) UZ.B.rematch(); },
 again: () => UZ.B.start(b.mode, b.level, 'find'),
