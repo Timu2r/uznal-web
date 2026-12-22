@@ -85,9 +85,12 @@ super(props);
 const mode = UZ.params.mode || props.mode || 'memes';
 const C = UZ.C;
 this.mode = mode;
+// батл: раунд готов заранее и одинаков у обоих игроков
+this.fix = UZ.params.fix || null;
+this.sp = this.fix ? Math.max(2, Math.min(4, this.fix.sp || 3)) : 3;
 // кадр геймплея из Steam или мем из базы, грузится асинхронно
 this.item = { name: '', img: '' };
-this.state = { step: 0, left: 3, phase: 'guess', picked: -1, removed: [], opts: ['', '', '', ''], loading: true };
+this.state = { step: 0, left: this.sp, phase: 'guess', picked: -1, removed: [], opts: ['', '', '', ''], loading: true };
 }
 componentDidMount() {
 const C = UZ.C;
@@ -101,7 +104,10 @@ setTimeout(go, 7000);
 };
 // если картинка мема не открылась, берём другой мем (до трёх попыток)
 const meme = (n) => C.pickMeme('i').then((r) => { if (r) show(r.item.name, r.item.url, r.opts, n < 2 ? () => meme(n + 1) : null); });
-if (this.mode === 'games') {
+if (this.fix) {
+const f = this.fix;
+show(f.n, f.u, f.o);
+} else if (this.mode === 'games') {
 Promise.all([C.pickGame(false), C.loadGames()]).then(([g, all]) => {
 if (!g) return;
 show(g.name, g.shots[Math.floor(Math.random() * g.shots.length)], C.options4(all.map((x) => x.name), g.name));
@@ -113,7 +119,7 @@ this.iv = setInterval(() => {
 const s = this.state;
 if (s.phase !== 'guess' || s.loading) return;
 if (s.left > 1) return this.setState({ left: s.left - 1 });
-if (s.step < 5) this.setState({ step: s.step + 1, left: 3 });
+if (s.step < 5) this.setState({ step: s.step + 1, left: this.sp });
 }, 1000);
 }
 componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }

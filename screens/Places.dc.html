@@ -164,6 +164,7 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 const p = UZ.params || {};
+this.fix = p.fix || null;
 this.opts = { scope: p.scope === 1 ? 1 : 0, country: p.country || 'Россия', cityName: p.city || '', level: p.level ?? 0 };
 this.limit = [180, 60, 30][this.opts.level] || 180;
 this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], used: 0, fs: false };
@@ -328,6 +329,16 @@ return { id: x.id, lat: c[1], lng: c[0] };
 } catch (e) { return null; }
 }
 async makeSpot() {
+// батл: место одно на двоих, отдаёт тот, кто нашёл первым
+if (this.fix) {
+const v = await UZ.B.spot(() => this.findSpot());
+if (v.src === 'y' && !v.ypano) { await this.ymP; v.ypano = this.ym ? await this.yLocate(v.lat, v.lng, false) : null; if (!v.ypano) v.src = 'e'; }
+if (!v.addrP) v.addrP = UZ.C.geoAddress(v.lat, v.lng);
+return v;
+}
+return this.findSpot();
+}
+async findSpot() {
 // случайный населённый пункт страны и случайная точка рядом; нет панорамы: берём следующую точку
 const C = UZ.C;
 const pick = async () => {
@@ -437,6 +448,7 @@ else this.setHeading(job.spot.dir);
 }
 // следующая панорама грузится заранее в нижнем окне, пока идёт раунд
 async preloadNext() {
+if (this.fix) return;
 if (this.nextJob || this.preloading) return;
 this.preloading = true;
 try {
@@ -579,7 +591,7 @@ homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
 loading: s.loading && !final, loadingText: s.loadingText,
 clock: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
 timerColor: s.t <= 10 && !done ? '#FF8A84' : '#FFFFFF',
-dots: [1, 2, 3, 4, 5].map((n) => ({ bg: n < s.round || (n === s.round && done) ? accent : 'transparent', border: n <= s.round ? accent : 'rgba(255,255,255,.25)' })),
+dots: (this.fix ? [] : [1, 2, 3, 4, 5]).map((n) => ({ bg: n < s.round || (n === s.round && done) ? accent : 'transparent', border: n <= s.round ? accent : 'rgba(255,255,255,.25)' })),
 exploring: s.view === 'explore',
 sheetDisplay: s.view === 'map' || done ? 'flex' : 'none',
 sheetTitle: done ? 'Результат раунда' : 'Где это?',

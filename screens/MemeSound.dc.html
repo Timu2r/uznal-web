@@ -118,20 +118,21 @@ let items;
 if (mode === 'games') items = C.shuffle(C.GAMES).slice(0, 4).map((g) => ({ name: g.name, sub: 'Саундтрек', img: g.cover, q: g.soundtrack }));
 else if (mode === 'music') items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''] }));
 else items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''], snd: true }));
-this.right = Math.floor(Math.random() * 4);
+this.fix = UZ.params.fix || null;
+this.right = this.fix && mode === 'music' ? this.fix.r : Math.floor(Math.random() * 4);
 this.state = { t: 20, a: 0, playing: false, phase: 'guess', picked: -1, query: '', score: 3, gained: 0, mode, items, preview: null, loading: true, vol: UZ.volume(), volOpen: false };
 }
 componentDidMount() {
 if (this.state.mode === 'music') {
-UZ.C.randomTracks(4).then((list) => {
+(this.fix ? Promise.resolve(this.fix.tr) : UZ.C.randomTracks(4)).then((list) => {
 const items = list.map((t) => ({ name: t.title, sub: t.artist, img: t.cover || '', q: [t.artist, t.title] }));
 this.setState({ items, preview: list[this.right] && list[this.right].preview || null });
 this.begin(list[this.right] && list[this.right].preview);
-UZ.C.prefetchTracks(4).then((l) => l.forEach((t) => UZ.preload(t.preview)));
+if (!this.fix) UZ.C.prefetchTracks(4).then((l) => l.forEach((t) => UZ.preload(t.preview)));
 });
 } else if (this.state.mode === 'memes') {
 // звук мема из базы: короткий mp3, варианты из той же категории
-UZ.C.pickMeme('s').then((r) => {
+(this.fix ? Promise.resolve({ item: { name: this.fix.n, url: this.fix.u, tag: this.fix.g }, opts: this.fix.o }) : UZ.C.pickMeme('s')).then((r) => {
 if (!r) { this.setState({ loading: false }); return; }
 this.right = r.opts.indexOf(r.item.name);
 const lab = r.item.tag === 'en' ? 'Зарубежный мем' : (r.item.tag === 'new' ? 'Свежий мем' : 'Мем из СНГ');

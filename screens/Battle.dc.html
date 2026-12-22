@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Батл 1 на 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:20px;position:relative;overflow:hidden" data-battle>
+<sc-if value="{{top}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<button onClick="{{home}}" aria-label="Выйти" style="width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Батл 1 на 1</div><div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F">{{setLabel}}</div></div>
+<div style="width:40px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{searching}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+<div style="position:relative;width:132px;height:132px">
+<i aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;border:2px solid {{accent}};animation:uzRadar 2.1s ease-out infinite"></i>
+<i aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;border:2px solid {{accent}};animation:uzRadar 2.1s ease-out -.7s infinite"></i>
+<i aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;border:2px solid {{accent}};animation:uzRadar 2.1s ease-out -1.4s infinite"></i>
+<div style="position:absolute;inset:18px;border-radius:50%;background:{{me.bg}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:40px;color:{{accent}}">{{me.ch}}</div>
+</div>
+<div style="margin-top:64px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase">{{sTitle}}</div>
+<div style="margin-top:8px;max-width:290px;font-size:15px;line-height:1.4;color:#98989F">{{sText}}</div>
+</div>
+<sc-if value="{{room}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<button onClick="{{share}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Отправить приглашение</button>
+<button onClick="{{copy}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">{{copyLbl}}</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{vs}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;margin:0 -20px;overflow:hidden">
+<div style="padding:26px 28px;background:linear-gradient(100deg,#123F39,#0B1F1D 80%);display:flex;align-items:center;gap:18px;animation:uzVsL .55s cubic-bezier(.2,.9,.25,1) both">
+<div style="flex:none;width:84px;height:84px;border-radius:50%;background:{{me.bg}};box-shadow:0 0 0 3px {{accent}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:36px;color:{{accent}}">{{me.ch}}</div>
+<div style="min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis">{{me.name}}</div><div style="margin-top:5px;font-size:14px;color:#A8D9D2">{{me.sub}}</div></div>
+</div>
+<div style="text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:{{vsSize}}px;line-height:1;height:64px;display:flex;align-items:center;justify-content:center"><span id="uz-vs" style="animation:{{vsAnim}}">{{vsText}}</span></div>
+<div style="padding:26px 28px;background:linear-gradient(260deg,#4A2A0C,#1F1207 80%);display:flex;flex-direction:row-reverse;align-items:center;gap:18px;text-align:right;animation:uzVsR .55s cubic-bezier(.2,.9,.25,1) both">
+<div style="flex:none;width:84px;height:84px;border-radius:50%;background:{{op.bg}};box-shadow:0 0 0 3px #FF9F0A;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:36px;color:#FF9F0A">{{op.ch}}<sc-if value="{{op.bot}}" hint-placeholder-val="{{false}}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8M4 10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></sc-if></div>
+<div style="min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis">{{op.name}}</div><div style="margin-top:5px;font-size:14px;color:#E8BE8C">{{op.sub}}</div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{error}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase">Не получилось</div>
+<div style="margin-top:10px;max-width:290px;font-size:15px;line-height:1.4;color:#98989F">{{sText}}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button onClick="{{again}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Найти соперника</button>
+<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">В меню</button>
+</div>
+</sc-if>
+
+<sc-if value="{{final}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:clamp(14px,4vh,36px);text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:36px;line-height:1.05;text-transform:uppercase;color:{{fColor}}">{{fTitle}}</div>
+<div style="margin-top:6px;font-size:15px;color:#98989F">{{fText}}</div>
+</div>
+<div style="margin-top:clamp(12px,3vh,24px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px">
+<div style="display:flex;flex-direction:column;align-items:center;min-width:0"><div style="width:72px;height:72px;border-radius:50%;background:{{me.bg}};box-shadow:0 0 0 3px {{me.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:{{accent}}">{{me.ch}}</div><div style="margin-top:9px;max-width:100%;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Ты</div></div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:46px;line-height:1;font-variant-numeric:tabular-nums">{{sc}}</div>
+<div style="display:flex;flex-direction:column;align-items:center;min-width:0"><div style="width:72px;height:72px;border-radius:50%;background:{{op.bg}};box-shadow:0 0 0 3px {{op.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#FF9F0A">{{op.ch}}<sc-if value="{{op.bot}}" hint-placeholder-val="{{false}}"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8M4 10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></sc-if></div><div style="margin-top:9px;max-width:100%;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{op.name}}</div></div>
+</div>
+<sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:clamp(12px,3vh,24px);border-radius:22px;background:#1C1C1E;padding:4px 16px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div class="uz-cell" style="--l:{{r.line}};display:grid;grid-template-columns:56px 1fr 56px;align-items:center;height:clamp(32px,5.2vh,42px);text-align:center"><span style="text-align:left;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{r.ac}}">{{r.a}}</span><span style="font-size:14px;color:#D1D1D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</span><span style="text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:{{r.bc}}">{{r.b}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<div aria-hidden="true" style="flex:1 0 14px"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{reNote}}" hint-placeholder-val="{{false}}"><div style="text-align:center;font-size:14px;color:#D1D1D6">{{reNote}}</div></sc-if>
+<button onClick="{{rematch}}" style="height:56px;border-radius:28px;border:0;background:{{reBg}};color:{{reC}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{reLbl}}</button>
+<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">В меню</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { n: 0, cd: 0, copied: false };
+if (!UZ.B.cur) setTimeout(() => { if (!UZ.B.cur) UZ.go('Main'); }, 0);
+}
+componentDidMount() {
+UZ.B.onChange = () => { if (this.gone) return; const p = UZ.B.cur && UZ.B.cur.phase; if (p === 'vs' && this.was !== 'vs') this.count(); this.was = p; this.setState({ n: this.state.n + 1 }); };
+UZ.B.onChange();
+this.iv = setInterval(() => { const p = UZ.B.cur && UZ.B.cur.phase; if (p === 'search' || p === 'room') this.setState({ n: this.state.n + 1 }); }, 1000);
+}
+componentWillUnmount() { this.gone = true; UZ.B.onChange = null; clearInterval(this.iv); (this.ts || []).forEach(clearTimeout); }
+// отсчёт перед первым раундом
+count() { this.setState({ cd: 0 }); this.ts = [3, 2, 1].map((k, i) => setTimeout(() => { if (!this.gone) { UZ.vibrate(); this.setState({ cd: k }); } }, 1000 + i * 760)); }
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF', b = UZ.B.cur || { phase: 'search', mode: 'random', level: 1, n: 5, res: [], pack: [], opp: null, msg: '', from: Date.now() };
+const o = b.opp || { name: '', photo: '', bot: false, res: [], i: 0 }, V = UZ.view(), out = UZ.B.outcome();
+const pic = (p, d) => p ? "url('" + String(p).replace(/['\\)\s]/g, '') + "') center/cover " + d : d;
+const err = b.phase === 'final' && !b.res.length && !!b.msg, fin = b.phase === 'final' && !err;
+const my = UZ.B.score(b.res), op = UZ.B.score(o.res);
+const wait = fin && !out;
+const NAMES = { Round: 'Картинка', MemeSound: 'Звук', RoundMusic: 'Трек по звуку', Wordle: 'Слово', Places: 'Место' };
+const pts = (n) => { const a = n % 100, c = n % 10; return n + ' ' + (c === 1 && a !== 11 ? 'очко' : c >= 2 && c <= 4 && (a < 12 || a > 14) ? 'очка' : 'очков'); };
+const sec = Math.floor((Date.now() - b.from) / 1000);
+const mode = UZ.B.MODES.find((m) => m.k === b.mode) || { name: '' };
+const why = my === op && out && out !== 'draw' ? 'Очков поровну, но ' + (out === 'win' ? 'ты быстрее' : 'соперник быстрее') : '';
+return {
+accent, setLabel: mode.name + ' · ' + UZ.B.LEVELS[b.level] + ' · ' + b.n + (b.n === 3 ? ' раунда' : ' раундов'), top: b.phase !== 'vs',
+searching: b.phase === 'search' || b.phase === 'room' || b.phase === 'load', room: b.phase === 'room' && !!b.id, vs: b.phase === 'vs' || b.phase === 'play', error: err, final: fin,
+sTitle: b.phase === 'load' ? 'Готовим раунды' : b.phase === 'room' ? 'Ждём друга' : 'Ищем соперника',
+sText: err ? b.msg : b.phase === 'load' ? 'Соперник на месте, начинаем' : b.phase === 'room' ? (b.id ? 'Отправь приглашение. Батл начнётся, как только друг зайдёт' : 'Создаём батл…') : b.msg ? b.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
+me: { ch: V.photo ? '' : V.initial, name: V.name, bg: pic(V.photo, '#0F2E2A'), sub: 'Серия ' + V.streak + ' дн., ' + V.pointsFmt + ' очков', ring: out === 'win' ? accent : '#3A3A3C' },
+op: { ch: o.bot || o.photo ? '' : (o.name[0] || '?').toUpperCase(), name: o.name, bot: !!o.bot, bg: pic(o.photo, '#2E1B12'), sub: o.bot ? (b.msg || 'Компьютерный соперник') : 'Живой соперник', ring: out === 'lose' ? '#FF9F0A' : '#3A3A3C' },
+vsText: this.state.cd || 'VS', vsSize: this.state.cd ? 58 : 44, vsAnim: this.state.cd ? 'uzCd' + this.state.cd + ' .5s cubic-bezier(.2,.9,.3,1) both' : 'uzVsC .5s ease .3s both',
+fTitle: wait ? 'Ты закончил' : out === 'win' ? 'Победа!' : out === 'lose' ? 'Поражение' : 'Ничья', fColor: out === 'win' ? accent : '#FFFFFF',
+fText: wait ? (o.off ? 'У соперника пропала связь, ждём' : 'Соперник на раунде ' + Math.min(b.n, o.res.length + 1) + ' из ' + b.n) : o.left && !o.done ? 'Соперник вышел из батла' : why || (out === 'win' ? 'Бонус за победу: +' + pts(o.bot ? 2 : 5) : out === 'lose' ? 'Не хватило ' + (op - my) + ((op - my) % 10 === 1 && (op - my) % 100 !== 11 ? ' очка' : ' очков') : 'Одинаково и по очкам, и по времени'),
+sc: my + ':' + op,
+rows: b.pack.map((r, i) => { const x = b.res[i], y = o.res[i], q = (z) => z ? (z.ok ? '+' + z.p : '0') : (o.left ? '' : '…'); return { name: NAMES[r.s] || '', a: q(x), b: q(y), ac: x && x.ok ? accent : '#8E8E93', bc: y && y.ok ? '#FF9F0A' : '#8E8E93', line: i ? 'rgba(84,84,88,.6)' : 'transparent' }; }),
+hasRows: b.res.length + o.res.length > 0,
+reNote: b.re && !o.re ? 'Ждём, что ответит ' + o.name : (o.re && !b.re ? o.name + ' хочет реванш' : ''),
+reLbl: wait ? 'Ждём соперника' : b.re ? 'Реванш отправлен' : o.bot || o.left ? 'Ещё батл' : 'Реванш', reBg: wait || b.re ? '#2C2C2E' : accent, reC: wait || b.re ? '#8E8E93' : '#062B26',
+rematch: () => { if (!wait && !b.re) UZ.B.rematch(); },
+again: () => UZ.B.start(b.mode, b.level, 'find'),
+share: () => UZ.B.share(), copyLbl: this.state.copied ? 'Скопировано' : 'Скопировать ссылку',
+copy: () => { try { navigator.clipboard.writeText(UZ.B.link()); } catch (e) { /* нет буфера */ } UZ.vibrate('success'); this.setState({ copied: true }); },
+home: () => UZ.go('Main')
+};
+}
+}
+</script>
+</body>
+</html>
