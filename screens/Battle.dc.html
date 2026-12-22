@@ -67,8 +67,8 @@ body{margin:0;background:#000000}
 <div style="margin-top:10px;max-width:290px;font-size:15px;line-height:1.4;color:#98989F">{{sText}}</div>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<button onClick="{{again}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Найти соперника</button>
-<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">В меню</button>
+
+<button onClick="{{home}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Назад</button>
 </div>
 </sc-if>
 
@@ -129,7 +129,7 @@ return {
 accent, setLabel: mode.name + ' · ' + UZ.B.LEVELS[b.level] + ' · ' + b.n + (b.n === 3 ? ' раунда' : ' раундов'), top: b.phase !== 'vs',
 searching: b.phase === 'search' || b.phase === 'room' || b.phase === 'load', room: b.phase === 'room' && !!b.id, vs: b.phase === 'vs' || b.phase === 'play', error: err, final: fin,
 sTitle: b.phase === 'load' ? 'Готовим раунды' : b.phase === 'room' ? 'Ждём друга' : 'Ищем соперника',
-sText: err ? b.msg : b.phase === 'load' ? 'Соперник на месте, начинаем' : b.phase === 'room' ? (b.id ? UZ.F.note || 'Отправь приглашение. Батл начнётся, как только друг зайдёт' : 'Создаём батл…') : b.msg ? b.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
+sText: err ? String(b.msg || '').replace(/[.,]?\s*Можно пока сыграть с ботом\.?/, '.').replace(/\.\.$/, '.') : b.phase === 'load' ? 'Соперник на месте, начинаем' : b.phase === 'room' ? (b.id ? UZ.F.note || 'Отправь приглашение. Батл начнётся, как только друг зайдёт' : 'Создаём батл…') : b.msg ? b.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
 me: { ch: V.photo ? '' : V.initial, name: V.name, bg: pic(V.photo, '#0F2E2A'), sub: 'Серия ' + V.streak + ' дн., ' + V.pointsFmt + ' очков', ring: out === 'win' ? accent : '#3A3A3C' },
 op: { ch: o.bot || o.photo ? '' : (o.name[0] || '?').toUpperCase(), name: o.name, bot: !!o.bot, bg: pic(o.photo, '#2E1B12'), sub: o.bot ? (b.msg || 'Компьютерный соперник') : 'Живой соперник', ring: out === 'lose' ? '#FF9F0A' : '#3A3A3C' },
 vsText: this.state.cd || 'VS', vsSize: this.state.cd ? 58 : 44, vsAnim: this.state.cd ? 'uzCd' + this.state.cd + ' .5s cubic-bezier(.2,.9,.3,1) both' : 'uzVsC .5s ease .3s both',

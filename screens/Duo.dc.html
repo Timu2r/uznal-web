@@ -51,8 +51,8 @@ body{margin:0;background:#000000}
 <div style="margin-top:10px;max-width:290px;font-size:15px;line-height:1.4;color:#98989F">{{sText}}</div>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<button onClick="{{again}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Сыграть с ботом</button>
-<button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">В меню</button>
+
+<button onClick="{{home}}" style="height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Назад</button>
 </div>
 </sc-if>
 
@@ -79,7 +79,7 @@ accent, setLabel: (UZ.C.WORDLE_LANGS.find((x) => x[0] === d.lang) || ['', ''])[1
 searching: !err, room: room && !!d.id, error: err,
 me: { ch: V.photo ? '' : V.initial, bg: V.photo ? "url('" + String(V.photo).replace(/['\\)\s]/g, '') + "') center/cover #0F2E2A" : '#0F2E2A' },
 sTitle: room ? 'Ждём друга' : 'Ищем напарника',
-sText: err ? d.msg : room ? (d.id ? UZ.F.note || 'Отправь приглашение. Одно слово и шесть попыток на двоих, ходите по очереди' : 'Создаём игру…') : d.msg ? d.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
+sText: err ? String(d.msg || '').replace(/[.,]?\s*Можно пока сыграть с ботом\.?/, '.').replace(/\.\.$/, '.') : room ? (d.id ? UZ.F.note || 'Отправь приглашение. Одно слово и шесть попыток на двоих, ходите по очереди' : 'Создаём игру…') : d.msg ? d.msg + ', подключаем бота' : sec < 4 ? 'Смотрим, кто сейчас готов играть' : 'Если никого нет, через ' + Math.max(1, 12 - sec) + ' с подключится бот',
 again: () => UZ.D.start(d.lang, d.level, 'bot'),
 hasPals: UZ.F.data.friends.length > 0 && UZ.F.state === 'ok', pals: UZ.F.sorted().slice(0, 5).map((p) => ({ name: p.name, aria: 'Позвать: ' + p.name, on: p.on ? 1 : 0, ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg: p.photo ? "url('" + p.photo + "') center/cover #251D3D" : '#251D3D', call: () => UZ.F.invite(p, 'd', d.id) })),
 share: () => UZ.D.share(), copyLbl: this.state.copied ? 'Скопировано' : 'Скопировать ссылку',
