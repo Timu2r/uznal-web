@@ -8,34 +8,34 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#07090A}
+body{margin:0;background:#000000}
 button,input{font-family:inherit}
-input::placeholder{color:#6F7A7D}
-.au-in{width:100%;height:46px;box-sizing:border-box;border-radius:23px;background:#121618;border:1.5px solid #1B2124;padding:0 16px;color:#F0F3F3;font-size:14px;outline:none}
+input::placeholder{color:#8E8E93}
+.au-in{width:100%;height:46px;box-sizing:border-box;border-radius:23px;background:#1C1C1E;border:1.5px solid transparent;padding:0 16px;color:#FFFFFF;font-size:17px;transition:border-color .2s;outline:none}
 .au-in:focus{border-color:#2DD4BF}
-.au-lab{margin:16px 0 6px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8C9698;text-transform:uppercase}
+.au-lab{margin:16px 0 6px;font-size:15px;font-weight:600;color:#98989F}
 </style>
 </helmet>
-<div style="width:390px;height:844px;box-sizing:border-box;background:#07090A;color:#F0F3F3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 24px;position:relative;overflow:hidden">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 24px;position:relative;overflow:hidden">
 <div style="display:flex;align-items:center;gap:10px">
-<a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#121618;display:flex;align-items:center;justify-content:center;color:#F0F3F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
 <div style="flex:1;min-width:0">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Добавь <span style="color:{{accent}}">своё</span></div>
-<div style="margin-top:4px;font-size:12px;color:#8C9698">{{authorLine}}</div>
+<div style="font-weight:700;font-size:24px;letter-spacing:-.018em;line-height:1.15;">Добавь своё</div>
+<div style="margin-top:4px;font-size:13px;color:#98989F">{{authorLine}}</div>
 </div>
 </div>
-<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#121618;border-radius:22px;padding:4px">
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1C1C1E;border-radius:22px;padding:4px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-<button onClick="{{t.pick}}" style="height:40px;border-radius:18px;border:none;background:{{t.bg}};color:{{t.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">{{t.label}}</button>
+<button onClick="{{t.pick}}" style="height:40px;border-radius:22px;border:none;background:{{t.bg}};color:{{t.color}};font-weight:600;font-size:15px;letter-spacing:-.012em;cursor:pointer">{{t.label}}</button>
 </sc-for>
 </div>
 
 <sc-if value="{{showNotice}}" hint-placeholder-val="{{false}}">
-<div style="margin-top:12px;border-radius:16px;background:{{noticeBg}};border:1px solid {{noticeBorder}};padding:12px 14px;font-size:12px;line-height:1.45;color:#D7DEDF;display:flex;gap:10px;align-items:flex-start">
+<div style="margin-top:12px;border-radius:16px;background:{{noticeBg}};border:1px solid {{noticeBorder}};padding:12px 14px;font-size:13px;line-height:1.45;color:#E5E5EA;display:flex;gap:10px;align-items:flex-start">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{noticeIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 8v4M12 16h.01"/></svg>
-<div style="flex:1">{{notice}}<sc-if value="{{showBotLink}}" hint-placeholder-val="{{false}}"><button onClick="{{openBot}}" style="display:block;margin-top:8px;height:34px;padding:0 14px;border-radius:17px;border:none;background:#232A2E;color:#F0F3F3;font-size:12px;font-weight:700;cursor:pointer">Прислать через бота</button></sc-if></div>
+<div style="flex:1">{{notice}}<sc-if value="{{showBotLink}}" hint-placeholder-val="{{false}}"><button onClick="{{openBot}}" style="display:block;margin-top:8px;height:34px;padding:0 14px;border-radius:17px;border:none;background:#3A3A3C;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer">Прислать через бота</button></sc-if></div>
 </div>
 </sc-if>
 
@@ -48,10 +48,10 @@ input::placeholder{color:#6F7A7D}
 <input id="au-pl-q" class="au-in" value="{{plQ}}" onChange="{{onPlQ}}" placeholder="Найди песню или исполнителя">
 <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{plFound}}" as="r" hint-placeholder-count="0">
-<button onClick="{{r.toggle}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:none;background:#121618;color:#F0F3F3;text-align:left;cursor:pointer">
-<span style="width:40px;height:40px;flex:none;border-radius:10px;background:#181D20 {{r.cover}} center/cover no-repeat"></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}}</span><span style="display:block;font-size:11px;color:#8C9698;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.artist}}</span></span>
-<span style="width:30px;height:30px;flex:none;border-radius:50%;background:{{r.btnBg}};color:{{r.btnColor}};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">{{r.mark}}</span>
+<button onClick="{{r.toggle}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:none;background:#1C1C1E;color:#FFFFFF;text-align:left;cursor:pointer">
+<span style="width:40px;height:40px;flex:none;border-radius:10px;background:#2C2C2E {{r.cover}} center/cover no-repeat"></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}}</span><span style="display:block;font-size:12px;color:#98989F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.artist}}</span></span>
+<span style="width:30px;height:30px;flex:none;border-radius:50%;background:{{r.btnBg}};color:{{r.btnColor}};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600">{{r.mark}}</span>
 </button>
 </sc-for>
 </div>
@@ -59,10 +59,10 @@ input::placeholder{color:#6F7A7D}
 <div class="au-lab">В плейлисте</div>
 <div style="display:flex;flex-direction:column;gap:4px">
 <sc-for list="{{plTracks}}" as="r" hint-placeholder-count="0">
-<div style="display:flex;align-items:center;gap:10px;padding:8px 6px 8px 12px;border-radius:12px;background:#0E1113">
-<span style="width:20px;flex:none;font-size:11px;font-weight:700;color:#6F7A7D">{{r.n}}</span>
-<span style="flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>{{r.title}}</b> <span style="color:#8C9698">· {{r.artist}}</span></span>
-<button onClick="{{r.remove}}" aria-label="Убрать песню" style="width:28px;height:28px;flex:none;border-radius:50%;border:none;background:transparent;color:#8C9698;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+<div style="display:flex;align-items:center;gap:10px;padding:8px 6px 8px 12px;border-radius:12px;background:#1C1C1E">
+<span style="width:20px;flex:none;font-size:12px;font-weight:600;color:#8E8E93">{{r.n}}</span>
+<span style="flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>{{r.title}}</b> <span style="color:#98989F">· {{r.artist}}</span></span>
+<button onClick="{{r.remove}}" aria-label="Убрать песню" style="width:28px;height:28px;flex:none;border-radius:50%;border:none;background:transparent;color:#98989F;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
 </div>
 </sc-for>
 </div>
@@ -71,15 +71,15 @@ input::placeholder{color:#6F7A7D}
 
 <sc-if value="{{isMeme}}" hint-placeholder-val="{{false}}">
 <div class="au-lab">Файл мема</div>
-<label style="display:block;position:relative;border-radius:18px;border:1.5px dashed {{fileBorder}};background:#0E1113;min-height:150px;overflow:hidden;cursor:pointer">
+<label style="display:block;position:relative;border-radius:22px;border:1.5px dashed {{fileBorder}};background:#1C1C1E;min-height:150px;overflow:hidden;cursor:pointer">
 <input id="au-file" data-uz-keep="1" type="file" accept="image/*,video/*,audio/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2">
 <div id="au-preview" data-uz-keep="1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div>
-<div style="position:relative;z-index:1;display:{{filePh}};height:150px;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8C9698;font-size:13px;text-align:center;padding:0 20px">
+<div style="position:relative;z-index:1;display:{{filePh}};height:150px;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#98989F;font-size:13px;text-align:center;padding:0 20px">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
 <span>Картинка, видео или звук до 20 МБ</span>
 </div>
 </label>
-<div style="margin-top:6px;font-size:11px;color:#6F7A7D;min-height:14px">{{fileInfo}}</div>
+<div style="margin-top:6px;font-size:12px;color:#8E8E93;min-height:14px">{{fileInfo}}</div>
 <div class="au-lab">Правильный ответ</div>
 <input id="au-m-name" class="au-in" value="{{mName}}" onChange="{{onMName}}" maxlength="80" placeholder="Как называется мем">
 <div class="au-lab">Неправильные варианты · по желанию</div>
@@ -88,34 +88,34 @@ input::placeholder{color:#6F7A7D}
 <input id="au-m-o2" class="au-in" value="{{mO2}}" onChange="{{onMO2}}" maxlength="80" placeholder="Вариант 2">
 <input id="au-m-o3" class="au-in" value="{{mO3}}" onChange="{{onMO3}}" maxlength="80" placeholder="Вариант 3">
 </div>
-<div style="margin-top:6px;font-size:11px;color:#6F7A7D">Если не заполнишь, игра подберёт другие мемы.</div>
+<div style="margin-top:6px;font-size:12px;color:#8E8E93">Если не заполнишь, игра подберёт другие мемы.</div>
 </sc-if>
 
 <sc-if value="{{isGame}}" hint-placeholder-val="{{false}}">
 <div class="au-lab">Игра из Steam</div>
 <input id="au-g-q" class="au-in" value="{{gQ}}" onChange="{{onGQ}}" placeholder="Название игры">
-<div style="margin-top:6px;font-size:11px;color:#6F7A7D">Скриншоты и трейлер возьмём из Steam сами.</div>
+<div style="margin-top:6px;font-size:12px;color:#8E8E93">Скриншоты и трейлер возьмём из Steam сами.</div>
 <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{gFound}}" as="g" hint-placeholder-count="0">
-<button onClick="{{g.pick}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:1.5px solid {{g.border}};background:{{g.bg}};color:#F0F3F3;text-align:left;cursor:pointer">
-<span style="width:96px;height:36px;flex:none;border-radius:8px;background:#181D20 {{g.img}} center/cover no-repeat"></span>
-<span style="flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{g.name}}</span>
+<button onClick="{{g.pick}}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;border:1.5px solid {{g.border}};background:{{g.bg}};color:#FFFFFF;text-align:left;cursor:pointer">
+<span style="width:96px;height:36px;flex:none;border-radius:8px;background:#2C2C2E {{g.img}} center/cover no-repeat"></span>
+<span style="flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{g.name}}</span>
 </button>
 </sc-for>
 </div>
-<div style="margin-top:8px;font-size:12px;color:#8C9698">{{gMsg}}</div>
+<div style="margin-top:8px;font-size:13px;color:#98989F">{{gMsg}}</div>
 </sc-if>
 <div style="height:16px"></div>
 </div>
 
 <div style="padding-top:10px">
 <div style="min-height:18px;margin-bottom:8px;text-align:center;font-size:13px;font-weight:600;color:{{msgColor}}">{{msg}}</div>
-<button onClick="{{submit}}" style="width:100%;height:56px;border-radius:28px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{btnLabel}}</button>
-<div style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#6F7A7D"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Каждую заявку проверяем вручную</div>
+<button onClick="{{submit}}" style="width:100%;height:56px;border-radius:34px;border:none;background:{{btnBg}};color:{{btnColor}};font-weight:600;font-size:17px;letter-spacing:-.012em;cursor:pointer">{{btnLabel}}</button>
+<div style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#8E8E93"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Каждую заявку проверяем вручную</div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#A78BFA"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -153,7 +153,7 @@ if (box) {
 box.innerHTML = '';
 if (kind === 's') {
 const d = document.createElement('div');
-d.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:8px;color:#F0F3F3;font-size:13px;font-weight:700;padding:0 16px;text-align:center';
+d.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:8px;color:#FFFFFF;font-size:13px;font-weight:700;padding:0 16px;text-align:center';
 d.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg>';
 const n = document.createElement('span'); n.textContent = f.name; d.appendChild(n);
 box.appendChild(d);
@@ -229,13 +229,13 @@ const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const inTg = !!UZ.initData();
 const name = UZ.tgName() || (UZ.s.profile && UZ.s.profile.nick) || '';
-const tabs = ['Плейлист', 'Мем', 'Игра'].map((label, i) => ({ label, bg: s.tab === i ? '#232A2E' : 'transparent', color: s.tab === i ? '#F0F3F3' : '#8C9698', pick: () => this.setState({ tab: i, msg: '' }) }));
+const tabs = ['Плейлист', 'Мем', 'Игра'].map((label, i) => ({ label, bg: s.tab === i ? '#636366' : 'transparent', color: s.tab === i ? '#FFFFFF' : '#98989F', pick: () => this.setState({ tab: i, msg: '' }) }));
 const added = new Set(s.plTracks.map((t) => t.artist + '|' + t.title));
 const plFound = s.plFound.map((t) => { const k = t.artist + '|' + t.title; const has = added.has(k); return {
-title: t.title, artist: t.artist, cover: t.cover ? 'url(' + t.cover + ')' : '', mark: has ? '✓' : '+', btnBg: has ? accent : '#232A2E', btnColor: has ? '#062B26' : '#F0F3F3',
+title: t.title, artist: t.artist, cover: t.cover ? 'url(' + t.cover + ')' : '', mark: has ? '✓' : '+', btnBg: has ? accent : '#3A3A3C', btnColor: has ? '#062B26' : '#FFFFFF',
 toggle: () => this.setState({ plTracks: has ? s.plTracks.filter((x) => x.artist + '|' + x.title !== k) : [...s.plTracks, { artist: t.artist, title: t.title }].slice(0, 500) }) }; });
 const plTracks = s.plTracks.map((t, i) => ({ n: i + 1, title: t.title, artist: t.artist, remove: () => this.setState({ plTracks: s.plTracks.filter((_, k) => k !== i) }) }));
-const gFound = s.gFound.map((g) => { const on = s.gPick && s.gPick.id === g.id; return { name: g.name, img: g.img ? 'url(' + g.img + ')' : '', border: on ? accent : 'transparent', bg: on ? '#0F2E2A' : '#121618', pick: () => this.setState({ gPick: g, msg: '' }) }; });
+const gFound = s.gFound.map((g) => { const on = s.gPick && s.gPick.id === g.id; return { name: g.name, img: g.img ? 'url(' + g.img + ')' : '', border: on ? accent : 'transparent', bg: on ? '#0F2E2A' : '#1C1C1E', pick: () => this.setState({ gPick: g, msg: '' }) }; });
 let notice = '', showBotLink = false, warn = true;
 if (!inTg) { notice = 'Присылать своё можно из игры в Telegram: так мы знаем, кто автор. Открой «Узнал?» в боте.'; showBotLink = true; }
 else if (s.api === null) { notice = 'Проверяю связь с приёмом заявок…'; warn = false; }
@@ -244,19 +244,19 @@ const ready = inTg && !!s.api && !s.sending;
 return {
 accent, tabs, isPlaylist: s.tab === 0, isMeme: s.tab === 1, isGame: s.tab === 2,
 authorLine: name ? 'Автор: ' + name : 'Плейлисты, мемы и игры от игроков',
-showNotice: !!notice, notice, showBotLink, noticeBg: warn ? '#1F1A0C' : '#121618', noticeBorder: warn ? '#4A3A12' : '#1B2124', noticeIcon: warn ? '#FBBF24' : '#8C9698',
+showNotice: !!notice, notice, showBotLink, noticeBg: warn ? '#1F1A0C' : '#1C1C1E', noticeBorder: warn ? '#4A3A12' : 'transparent', noticeIcon: warn ? '#FFD60A' : '#98989F',
 openBot: () => UZ.openBot(s.tab === 0 ? 'add_playlist' : s.tab === 1 ? 'add_meme' : 'add_game'),
 plTitle: s.plTitle, plQ: s.plQ, plFound, plTracks, plHasTracks: plTracks.length > 0, plCount: s.plTracks.length + (s.plTracks.length < 10 ? ' из 10 минимум' : ''),
 onPlTitle: (e) => this.setState({ plTitle: e.target.value }),
 onPlQ: (e) => { const q = e.target.value; this.setState({ plQ: q }); this.searchSongs(q); },
 mName: s.mName, mO1: s.mO1, mO2: s.mO2, mO3: s.mO3,
 onMName: (e) => this.setState({ mName: e.target.value }), onMO1: (e) => this.setState({ mO1: e.target.value }), onMO2: (e) => this.setState({ mO2: e.target.value }), onMO3: (e) => this.setState({ mO3: e.target.value }),
-filePh: this.file ? 'none' : 'flex', fileBorder: this.file ? accent : '#2A3236', fileInfo: s.fileInfo,
+filePh: this.file ? 'none' : 'flex', fileBorder: this.file ? accent : 'transparent', fileInfo: s.fileInfo,
 gQ: s.gQ, gFound, gMsg: s.gMsg,
 onGQ: (e) => { const q = e.target.value; this.setState({ gQ: q, gPick: null }); this.searchGames(q); },
-msg: s.msg, msgColor: s.ok ? accent : '#FDA4AF',
+msg: s.msg, msgColor: s.ok ? accent : '#FF8A84',
 btnLabel: s.sending ? 'Отправляю…' : 'Отправить на проверку',
-btnBg: ready ? accent : '#181D20', btnColor: ready ? '#062B26' : '#6F7A7D',
+btnBg: ready ? accent : '#2C2C2E', btnColor: ready ? '#062B26' : '#8E8E93',
 submit: () => this.submit()
 };
 }
