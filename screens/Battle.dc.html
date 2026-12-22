@@ -119,7 +119,7 @@ const o = b.opp || { name: '', photo: '', bot: false, res: [], i: 0 }, V = UZ.vi
 const pic = (p, d) => p ? "url('" + String(p).replace(/['\\)\s]/g, '') + "') center/cover " + d : d;
 const err = b.phase === 'final' && !b.res.length && !!b.msg, fin = b.phase === 'final' && !err;
 const my = UZ.B.score(b.res), op = UZ.B.score(o.res);
-const wait = fin && !out;
+const wait = fin && !out && b.out !== 'void';
 const NAMES = { Round: 'Картинка', MemeSound: 'Звук', RoundMusic: 'Трек по звуку', Wordle: 'Слово', Places: 'Место' };
 const pts = (n) => { const a = n % 100, c = n % 10; return n + ' ' + (c === 1 && a !== 11 ? 'очко' : c >= 2 && c <= 4 && (a < 12 || a > 14) ? 'очка' : 'очков'); };
 const sec = Math.floor((Date.now() - b.from) / 1000);
@@ -133,13 +133,13 @@ sText: err ? b.msg : b.phase === 'load' ? 'Соперник на месте, н�
 me: { ch: V.photo ? '' : V.initial, name: V.name, bg: pic(V.photo, '#0F2E2A'), sub: 'Серия ' + V.streak + ' дн., ' + V.pointsFmt + ' очков', ring: out === 'win' ? accent : '#3A3A3C' },
 op: { ch: o.bot || o.photo ? '' : (o.name[0] || '?').toUpperCase(), name: o.name, bot: !!o.bot, bg: pic(o.photo, '#2E1B12'), sub: o.bot ? (b.msg || 'Компьютерный соперник') : 'Живой соперник', ring: out === 'lose' ? '#FF9F0A' : '#3A3A3C' },
 vsText: this.state.cd || 'VS', vsSize: this.state.cd ? 58 : 44, vsAnim: this.state.cd ? 'uzCd' + this.state.cd + ' .5s cubic-bezier(.2,.9,.3,1) both' : 'uzVsC .5s ease .3s both',
-fTitle: wait ? 'Ты закончил' : out === 'win' ? 'Победа!' : out === 'lose' ? 'Поражение' : 'Ничья', fColor: out === 'win' ? accent : '#FFFFFF',
-fText: wait ? (o.off ? 'У соперника пропала связь, ждём' : 'Соперник на раунде ' + Math.min(b.n, o.res.length + 1) + ' из ' + b.n) : o.left && !o.done ? 'Соперник вышел из батла' : why || (out === 'win' ? 'Бонус за победу: +' + pts(o.bot ? 2 : 5) : out === 'lose' ? 'Не хватило ' + (op - my) + ((op - my) % 10 === 1 && (op - my) % 100 !== 11 ? ' очка' : ' очков') : 'Одинаково и по очкам, и по времени'),
+fTitle: b.out === 'void' ? 'Батл прервался' : wait ? 'Ты закончил' : out === 'win' ? 'Победа!' : out === 'lose' ? 'Поражение' : 'Ничья', fColor: out === 'win' ? accent : '#FFFFFF',
+fText: b.out === 'void' ? 'Связь с сервером пропала, результат не засчитан' : wait ? (o.off ? 'Соперник свернул игру, ждём его' : 'Соперник ещё играет: раунд ' + Math.min(b.n, o.res.length + 1) + ' из ' + b.n) : out === 'lose' && b.res.length < b.n ? 'Тебя не было слишком долго' : o.left && !o.done ? 'Соперник вышел из батла' : why || (out === 'win' ? 'Бонус за победу: +' + pts(o.bot ? 2 : 5) : out === 'lose' ? 'Не хватило ' + (op - my) + ((op - my) % 10 === 1 && (op - my) % 100 !== 11 ? ' очка' : ' очков') : 'Одинаково и по очкам, и по времени'),
 sc: my + ':' + op,
 rows: b.pack.map((r, i) => { const x = b.res[i], y = o.res[i], q = (z) => z ? (z.ok ? '+' + z.p : '0') : (o.left ? '' : '…'); return { name: NAMES[r.s] || '', a: q(x), b: q(y), ac: x && x.ok ? accent : '#8E8E93', bc: y && y.ok ? '#FF9F0A' : '#8E8E93', line: i ? 'rgba(84,84,88,.6)' : 'transparent' }; }),
 hasRows: b.res.length + o.res.length > 0,
-reNote: b.re && !o.re ? 'Ждём, что ответит ' + o.name : (o.re && !b.re ? o.name + ' хочет реванш' : ''),
-reLbl: wait ? 'Ждём соперника' : b.re ? 'Реванш отправлен' : o.bot || o.left ? 'Ещё батл' : 'Реванш', reBg: wait || b.re ? '#2C2C2E' : accent, reC: wait || b.re ? '#8E8E93' : '#062B26',
+reNote: wait ? 'Можно выйти, итог появится в истории батлов' : b.re && !o.re ? 'Ждём, что ответит ' + o.name : (o.re && !b.re ? o.name + ' хочет реванш' : ''),
+reLbl: wait ? 'Ждём соперника' : b.out === 'void' ? 'Ещё батл' : b.re ? 'Реванш отправлен' : o.bot || o.left ? 'Ещё батл' : 'Реванш', reBg: wait || b.re ? '#2C2C2E' : accent, reC: wait || b.re ? '#8E8E93' : '#062B26',
 rematch: () => { if (!wait && !b.re) UZ.B.rematch(); },
 again: () => UZ.B.start(b.mode, b.level, 'find'),
 hasPals: UZ.F.data.friends.length > 0 && UZ.F.state === 'ok', pals: UZ.F.sorted().slice(0, 5).map((p) => ({ name: p.name, aria: 'Позвать: ' + p.name, on: p.on ? 1 : 0, ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg: p.photo ? "url('" + p.photo + "') center/cover #251D3D" : '#251D3D', call: () => UZ.F.invite(p, 'b', b.id) })),
