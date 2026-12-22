@@ -38,9 +38,9 @@ input::placeholder{color:#8E8E93}
 <button onClick="{{k.pick}}" style="height:40px;border-radius:22px;border:none;background:{{k.bg}};color:{{k.color}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">{{k.label}}</button>
 </sc-for>
 </div>
-<div style="margin-top:12px;min-height:212px">
+<div style="margin-top:12px;min-height:min(212px,calc(100vh - 632px))">
 <sc-if value="{{isWorld}}" hint-placeholder-val="{{false}}">
-<div style="height:120px;border-radius:22px;background:#1C1C1E;display:flex;align-items:center;gap:14px;padding:0 18px">
+<div style="height:clamp(84px,14.3vh,120px);border-radius:22px;background:#1C1C1E;display:flex;align-items:center;gap:14px;padding:0 18px">
 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
 <div><div style="font-size:15px;font-weight:600">Любая точка планеты</div><div style="font-size:13px;color:#98989F;margin-top:2px">{{worldSub}}</div></div>
 </div>
@@ -59,12 +59,13 @@ input::placeholder{color:#8E8E93}
 <div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F;">Сложность</div>
 <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
-<button onClick="{{l.pick}}" style="height:92px;border-radius:16px;background:{{l.bg}};border:1.5px solid {{l.border}};display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px;color:#FFFFFF;text-align:left;cursor:pointer">
+<button onClick="{{l.pick}}" style="min-height:92px;border-radius:16px;background:{{l.bg}};border:1.5px solid {{l.border}};display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px;color:#FFFFFF;text-align:left;cursor:pointer">
 <span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;color:{{l.titleColor}}">{{l.name}}</span>
 <span style="font-size:12px;line-height:1.35;color:#98989F;white-space:pre-line">{{l.sub}}</span>
 </button>
 </sc-for>
 </div>
+<div aria-hidden="true" style="flex:0 0 14px;height:14px"></div>
 <a href="#" onClick="{{start}}" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:58px;border-radius:29px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;opacity:{{startOp}}">Играть · 5 раундов</a>
 </div>
 </x-dc>
