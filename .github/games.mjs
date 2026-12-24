@@ -73,7 +73,7 @@ if (want('places')) {
     for (const c of chunk([...new Set(L.map(key))], 25)) {
       const j = await api('genshin-impact', 'action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles=' + encodeURIComponent(c.join('|')));
       const back = new Map((j?.query?.redirects || []).map((r) => [r.to, r.from]));
-      for (const p of Object.values(j?.query?.pages || {})) { const w = p.revisions?.[0]?.slots?.main?.['*'] || p.revisions?.[0]?.['*'] || '', r = /\|\s*ru\s*=\s*([^\n|]+)/.exec(w); if (r) { const n = r[1].replace(/<[^>]*>|\[\[|\]\]|\{\{.*?\}\}|'''?/g, '').trim(); if (n) { ru.set(p.title, n); if (back.has(p.title)) ru.set(back.get(p.title), n); } } }
+      for (const p of Object.values(j?.query?.pages || {})) { const w = p.revisions?.[0]?.slots?.main?.['*'] || p.revisions?.[0]?.['*'] || '', r = /\|\s*ru\s*=\s*([^\n|]+)/.exec(w); if (r) { const n = r[1].split('}}')[0].replace(/<[^>]*>|\[\[|\]\]|\{\{.*?\}\}|'''?/g, '').trim(); if (n) { ru.set(p.title, n); if (back.has(p.title)) ru.set(back.get(p.title), n); } } }
       await sleep(400);
     }
     for (const k of L) places.push([m, (ru.get(key(k)) || k.popup.title).replace(/\s*\(.*\)$/, ''), (k.position[0] - x0) / (x1 - x0), 1 - (k.position[1] - y0) / (y1 - y0), [clean(k.popup.image.url)]]);
@@ -92,6 +92,7 @@ if (want('places')) {
     console.log('Fortnite', n, k2);
   }
   const R = (x) => Math.round(x * 1e4) / 1e4;
-  writeFileSync('gplaces.json', JSON.stringify({ maps, places: places.map((p) => [p[0], p[1], R(p[2]), R(p[3]), p[4]]) }));
+  const seen = new Set(), uniq = places.filter((p) => { const k = p[0] + '|' + p[1]; if (seen.has(k)) return false; seen.add(k); return true; });
+  writeFileSync('gplaces.json', JSON.stringify({ maps, places: uniq.map((p) => [p[0], p[1], R(p[2]), R(p[3]), p[4]]) }));
   console.log('мест', places.length, 'карт', maps.length);
 }
