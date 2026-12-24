@@ -73,10 +73,14 @@
 </div>
 </sc-if>
 <sc-if value="{{big}}" hint-placeholder-val="{{false}}">
-<div onClick="{{closePic}}" role="button" aria-label="Закрыть снимок" style="position:absolute;inset:0;z-index:600;background:#000000;cursor:zoom-out">
-<div id="uz-gp-big" data-uz-gesture="1" style="position:absolute;inset:0;overflow:auto;display:flex;align-items:center;-webkit-overflow-scrolling:touch"><img src="{{bigSrc}}" alt="Снимок места" style="display:block;margin:auto;flex:none;height:{{bigH}};width:auto;max-width:none"></div>
-<div class="gpg" style="position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-<div class="gpg" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);border-radius:999px;padding:8px 14px;font-size:13px;white-space:nowrap">Двигай вбок, нажми, чтобы закрыть</div>
+<div role="dialog" aria-modal="true" aria-label="Снимок места" style="position:absolute;inset:0;z-index:600;background:#000000">
+<div id="uz-gp-big" class="gpm" data-uz-keep="1" data-uz-gesture="1" style="position:absolute;inset:0;background:#000000"></div>
+<button onClick="{{closePic}}" aria-label="Закрыть снимок" class="gpg" style="position:absolute;right:16px;top:16px;z-index:700;width:44px;height:44px;padding:0;border-radius:50%;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="position:absolute;right:16px;bottom:28px;z-index:700;display:flex;flex-direction:column;gap:6px">
+<button onClick="{{bigIn}}" aria-label="Приблизить снимок" class="gpg" style="width:44px;height:44px;border-radius:14px;color:#FFFFFF;font-size:22px;cursor:pointer">+</button>
+<button onClick="{{bigOut}}" aria-label="Отдалить снимок" class="gpg" style="width:44px;height:44px;border-radius:14px;color:#FFFFFF;font-size:22px;cursor:pointer">−</button>
+</div>
+<div class="gpg" style="position:absolute;left:16px;bottom:28px;z-index:700;pointer-events:none;border-radius:999px;padding:8px 14px;font-size:13px;white-space:nowrap">Разведи пальцы или нажми дважды</div>
 </div>
 </sc-if>
 </div>
@@ -123,7 +127,7 @@ if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
 }
-componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (this.gmap) { this.gmap.remove(); this.gmap = null; } }
+componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
 // карта-картинка: общий план одной картинкой, у Тейвата крупный план догружается плитками
 buildMap(el, m) {
 const L = UZ.L, W = m.w, H = m.h, b = [[-H, 0], [0, W]];
@@ -150,6 +154,7 @@ this.touched = false; setTimeout(() => { this.touched = false; fit(); setTimeout
 if (window.ResizeObserver) { this.ro = new ResizeObserver(() => { if (this.gmap) map.invalidateSize({ animate: false }); }); this.ro.observe(el); }
 }
 componentDidRender(root) {
+this.bigView(root);
 const s = this.state, L = UZ.L, el = root && root.querySelector('#uz-gp-map');
 if (!el || !s.spot) return;
 const m = s.spot.map;
@@ -168,6 +173,26 @@ if (s.pin) L.polyline([at(s.pin), t], { color: '#FFFFFF', weight: 2, dashArray: 
 L.marker(t, { icon: icon('#FFD60A'), interactive: false }).addTo(this.layer);
 setTimeout(() => { if (!this.gmap) return; this.touched = true; this.gmap.invalidateSize({ animate: false }); const z = this.gmap.getMinZoom() + 1.6; if (s.pin) this.gmap.fitBounds([at(s.pin), t], { paddingTopLeft: [40, 50], paddingBottomRight: [60, 30], maxZoom: z }); else this.gmap.setView(t, z); }, 120);
 }
+}
+// снимок на весь экран: приближение пальцами, двойным нажатием и кнопками, сдвиг в любую сторону
+bigView(root) {
+const s = this.state, el = root && root.querySelector('#uz-gp-big');
+if (this.bmap && (!s.big || !el || this.bel !== el)) { this.bmap.remove(); this.bmap = null; this.bel = null; }
+if (!s.big || !el || this.bmap || this.bwait) return;
+const src = s.spot && s.spot.img; if (!src) return;
+const L = UZ.L, im = new Image(); this.bwait = true;
+im.onload = im.onerror = () => {
+this.bwait = false;
+if (!this.state.big || this.gone || this.bmap || !el.isConnected) return;
+const w = im.naturalWidth || 1600, h = im.naturalHeight || 900, b = [[-h, 0], [0, w]];
+const map = L.map(el, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, zoomSnap: 0, zoomDelta: 0.75, wheelPxPerZoomLevel: 80, minZoom: -10, maxZoom: 4, maxBounds: b, maxBoundsViscosity: 1, bounceAtZoomLimits: false, inertia: true });
+L.imageOverlay(src, b).addTo(map);
+const fit = () => { map.invalidateSize({ animate: false }); const z = map.getBoundsZoom(b); map.setMinZoom(z); map.setMaxZoom(Math.max(z + 3.5, 2)); };
+fit(); map.fitBounds(b, { animate: false });
+this.bmap = map; this.bel = el;
+setTimeout(() => { if (this.bmap === map) { fit(); map.fitBounds(b, { animate: false }); } }, 80);
+};
+im.src = src;
 }
 finish() {
 const s = this.state;
@@ -207,7 +232,8 @@ zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.
 exit: () => { if (UZ.session || this.fix) UZ.go('Main'); else UZ.go('GamePlaces', {}); },
 next: () => UZ.next('GamePlaces', { game: this.game || 'all' }),
 big: s.big, bigSrc: sp ? sp.img : '', bigH: (window.innerWidth || 390) > (window.innerHeight || 800) ? '100%' : '62%',
-openPic: () => { if (s.loading) return; this.setState({ big: true }); setTimeout(() => { const b = document.getElementById('uz-gp-big'); if (b) b.scrollLeft = (b.scrollWidth - b.clientWidth) / 2; }, 40); },
+openPic: () => { if (s.loading) return; this.setState({ big: true }); },
+bigIn: () => this.bmap && this.bmap.zoomIn(), bigOut: () => this.bmap && this.bmap.zoomOut(),
 closePic: () => this.setState({ big: false })
 };
 }

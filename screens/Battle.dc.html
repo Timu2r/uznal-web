@@ -171,7 +171,7 @@ const wait = fin && !out && b.out !== 'void';
 const NAMES = { Round: 'Картинка', MemeSound: 'Звук', RoundMusic: 'Трек по звуку', Wordle: 'Слово', Places: 'Место' };
 const pts = (n) => { const a = n % 100, c = n % 10; return n + ' ' + (c === 1 && a !== 11 ? 'очко' : c >= 2 && c <= 4 && (a < 12 || a > 14) ? 'очка' : 'очков'); };
 const sec = Math.floor((Date.now() - b.from) / 1000);
-const mode = UZ.B.MODES.find((m) => m.k === b.mode) || { name: '' };
+const mode = { name: UZ.B.mName(b.mode) };
 const why = my === op && out && out !== 'draw' ? 'Очков поровну, но ' + (out === 'win' ? 'ты быстрее' : 'соперник быстрее') : '';
 const dr = b.phase === 'draw' && this.dr, art = this.state.art, D = dr || { rows: [], h: 100, w: 128, gap: 10 }, allIn = !!dr && D.rows.every((r) => r.done);
 const CAT = [['Музыка', 'music', 'linear-gradient(160deg,#4A2A5E,#1B1024)'], ['Мемы', 'memes', 'linear-gradient(160deg,#6B5A10,#221C05)'], ['Игры', 'games', 'linear-gradient(160deg,#6B1E31,#22080F)'], ['Где ты?', 'places', 'linear-gradient(160deg,#154A80,#071A2E)'], ['Вордли', '', 'linear-gradient(160deg,#12544B,#06201C)']];

@@ -58,7 +58,7 @@ componentDidMount() { this.off = UZ.B.onHist(() => { if (!this.gone) this.forceU
 componentWillUnmount() { this.gone = true; this.off && this.off(); }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', B = UZ.B, L = B.recs().filter((r) => r.my.length >= r.n || r.out), cur = this.state.k && L.find((r) => r.k === this.state.k);
-const mode = (r) => (B.MODES.find((m) => m.k === r.mode) || { name: '' }).name;
+const mode = (r) => B.mName(r.mode);
 const NAMES = { Round: 'Картинка', MemeSound: 'Звук', RoundMusic: 'Трек по звуку', Wordle: 'Слово', Places: 'Место' };
 const O = { win: ['Победа', accent], lose: ['Поражение', '#FF453A'], draw: ['Ничья', '#D1D1D6'], void: ['Не засчитан', '#8E8E93'], '': ['Ещё идёт', '#FF9F0A'] };
 const D0 = new Date(); D0.setHours(0, 0, 0, 0);

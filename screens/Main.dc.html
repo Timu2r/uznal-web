@@ -148,6 +148,10 @@ button{font-family:inherit}
 </button>
 </sc-for>
 </div>
+<sc-if value="{{bIsG}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{bSubs}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:34px;padding:0 13px;border-radius:17px;border:0;background:{{c.bg}};color:{{c.c}};cursor:pointer;font-size:13px;font-weight:600">{{c.name}}</button></sc-for></div>
+<sc-if value="{{bIsP}}" hint-placeholder-val="{{false}}"><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{bGames}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:34px;padding:0 13px;border-radius:17px;border:0;background:{{c.bg}};color:{{c.c}};cursor:pointer;font-size:13px;font-weight:600">{{c.name}}</button></sc-for></div></sc-if>
+</sc-if>
 <div style="margin-top:16px;font-size:15px;font-weight:600;color:#98989F">Сложность</div>
 <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:26px;background:rgba(120,120,128,.24)">
 <sc-for list="{{bLevels}}" as="l" hint-placeholder-count="3">
@@ -270,6 +274,7 @@ document.querySelectorAll('[data-tile]').forEach((el) => { el.style.opacity = sh
 shownTiles() { const order = [5, 6, 9, 1, 10, 2, 13, 0, 14, 4, 7, 8, 3, 11, 12, 15]; return new Set(order.slice(0, Math.min((this.step || 0) + 3, 16))); }
 componentWillUnmount() { clearInterval(this.timer); this.offArt && this.offArt(); this.offH && this.offH(); }
 renderVals() {
+const gSub = (cur, set, ac) => { const p = String(cur || '').split('-'), chip = (name, sel, v) => ({ name, sel: sel ? 'true' : 'false', bg: sel ? ac : '#2C2C2E', c: sel ? '#062B26' : '#FFFFFF', pick: () => { UZ.vibrate(); set(v); } }); return { isG: p[0] === 'games', isP: p[0] === 'games' && p[1] === 'place', subs: [chip('Вперемешку', !p[1], 'games'), chip('Угадай место', p[1] === 'place', 'games-place'), chip('Кадр', p[1] === 'frame', 'games-frame'), chip('Саундтрек', p[1] === 'sound', 'games-sound')], games: [chip('Все игры', !p[2], 'games-place'), chip('PUBG', p[2] === 'pubg', 'games-place-pubg'), chip('Genshin', p[2] === 'genshin', 'games-place-genshin'), chip('Fortnite', p[2] === 'fortnite', 'games-place-fortnite')] }; };
 const accent = this.props.accent ?? '#2DD4BF';
 const platform = UZ.isIOS() ? 'ios' : 'android';
 const ny = this.props.newYear ?? false;
@@ -369,14 +374,15 @@ openStreak: () => this.setState({ panel: 'streak' }), openPoints: () => this.set
 battleOpen: !!s.battle, closeBattle: () => this.setState({ battle: null }),
 battleSub: (() => { const w = UZ.s.battle, q = UZ.B.waiting()[0]; if (q) return 'Ещё идёт: ' + q.opp.name + ', раунд ' + Math.min(q.n, UZ.B.shownOp(q).length + 1) + ' из ' + q.n; return w && w.w + w.l + w.d ? 'Побед: ' + w.w + ', поражений: ' + w.l : 'Кто узнает больше?'; })(),
 openBattle: () => { UZ.vibrate(); this.setState({ battle: { m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 } }); this.offArt && this.offArt(); this.offArt = UZ.C.onArt((a) => this.setState({ art: a })); },
+...(() => { const g = gSub(s.battle && s.battle.m, (v) => this.setState({ battle: { ...this.state.battle, m: v } }), accent); return { bIsG: g.isG, bIsP: g.isP, bSubs: g.subs, bGames: g.games }; })(),
 bModes: (() => {
 const A = s.art || { music: [], memes: [], games: [], places: [] }, u = (x) => x ? "url('" + x + "')" : 'none';
 const W = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><rect width="120" height="110" fill="#0E1615"/>' + ['УЗНАЛ', 'ВОРДЛ', 'СЛОВО'].map((w, r) => [...w].map((c, i) => { const f = r === 0 ? '#2DD4BF' : (r + i) % 3 === 0 ? '#D97706' : '#2A3337'; return '<rect x="' + (6 + i * 22) + '" y="' + (8 + r * 22) + '" width="19" height="19" rx="4" fill="' + f + '"/><text x="' + (15.5 + i * 22) + '" y="' + (22 + r * 22) + '" font-family="Arial" font-weight="800" font-size="12" text-anchor="middle" fill="' + (f === '#2DD4BF' ? '#062B26' : '#fff') + '">' + c + '</text>'; }).join('')).join('') + '</svg>').replace(/'/g, '%27') + "\")";
 const base = { random: '#123B36', music: '#33204A', memes: '#4A3F10', games: '#4A1826', places: '#12355C', wordle: '#0E1615' };
 return UZ.B.MODES.map((m) => {
 const img = m.k === 'wordle' ? W : m.k === 'random' ? [A.memes[1], A.music[1], A.games[1], A.places[1]].map(u).join(',') : u((A[m.k] || [])[0]);
-const sel = !!s.battle && s.battle.m === m.k;
-return { name: m.name, img, vin: m.k === 'music', pic: m.k !== 'music', bs: m.k === 'random' ? '50% 50%' : 'cover', bp: m.k === 'random' ? '0 0,100% 0,0 100%,100% 100%' : 'center', base: base[m.k], sel: sel ? 'true' : 'false', ring: sel ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { UZ.vibrate(); this.setState({ battle: { ...s.battle, m: m.k } }); } };
+const sel = !!s.battle && String(s.battle.m).split('-')[0] === m.k;
+return { name: m.name, img, vin: m.k === 'music', pic: m.k !== 'music', bs: m.k === 'random' ? '50% 50%' : 'cover', bp: m.k === 'random' ? '0 0,100% 0,0 100%,100% 100%' : 'center', base: base[m.k], sel: sel ? 'true' : 'false', ring: sel ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { UZ.vibrate(); this.setState({ battle: { ...s.battle, m: m.k === 'games' && String(s.battle.m).startsWith('games') ? s.battle.m : m.k } }); } };
 });
 })(),
 bLevels: UZ.B.LEVELS.map((name, i) => { const sel = !!s.battle && s.battle.l === i; return { name, sub: UZ.B.ROUNDS[i] + (i ? ' раундов' : ' раунда'), sel: sel ? 'true' : 'false', bg: sel ? '#636366' : 'transparent', pick: () => { UZ.vibrate(); this.setState({ battle: { ...s.battle, l: i } }); } }; }),

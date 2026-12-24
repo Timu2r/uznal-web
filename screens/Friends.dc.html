@@ -70,6 +70,10 @@
 <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
 <sc-for list="{{modes}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" aria-pressed="{{m.sel}}" style="height:42px;border-radius:21px;border:0;background:{{m.bg}};color:{{m.c}};cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{m.name}}</button></sc-for>
 </div>
+<sc-if value="{{mIsG}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{mSubs}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:34px;padding:0 13px;border-radius:17px;border:0;background:{{c.bg}};color:{{c.c}};cursor:pointer;font-size:13px;font-weight:600">{{c.name}}</button></sc-for></div>
+<sc-if value="{{mIsP}}" hint-placeholder-val="{{false}}"><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{mGames}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:34px;padding:0 13px;border-radius:17px;border:0;background:{{c.bg}};color:{{c.c}};cursor:pointer;font-size:13px;font-weight:600">{{c.name}}</button></sc-for></div></sc-if>
+</sc-if>
 </sc-if>
 <sc-if value="{{isD}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;height:90px;display:flex;align-items:center;font-size:14px;line-height:1.45;color:#98989F">Одно слово и шесть попыток на двоих. Ходите по очереди, видите буквы друг друга и советуете слова.</div></sc-if>
 <div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F">Сложность</div>
@@ -94,6 +98,7 @@ this.iv = setInterval(() => { if (!document.hidden && UZ.F.state === 'ok') UZ.F.
 componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (UZ.F.onChange === this.fF) UZ.F.onChange = null; }
 async act(name, p, ok) { const n = await UZ.F.send(name, { id: p.id }); if (this.gone) return; UZ.vibrate(n === null ? 'error' : 'light'); this.setState({ msg: n === null ? 'Сервер не ответил, попробуй ещё раз' : (ok || ''), good: n !== null }); }
 renderVals() {
+const gSub = (cur, set, ac) => { const p = String(cur || '').split('-'), chip = (name, sel, v) => ({ name, sel: sel ? 'true' : 'false', bg: sel ? ac : '#2C2C2E', c: sel ? '#062B26' : '#FFFFFF', pick: () => { UZ.vibrate(); set(v); } }); return { isG: p[0] === 'games', isP: p[0] === 'games' && p[1] === 'place', subs: [chip('Вперемешку', !p[1], 'games'), chip('Угадай место', p[1] === 'place', 'games-place'), chip('Кадр', p[1] === 'frame', 'games-frame'), chip('Саундтрек', p[1] === 'sound', 'games-sound')], games: [chip('Все игры', !p[2], 'games-place'), chip('PUBG', p[2] === 'pubg', 'games-place-pubg'), chip('Genshin', p[2] === 'genshin', 'games-place-genshin'), chip('Fortnite', p[2] === 'fortnite', 'games-place-fortnite')] }; };
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, F = UZ.F, D = F.data, up = F.state === 'ok';
 const face = (p) => ({ ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg: p.photo ? "url('" + p.photo + "') center/cover #251D3D" : '#251D3D' });
 const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c); };
@@ -120,7 +125,8 @@ palOpen: !!p, close: () => this.setState({ pal: null }),
 pal: p ? { ...face(p), name: p.name, on: up && p.on ? 1 : 0, line: (up && p.on ? 'В сети' : p.seen ? 'В игре ' + ago(p.seen) : 'Не в сети') + ' · ' + pl(p.pts, 'очко', 'очка', 'очков') } : { name: '', ch: '', bg: '', on: 0, line: '' },
 kinds: [['b', 'Батл 1 на 1'], ['d', 'Вордли вдвоём']].map(([k, name]) => ({ name, sel: s.kind === k, bg: seg(s.kind === k), pick: () => this.setState({ kind: k }) })),
 isB: s.kind === 'b', isD: s.kind === 'd',
-modes: UZ.B.MODES.map((m) => ({ name: m.name, sel: s.mode === m.k, bg: s.mode === m.k ? accent : '#2C2C2E', c: s.mode === m.k ? '#062B26' : '#FFFFFF', pick: () => this.setState({ mode: m.k }) })),
+modes: UZ.B.MODES.map((m) => { const on = String(s.mode).split('-')[0] === m.k; return { name: m.name, sel: on, bg: on ? accent : '#2C2C2E', c: on ? '#062B26' : '#FFFFFF', pick: () => this.setState({ mode: m.k === 'games' && String(s.mode).startsWith('games') ? s.mode : m.k }) }; }),
+...(() => { const g = gSub(s.mode, (v) => this.setState({ mode: v }), accent); return { mIsG: g.isG, mIsP: g.isP, mSubs: g.subs, mGames: g.games }; })(),
 levels: UZ.B.LEVELS.map((name, i) => ({ name, sel: s.level === i, bg: seg(s.level === i), pick: () => this.setState({ level: i }) })),
 play: () => { if (!p) return; if (s.kind === 'b') { UZ.s.bMode = s.mode; UZ.s.bLevel = s.level; UZ.save(); } this.setState({ pal: null }); F.play(p, s.kind, s.mode, s.level); },
 removeLbl: s.sure ? 'Точно удалить? Нажми ещё раз' : 'Удалить из друзей',
