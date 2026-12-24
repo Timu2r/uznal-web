@@ -308,7 +308,7 @@ verdict: won ? 'Узнал с ' + (6 - won.pts + 1) + '-й попытки' : 'Н
 modal: s.modal,
 likeColor: s.liked === 1 ? accent : '#D1D1D6', likeBorder: s.liked === 1 ? accent : 'transparent',
 dislikeColor: s.liked === -1 ? '#FF8A84' : '#D1D1D6', dislikeBorder: s.liked === -1 ? '#FF8A84' : 'transparent',
-onInput: (e) => { const val = e.target.value; this.setState({ query: val, pickedId: null }); clearTimeout(this.tq); if (val.trim().length < 2) { this.setState({ sugg: [] }); return; } this.tq = setTimeout(() => UZ.C.searchTracks(val).then((r) => { if (this.state.query === val) this.setState({ sugg: r }); }).catch(() => {}), 280); },
+onInput: (e) => { const val = e.target.value; this.setState({ query: val, pickedId: null }); clearTimeout(this.tq); if (val.trim().length < 2) { this.setState({ sugg: [] }); return; } this.tq = setTimeout(() => UZ.C.searchTracks(val, this.src && this.src.kind === 'artist' ? this.src.name : '').then((r) => { if (this.state.query === val) this.setState({ sugg: r }); }).catch(() => {}), 280); },
 onVol: (e) => { const v = Number(e.target.value); this.setState({ vol: v }); UZ.setVolume(v); },
 toggleVol: () => this.setState({ volOpen: !s.volOpen }),
 play: () => this.play(),

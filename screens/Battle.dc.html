@@ -118,7 +118,7 @@ body{margin:0;background:#000000}
 </div>
 </sc-if>
 <div aria-hidden="true" style="flex:1 0 14px"></div>
-<div style="display:flex;flex-direction:column;gap:8px">
+<div class="uz-next" style="display:flex;flex-direction:column;gap:8px">
 <sc-if value="{{reNote}}" hint-placeholder-val="{{false}}"><div style="text-align:center;font-size:14px;color:#D1D1D6">{{reNote}}</div></sc-if>
 <sc-if value="{{showRe}}" hint-placeholder-val="{{true}}"><button onClick="{{rematch}}" style="height:56px;border-radius:28px;border:0;background:{{reBg}};color:{{reC}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{reLbl}}</button></sc-if>
 <button onClick="{{home}}" style="height:50px;border-radius:25px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">В меню</button>

@@ -207,7 +207,8 @@ return {
   playlists: sk(s.playlists && s.playlists.slice(0, 8), 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   artists: sk(s.artists && s.artists.slice(0, 10), 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
-    { name: 'Обложка + звук', sub: 'Играет трек, выбери обложку', c: '#BF5AF2', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } }
+    { name: 'Обложка + звук', sub: 'Играет трек, выбери обложку', c: '#BF5AF2', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
+    { name: 'Трек по клипу', sub: 'Кусочек клипа, угадай песню', c: '#FF375F', icon: 'M16 13l5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z', go: (e) => { e.preventDefault(); UZ.go('RoundVideo', { mode: 'music' }); } }
   ]
 };
 }

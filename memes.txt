@@ -254,26 +254,26 @@ s|en|Арабская Nokia|arabic-nokia-ringtone.mp3
 s|en|Sigma|sigma.mp3
 s|en|Finish him!|finish-him.mp3
 s|en|ICQ: о-оу|message-1.mp3
-v|en|Gangnam Style|PSY|Gangnam Style|1467937858|
-v|en|Шрек: All Star|Smash Mouth|All Star|1502453979|ru
-v|en|What Is Love|Haddaway|What Is Love|1760378536|
-v|en|Caramelldansen|Caramella Girls|Caramelldansen|648905306|
-v|en|Barbie Girl|Aqua|Barbie Girl|1445728309|
-v|en|Макарена|Los del Río|Macarena|1516523066|
-v|en|Dragostea Din Tei|O-Zone|Dragostea Din Tei|207781653|
-v|en|Танец с гробом|Tony Igy|Astronomia|1534963462|
-v|en|Sandstorm|Darude|Sandstorm|273766102|
-v|en|Wellerman|Nathan Evans|Wellerman|1562320209|
-v|en|Cotton Eye Joe|Rednex|Cotton Eye Joe|637859230|
-v|en|Party Rock Anthem|LMFAO|Party Rock Anthem|1445741432|
-v|en|Old Town Road|Lil Nas X|Old Town Road|1464010872|
-v|ru|Skibidi|Little Big|Skibidi|1439091321|
-v|ru|UNO|Little Big|UNO|1502986819|ru
-v|ru|Плачу на техно|Cream Soda|Плачу на техно|1506990856|ru
-v|ru|Малиновая лада|GAYAZOV$ BROTHER$|Малиновая лада|1595855215|ru
-v|ru|Sigma Boy|Betsy|Sigma Boy|1822269185|
-v|ru|Ягода малинка|Хабиб|Ягода малинка|1546861669|
-v|ru|Пчеловод|RASA|Пчеловод|1477635508|ru
+c|en|Gangnam Style|PSY|Gangnam Style|1467937858|
+c|en|Шрек: All Star|Smash Mouth|All Star|1502453979|ru
+c|en|What Is Love|Haddaway|What Is Love|1760378536|
+c|en|Caramelldansen|Caramella Girls|Caramelldansen|648905306|
+c|en|Barbie Girl|Aqua|Barbie Girl|1445728309|
+c|en|Макарена|Los del Río|Macarena|1516523066|
+c|en|Dragostea Din Tei|O-Zone|Dragostea Din Tei|207781653|
+c|en|Танец с гробом|Tony Igy|Astronomia|1534963462|
+c|en|Sandstorm|Darude|Sandstorm|273766102|
+c|en|Wellerman|Nathan Evans|Wellerman|1562320209|
+c|en|Cotton Eye Joe|Rednex|Cotton Eye Joe|637859230|
+c|en|Party Rock Anthem|LMFAO|Party Rock Anthem|1445741432|
+c|en|Old Town Road|Lil Nas X|Old Town Road|1464010872|
+c|ru|Skibidi|Little Big|Skibidi|1439091321|
+c|ru|UNO|Little Big|UNO|1502986819|ru
+c|ru|Плачу на техно|Cream Soda|Плачу на техно|1506990856|ru
+c|ru|Малиновая лада|GAYAZOV$ BROTHER$|Малиновая лада|1595855215|ru
+c|ru|Sigma Boy|Betsy|Sigma Boy|1822269185|
+c|ru|Ягода малинка|Хабиб|Ягода малинка|1546861669|
+c|ru|Пчеловод|RASA|Пчеловод|1477635508|ru
 # культовые мемы из подборок, 24.12.2026 (^ = image.zeh.media/i/, пятое поле: обрезка)
 v|ru|Наталья «Морская пехота»|natalya-morpeh.mp4
 v|ru|Повар Пётр, повар Павел|povar-petr.mp4
@@ -320,3 +320,65 @@ i|en|Молчать, сейчас говорит…|^6/6qFUmNnAvk|0.045,.13,0,.1
 i|en|Сон Ги Хун: до и после|^Z/ZiUJuJFS5K|0.045,.18,0,0,0
 i|ru|Ну чё, невеста-то есть у тебя?|^t/tTYEuMIiR9|0.045,.08,0,0,0
 i|ru|Надёжный, как швейцарские часы|./memes/shveycarskie-chasy.jpg
+# видео-мемы (! = i.imgflip.com/<код>.mp4)
+v|en|Орущий бобр|!53g9gm
+v|en|Опра: ты получаешь машину!|!2txtb2
+v|en|Уиллем Дефо смотрит вверх|!62yufy
+v|en|Шрек бежит|!5cxb8b
+v|en|Шеф Скиннер читает письмо|!52b9vy
+v|en|Гомер прячется в кусты|!2txtm1
+v|en|Обезьянка хватается за голову|!8gg6cb
+v|en|Растерянный Траволта|!6dxklb
+v|en|Разносит комп от злости|!5i4kyq
+v|en|Педро Паскаль смеётся и плачет|!5pzpm5
+v|en|Парень быстро объясняет|!4uapcv
+v|en|Винс Макмэн нюхает деньги|!4zy1cr
+v|en|Уолтер Уайт варит|!5yd6ql
+v|en|Спанч Боб и радуга|!7dl68m
+v|en|Взгляд Курта Энгла|!89540b
+v|en|Гринч бежит|!7xzsdo
+v|en|Винс Макмэн плачет|!84e50d
+v|en|Танцующие крабы|!30eskf
+v|en|Котик печатает|!4bd1a0
+v|en|Молится со слезами|!93bylz
+v|en|Ящерица жмёт на кнопку|!a2n8eu
+v|en|ГигаЧад двигается|!5l923s
+v|en|Женщина считает в уме|!4qcood
+v|en|Сурок орёт|!69uzl1
+v|en|Машина летит с обрыва|!5god6f
+v|en|Энди Дуайер в восторге|!3ebbmz
+v|en|Кейдж и Паскаль в машине|!7doyb9
+v|en|Джордан Пил весь в поту|!3hllcn
+v|en|Танцующий Джон Хэмм|!ae1bos
+v|en|Элмо в огне|!3yhdy5
+v|en|Это Спарта!|!3ib1yt
+v|en|Дрейк за компьютером|!57rbka
+v|en|Дед Симпсон зашёл и вышел|!4r0vzd
+v|en|Танец с гробом|!3xecsf
+v|en|Томас Шелби с пистолетом|!8fis6v
+v|en|Майкл Джексон ест попкорн|!5izta5
+v|en|Джилленхол уходит|!8r19xw
+v|en|Спанч Боб: воображение|!8h0aua
+v|en|Интерстеллар: нет, нет, нет!|!855kdz
+v|en|Енот Педро|!8nlxrr
+v|en|Роналду пьёт|!65exzi
+v|en|Грустный Марио|!8oilot
+v|en|Обезьянка с тарелками|!6hjau6
+v|en|Беги, Форрест, беги!|!6awsz2
+v|en|Разговаривает со стеной|!5h4p6d
+v|en|Мистер Бин ждёт|!62i9r2
+v|en|Танос исчезает|!65tblc
+v|en|Уолтер Уайт падает на колени|!4qj3ly
+v|en|Сквидвард: от радости к грусти|!8p7j5h
+v|en|Миньон несётся|!6ojpzx
+v|en|Пустите меня!|!38m8r7
+v|en|Критик пробует рататуй|!73y7p1
+v|en|Гробовщик встаёт из гроба|!7a838v
+v|en|Теперь я капитан|!2u2ast
+v|en|ДиКаприо поднимает бокал|!2x7o1d
+v|en|Перекати-поле|!5vft46
+v|en|Енот ворует кошачий корм|!6fxsv5
+v|en|Есть ещё?|!2x7qes
+v|en|Пустой кошелёк|!50pihi
+v|en|Мстители, общий сбор!|!6ibmci
+v|en|Оставьте Бритни в покое|!9b6l8o
