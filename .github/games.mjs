@@ -8,6 +8,8 @@ const only = process.argv[2] || 'all', want = (k) => only === 'all' || only === 
 // ---------- Steam
 const IDS = '730,570,271590,578080,252490,1172470,1245620,292030,1174180,489830,377160,105600,413150,620,220,550,440,4000,945360,252950,739630,1966720,1086940,990080,814380,374320,367520,504230,268910,1145360,892970,264710,242760,1326470,412020,1643320,4500,668580,1030840,1222140,391540,2358720,1623730,230410,238960,1085660,227300,2050650,2124490,2215430,1593500,1817070,1888930,782330,1716740,275850,322170,291550,322330,108600,648800,1426210,1332010,238320,319510,1721470,3164500,3241660,2669320,2651280,438100,251570,359550,1203220,2357570,1665460,1943950,1771300,1030830,8930,289070,394360,281990,1158310,255710,1091500,1517290,1938090,236390,444090,1599340,2073850,2767030,1144200,581320,466560,362890,70,400,440900,221100,346110,1063730,526870,427520,294100,457140,548430,632360,588650,646570,960090,1794680,2379780,1057090,261570,387290,3527290,2246340,582010,601150,1364780,1778820,389730,637650,39210,2420110,883710,952060,418370,1196590,203160,391220,750920,750,1313140,1462040,2183900,55230,206420,240760,1328670,1238810,1238840,2807960,2208920,812140,582160,311210,1547000,12210,12120,12110,12100,20920,200260,208650,209000,601430,1237970,1782210,1868140,1172380,1774580'.split(',');
 const pic = async (u) => { try { return (await fetch(u, { method: 'HEAD', ...UA })).ok; } catch { return false; } };
+// общая реклама подписки (EA Play) и ролики про скидки не подходят; ролики с геймплеем идут первыми
+const movies = (l) => l.filter((m) => m.hls_h264 && !/ea play|game ?pass|xbox|\bsale\b|subscri|soundtrack|accolade|dev(eloper)? (diary|update)|livestream/i.test(m.name || '')).sort((a, b) => /gameplay|геймпле/i.test(b.name || '') - /gameplay|геймпле/i.test(a.name || '')).slice(0, 3).map((m) => m.hls_h264.split('?')[0]);
 if (want('steam')) {
   const out = [];
   for (const id of IDS) {
@@ -16,7 +18,7 @@ if (want('steam')) {
     if (!d || (d.screenshots || []).length < 4) { console.log('нет', id); continue; }
     const cut = (u) => u.split('?')[0].replace(/^.*\/apps\/\d+\//, '');
     const lib = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg`;
-    out.push({ id: Number(id), n: d.name.replace(/[™®©]/g, '').trim(), s: d.screenshots.slice(0, 16).map((x) => cut(x.path_full)), v: (d.movies || []).map((m) => (m.hls_h264 || '').split('?')[0]).filter(Boolean).slice(0, 2), c: (await pic(lib)) ? lib : (d.header_image || '').split('?')[0] });
+    out.push({ id: Number(id), n: d.name.replace(/[™®©]/g, '').trim(), s: d.screenshots.slice(0, 16).map((x) => cut(x.path_full)), v: movies(d.movies || []), c: (await pic(lib)) ? lib : (d.header_image || '').split('?')[0] });
   }
   if (out.length > 60) writeFileSync('games.json', JSON.stringify(out));
   console.log('игр', out.length, 'кадров', out.reduce((a, x) => a + x.s.length, 0), 'роликов', out.reduce((a, x) => a + x.v.length, 0));
