@@ -1,0 +1,24 @@
+name: games
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/games.mjs', '.github/workflows/games.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
+          node .github/games.mjs places; save "Места в играх"
+          node .github/games.mjs steam; save "Кадры игр"
+          node .github/games.mjs snd; save "Саундтреки игр"
