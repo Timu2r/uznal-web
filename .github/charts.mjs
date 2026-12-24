@@ -126,8 +126,22 @@ for (const [k, name, per, names] of GROUPS) {
   console.log('подборка', name, t.length, 'пусто:', names.filter((a) => !songs.get(a).length).join(', '));
   if (t.length >= 30) files.push({ k, name, t });
 }
+// клипы для режима «Трек по клипу»: отрывки по 30 секунд
+const clips = [], cs = new Set();
+for (const name of [...new Set([...artists.slice(0, 40).map((a) => a.name), ...GROUPS.flatMap((g) => g[3].slice(0, 14)), ...MUST])]) {
+  const r = (await get(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&entity=musicVideo&attribute=artistTerm&limit=12&country=${CC}`))?.results || [];
+  await sleep(1300);
+  let n = 0;
+  for (const t of r) {
+    const ti = clean(t.trackName).replace(/\s*[([](official|music|video|клип|lyric)[^)\]]*[)\]]/gi, ''), k = nm(name + ti);
+    if (!t.previewUrl || !nm(t.artistName).includes(nm(name)) || cs.has(k) || /live|lyric|karaoke|teaser|behind|making|трейлер|интервью/i.test(t.trackName)) continue;
+    cs.add(k); clips.push({ a: t.artistName, t: ti, u: t.previewUrl }); if (++n >= 5) break;
+  }
+}
+console.log('клипы', clips.length);
 if (files.length) {
   rmSync('music', { recursive: true, force: true }); mkdirSync('music');
+  if (clips.length > 40) writeFileSync('music/clips.json', JSON.stringify(clips));
   for (const f of files) writeFileSync(`music/${f.k}.json`, JSON.stringify({ name: f.name, t: f.t }));
 }
 const more = files.map((f) => ({ k: f.k, name: f.name, n: f.t.length, cv: f.t[0].cv }));
