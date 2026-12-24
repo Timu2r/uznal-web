@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '41 3 * * 1'
   workflow_dispatch:
+    inputs:
+      what:
+        description: 'places, steam, snd или all'
+        default: all
   push:
     branches: [main]
     paths: ['.github/games.mjs', '.github/workflows/games.yml']
@@ -19,6 +23,7 @@ jobs:
           node-version: 20
       - run: |
           save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
-          node .github/games.mjs places; save "Места в играх"
-          node .github/games.mjs steam; save "Кадры игр"
-          node .github/games.mjs snd; save "Саундтреки игр"
+          W="${{ inputs.what || 'places' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
+          if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; save "Места в играх"; fi
+          if [ $W = all ] || [ $W = steam ]; then node .github/games.mjs steam; save "Кадры игр"; fi
+          if [ $W = all ] || [ $W = snd ]; then node .github/games.mjs snd; save "Саундтреки игр"; fi
