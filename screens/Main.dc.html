@@ -314,7 +314,8 @@ memes: { name: 'Мемы', color: '#FFD60A', tint: 'rgba(255,214,10,.16)', icon:
 ['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] },
 games: { name: 'Игры', color: '#FF375F', tint: 'rgba(255,55,95,.18)', icon: IC.pad, options: [
 ['Видео', 'Отрывок геймплея', 'RoundVideo', IC.video],
-['Кадр из игры', 'Скриншот целиком, 4 варианта ответа', 'Round', IC.image],
+['Угадай место', 'Снимок из PUBG, Genshin или Fortnite, метка на карте', 'GamePlaces', IC.pin],
+['Кадр из игры', 'Кусочек кадра, который отъезжает', 'Round', IC.image],
 ['Обложка + саундтрек', 'Играет музыка из игры, выбираешь обложку', 'MemeSound', IC.sound],
 ['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] }
 };
@@ -324,7 +325,7 @@ const games = [
 G('Рандом', 'Всё вперемешку', 'Spin', accent, '#0F2E2A', IC.shuffle, { badge: '10 раундов', badgeColor: accent, border: accent, open: (e) => { e.preventDefault(); UZ.C.catArt(); UZ.startRandom(); } }),
 G('Музыка', 'Чарты и плейлисты', 'MusicHub', '#A78BFA', '#1A1626', IC.music, { open: (e) => { e.preventDefault(); UZ.go('MusicHub'); }, badge: 'Чарты' }),
 G('Мемы', 'Видео, картинка, звук', '#', '#FBBF24', '#221C0E', IC.meme, { open: open('memes'), badge: '3 режима' }),
-G('Игры', 'Видео, кадр, саундтрек', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '3 режима' }),
+G('Игры', 'Место, кадр, видео', '#', '#FB7185', '#24121A', IC.pad, { open: open('games'), badge: '4 режима' }),
 G('Где ты?', 'Место по панораме', 'PlacesSetup', '#38BDF8', '#0E1C26', IC.pin),
 G('Вордли', 'Слово из 5 букв', 'Wordle', '#4ADE80', '#0F2216', IC.grid, { badge: 'Слово дня', open: (e) => { if (e && e.preventDefault) e.preventDefault(); const lg = UZ.s.wordleLang || 'ru'; this.setState({ wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } })
 ];

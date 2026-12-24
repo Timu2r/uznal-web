@@ -158,7 +158,7 @@ UZ.roundDone({ ok, pts, answer: this.item.name, mode: 'Видео по кусо�
 UZ.last.next = ['RoundVideo', { mode: this.mode }];
 // ролик идёт до конца, дальше только по кнопке
 }
-componentWillUnmount() { window.removeEventListener('pointerdown', this.volAway, true); this.gone = true; clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.to); const v = this.video(); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } }
+componentWillUnmount() { window.removeEventListener('pointerdown', this.volAway, true); this.gone = true; clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.to); const v = this.video(); if (v) { v.pause(); if (v._hls) v._hls.destroy(); v.removeAttribute('src'); v.load(); } }
 secs() { return [0.5, 1, 2, 4, 8, 15][this.state.step]; }
 play() {
 if (this.state.playing) return;

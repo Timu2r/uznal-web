@@ -47,7 +47,7 @@ input::placeholder{color:#8E8E93}
 <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
 <button onClick="{{c.pick}}" aria-label="{{c.name}}" style="height:min({{c.h}},var(--uz-card,999px));padding:0;border-radius:22px;background:#1C1C1E;border:2px solid {{c.border}};box-shadow:{{c.glow}};position:relative;overflow:hidden;cursor:pointer;opacity:{{c.opacity}};transition:opacity .3s,border-color .3s;animation:{{c.anim}}">
-<div style="position:absolute;inset:{{c.inset}};border-radius:12px;border:1px dashed {{c.dash}};display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center;line-height:1.25;font-size:{{c.phSize}};font-weight:{{c.phW}};color:{{c.phColor}};background:#2C2C2E {{c.img}} center/cover no-repeat">{{c.ph}}</div>
+<div style="position:absolute;inset:{{c.inset}};border-radius:12px;border:1px dashed {{c.dash}};display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center;line-height:1.25;font-size:{{c.phSize}};font-weight:{{c.phW}};color:{{c.phColor}};background:{{c.bg}}">{{c.ph}}</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1.2;font-weight:600;color:#FFFFFF"><span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:0 8px">{{c.label}}</span></div>
 </button>
 </sc-for>
@@ -117,11 +117,10 @@ super(props);
 const mode = UZ.params.mode || props.mode || 'memes';
 const C = UZ.C;
 let items;
-if (mode === 'games') items = C.shuffle(C.GAMES).slice(0, 4).map((g) => ({ name: g.name, sub: 'Саундтрек', img: g.cover, q: g.soundtrack }));
-else if (mode === 'music') items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''] }));
+if (mode === 'music' || mode === 'games') items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''] }));
 else items = [0, 1, 2, 3].map(() => ({ name: '', sub: '', img: '', q: ['', ''], snd: true }));
 this.fix = UZ.params.fix || null;
-this.right = this.fix && mode === 'music' ? this.fix.r : Math.floor(Math.random() * 4);
+this.right = this.fix && mode !== 'memes' ? this.fix.r : Math.floor(Math.random() * 4);
 this.state = { t: 20, a: 0, playing: false, phase: 'guess', picked: -1, query: '', score: 3, gained: 0, mode, items, preview: null, loading: true, vol: UZ.volume(), volOpen: false };
 }
 componentDidMount() {
@@ -145,12 +144,13 @@ this.setState({ items: r.opts.map((n) => ({ name: n, sub: lab, img: '', q: [lab,
 this.begin(r.item.url);
 });
 } else {
-this.state.items.forEach((it, i) => UZ.C.loadTrack(it.q[0], it.q[1]).then((tr) => {
-const items = this.state.items.slice();
-items[i] = Object.assign({}, items[i], { img: items[i].img || tr.cover || '' });
-this.setState({ items });
-if (i === this.right) { this.setState({ preview: tr.preview || null }); this.begin(tr.preview); }
-}));
+(this.fix ? Promise.resolve({ list: this.fix.tr, r: this.fix.r }) : UZ.C.pickGameSnd()).then((p) => {
+if (this.gone) return;
+if (!p) { this.setState({ loading: false }); return; }
+this.right = p.r;
+this.setState({ items: p.list.map((g) => ({ name: g.n, sub: 'Саундтрек', img: g.c, q: [g.a, g.t] })), preview: p.list[p.r].u });
+this.begin(p.list[p.r].u);
+});
 }
 this.iv = setInterval(() => {
 const s = this.state;
@@ -160,7 +160,7 @@ this.setState({ t: s.t - 1, a: s.playing ? (s.a + 1) % 16 : s.a });
 }, 1000);
 }
 componentWillUnmount() {
-window.removeEventListener('pointerdown', this.volAway, true); clearInterval(this.iv); UZ.stop(); }
+this.gone = true; window.removeEventListener('pointerdown', this.volAway, true); clearInterval(this.iv); UZ.stop(); }
 // таймер раунда стартует только когда звук реально пошёл
 begin(preview) {
 if (!preview) { this.setState({ loading: false, playing: true }); return; }
@@ -201,8 +201,8 @@ if (i === this.right) { border = accent; }
 else if (i === s.picked) border = '#FF453A';
 else opacity = 0.35;
 }
-if (it.snd) return { name, anim, border, glow, opacity, img: 'linear-gradient(#1C1C1E,#1C1C1E)', dash: 'transparent', ph: name || (s.loading ? 'загрузка…' : ''), inset: '0', phSize: name.length > 28 ? '14px' : '17px', phW: 600, phColor: '#FFFFFF', label: '', h: '128px', pick: () => this.choose(i) };
-return { name, anim, border, glow, opacity, img: it.img ? 'url(' + it.img + ')' : '', dash: it.img ? 'transparent' : '#636366', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), inset: '8px 8px 40px', phSize: '11px', phW: 400, phColor: '#8E8E93', label: name, h: '206px', pick: () => this.choose(i) };
+if (it.snd) return { name, anim, border, glow, opacity, bg: '#1C1C1E', dash: 'transparent', ph: name || (s.loading ? 'загрузка…' : ''), inset: '0', phSize: name.length > 28 ? '14px' : '17px', phW: 600, phColor: '#FFFFFF', label: '', h: '128px', pick: () => this.choose(i) };
+return { name, anim, border, glow, opacity, bg: !it.img ? '#2C2C2E' : s.mode === 'games' ? 'url(' + it.img + ') center/contain no-repeat, linear-gradient(rgba(20,20,22,.72),rgba(20,20,22,.72)), url(' + it.img + ') center/cover no-repeat' : '#2C2C2E url(' + it.img + ') center/cover no-repeat', dash: it.img ? 'transparent' : '#636366', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), inset: '8px 8px 40px', phSize: '11px', phW: 400, phColor: '#8E8E93', label: name, h: s.mode === 'games' ? 'clamp(188px,calc((100vh - 320px)/2),232px)' : '206px', pick: () => this.choose(i) };
 });
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;

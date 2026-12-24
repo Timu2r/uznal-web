@@ -91,7 +91,7 @@ if (o[this.WIN + 1] === this.pick) o[this.WIN + 1] = (this.pick + 1) % 4;
 this.order = o;
 this.img = [];
 this.used = [];
-const opt = [[['RoundMusic', {}, 'Трек по звуку'], ['MemeSound', { mode: 'music' }, 'Обложка и звук'], ['RoundVideo', { mode: 'music' }, 'Трек по клипу']], [['Round', { mode: 'memes' }, 'Мем по картинке'], ['RoundVideo', { mode: 'memes' }, 'Мем по видео'], ['MemeSound', { mode: 'memes' }, 'Мем по звуку']], [['Round', { mode: 'games' }, 'Игра по кадру'], ['MemeSound', { mode: 'games' }, 'Игра по музыке']], [['Places', {}, 'Угадай место на карте']]][this.pick];
+const opt = [[['RoundMusic', {}, 'Трек по звуку'], ['MemeSound', { mode: 'music' }, 'Обложка и звук'], ['RoundVideo', { mode: 'music' }, 'Трек по клипу']], [['Round', { mode: 'memes' }, 'Мем по картинке'], ['RoundVideo', { mode: 'memes' }, 'Мем по видео'], ['MemeSound', { mode: 'memes' }, 'Мем по звуку']], [['Round', { mode: 'games' }, 'Игра по кадру'], ['MemeSound', { mode: 'games' }, 'Игра по музыке'], ['GamePlaces', { game: 'all' }, 'Место в игре']], [['Places', {}, 'Угадай место на карте']]][this.pick];
 this.game = UZ.C.pick(opt);
 this.state = { x: this.at(2), anim: false, done: false, art: null };
 }
