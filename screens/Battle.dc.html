@@ -48,6 +48,33 @@ body{margin:0;background:#000000}
 </sc-if>
 </sc-if>
 
+<sc-if value="{{draw}}" hint-placeholder-val="{{false}}">
+<div style="text-align:center;padding-top:20px"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1.1;text-transform:uppercase">{{dTitle}}</div><div style="margin-top:6px;font-size:15px;color:#98989F">{{dText}}</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;margin:0 -20px;overflow:hidden">
+<div style="position:relative;padding:18px 0;display:flex;flex-direction:column;gap:{{dGap}}px">
+<svg width="22" height="12" viewBox="0 0 22 12" style="position:absolute;top:0;left:50%;margin-left:-11px;z-index:3" aria-hidden="true"><path d="M2 0h18a2 2 0 0 1 1.5 3.3l-9 8a2.2 2.2 0 0 1-3 0l-9-8A2 2 0 0 1 2 0z" fill="{{accent}}"/></svg>
+<svg width="22" height="12" viewBox="0 0 22 12" style="position:absolute;bottom:0;left:50%;margin-left:-11px;z-index:3;transform:rotate(180deg)" aria-hidden="true"><path d="M2 0h18a2 2 0 0 1 1.5 3.3l-9 8a2.2 2.2 0 0 1-3 0l-9-8A2 2 0 0 1 2 0z" fill="{{accent}}"/></svg>
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="3">
+<div role="img" aria-label="{{r.aria}}" style="position:relative;height:{{dH}}px">
+<div style="position:absolute;top:0;left:50%;display:flex;gap:10px;will-change:transform;transform:translate3d({{r.x}}px,0,0);transition:{{r.tr}}">
+<sc-for list="{{r.cards}}" as="c" hint-placeholder-count="8">
+<div class="uz-cat" style="flex:none;width:{{dW}}px;height:{{dH}}px;border-radius:{{dR}}px;background:{{c.base}};opacity:{{c.op}};transition:opacity .4s;box-shadow:{{c.ring}}">
+<sc-if value="{{c.pic}}" hint-placeholder-val="{{true}}"><div class="p" style="background-image:{{c.img}}"></div></sc-if>
+<sc-if value="{{c.vin}}" hint-placeholder-val="{{false}}"><div class="d" style="--cv:{{c.img}};right:-12%;top:8%;height:86%;aspect-ratio:1"></div><div class="s" style="left:9%;top:12%;height:54%;aspect-ratio:1;background-image:{{c.img}}"></div></sc-if>
+<sc-if value="{{c.word}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:9%;right:9%;top:14%;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:{{dL}}px;line-height:1;color:#FFFFFF"><i style="aspect-ratio:1;border-radius:4px;background:#1FA493;display:flex;align-items:center;justify-content:center">С</i><i style="aspect-ratio:1;border-radius:4px;background:#48484A;display:flex;align-items:center;justify-content:center">Л</i><i style="aspect-ratio:1;border-radius:4px;background:#B7950B;display:flex;align-items:center;justify-content:center">О</i><i style="aspect-ratio:1;border-radius:4px;background:#1FA493;display:flex;align-items:center;justify-content:center">В</i><i style="aspect-ratio:1;border-radius:4px;background:#48484A;display:flex;align-items:center;justify-content:center">О</i></div></sc-if>
+<div class="g"></div>
+<div style="position:absolute;left:{{dP}}px;right:4px;bottom:{{dB}}px;text-shadow:0 1px 6px rgba(0,0,0,.65);font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:{{dF}}px;line-height:1;white-space:nowrap">{{c.name}}</div>
+</div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position:absolute;inset:-4px 0;pointer-events:none;background:linear-gradient(90deg,#000000 40px,rgba(0,0,0,0) 104px,rgba(0,0,0,0) calc(100% - 104px),#000000 calc(100% - 40px))"></div>
+<div aria-hidden="true" style="position:absolute;left:18px;top:50%;margin-top:-13px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:26px;color:{{r.nc}};transition:color .3s">{{r.n}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{vs}}" hint-placeholder-val="{{false}}">
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;margin:0 -20px;overflow:hidden">
 <div style="padding:26px 28px;background:linear-gradient(100deg,#123F39,#0B1F1D 80%);display:flex;align-items:center;gap:18px;animation:uzVsL .55s cubic-bezier(.2,.9,.25,1) both">
@@ -107,13 +134,33 @@ this.state = { n: 0, cd: 0, copied: false };
 if (!UZ.B.cur) setTimeout(() => { if (!UZ.B.cur) UZ.go('Main'); }, 0);
 }
 componentDidMount() {
-UZ.B.onChange = () => { if (this.gone) return; const p = UZ.B.cur && UZ.B.cur.phase; if (p === 'vs' && this.was !== 'vs') this.count(); this.was = p; this.setState({ n: this.state.n + 1 }); };
+UZ.B.onChange = () => { if (this.gone) return; const p = UZ.B.cur && UZ.B.cur.phase; if (p === 'draw' && this.was !== 'draw') this.reel(); if (p === 'vs' && this.was !== 'vs') this.count(); this.was = p; this.setState({ n: this.state.n + 1 }); };
 UZ.B.onChange();
 this.iv = setInterval(() => { const p = UZ.B.cur && UZ.B.cur.phase; if (p === 'search' || p === 'room') this.setState({ n: this.state.n + 1 }); }, 1000);
 }
-componentWillUnmount() { this.gone = true; UZ.B.onChange = null; clearInterval(this.iv); (this.ts || []).forEach(clearTimeout); }
+componentWillUnmount() { this.gone = true; this.offArt && this.offArt(); UZ.B.onChange = null; clearInterval(this.iv); (this.ts || []).forEach(clearTimeout); }
+// рандом: на каждый раунд свой барабан, все крутятся вместе и встают по очереди
+reel() {
+const b = UZ.B.cur, R = UZ.B.REEL, H = window.innerHeight || 800, n = b.n;
+const gap = n > 5 ? 8 : 10, h = Math.floor(Math.max(44, Math.min(n === 3 ? 172 : 118, (H - 250) / n - gap)));
+const kind = (r) => r.s === 'Wordle' ? 4 : r.s === 'Places' ? 3 : r.s === 'RoundMusic' || r.f.k === 'music' ? 0 : r.f.k === 'games' ? 2 : 1;
+const rows = b.pack.map((r, i) => {
+const k = kind(r), win = 11 + i * 2, o = [];
+for (let j = 0; j < win + 4; j++) { let x; do { x = Math.floor(Math.random() * 5); } while (x === o[j - 1] || (j === win - 1 && x === k)); o.push(j === win ? k : x); }
+if (o[win + 1] === k) o[win + 1] = (k + 1) % 5;
+if (o[win + 2] === o[win + 1]) o[win + 2] = (o[win + 1] + 1) % 5;
+return { k, win, o, go: false, done: false };
+});
+this.dr = { rows, h, gap, w: Math.max(Math.round(h * 0.76), 128) };
+this.offArt = UZ.C.onArt((a) => { if (!this.gone) this.setState({ art: a }); });
+const t = Date.now() - b.drawAt;
+// два кадра: сначала ставим барабаны на место, потом запускаем
+this.ts = this.ts || [];
+this.ts.push(setTimeout(() => { if (this.gone) return; rows.forEach((r, i) => { r.go = true; r.ms = Math.max(300, R.first + i * R.step[b.level] - t - 60); }); this.setState({}); }, 60));
+rows.forEach((r, i) => this.ts.push(setTimeout(() => { if (this.gone) return; r.done = true; UZ.vibrate(i === n - 1 ? 'success' : 'medium'); this.setState({}); }, Math.max(360, R.first + i * R.step[b.level] - t))));
+}
 // отсчёт перед первым раундом
-count() { this.setState({ cd: 0 }); this.ts = [3, 2, 1].map((k, i) => setTimeout(() => { if (!this.gone) { UZ.vibrate(); this.setState({ cd: k }); } }, 1000 + i * 760)); }
+count() { this.setState({ cd: 0 }); this.ts = (this.ts || []).concat([3, 2, 1].map((k, i) => setTimeout(() => { if (!this.gone) { UZ.vibrate(); this.setState({ cd: k }); } }, 1000 + i * 760))); }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', b = UZ.B.cur || { phase: 'search', mode: 'random', level: 1, n: 5, res: [], pack: [], opp: null, msg: '', from: Date.now() };
 const o = b.opp || { name: '', photo: '', bot: false, res: [], i: 0 }, V = UZ.view(), out = UZ.B.outcome();
@@ -126,7 +173,12 @@ const pts = (n) => { const a = n % 100, c = n % 10; return n + ' ' + (c === 1 &&
 const sec = Math.floor((Date.now() - b.from) / 1000);
 const mode = UZ.B.MODES.find((m) => m.k === b.mode) || { name: '' };
 const why = my === op && out && out !== 'draw' ? 'Очков поровну, но ' + (out === 'win' ? 'ты быстрее' : 'соперник быстрее') : '';
+const dr = b.phase === 'draw' && this.dr, art = this.state.art, D = dr || { rows: [], h: 100, w: 128, gap: 10 }, allIn = !!dr && D.rows.every((r) => r.done);
+const CAT = [['Музыка', 'music', 'linear-gradient(160deg,#4A2A5E,#1B1024)'], ['Мемы', 'memes', 'linear-gradient(160deg,#6B5A10,#221C05)'], ['Игры', 'games', 'linear-gradient(160deg,#6B1E31,#22080F)'], ['Где ты?', 'places', 'linear-gradient(160deg,#154A80,#071A2E)'], ['Вордли', '', 'linear-gradient(160deg,#12544B,#06201C)']];
 return {
+draw: !!dr, dTitle: allIn ? 'Погнали!' : 'Что выпадет?', dText: allIn ? 'Раунды у вас одинаковые' : 'По рулетке на каждый раунд', dH: D.h, dW: D.w, dGap: D.gap, dR: D.h > 90 ? 22 : 16, dF: D.h > 120 ? 20 : D.h > 70 ? 17 : 15, dP: D.h > 90 ? 12 : D.h > 78 ? 8 : 12, dB: D.h > 90 ? 12 : D.h > 78 ? 8 : Math.round((D.h - 15) / 2), dL: D.h > 90 ? 13 : 11,
+reels: D.rows.map((r, i) => ({ n: i + 1, nc: r.done ? accent : '#636366', aria: 'Раунд ' + (i + 1) + (r.done ? ': ' + CAT[r.k][0] : ', крутится'), x: -((r.go ? r.win : 1) * (D.w + 10) + D.w / 2), tr: r.go ? 'transform ' + r.ms + 'ms cubic-bezier(.12,.72,.12,1)' : 'none',
+cards: r.o.map((k, j) => { const c = CAT[k], L = (art && c[1] && art[c[1]]) || [], u = L.length ? L[(i + j) % Math.min(3, L.length)] : '', win = j === r.win; return { name: c[0], base: c[2], img: u ? "url('" + u + "')" : 'none', pic: (k > 0 || D.h <= 78) && k < 4, vin: k === 0 && D.h > 78, word: k === 4 && D.h > 78, op: r.done && !win ? 0.3 : 1, ring: r.done && win ? '0 0 0 3px ' + accent : '0 0 0 0 transparent' }; }) })),
 accent, setLabel: mode.name + ' · ' + UZ.B.LEVELS[b.level] + ' · ' + b.n + (b.n === 3 ? ' раунда' : ' раундов'), top: b.phase !== 'vs',
 searching: b.phase === 'search' || b.phase === 'room' || b.phase === 'load', room: b.phase === 'room' && !!b.id, vs: b.phase === 'vs' || b.phase === 'play', error: err, final: fin,
 sTitle: b.phase === 'load' ? 'Готовим раунды' : b.phase === 'room' ? 'Ждём друга' : 'Ищем соперника',

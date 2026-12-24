@@ -175,7 +175,7 @@ locked: this.state.watched && !this.state.playing && this.state.phase === 'guess
 playBtn: this.state.playing ? 'none' : 'flex',
 play: () => this.play(),
 more: () => { if (step < 5) this.setState({ step: step + 1, watched: false, fill: 0, anim: false }); },
-moreLabel: step >= 5 ? 'Открыто всё' : 'Ещё кусочек, до ' + nextSecs + ' с'
+moreLabel: step >= 5 ? 'Открыто всё' : 'Ещё кусочек, до\u00a0' + nextSecs + '\u00a0с'
 };
 }
 }

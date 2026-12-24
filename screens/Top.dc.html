@@ -81,7 +81,8 @@ button{font-family:inherit}
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.navPos = UZ.navFrom(1); if (this.navPos !== 1) setTimeout(() => { this.navPos = 1; this.navMoved = true; this.forceUpdate(); }, 50); this.names = ['Даня', 'Алина', 'Марс', 'Ксюша', 'Игорь', 'Лера', 'Саша']; this.state = { tab: 1, grown: false }; }
-componentDidMount() { this.t = setTimeout(() => this.setState({ grown: true }), 120);
+componentDidMount() { UZ._topFace = () => { if (!this.gone) this.forceUpdate(); };
+this.t = setTimeout(() => this.setState({ grown: true }), 120);
 // общий рейтинг: сначала отправляем свои очки, потом берём таблицу с сервера
 UZ.topPush().then(() => UZ.topLoad()).then((j) => { if (j && !this.gone) { this.top = j; this.forceUpdate(); } }); }
 componentWillUnmount() { clearTimeout(this.t); this.gone = true; }
@@ -123,7 +124,7 @@ const V = UZ.view ? UZ.view() : {}, myPhoto = V.photo || '';
 const TP = this.top, myId = UZ.tgId();
 let srv = null;
 if (TP) {
-srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.photo ? TP.url + '/ava/' + r.id : '' }));
+srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.photo ? UZ.face(TP.url + '/ava/' + r.id) : '' }));
 srv.push({ name: myName, pts: myPts, me: true });
 }
 const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { photoBg: 'url(' + u + ')', photoTxt: '' } : { photoBg: 'none', photoTxt: e ? (e.name || '?')[0].toUpperCase() : '?' }; };

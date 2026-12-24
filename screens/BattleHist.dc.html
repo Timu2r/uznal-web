@@ -76,7 +76,7 @@ sub: 'Побед ' + w.w + ', поражений ' + w.l + (w.d ? ', ничьи�
 empty: !all.length,
 rows: all.map((r, i) => { const first = grp[i] !== grp[i - 1], last = grp[i] !== grp[i + 1]; return {
 head: first ? 'block' : 'none', day: grp[i], dayC: r.out ? '#98989F' : '#FF9F0A', line: first ? 'transparent' : 'rgba(84,84,88,.6)', rad: (first ? '22px 22px ' : '0 0 ') + (last ? '22px 22px' : '0 0'),
-ch: r.opp.bot ? '' : (r.opp.name[0] || 'И').toUpperCase(), bot: r.opp.bot, photo: r.opp.photo && B.base ? "url('" + B.base + '/ava/' + r.opp.uid + "') center/cover" : 'none',
+ch: r.opp.bot ? '' : (r.opp.name[0] || 'И').toUpperCase(), bot: r.opp.bot, photo: r.opp.photo && B.base && UZ.face(B.base + '/ava/' + r.opp.uid) ? "url('" + UZ.face(B.base + '/ava/' + r.opp.uid) + "') center/cover" : 'none',
 name: r.opp.name, info: mode(r) + (r.out ? ', ' + time(r.ts) : ', ' + prog(r)) + (r.out === 'lose' && r.my.length < r.n ? ', ты вышел' : r.out === 'win' && B.shownOp(r).length < r.n ? ', соперник вышел' : ''), sc: sc(r), out: O[r.out][0], oc: O[r.out][1], open: () => this.setState({ k: r.k }) }; }),
 open: !!cur, close: () => this.setState({ k: '' }),
 d: cur ? {

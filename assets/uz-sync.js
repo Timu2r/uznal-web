@@ -80,7 +80,8 @@
       } else if ((meta.mod || 0) > r.at) push();
       return true;
     };
-    pull().then((ok) => { if (!ok) setTimeout(pull, 15000); });
+    const first = () => pull().then((ok) => { if (!ok) setTimeout(first, 12000); });
+    first();
     document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(t); push(); } else pull(); });
   }
   wait();
