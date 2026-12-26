@@ -9,7 +9,7 @@ on:
         default: all
   push:
     branches: [main]
-    paths: ['.github/games.mjs', '.github/gimg.mjs', '.github/ys.mjs', '.github/ys-skip.txt', '.github/workflows/games.yml']
+    paths: ['.github/games.mjs', '.github/guessimg.mjs', '.github/gimg.mjs', '.github/ys.mjs', '.github/ys-skip.txt', '.github/workflows/games.yml']
 permissions:
   contents: write
 jobs:
@@ -30,6 +30,6 @@ jobs:
             cp gplaces.json /tmp/gp-before.json; node .github/ys.mjs || { echo "::warning::карта HoYoLAB не собралась"; cp /tmp/gp-before.json gplaces.json; }
             if node .github/gimg.mjs; then git add -A gp; save "Места в играх: снимки и карты на сайте"; REV=$(git rev-parse HEAD) node -e 'const f=require("fs"),j=JSON.parse(f.readFileSync("gplaces.json"));if(!require("child_process").execSync("git status --porcelain gp").length&&j.rev!==process.env.REV){j.rev=process.env.REV;f.writeFileSync("gplaces.json",JSON.stringify(j))}'; save "Места в играх: адрес снимков на CDN"; else echo "::warning::снимки не собрались, оставляю прошлые"; git checkout -- gplaces.json; fi
           fi
-          if [ $W = all ] || [ $W = guess ] || [ "$GITHUB_EVENT_NAME" = push ]; then node .github/games.mjs guess && save "Угадай по признакам: оружие и персонажи"; fi
+          if [ $W = all ] || [ $W = guess ] || [ "$GITHUB_EVENT_NAME" = push ]; then node .github/games.mjs guess && { [ -d /tmp/sharp/node_modules/sharp ] || (mkdir -p /tmp/sharp && cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1); node .github/guessimg.mjs && git add -A gi; save "Угадай по признакам: оружие и персонажи"; }; fi
           if [ $W = all ] || [ $W = steam ]; then node .github/games.mjs steam; save "Кадры игр"; fi
           if [ $W = all ] || [ $W = snd ]; then node .github/games.mjs snd; save "Саундтреки игр"; fi

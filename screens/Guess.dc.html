@@ -138,10 +138,11 @@ this.setState({ data: d });
 }
 componentWillUnmount() { this.gone = true; }
 componentDidRender(root) {
+if (root) root.querySelectorAll('img').forEach((i) => { if (!i._uzE) { i._uzE = 1; i.addEventListener('error', () => { i.style.visibility = 'hidden'; }); } });
 const el = root && root.querySelector('#uz-gz-list');
 if (el && this.scrollTo !== this.state.tried.length) { this.scrollTo = this.state.tried.length; el.scrollTop = 0; }
 }
-pic(u, w) { if (!u) return ''; return /Special:FilePath/.test(u) ? u + '?width=' + w : u + '/revision/latest/scale-to-width-down/' + w; }
+pic(u, w) { if (!u) return ''; if (!/^https?:/.test(u)) return u; return /Special:FilePath/.test(u) ? u + '?width=' + w : u + '/revision/latest/scale-to-width-down/' + w; }
 norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
 cells(it) {
 const a = this.ans, cols = this.set.cols;
