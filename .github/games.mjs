@@ -62,6 +62,21 @@ if (want('places')) {
     'Санок': ['a/a2/Sanhok_Minimap.jpg', 4, `Лагерь (Bootcamp)|480|480|0/06/Sanhok_Landmark_Bootcamp.jpg;Бхан|720|490|a/a0/Sanhok_Landmark_Bhan.jpg;Пещера|650|750|6/6d/Sanhok_Landmark_Cave.jpg;Доки|810|850|b/be/Sanhok_Landmark_Docks.jpg;Лакави|860|550|4/41/Sanhok_Landmark_Lakawi.jpg;Монгнай|775|190|3/34/Sanhok_Landmark_Mongnai.jpg;На Кхам|280|810|9/9f/Sanhok_Landmark_Na_Kham.jpg;Карьер|665|620|3/3c/Sanhok_Landmark_Quarry.jpg;Курорт Парадайз|615|335|3/33/Sanhok_Landmark_Resort.jpg;Тамбанг|195|710|b/b2/Sanhok_Landmark_Tambang.jpg;Руины|300|630|b/bf/Sanhok_Ruins_Reworked.jpg`]
   };
   for (const [n, [img, km, l]] of Object.entries(P)) { const m = maps.push({ g: 'pubg', n, img: PW + img, w: 1000, h: 1000, km, s: 1 }) - 1; for (const x of l.split(';')) { const [name, a, b, u] = x.split('|'); places.push([m, name, a / 1000, b / 1000, u.split(',').map((y) => PW + y)]); } }
+  // PUBG: остальные карты берём с интерактивных карт вики (города и ориентиры), снимки со страниц этих мест
+  for (const [title, n, km] of [['Vikendi', 'Викенди', 6], ['Karakin', 'Каракин', 2], ['Taego', 'Тэго', 8], ['Deston', 'Дестон', 8], ['Paramo', 'Парамо', 3], ['Haven', 'Хейвен', 1]]) {
+    const f = await getmap('pubg', title); if (!f) { console.log('нет карты PUBG', title); continue; }
+    const [[x0, y0], [x1, y1]] = f.mapBounds, cats = new Set(f.categories.filter((c) => /cit|town|landmark|location|place|village/i.test(c.name)).map((c) => c.id));
+    const L = f.markers.filter((k) => cats.has(k.categoryId) && k.popup?.link?.url); if (L.length < 5) { console.log('мало мест PUBG', title, L.length); continue; }
+    const files = new Map(), info = new Map();
+    for (const c of chunk(L.map((k) => k.popup.link.url), 40)) { const j = await api('pubg', 'action=query&redirects=1&prop=images&imlimit=500&titles=' + encodeURIComponent(c.join('|'))); const back = new Map((j?.query?.redirects || []).map((r) => [r.to, r.from])); for (const p of Object.values(j?.query?.pages || {})) { const l = (p.images || []).map((i) => i.title).filter((t) => !/icon|logo|minimap|emblem|badge|\.gif$|\.svg$/i.test(t)); files.set(p.title, l); if (back.has(p.title)) files.set(back.get(p.title), l); } await sleep(400); }
+    for (const c of chunk([...new Set([...files.values()].flat())], 40)) { const j = await api('pubg', 'action=query&prop=imageinfo&iiprop=url|size&titles=' + encodeURIComponent(c.join('|'))); for (const p of Object.values(j?.query?.pages || {})) { const i = p.imageinfo?.[0]; if (i && i.width >= 900 && i.width > i.height * 1.2) info.set(p.title, clean(i.url)); } await sleep(400); }
+    const ii = await api('pubg', 'action=query&prop=imageinfo&iiprop=url&titles=' + encodeURIComponent('File:' + f.mapImage)), url = Object.values(ii?.query?.pages || {})[0]?.imageinfo?.[0]?.url;
+    if (!url) { console.log('нет картинки карты PUBG', title); continue; }
+    const m = maps.push({ g: 'pubg', n, img: clean(url), w: 2048, h: 2048, km, s: 1 }) - 1; let k2 = 0;
+    for (const k of L) { const u = (files.get(k.popup.link.url) || []).map((t) => info.get(t)).filter(Boolean).slice(0, 3); if (!u.length) continue; k2++; places.push([m, k.popup.title, (k.position[0] - x0) / (x1 - x0), 1 - (k.position[1] - y0) / (y1 - y0), u]); }
+    if (!k2) maps.pop();
+    console.log('PUBG', n, k2);
+  }
   // Genshin: весь Тейват
   const t = await getmap('genshin-impact', 'Teyvat');
   if (t) {
