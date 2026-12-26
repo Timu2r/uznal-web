@@ -24,27 +24,27 @@
 </div>
 
 <div style="margin:20px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-<a href="#" onClick="{{playDaily}}" style="position:relative;overflow:hidden;min-height:176px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;padding:14px;display:flex;flex-direction:column;text-decoration:none;color:#FFFFFF;animation:uzUp .4s ease .05s both">
-<div style="position:relative;display:flex;align-items:center;justify-content:space-between">
-<span class="uz-ic" style="--c:#2DD4BF;width:40px;height:40px;border-radius:12px;color:#2DD4BF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{dailyIcon}}"/></svg></span>
-<span style="height:24px;padding:0 8px;border-radius:12px;background:rgba(120,120,128,.24);border:0;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#D1D1D6;font-variant-numeric:tabular-nums"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg>{{dailyLeft}}</span>
+<a href="#" onClick="{{playDaily}}" class="uz-tl tall" style="--a:#0E6356;--b:#06201D;min-height:176px;box-sizing:border-box;border-radius:22px;padding:14px;display:flex;flex-direction:column;text-decoration:none;color:#FFFFFF;animation:uzUp .4s ease .05s both">
+<span class="ar" aria-hidden="true"><span class="vn" style="--cv:{{c1}};width:150px;height:150px;right:-34px;top:-22px"></span></span>
+<div style="position:relative;display:flex;align-items:center;justify-content:flex-start">
+<span style="height:24px;padding:0 8px;border-radius:12px;background:rgba(10,10,12,.62);border:0;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#FFFFFF;font-variant-numeric:tabular-nums"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg>{{dailyLeft}}</span>
 </div>
 <div style="position:relative;margin-top:auto">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;white-space:nowrap">Ежедневный</div>
-<div style="margin-top:3px;font-size:13px;line-height:1.35;color:#98989F">{{dailySub}}</div>
+<div style="margin-top:3px;font-size:13px;line-height:1.35;color:#D1DAD8">{{dailySub}}</div>
 <div style="margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">
 <sc-for list="{{dailyDots}}" as="d" hint-placeholder-count="5"><div style="height:5px;border-radius:3px;background:{{d.c}}"></div></sc-for>
 </div>
 </div>
 </a>
-<a href="#" onClick="{{playWeekly}}" style="position:relative;overflow:hidden;min-height:176px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;padding:14px;display:flex;flex-direction:column;text-decoration:none;color:#FFFFFF;animation:uzUp .4s ease .1s both">
-<div style="position:relative;display:flex;align-items:center;justify-content:space-between">
-<span class="uz-ic" style="--c:#BF5AF2;width:40px;height:40px;border-radius:12px;color:#BF5AF2;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BF5AF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span>
-<span style="height:24px;padding:0 8px;border-radius:12px;background:rgba(120,120,128,.24);border:0;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#D1D1D6;font-variant-numeric:tabular-nums"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg>{{weeklyLeft}}</span>
+<a href="#" onClick="{{playWeekly}}" class="uz-tl tall" style="--a:#55278A;--b:#170B27;min-height:176px;box-sizing:border-box;border-radius:22px;padding:14px;display:flex;flex-direction:column;text-decoration:none;color:#FFFFFF;animation:uzUp .4s ease .1s both">
+<span class="ar" aria-hidden="true"><sc-for list="{{duel}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}}"></i></span></sc-for></span>
+<div style="position:relative;display:flex;align-items:center;justify-content:flex-start">
+<span style="height:24px;padding:0 8px;border-radius:12px;background:rgba(10,10,12,.62);border:0;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#FFFFFF;font-variant-numeric:tabular-nums"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg>{{weeklyLeft}}</span>
 </div>
 <div style="position:relative;margin-top:auto">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;white-space:nowrap">Топ-16</div>
-<div style="margin-top:3px;font-size:13px;line-height:1.35;color:#98989F">{{weeklySub}}</div>
+<div style="margin-top:3px;font-size:13px;line-height:1.35;color:#D6D0DE">{{weeklySub}}</div>
 <div style="margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">
 <sc-for list="{{weeklyDots}}" as="d" hint-placeholder-count="4"><div style="height:5px;border-radius:3px;background:{{d.c}}"></div></sc-for>
 </div>
@@ -52,15 +52,9 @@
 </a>
 </div>
 
-<a href="#" onClick="{{playChart}}" style="margin:12px 20px 0;position:relative;overflow:hidden;min-height:96px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:0;padding:14px;display:flex;align-items:center;gap:12px;text-decoration:none;color:#FFFFFF;animation:uzUp .4s ease .15s both">
-<span class="uz-ic" style="--c:#FF9F0A;width:44px;height:44px;flex:none;border-radius:13px;color:#FF9F0A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9F0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6M22 7l-8.5 8.5-5-5L2 17"/></svg></span>
-<span style="flex:1;min-width:0">
-<span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap">Топ-чарты</span>
-<span style="display:block;margin-top:2px;font-size:13px;color:#98989F">{{chartSub}}</span>
-</span>
-<span style="display:flex;flex:none">
-<sc-for list="{{faces}}" as="f" hint-placeholder-count="3"><span style="width:34px;height:34px;margin-left:-12px;border-radius:50%;border:2px solid #1C1C1E;background:#2C2C2E;background-image:{{f.bg}};background-size:cover;background-position:center"></span></sc-for>
-</span>
+<a href="#" onClick="{{playChart}}" class="uz-tl" style="--a:#8A4A06;--b:#261302;margin:12px 20px 0;min-height:104px;box-sizing:border-box;border-radius:22px;padding:14px 16px;display:flex;align-items:flex-end;text-decoration:none;color:#FFFFFF;animation:uzUp .4s ease .15s both">
+<span class="ar" aria-hidden="true"><sc-for list="{{top3}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}};background-position:center"></i><b>{{x.n}}</b></span></sc-for></span>
+<span style="min-width:0;max-width:49%"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1.05;white-space:nowrap">Топ-чарты</span><span style="display:block;margin-top:3px;font-size:13px;line-height:1.3;color:#E6D8C6">{{chartSub}}</span></span>
 </a>
 
 <div style="margin:26px 20px 12px;display:flex;align-items:baseline;justify-content:space-between">
@@ -128,10 +122,9 @@
 <div style="margin:24px 20px 12px;font-size:15px;font-weight:600;color:#98989F">Другие режимы</div>
 <div style="margin:0 20px;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{modes}}" as="m" hint-placeholder-count="1">
-<a href="#" onClick="{{m.go}}" style="display:flex;align-items:center;gap:12px;min-height:66px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:0;padding:10px 14px;text-decoration:none;color:#FFFFFF">
-<span class="uz-ic" style="--c:{{m.c}};width:42px;height:42px;flex:none;border-radius:13px;color:{{m.c}};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{m.c}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">{{m.name}}</span><span style="display:block;margin-top:2px;font-size:13px;color:#98989F">{{m.sub}}</span></span>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+<a href="#" onClick="{{m.go}}" class="uz-tl" style="--a:{{m.a}};--b:{{m.b}};display:flex;align-items:flex-end;height:88px;box-sizing:border-box;border-radius:22px;padding:13px 16px;text-decoration:none;color:#FFFFFF">
+<span class="ar" aria-hidden="true"><sc-if value="{{m.vin}}" hint-placeholder-val="{{true}}"><span class="vn" style="--cv:{{m.c2}};width:84px;height:84px;right:10px;top:2px"></span><span class="cv" style="width:74px;height:74px;right:58px;top:7px;background-image:{{m.c1}}"></span></sc-if><sc-if value="{{m.film}}" hint-placeholder-val="{{false}}"><span class="fm"><i style="background-image:{{m.c1}}"></i><i style="background-image:{{m.c2}}"></i><i style="background-image:{{m.c3}}"></i></span></sc-if></span>
+<span style="min-width:0"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px;line-height:1.05">{{m.name}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#D6D6DB">{{m.sub}}</span></span>
 </a>
 </sc-for>
 </div>
@@ -167,29 +160,27 @@ const dayEnd = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(
 const day = Math.floor(s.now / 86400000);
 const weekEnd = (Math.floor((day + 3) / 7) + 1) * 7 * 86400000 - 3 * 86400000;
 const d = UZ.musicProg('daily'), w = UZ.musicProg('weekly');
-const dots = (pr, n, c) => Array.from({ length: n }, (_, i) => ({ c: i < pr.i ? c : '#3A3A3C' }));
+const dots = (pr, n, c) => Array.from({ length: n }, (_, i) => ({ c: i < pr.i ? c : 'rgba(255,255,255,.22)' }));
 const dDone = d.i >= 5, wDone = !!w.done;
 const sk = (arr, n) => arr ? arr : Array.from({ length: n }, () => null);
-const IC = {
-  cover: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 15a2 2 0 1 0 0.01 0M11 15V8l5-1',
-  shuffle: 'M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4'
-};
+// обложки для фонов: берём разные, без повторов
+const cov = [...new Set([...(s.artists || []), ...(s.playlists || [])].map((x) => x && x.cover).filter((u) => u && !/[\s"'()\\]/.test(u)))], cv = (i) => (cov.length ? "url('" + cov[i % cov.length] + "')" : 'none');
+const cuts = (from, L) => { const w = (100 - from) / L.length; return L.map((i, k) => ({ l: from + k * w + '%', w: 'calc(' + (w + (k === L.length - 1 ? 6 : 0)) + '% - 2.5px)', i: cv(i), n: String(k + 1) })); };
 const plCard = (p) => ({ title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) });
 const arCard = (a) => ({ title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) });
 return {
   homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
-  dailyIcon: dDone ? 'M20 6 9 17l-5-5' : 'M6 4.5v15l13-7.5z',
+  c1: cv(0), duel: cuts(-8, [1, 2, 3]), top3: cuts(46, [0, 4, 5]),
   dailyLeft: this.left(dayEnd - s.now),
   dailySub: dDone ? 'Готово: ' + d.ok + ' из 5, +' + d.pts + ' очков' : (d.i ? 'Пройдено ' + d.i + ' из 5' : '5 треков из чартов, один набор для всех'),
   dailyDots: dots(d, 5, '#2DD4BF'), dailyBorder: dDone ? 'transparent' : '#1E3A36',
   weeklyLeft: this.left(weekEnd - s.now),
   weeklySub: wDone ? (w.champion ? 'Ты чемпион недели, +' + w.pts : 'Побед: ' + w.ok + ' из 15, +' + w.pts) : 'Турнир треков на вылет',
-  weeklyDots: [8, 12, 14, 15].map((x) => ({ c: (w.ok || 0) >= x ? '#BF5AF2' : '#3A3A3C' })), weeklyBorder: wDone ? 'transparent' : '#2A2340',
+  weeklyDots: [8, 12, 14, 15].map((x) => ({ c: (w.ok || 0) >= x ? '#D48BFF' : 'rgba(255,255,255,.22)' })), weeklyBorder: wDone ? 'transparent' : '#2A2340',
   playDaily: (e) => { e.preventDefault(); if (!dDone) UZ.go('RoundMusic', { src: { kind: 'daily' } }); else UZ.vibrate('error'); },
   playWeekly: (e) => { e.preventDefault(); UZ.go('MusicBattle'); },
   playChart: go({ kind: 'chart' }),
   plEmpty: !!s.playlists && !s.playlists.length, arEmpty: !!s.artists && !s.artists.length,
-  faces: (s.artists || []).slice(0, 3).map((a) => ({ bg: a.cover ? 'url(' + a.cover + ')' : 'none' })),
   plRowD: s.plOpen ? 'none' : 'flex', plGridD: s.plOpen ? 'grid' : 'none', arRowD: s.arOpen || s.aq ? 'none' : 'flex', arGridD: s.arOpen && !s.aq ? 'grid' : 'none',
   plMore: !!s.playlists && s.playlists.length > 8, arMore: !!s.artists && s.artists.length > 10 && !s.aq,
   aq: s.aq, hasAq: !!s.aq, aqOp: s.busy && s.found ? 0.5 : 1, aqNone: !s.busy && !!s.found && !s.found.length,
@@ -207,8 +198,8 @@ return {
   playlists: sk(s.playlists && s.playlists.slice(0, 8), 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   artists: sk(s.artists && s.artists.slice(0, 10), 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
-    { name: 'Обложка + звук', sub: 'Играет трек, выбери обложку', c: '#BF5AF2', icon: IC.cover, go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
-    { name: 'Трек по клипу', sub: 'Кусочек клипа, угадай песню', c: '#FF375F', icon: 'M16 13l5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z', go: (e) => { e.preventDefault(); UZ.go('RoundVideo', { mode: 'music' }); } }
+    { name: 'Обложка + звук', sub: 'Играет трек, выбери обложку', a: '#4A2478', b: '#160B26', vin: true, film: false, c1: cv(6), c2: cv(7), go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
+    { name: 'Трек по клипу', sub: 'Кусочек клипа, угадай песню', a: '#7A1531', b: '#230710', vin: false, film: true, c1: cv(8), c2: cv(9), c3: cv(10), go: (e) => { e.preventDefault(); UZ.go('RoundVideo', { mode: 'music' }); } }
   ]
 };
 }
