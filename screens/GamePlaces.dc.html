@@ -29,7 +29,7 @@
 </button>
 </sc-for>
 </div>
-<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG, Fortnite и Genshin Impact на Fandom, CC BY-SA</div>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG, Fortnite и Genshin Impact на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse</div>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -50,6 +50,7 @@
 <button onClick="{{zoomIn}}" aria-label="Приблизить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">+</button>
 <button onClick="{{zoomOut}}" aria-label="Отдалить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
 </div>
+<sc-if value="{{mapWait}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:400;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">Загружаю карту…</div></sc-if>
 <sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="gpg" style="position:absolute;left:10px;top:10px;z-index:500;pointer-events:none;border-radius:12px;padding:7px 11px;font-size:13px;color:#FFFFFF">Нажми туда, где это снято</div></sc-if>
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
@@ -100,26 +101,29 @@ const C = UZ.C;
 if (this.state.view === 'pick') {
 C.loadGPlaces().then((g) => {
 if (!g || this.gone) return;
-const art = {}, n = {};
-for (const k of ['pubg', 'fortnite', 'genshin']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; if (l.length) art[k] = C.wikiImg(C.pick(l).imgs[0], 800); }
-const all = C.pick(g.places); art.all = C.wikiImg(all.imgs[0], 800);
-this.setState({ art, n });
+const n = {};
+const put = (k, l) => { if (l.length) C.loadPic(C.pick(l).imgs[0]).then((u) => { if (!this.gone) this.setState({ art: { ...this.state.art, [k]: u } }); }).catch(() => {}); };
+for (const k of ['pubg', 'fortnite', 'genshin']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; put(k, l); }
+put('all', g.places);
+this.setState({ n });
 });
 return;
 }
-(this.fix ? C.gplaceOf(this.fix) : C.pickGPlace(this.game)).then((s) => {
+// раунд начинается, когда есть и снимок, и карта; если снимок не открылся, берём другое место
+const open = (s, left) => {
 if (this.gone) return;
 if (!s) { this.setState({ fail: true }); return; }
-const im = new Image(); let ok = false;
-const go = () => { if (ok || this.gone) return; ok = true; this.setState({ loading: false }); };
-im.onload = go;
-// снимок не открылся: в обычной игре берём другое место
-im.onerror = () => { if (ok || this.gone) return; if (!this.fix && !this.tried) { this.tried = true; C.pickGPlace(this.game).then((x) => { if (x && !this.gone) { this.setState({ spot: x }); const i2 = new Image(); i2.onload = i2.onerror = go; i2.src = x.img; } }); } else go(); };
-im.src = s.img;
-setTimeout(go, 12000);
-this.setState({ spot: s });
-if (!this.fix) C.warmGPlace(this.game);
+this.setState({ spot: s, ready: false });
+const pic = C.loadPic(s.src).then((u) => { s.img = u; if (!this.gone) this.setState({ ready: true }); });
+const map = C.loadPic(s.map.img).then((u) => { s.mapUrl = u; if (!this.gone) this.setState({ mapOk: true }); });
+Promise.all([pic, map]).then(() => { if (this.gone) return; this.setState({ loading: false }); if (!this.fix) C.warmGPlace(this.game); }).catch(() => {
+if (this.gone) return;
+if (left > 0) (this.fix ? Promise.resolve(s) : C.pickGPlace(this.game)).then((x) => open(x, left - 1)); else this.setState({ fail: true });
 });
+};
+(this.fix ? C.gplaceOf(this.fix) : C.pickGPlace(this.game)).then((s) => open(s, 2));
+// в батле раунд не ждёт вечно: через 20 секунд время пойдёт в любом случае
+if (this.fix) this.late = setTimeout(() => { if (!this.gone && this.state.loading) this.setState({ loading: false }); }, 20000);
 this.iv = setInterval(() => {
 const s = this.state;
 if (s.view !== 'play' || s.loading || !s.spot) return;
@@ -127,19 +131,21 @@ if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
 }
-componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
+componentWillUnmount() { this.gone = true; clearInterval(this.iv); clearTimeout(this.late); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
 // карта-картинка: общий план одной картинкой, у Тейвата крупный план догружается плитками
 buildMap(el, m) {
 const L = UZ.L, W = m.w, H = m.h, b = [[-H, 0], [0, W]];
 const map = L.map(el, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, zoomSnap: 0, zoomDelta: 0.8, wheelPxPerZoomLevel: 90, minZoom: -8, maxZoom: m.g === 'genshin' ? 0.6 : Math.log2(5200 / W), maxBounds: [[-H * 1.15, -W * 0.15], [H * 0.15, W * 1.15]], maxBoundsViscosity: 0.8, bounceAtZoomLimits: false });
-L.imageOverlay(UZ.C.wikiImg(m.img, 2048), b, { pane: 'tilePane', zIndex: 0, referrerPolicy: 'no-referrer' }).addTo(map);
+el.style.background = m.g === 'genshin' ? '#10181e' : '';
+L.imageOverlay(this.state.spot.mapUrl, b, { pane: 'tilePane', zIndex: 0, referrerPolicy: 'no-referrer' }).addTo(map);
 if (m.g === 'genshin') {
 const T = L.GridLayer.extend({ createTile(c, done) {
 const im = document.createElement('img'), k = Math.pow(2, -c.z), w = 256 * k, x = Math.round(c.x * w), y = Math.round(c.y * w);
 const cw = Math.min(Math.round(w), W - x), ch = Math.min(Math.round(w), H - y);
 if (cw < 4 || ch < 4 || x < 0 || y < 0) { setTimeout(() => done(null, im), 0); return im; }
-im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = () => { im.style.width = cw / k + 'px'; im.style.height = ch / k + 'px'; done(null, im); }; im.onerror = () => { im.style.display = 'none'; done(null, im); };
-im.src = m.t ? './' + m.t + '/' + -c.z + '-' + c.x + '-' + c.y + '.webp' : m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch + '?cb=uz2';
+im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = () => { im.style.width = cw / k + 'px'; im.style.height = ch / k + 'px'; done(null, im); }; const L2 = m.t ? UZ.C.gpUrls(m.t + '/' + -c.z + '-' + c.x + '-' + c.y + '.webp') : [m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch];
+let k2 = 0; im.onerror = () => { if (++k2 < L2.length) im.src = L2[k2]; else { im.style.display = 'none'; done(null, im); } };
+im.src = L2[0];
 return im;
 } });
 new T({ zIndex: 1, minZoom: -3, maxNativeZoom: -1, bounds: b, noWrap: true, keepBuffer: 1, updateWhenZooming: false }).addTo(map);
@@ -156,7 +162,7 @@ if (window.ResizeObserver) { this.ro = new ResizeObserver(() => { if (this.gmap)
 componentDidRender(root) {
 this.bigView(root);
 const s = this.state, L = UZ.L, el = root && root.querySelector('#uz-gp-map');
-if (!el || !s.spot) return;
+if (!el || !s.spot || !s.spot.mapUrl) return;
 const m = s.spot.map;
 if (this.gmap && this.m !== m) { this.gmap.remove(); this.gmap = null; }
 if (!this.gmap) this.buildMap(el, m);
@@ -201,7 +207,7 @@ const m = s.spot.map;
 let d = 9, pts = 0;
 if (s.pin) { d = Math.hypot((s.pin[0] - s.spot.x) * m.w, (s.pin[1] - s.spot.y) * m.h) / m.w; const T = [0.04, 0.08, 0.13, 0.2, 0.3, 0.45]; for (let i = 0; i < 6; i++) if (d < T[i] * m.s) { pts = 6 - i; break; } }
 this.setState({ view: 'done', gained: pts, d });
-UZ.roundDone({ ok: pts >= 3, pts, answer: s.spot.name, img: UZ.C.wikiImg(s.spot.src, 400), mode: 'Угадай место', game: 'Игры' });
+UZ.roundDone({ ok: pts >= 3, pts, answer: s.spot.name, img: s.spot.img, mode: 'Угадай место', game: 'Игры' });
 UZ.last.next = ['GamePlaces', { game: this.game || 'all' }];
 }
 renderVals() {
@@ -222,8 +228,8 @@ choices: [
 { name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }],
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: '0:' + String(s.t).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
-pic: s.loading || !sp ? 'none' : url(sp.img), picOp: s.loading ? 0 : 1, picH: s.view === 'done' ? 'min(22vh,150px)' : 'min(31vh,56vw,270px)',
-loading: s.loading, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…',
+pic: !s.ready || !sp ? 'none' : url(sp.img), picOp: s.ready ? 1 : 0, picH: s.view === 'done' ? 'min(22vh,150px)' : 'min(31vh,56vw,270px)',
+loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk,
 mapHint: s.view === 'play' && !s.loading && !s.pin,
 btnLabel: s.pin ? 'Ответить' : 'Поставь метку на карте', btnBg: s.pin ? accent : '#1C1C1E', btnColor: s.pin ? '#062B26' : '#8E8E93',
 guess: () => { if (s.pin) this.finish(); },
@@ -232,7 +238,7 @@ zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.
 exit: () => { if (UZ.session || this.fix) UZ.go('Main'); else UZ.go('GamePlaces', {}); },
 next: () => UZ.next('GamePlaces', { game: this.game || 'all' }),
 big: s.big, bigSrc: sp ? sp.img : '', bigH: (window.innerWidth || 390) > (window.innerHeight || 800) ? '100%' : '62%',
-openPic: () => { if (s.loading) return; this.setState({ big: true }); },
+openPic: () => { if (!s.ready) return; this.setState({ big: true }); },
 bigIn: () => this.bmap && this.bmap.zoomIn(), bigOut: () => this.bmap && this.bmap.zoomOut(),
 closePic: () => this.setState({ big: false })
 };
