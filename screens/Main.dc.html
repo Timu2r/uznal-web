@@ -68,7 +68,7 @@ button{font-family:inherit}
 <sc-for list="{{games}}" as="g" hint-placeholder-count="6">
 <a href="{{g.href}}" onClick="{{g.open}}" class="uz-tl" style="--a:{{g.a}};--b:{{g.b}};grid-column:{{g.span}};height:{{cardH}}px;box-sizing:border-box;border-radius:20px;box-shadow:{{g.ring}};padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#FFFFFF">
 <span class="ar" aria-hidden="true">
-<sc-for list="{{g.sl}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}}"></i></span></sc-for>
+<sc-for list="{{g.sl}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}};background-position:{{x.p}};background-size:{{x.z}}"></i></span></sc-for>
 <sc-if value="{{g.vin}}" hint-placeholder-val="{{false}}"><span class="vn" style="--cv:{{g.lab}};width:92px;height:92px;right:-34px;top:8px"></span><span class="cv" style="width:84px;height:84px;right:28px;top:12px;background-image:{{g.cov}}"></span></sc-if>
 <sc-if value="{{g.wd}}" hint-placeholder-val="{{false}}"><span class="wd" style="background-image:{{g.wdi}}"></span></sc-if>
 </span>
@@ -172,7 +172,7 @@ button{font-family:inherit}
 <div onClick="{{closeSheet}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
 <div data-uz-modal role="dialog" aria-modal="true" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;background:#1C1C1E;border-radius:34px;border:0;padding:18px 16px 16px;">
 <button onClick="{{closeSheet}}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;z-index:2;background:rgba(20,20,22,.72);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-<div class="uz-tl uz-hd" style="--a:{{sheet.a}};--b:{{sheet.b}}"><span class="ar" aria-hidden="true"><sc-for list="{{sheet.sl}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}}"></i></span></sc-for><sc-if value="{{sheet.vin}}" hint-placeholder-val="{{false}}"><span class="vn" style="--cv:{{sheet.lab}}"></span><span class="cv" style="background-image:{{sheet.cov}}"></span></sc-if></span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">{{sheet.name}}</span><span style="margin-top:4px;font-size:13px;color:#D1D6D8">Как будем угадывать?</span></div>
+<div class="uz-tl uz-hd" style="--a:{{sheet.a}};--b:{{sheet.b}}"><span class="ar" aria-hidden="true"><sc-for list="{{sheet.sl}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}};background-position:{{x.p}};background-size:{{x.z}}"></i></span></sc-for><sc-if value="{{sheet.vin}}" hint-placeholder-val="{{false}}"><span class="vn" style="--cv:{{sheet.lab}}"></span><span class="cv" style="background-image:{{sheet.cov}}"></span></sc-if></span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">{{sheet.name}}</span><span style="margin-top:4px;font-size:13px;color:#D1D6D8">Как будем угадывать?</span></div>
 <div style="margin-top:16px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#2C2C2E">
 <sc-for list="{{sheet.options}}" as="o" hint-placeholder-count="4">
 <a href="{{o.href}}" onClick="{{o.go}}" class="uz-row uz-cell uz-c0" style="--l:{{o.line}};display:flex;align-items:center;gap:14px;min-height:64px;box-sizing:border-box;padding:10px 14px 10px 16px;text-decoration:none;color:#FFFFFF">
@@ -326,7 +326,9 @@ games: { name: 'Игры', color: '#FF375F', tint: 'rgba(255,55,95,.18)', icon: 
 };
 // фон каждой кнопки: косые полосы с картинками, пластинка с обложкой, клетки с буквами
 const MA = s.ma || {}, cu = (u) => (u ? "url('" + u + "')" : 'none');
-const cut = (l, from) => { const w = (100 - from) / l.length; return l.map((u, i) => ({ l: from + i * w + '%', w: 'calc(' + (w + (i === l.length - 1 ? 12 : 0)) + '% - 2.5px)', i: cu(u) })); };
+// у мемов в адресе записано, где лицо: #p=x,y,увеличение
+const pos = (u) => { const m = /#p=(\d+),(\d+),(\d+)$/.exec(u || ''); return { i: cu((u || '').replace(/#p=.*$/, '')), p: m ? m[1] + '% ' + m[2] + '%' : 'center 28%', z: m && Number(m[3]) > 100 ? 'auto ' + m[3] + '%' : 'cover' }; };
+const cut = (l, from) => { const w = (100 - from) / l.length; return l.map((u, i) => ({ l: from + i * w + '%', w: 'calc(' + (w + (i === l.length - 1 ? 12 : 0)) + '% - 2.5px)', ...pos(u) })); };
 const c0 = MA.c || [], e0 = MA.e || [], g0 = MA.g || [], SG = UZ.C.SIGHTS;
 const TL = {
 random: { a: '#0E5A50', b: '#06201D', sl: cut([c0[1], e0[3], g0[3], SG[1]], 32) },

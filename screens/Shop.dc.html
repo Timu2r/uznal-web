@@ -194,7 +194,6 @@ nm: it.g === 'bonus' ? 'display:block;font-size:16px;font-weight:600' : 'display
 open: () => pickIt(it)
 });
 };
-const ROW = 'margin:10px -20px 0;padding:0 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 20px';
 const GRID = (n, top) => 'margin-top:' + (top || 0) + 'px;display:grid;grid-template-columns:repeat(' + n + ',minmax(0,1fr));gap:8px';
 const G = [['frames', 'Рамки'], ['banners', 'Баннеры'], ['bonus', 'Бонусы']];
 const of = (g) => ITEMS.filter((i) => i.g === g);
@@ -209,7 +208,7 @@ if (sorts[s.sort][1]) l = l.slice().sort(sorts[s.sort][1]);
 if (l.length) groups = [{ head: false, box: GRID(cur === 'frames' ? 4 : 2), items: l.map((i) => deco(i, false)) }];
 } else if (cur === 'bonus') groups = [{ head: false, box: GRID(1), items: of('bonus').map((i) => deco(i, false)) }];
 else if (cur === 'mine') groups = G.slice(0, 2).map(([g, t]) => { const l = of(g).filter(has); return { head: true, title: t, note: String(l.length), all: () => openTab(g), box: GRID(g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
-else groups = G.map(([g, t]) => { const l = of(g).filter((i) => !has(i)); return { head: true, title: t, note: g === 'bonus' ? '' + l.length : 'Все ' + of(g).length, all: () => openTab(g), box: g === 'bonus' ? GRID(1, 10) : ROW, items: (g === 'bonus' ? l : l.slice(0, 12)).map((i) => deco(i, g !== 'bonus')) }; });
+else groups = G.map(([g, t]) => { const l = of(g).filter((i) => !has(i)); return { head: true, title: t, note: g === 'bonus' ? '' + l.length : 'Все ' + of(g).length, all: () => openTab(g), box: GRID(g === 'bonus' ? 1 : g === 'frames' ? 3 : 2, 10), items: (g === 'bonus' ? l : l.slice(0, g === 'frames' ? 6 : 4)).map((i) => deco(i, false)) }; });
 const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => { this.setState({ tab: i, rar: -1 }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; }, bg: s.tab === i ? '#FFFFFF' : 'rgba(120,120,128,.24)', color: s.tab === i ? '#000000' : '#D1D1D6' }));
 const chips = isTry ? [[-1, 'Все'], ...(cur === 'frames' ? [[9, 'Крутятся']] : []), ...[4, 3, 2, 1].map((r) => [r, RAR[r][0]])].filter(([r]) => r < 0 || of(cur).some((i) => (r === 9 ? i.spin : i.r === r))).map(([r, t]) => ({ t, sel: s.rar === r ? 'true' : 'false', bg: s.rar === r ? '#FFFFFF' : 'rgba(120,120,128,.24)', c: s.rar === r ? '#000000' : '#D1D1D6', dot: r > 0 && r < 9 ? RAR[r][1] : 'transparent', dotD: r > 0 && r < 9 ? 'block' : 'none', pick: () => { this.setState({ rar: r }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; } })) : [];
 const tr = tryIt ? (() => { const own = has(tryIt), w = worn(tryIt); return { ...deco(tryIt, false), rn: RAR[tryIt.r][0] + (tryIt.spin ? ', вращается' : ''), rc: RAR[tryIt.r][1], pad: tryIt.g === 'frames' ? '12px 14px' : '10px 14px 12px', buyable: !own, actT: own ? (w ? 'Надето' : 'Надеть') : 'Купить', actBg: own ? (w ? '#2C2C2E' : accent) : '#FFD60A', actC: own ? (w ? '#98989F' : '#062B26') : '#000000', act: () => { if (!own) this.setState({ sel: tryIt.id }); else if (!w) wear(tryIt); } }; })() : { tiles: [] };
