@@ -139,7 +139,7 @@ const im = document.createElement('img'), k = Math.pow(2, -c.z), w = 256 * k, x 
 const cw = Math.min(Math.round(w), W - x), ch = Math.min(Math.round(w), H - y);
 if (cw < 4 || ch < 4 || x < 0 || y < 0) { setTimeout(() => done(null, im), 0); return im; }
 im.alt = ''; im.onload = () => { im.style.width = cw / k + 'px'; im.style.height = ch / k + 'px'; done(null, im); }; im.onerror = () => { im.style.display = 'none'; done(null, im); };
-im.src = m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch;
+im.src = m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch + '?cb=uz2';
 return im;
 } });
 new T({ zIndex: 1, minZoom: -3, bounds: b, noWrap: true, keepBuffer: 1, updateWhenZooming: false }).addTo(map);
