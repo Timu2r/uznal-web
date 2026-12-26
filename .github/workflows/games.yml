@@ -23,7 +23,7 @@ jobs:
           node-version: 20
       - run: |
           save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
-          W="${{ inputs.what || 'img' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
+          W="${{ inputs.what || 'places' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
           if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; fi
           if [ $W = all ] || [ $W = places ] || [ $W = img ]; then
             mkdir -p /tmp/sharp && (cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1)
