@@ -114,6 +114,7 @@ const load = UZ._guess || (UZ._guess = fetch('./guess.json?v=' + encodeURICompon
 load.then((d) => {
 if (this.gone) return;
 if (!d) { UZ._guess = null; this.setState({ fail: true }); return; }
+const RU = { Xiao: 'Сяо', Fischl: 'Фишль', Durin: 'Дурин' }; if (d.genshin && d.genshin.items) d.genshin.items.forEach((x) => { if (!/[а-я]/i.test(x.n) && RU[x.en]) x.n = RU[x.en]; });
 let g = this.game;
 if (g === 'all') { const k = Object.keys(d).filter((x) => d[x] && d[x].items); g = k[Math.floor(Math.random() * k.length)]; this.mix = true; }
 const set = g && d[g];
