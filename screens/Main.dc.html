@@ -36,7 +36,7 @@ button{font-family:inherit}
 
 <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:{{headPad}}">
 <a href="{{L.profile}}" aria-label="Профиль" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F0F3F3">
-<div style="width:40px;height:40px;border-radius:50%;background:#0F2E2A;border:1.5px solid #2DD4BF;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5EEAD4;overflow:hidden;background-image:{{avaBg}};background-size:cover;background-position:center;box-sizing:border-box">{{avaTxt}}</div>
+<div style="width:40px;height:40px;flex:none;border-radius:50%;position:relative;box-shadow:{{avaFr.glow}}"><div sc-if="{{avaHasFr}}" style="position:absolute;inset:-3px;border-radius:50%;background:{{avaFr.ring}};animation:{{avaFr.anim}}"></div><div style="position:absolute;inset:0;border-radius:50%;background:#000000;padding:{{avaPad}};box-sizing:border-box"><div style="width:100%;height:100%;border-radius:50%;background:#0F2E2A;border:{{avaBorder}};display:flex;align-items:center;justify-content:center;font-weight:700;color:#5EEAD4;overflow:hidden;background-image:{{avaBg}};background-size:cover;background-position:center;box-sizing:border-box">{{avaTxt}}</div></div></div>
 <div><div style="font-size:15px;font-weight:700">{{uz.name}}</div><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#8C9698;text-transform:uppercase">Уровень {{uz.level}}</div></div>
 </a>
 <div style="display:flex;gap:6px;align-items:center">
@@ -372,6 +372,7 @@ titleMargin: ny ? '12px 20px 0' : '22px 20px 0',
 gridMargin: ny ? '12px 20px 0' : '18px 20px 0',
 cardH: ny ? 96 : 108,
 wdArt: TL.wordle.wdi, sheetOpen: !!s.sheet, closeSheet: () => this.setState({ sheet: null }),
+...(() => { const C = UZ.C, f = (UZ.s.profile || {}).frame, has = !!(f && C.FRAMES && C.FRAMES[f] && f !== 0); return { avaHasFr: has ? 'true' : 'false', avaFr: has ? C.frameView(C.FRAMES[f]) : { glow: 'none', ring: 'none', anim: 'none' }, avaBorder: has ? 'none' : '1.5px solid #2DD4BF', avaPad: has ? '2px' : '0' }; })(),
 avaBg: uzv.photo ? 'url(' + uzv.photo + ')' : 'none', avaTxt: uzv.photo ? '' : uzv.initial,
 // окно Вордли открывается здесь, на главной; игра стартует только по кнопке «Играть»
 wordleOpen: !!s.wordle, closeWordle: () => this.setState({ wordle: false }),
