@@ -132,13 +132,13 @@ componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (this.gmap
 buildMap(el, m) {
 const L = UZ.L, W = m.w, H = m.h, b = [[-H, 0], [0, W]];
 const map = L.map(el, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, zoomSnap: 0, zoomDelta: 0.8, wheelPxPerZoomLevel: 90, minZoom: -8, maxZoom: m.g === 'genshin' ? 0.6 : Math.log2(5200 / W), maxBounds: [[-H * 1.15, -W * 0.15], [H * 0.15, W * 1.15]], maxBoundsViscosity: 0.8, bounceAtZoomLimits: false });
-L.imageOverlay(UZ.C.wikiImg(m.img, 2048), b, { pane: 'tilePane', zIndex: 0 }).addTo(map);
+L.imageOverlay(UZ.C.wikiImg(m.img, 2048), b, { pane: 'tilePane', zIndex: 0, referrerPolicy: 'no-referrer' }).addTo(map);
 if (m.g === 'genshin') {
 const T = L.GridLayer.extend({ createTile(c, done) {
 const im = document.createElement('img'), k = Math.pow(2, -c.z), w = 256 * k, x = Math.round(c.x * w), y = Math.round(c.y * w);
 const cw = Math.min(Math.round(w), W - x), ch = Math.min(Math.round(w), H - y);
 if (cw < 4 || ch < 4 || x < 0 || y < 0) { setTimeout(() => done(null, im), 0); return im; }
-im.alt = ''; im.onload = () => { im.style.width = cw / k + 'px'; im.style.height = ch / k + 'px'; done(null, im); }; im.onerror = () => { im.style.display = 'none'; done(null, im); };
+im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = () => { im.style.width = cw / k + 'px'; im.style.height = ch / k + 'px'; done(null, im); }; im.onerror = () => { im.style.display = 'none'; done(null, im); };
 im.src = m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch + '?cb=uz2';
 return im;
 } });
@@ -180,13 +180,13 @@ const s = this.state, el = root && root.querySelector('#uz-gp-big');
 if (this.bmap && (!s.big || !el || this.bel !== el)) { this.bmap.remove(); this.bmap = null; this.bel = null; }
 if (!s.big || !el || this.bmap || this.bwait) return;
 const src = s.spot && s.spot.img; if (!src) return;
-const L = UZ.L, im = new Image(); this.bwait = true;
+const L = UZ.L, im = new Image(); im.referrerPolicy = 'no-referrer'; this.bwait = true;
 im.onload = im.onerror = () => {
 this.bwait = false;
 if (!this.state.big || this.gone || this.bmap || !el.isConnected) return;
 const w = im.naturalWidth || 1600, h = im.naturalHeight || 900, b = [[-h, 0], [0, w]];
 const map = L.map(el, { crs: L.CRS.Simple, zoomControl: false, attributionControl: false, zoomSnap: 0, zoomDelta: 0.75, wheelPxPerZoomLevel: 80, minZoom: -10, maxZoom: 4, maxBounds: b, maxBoundsViscosity: 1, bounceAtZoomLimits: false, inertia: true });
-L.imageOverlay(src, b).addTo(map);
+L.imageOverlay(src, b, { referrerPolicy: 'no-referrer' }).addTo(map);
 const fit = () => { map.invalidateSize({ animate: false }); const z = map.getBoundsZoom(b); map.setMinZoom(z); map.setMaxZoom(Math.max(z + 3.5, 2)); };
 fit(); map.fitBounds(b, { animate: false });
 this.bmap = map; this.bel = el;
