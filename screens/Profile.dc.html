@@ -76,7 +76,7 @@ button{font-family:inherit}
 <div style="font-size:13px;font-weight:600;color:#98989F"><span style="color:{{accent}}">{{achGot}}</span> из {{achTotal}}</div>
 </div>
 <div style="margin:10px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:{{f.bg}};border:1.5px solid {{f.border}};padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:{{f.glow}};transition:background .3s,border-color .3s">
-<img src="{{f.art}}" alt="" width="84" height="84" style="flex:none;width:84px;height:84px">
+<img src="{{f.art}}" alt="" width="96" height="96" style="flex:none;width:96px;height:96px">
 <div style="flex:1;min-width:0">
 <div style="font-size:12px;font-weight:600;color:{{f.color}}">{{f.tier}}</div>
 <div style="margin-top:2px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase">{{f.name}}</div>
@@ -90,7 +90,7 @@ button{font-family:inherit}
 <div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <sc-for list="{{ach}}" as="a" hint-placeholder-count="6">
 <button onClick="{{a.pick}}" aria-label="{{a.name}}" style="height:108px;border-radius:22px;background:#1C1C1E;border:1.5px solid {{a.border}};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FFFFFF;cursor:pointer">
-<img src="{{a.art}}" alt="" width="58" height="58" style="width:58px;height:58px;opacity:{{a.opacity}}">
+<img src="{{a.art}}" alt="" width="70" height="70" style="width:70px;height:70px;opacity:{{a.opacity}}">
 <span style="font-size:12px;font-weight:600;text-align:center;line-height:1.15">{{a.name}}</span>
 <span style="width:80%;height:4px;border-radius:2px;background:#3A3A3C;overflow:hidden"><span style="display:block;width:{{a.pct}}%;height:4px;background:{{a.color}}"></span></span>
 </button>
