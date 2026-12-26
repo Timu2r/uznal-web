@@ -35,7 +35,7 @@ button{font-family:inherit}
 <div style="margin-top:6px;font-size:13px;color:#98989F">Праздничные призы до 31 декабря. Очки дают только за игру.</div>
 </div>
 <div style="margin-top:18px;position:relative;height:164px;overflow:hidden;background:rgba(120,120,128,.24);border-top:1px solid #2C2C2E;border-bottom:1px solid #2C2C2E">
-<div style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translateX({{x}}px);transition:{{transition}}">
+<div id="uz-reel" style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translate3d({{x}}px,0,0);will-change:transform">
 <sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
 <div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:1.5px solid {{c.border}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="{{c.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"/></svg>
@@ -48,14 +48,6 @@ button{font-family:inherit}
 <div style="position:absolute;top:0;bottom:0;right:0;width:60px;background:linear-gradient(270deg,rgba(120,120,128,.24),rgba(11,14,15,0))"></div>
 <div style="position:absolute;top:0;bottom:0;left:194px;width:2px;background:{{accent}};"></div>
 <svg width="18" height="10" viewBox="0 0 18 10" style="position:absolute;top:0;left:186px" aria-hidden="true"><path d="M0 0h18L9 10z" fill="{{accent}}"/></svg>
-</div>
-<div style="margin:12px 20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
-<sc-for list="{{odds}}" as="o" hint-placeholder-count="4">
-<div style="border-radius:12px;background:#1C1C1E;padding:8px 6px;text-align:center">
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{o.color}}">{{o.pct}}</div>
-<div style="font-size:12px;font-weight:600;color:#98989F;">{{o.name}}</div>
-</div>
-</sc-for>
 </div>
 <div style="margin:18px 20px 0;font-size:15px;font-weight:600;color:#98989F;">Главные призы</div>
 <div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
@@ -76,7 +68,17 @@ button{font-family:inherit}
 <div aria-hidden="true" style="flex:0 0 14px;height:14px"></div>
 <div style="margin:auto 20px 0;display:flex;flex-direction:column;gap:8px">
 <div style="text-align:center;font-size:13px;color:#98989F">{{freeText}}</div>
-<button onClick="{{spin}}" style="height:58px;border-radius:29px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer;">{{btnLabel}}</button>
+<div style="position:relative;display:flex;align-items:center;gap:8px">
+<button onClick="{{spin}}" style="flex:1;min-width:0;height:58px;border-radius:29px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer;">{{btnLabel}}</button>
+<button onClick="{{tipToggle}}" aria-label="Шансы" aria-expanded="{{tipExp}}" style="flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:{{tipBg}};color:{{tipC}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"/></svg></button>
+<sc-if value="{{tipOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{tipClose}}" style="position:fixed;inset:0;z-index:29"></div>
+<div role="tooltip" class="uz-tip" style="position:absolute;right:0;bottom:calc(100% + 4px);z-index:30;width:212px;box-sizing:border-box;padding:12px 14px;border-radius:18px;background:#2C2C2E;box-shadow:0 12px 32px rgba(0,0,0,.6)">
+<div style="font-size:13px;font-weight:600;color:#98989F">Шансы за прокрутку</div>
+<sc-for list="{{odds}}" as="o" hint-placeholder-count="4"><div style="margin-top:9px;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:{{o.color}}"></span><span style="flex:1">{{o.name}}</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;color:{{o.color}}">{{o.pct}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
 </div>
 <sc-if value="{{showWin}}" hint-placeholder-val="{{false}}">
 <div onClick="{{close}}" style="position:absolute;inset:0;background:rgba(5,6,7,.82);display:flex;align-items:center;justify-content:center;padding:24px">
@@ -94,8 +96,8 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { x: 195 - 55, anim: false, spinning: false, done: false, pick: 0, balance: UZ.s.points }; }
-componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+constructor(props) { super(props); this.state = { x: 195 - 55, win: -1, spinning: false, done: false, pick: 0, balance: UZ.s.points }; }
+componentWillUnmount() { this.grant(); clearTimeout(this.t1); clearTimeout(this.t2); if (this.spinA) this.spinA.cancel(); }
 prizes() {
 return [
 { name: 'Рамка «Гирлянда»', rarity: 'Обычный', color: '#94A3B8', cta: 'Надеть', icon: 'M22 6L2 6M22 18L2 18M6 2L6 22M18 2L18 22', w: 35 },
@@ -115,27 +117,29 @@ const free = UZ.s.freeSpin !== new Date().toISOString().slice(0, 10);
 if (s.spinning || (!free && s.balance < 100)) return;
 clearTimeout(this.t1); clearTimeout(this.t2);
 const list = this.prizes();
-const total = list.reduce((a, p) => a + p.w, 0);
-let r = Math.random() * total, pick = 0;
-for (let i = 0; i < list.length; i++) { r -= list[i].w; if (r <= 0) { pick = i; break; } }
-this.setState({ x: 195 - 55, anim: false, spinning: true, done: false, pick, amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
+const pick = UZ.C.drawByWeight(list);
+// лента разыгрывается по тем же шансам, что и выигрыш
+this.tape = Array.from({ length: 92 }, (_, i) => (i < 5 ? -1 : UZ.C.drawByWeight(list)));
+const win = 80 + Math.floor(Math.random() * 4);
+this.setState({ x: 195 - 55, win, tip: false, spinning: true, done: false, pick, amt: 5 + Math.floor(Math.random() * 46), balance: free ? s.balance : s.balance - 100 });
 if (free) { UZ.s.freeSpin = new Date().toISOString().slice(0, 10); UZ.save(); } else UZ.spend(100, 'Рулетка призов');
 this.t1 = setTimeout(() => {
-const jitter = Math.round(Math.random() * 50 - 25);
-this.setState({ x: 195 - (34 * 120 + 55) + jitter, anim: true });
-this.t2 = setTimeout(() => this.setState({ spinning: false, done: true }), 4500);
+const x0 = 195 - 55, x1 = x0 - win * 120 + Math.round(Math.random() * 48 - 24), el = document.getElementById('uz-reel');
+if (el && el.animate) this.spinA = el.animate(UZ.C.spinKeys(x0, x1), { duration: UZ.C.SPIN_MS, easing: 'linear', fill: 'forwards' });
+this.t2 = setTimeout(() => { if (this.spinA) { this.spinA.cancel(); this.spinA = null; } this.setState({ x: x1, spinning: false, done: true }); }, UZ.C.SPIN_MS + 30);
 }, 60);
 }
+grant() { const s = this.state, w = this.prizes()[s.pick]; if (s.win < 0 || !w) return; UZ.s.prizes.unshift(w.stars ? (s.amt || 5) + ' Stars' : w.name); UZ.save(); }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const list = this.prizes();
 const seq = [0, 2, 1, 4, 0, 3, 1, 5, 2, 0, 6, 1, 3, 0, 4, 1, 7, 2, 0, 8];
-const reel = Array.from({ length: 40 }, (_, i) => {
-const p = i === 34 ? list[s.pick] : list[seq[i % seq.length]];
-return { ...p, border: s.done && i === 34 ? p.color : 'transparent' };
+const reel = Array.from({ length: 92 }, (_, i) => {
+const t = this.tape ? this.tape[i] : -1, p = i === s.win ? list[s.pick] : list[t >= 0 ? t : seq[i % seq.length]];
+return { ...p, border: s.done && i === s.win ? p.color : 'transparent' };
 });
-const odds = [['Обычный', '70%', '#94A3B8'], ['Редкий', '22%', '#0A84FF'], ['Эпик', '7%', '#BF5AF2'], ['Легенда', '1%', '#FFD60A']].map((o) => ({ name: o[0], pct: o[1], color: o[2] }));
+const odds = [['Обычные', '70%', '#94A3B8'], ['Редкие', '22%', '#0A84FF'], ['Эпические', '7%', '#BF5AF2'], ['Легендарные', '1%', '#FFD60A']].map((o) => ({ name: o[0], pct: o[1], color: o[2] }));
 const freeNow = UZ.s.freeSpin !== new Date().toISOString().slice(0, 10);
 const can = !s.spinning && (freeNow || s.balance >= 100);
 const flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.25 + (i % 4) * 0.15, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
@@ -143,13 +147,14 @@ const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
 const bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; const y = 8 + Math.round(10 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))); return { x, y, c: bc[i % 4], dl: (i % 4) * 0.4 }; });
 return {
 flakes, bulbs, accent, reel, odds, balance: s.balance.toLocaleString('ru-RU'),
-x: s.x, transition: s.anim ? 'transform 4.3s cubic-bezier(.08,.6,.12,1)' : 'none',
+x: s.x,
 btnLabel: s.spinning ? 'Крутится…' : (freeNow ? 'Крутить бесплатно' : (s.balance >= 100 ? 'Крутить за 100 очков' : 'Не хватает очков')),
 freeText: freeNow ? 'Сегодня одна прокрутка бесплатно' : (() => { const d = new Date(); const e = new Date(d); e.setHours(24, 0, 0, 0); const ms = e - d; return 'Бесплатная прокрутка раз в день · следующая через ' + String(Math.floor(ms / 3600000)).padStart(2, '0') + ':' + String(Math.floor(ms / 60000) % 60).padStart(2, '0'); })(),
 btnBg: can ? accent : '#2C2C2E', btnColor: can ? '#062B26' : '#8E8E93',
 showWin: s.done, win: list[s.pick].stars ? { ...list[s.pick], name: (s.amt || 5) + ' Stars' } : list[s.pick],
+tipOpen: !!s.tip, tipExp: s.tip ? 'true' : 'false', tipBg: s.tip ? '#3A3A3C' : '#1C1C1E', tipC: s.tip ? '#FFFFFF' : '#98989F', tipToggle: () => { UZ.vibrate(); this.setState({ tip: !s.tip }); }, tipClose: () => this.setState({ tip: false }),
 spin: () => this.spin(),
-close: () => { const w = list[s.pick]; UZ.s.prizes.unshift(w.stars ? (s.amt || 5) + ' Stars' : w.name); UZ.save(); UZ.vibrate('success'); this.setState({ done: false, balance: UZ.s.points }); }
+close: () => { this.grant(); UZ.vibrate('success'); this.setState({ done: false, win: -1, balance: UZ.s.points }); }
 };
 }
 }
