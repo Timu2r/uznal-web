@@ -9,7 +9,7 @@ on:
         default: all
   push:
     branches: [main]
-    paths: ['.github/games.mjs', '.github/gimg.mjs', '.github/workflows/games.yml']
+    paths: ['.github/games.mjs', '.github/gimg.mjs', '.github/ys.mjs', '.github/ys-skip.txt', '.github/workflows/games.yml']
 permissions:
   contents: write
 jobs:
@@ -27,6 +27,7 @@ jobs:
           if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; fi
           if [ $W = all ] || [ $W = places ] || [ $W = img ]; then
             mkdir -p /tmp/sharp && (cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1)
+            cp gplaces.json /tmp/gp-before.json; node .github/ys.mjs || { echo "::warning::карта HoYoLAB не собралась"; cp /tmp/gp-before.json gplaces.json; }
             if node .github/gimg.mjs; then git add -A gp; save "Места в играх: снимки и карты на сайте"; else echo "::warning::снимки не собрались, оставляю прошлые"; git checkout -- gplaces.json; fi
           fi
           if [ $W = all ] || [ $W = steam ]; then node .github/games.mjs steam; save "Кадры игр"; fi
