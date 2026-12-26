@@ -15,12 +15,12 @@
 .gzic img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));animation:gzFloat 4s ease-in-out infinite}
 .gzic img:nth-child(2){animation-delay:-1.3s}.gzic img:nth-child(3){animation-delay:-2.6s}
 @keyframes gzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.gzhead{display:grid;gap:4px;font-size:9px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
+.gzhead{display:grid;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-size:10px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
 .gzhead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gzrow{display:grid;gap:4px;align-items:stretch;animation:uzUp .3s ease backwards}
 .gzimg{width:48px;height:48px;border-radius:12px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .gzimg img{width:100%;height:100%;object-fit:contain}
-.gzc{min-height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;text-align:center;font-size:10.5px;font-weight:700;line-height:1.15;color:#FFFFFF;word-break:break-word;animation:gzFlip .55s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 50%;backface-visibility:hidden}
+.gzc{min-height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-size:11.5px;font-weight:800;line-height:1.1;color:#FFFFFF;word-break:break-word;animation:gzFlip .55s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 50%;backface-visibility:hidden}
 .gzc.y{background:linear-gradient(160deg,#25B36F,#137148);box-shadow:0 0 14px rgba(37,179,111,.35)}
 .gzc.p{background:linear-gradient(160deg,#E7A520,#9C6A08)}
 .gzc.n{background:linear-gradient(160deg,#B7393A,#6E1C1D)}
@@ -39,7 +39,7 @@
 .gzti{position:relative;border:0;padding:6px 4px 7px;border-radius:16px;background:#1F1F22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:transform .12s;min-width:0}
 .gzti:active{transform:scale(.93)}
 .gzti img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}
-.gzti span{width:100%;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#E5E5EA}
+.gzti span{width:100%;font-family:'Exo 2',sans-serif;font-style:italic;font-size:11px;font-weight:800;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#E5E5EA}
 .gzti.used{opacity:.28;pointer-events:none}
 .gzq{flex:1;min-width:0;height:40px;box-sizing:border-box;border-radius:20px;border:0;background:#1F1F22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#FFFFFF;padding:0 14px 0 36px;font-size:15px;outline:none}
 .gzwin{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;animation:uzFade .3s ease both}
@@ -169,7 +169,7 @@ if (win || tried.length >= this.max) this.end(win, tried); else this.setState({ 
 end(win, tried) {
 const n = tried.length, pts = win ? Math.max(1, 7 - n) : 0;
 this.setState({ tried, query: '', over: true, won: win, gained: pts });
-UZ.roundDone({ ok: win, pts, answer: this.ans.n, img: this.pic(this.ans.img, 400), mode: 'Угадай по признакам', game: 'Игры' });
+UZ.roundDone({ ok: win, pts, answer: this.ans.n, img: this.pic(this.ans.img, 160), mode: 'Угадай по признакам', game: 'Игры' });
 UZ.last.next = ['Guess', { game: this.mix ? 'all' : this.g }];
 }
 renderVals() {
@@ -184,7 +184,7 @@ const cats = []; items.forEach((x) => { const c = [].concat(x.v[0])[0]; if (c !=
 const chips = cats.length > 1 && cats.length <= 30 ? [{ t: 'Все', on: s.cat ? '' : 'on', pick: () => this.setState({ cat: '' }) }].concat(cats.map((c) => ({ t: String(c), on: s.cat === c ? 'on' : '', pick: () => this.setState({ cat: s.cat === c ? '' : c }) }))) : [];
 const shown = items.filter((x) => (!s.cat || [].concat(x.v[0])[0] === s.cat) && (!q || this.norm(x.n).includes(q) || (x.en && this.norm(x.en).includes(q))));
 const byN = new Map(items.map((x) => [x.n, x]));
-const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 120), cells: this.cells(it).map((c, i) => ({ ...c, d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
+const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 160), cells: this.cells(it).map((c, i) => ({ ...c, d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
 const left = this.max - s.tried.length;
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
@@ -198,7 +198,7 @@ rows, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used:
 query: s.query, ph: 'Поиск',
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
-over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 400) } : { n: '', img: '' },
+over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 160) } : { n: '', img: '' },
 verdict: s.won ? 'Угадал за ' + pl(s.tried.length, 'попытку', 'попытки', 'попыток') : 'Правильный ответ', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 exit: () => UZ.go(UZ.session ? 'Main' : 'Guess', {}),
 next: () => UZ.next('Guess', { game: this.mix ? 'all' : this.g })
