@@ -27,48 +27,39 @@ button{font-family:inherit}
 </sc-if>
 <div style="padding:22px 20px 0;display:flex;align-items:baseline;justify-content:space-between">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px">Рейтинг</div>
-<div style="font-size:13px;color:#98989F">{{count}}</div>
+<div style="font-size:13px;color:#98989F">Обновится через 2 ч</div>
 </div>
 <div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1C1C1E;border:0;border-radius:22px;padding:4px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
 <button onClick="{{t.pick}}" style="height:40px;border-radius:22px;border:none;background:{{t.bg}};color:{{t.color}};font-size:15px;font-weight:600;cursor:pointer;transition:background .2s">{{t.label}}</button>
 </sc-for>
 </div>
-<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end">
-<sc-for list="{{podium}}" as="p" hint-placeholder-count="3">
-<div style="display:flex;flex-direction:column;align-items:center;min-width:0">
-<div style="position:relative;margin-top:{{p.up}}">
-<sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="38" height="28" viewBox="0 0 38 28" aria-hidden="true" style="position:absolute;left:50%;top:-23px;margin-left:-19px"><defs><linearGradient id="uzcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#E09A12"/></linearGradient></defs><path d="M4 8l8 7 7-12 7 12 8-7-3.4 17H7.4z" fill="url(#uzcr)" stroke="url(#uzcr)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="4" cy="7" r="2.6" fill="#FFE27A"/><circle cx="19" cy="3.2" r="2.6" fill="#FFF0A8"/><circle cx="34" cy="7" r="2.6" fill="#FFE27A"/></svg></sc-if>
-<div style="width:{{p.size}}px;height:{{p.size}}px;box-sizing:border-box;border-radius:50%;padding:3px;background:{{p.metal}}"><div style="width:100%;height:100%;border-radius:50%;border:2px solid #000000;box-sizing:border-box;background:#2C2C2E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div></div>
-</div>
-<div style="margin-top:7px;max-width:100%;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</div>
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;line-height:1.2;color:{{p.ring}}">{{p.points}}</div>
-<div aria-hidden="true" style="margin-top:8px;width:100%;height:12px;background:{{p.lid}};clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)"></div>
-<div style="width:100%;height:{{p.h}}px;background:{{p.front}};display:flex;justify-content:center;padding-top:6px;box-sizing:border-box;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:{{p.fs}};line-height:1;color:{{p.num}};transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden">{{p.rank}}</div>
+<div style="margin:16px 20px 0;height:272px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end">
+<sc-for list="{{podium}}" as="p" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:center">
+<sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:2px"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></svg></sc-if>
+<div style="width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:#2C2C2E;border:2.5px solid {{p.ring}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div>
+<div style="margin-top:6px;font-size:13px;font-weight:600;white-space:nowrap">{{p.name}}</div>
+<div style="font-size:13px;color:#98989F">{{p.points}}</div>
+<div style="margin-top:8px;width:100%;height:{{p.h}}px;border-radius:16px 16px 6px 6px;background:{{p.block}};border:1px solid {{p.blockBorder}};border-bottom:none;box-sizing:border-box;display:flex;justify-content:center;padding-top:10px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;color:{{p.ring}};transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden">{{p.rank}}</div>
 </div>
 </sc-for>
 </div>
-<div style="margin:0 20px;border-radius:0 0 22px 22px;height:1px;background:#2C2C2E"></div>
-<sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
-<div style="margin:14px 20px 0;border-radius:22px;background:#1C1C1E;overflow:hidden">
+<div style="margin:12px 20px 0;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
-<div class="uz-cell uz-c0" style="--l:{{r.line}};display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 16px 0 14px;background:{{r.bg}}">
-<div style="width:26px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{r.rc}}">{{r.rank}}</div>
-<div style="width:36px;height:36px;flex:none;border-radius:50%;background:#3A3A3C;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#D1D1D6;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
-<div style="flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div>
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px">{{r.points}}</div>
+<div style="display:flex;align-items:center;gap:12px;height:52px;box-sizing:border-box;padding:0 14px;border-radius:16px;background:#1C1C1E;border:0">
+<div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:#8E8E93">{{r.rank}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#2C2C2E;border:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#D1D1D6;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
+<div style="flex:1;font-size:15px;font-weight:600">{{r.name}}</div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{r.points}}</div>
 </div>
 </sc-for>
 </div>
-</sc-if>
-<sc-if value="{{alone}}" hint-placeholder-val="{{false}}">
-<div style="margin:14px 20px 0;border-radius:22px;background:#1C1C1E;padding:18px;text-align:center"><div style="font-size:16px;font-weight:600">{{aloneT}}</div><button onClick="{{toFriends}}" style="margin-top:12px;height:44px;padding:0 22px;border:0;border-radius:22px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;cursor:pointer">Позвать друзей</button></div>
-</sc-if>
-<div style="position:sticky;bottom:96px;z-index:5;margin:12px 20px 110px;display:flex;align-items:center;gap:12px;height:60px;flex:none;box-sizing:border-box;padding:0 16px 0 14px;border-radius:22px;background:#0F3B35;box-shadow:0 10px 26px rgba(0,0,0,.55)">
-<div style="width:26px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;color:#5EEAD4">{{myRank}}</div>
-<div style="width:36px;height:36px;flex:none;border-radius:50%;background:#062B26;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div>
-<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Ты</div><div style="font-size:13px;color:#9FE3D7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{myGap}}</div></div>
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{myPts}}</div>
+<div style="margin:10px 20px 0;display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 14px;border-radius:22px;background:#0F2E2A;border:1.5px solid {{accent}}">
+<div style="width:22px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;color:{{accent}}">{{myRank}}</div>
+<div style="width:32px;height:32px;border-radius:50%;background:#000000;border:1.5px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div>
+<div style="flex:1"><div style="font-size:15px;font-weight:600">Ты</div><div style="font-size:12px;color:#8FD9CC">{{myGap}}</div></div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{myPts}}</div>
 </div>
 <sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
 <nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
@@ -93,9 +84,8 @@ constructor(props) { super(props); this.navPos = UZ.navFrom(1); if (this.navPos 
 componentDidMount() { UZ._topFace = () => { if (!this.gone) this.forceUpdate(); };
 this.t = setTimeout(() => this.setState({ grown: true }), 120);
 // общий рейтинг: сначала отправляем свои очки, потом берём таблицу с сервера
-this.fF = () => { if (!this.gone && this.state.tab === 0) this.forceUpdate(); }; UZ.F.onChange = this.fF; UZ.F.load();
 UZ.topPush().then(() => UZ.topLoad()).then((j) => { if (j && !this.gone) { this.top = j; this.forceUpdate(); } }); }
-componentWillUnmount() { if (UZ.F.onChange === this.fF) UZ.F.onChange = null; clearTimeout(this.t); this.gone = true; }
+componentWillUnmount() { clearTimeout(this.t); this.gone = true; }
 pickTab(i) {
 clearTimeout(this.t);
 this.setState({ tab: i, grown: false });
@@ -130,28 +120,26 @@ const myPts = this.state.tab === 2 ? UZ.topWeek() : UZ.s.points;
 const myName = (UZ.s.profile && UZ.s.profile.nick) || 'Ты';
 // аватарка: своя из Telegram, у остальных та, что придёт вместе с рейтингом
 const V = UZ.view ? UZ.view() : {}, myPhoto = V.photo || '';
-// строки с сервера: «Неделя» очки с понедельника, «Друзья» берём из списка друзей
+// строки с сервера: «Друзья» пока показывают всех игроков, «Неделя» очки с понедельника
 const TP = this.top, myId = UZ.tgId();
 let srv = null;
 if (TP) {
 srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.photo ? UZ.face(TP.url + '/ava/' + r.id) : '' }));
 srv.push({ name: myName, pts: myPts, me: true });
 }
-if (this.state.tab === 0) srv = [...UZ.F.data.friends.map((f) => ({ name: f.name, pts: f.pts, photo: f.photo })), { name: myName, pts: myPts, me: true }];
 const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { photoBg: 'url(' + u + ')', photoTxt: '' } : { photoBg: 'none', photoTxt: e ? (e.name || '?')[0].toUpperCase() : '?' }; };
 const list = (srv || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
-const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c; };
 const meta = [
-{ rank: '2', pos: 1, size: 68, h: 74, ring: '#D5DCE4', metal: 'linear-gradient(145deg,#FFFFFF,#8C9AAA 48%,#DDE4EB 72%,#66758A)', lid: '#8894A2', front: 'linear-gradient(180deg,#5B6673,#23282E)', num: '#EEF2F6', fs: '34px', up: '0px' },
-{ rank: '1', pos: 0, size: 86, h: 112, ring: '#FFD60A', metal: 'linear-gradient(145deg,#FFF3B0,#E0A018 48%,#FFE27A 72%,#A86A0B)', lid: '#D9A21C', front: 'linear-gradient(180deg,#A8720C,#3A2705)', num: '#FFEFB0', fs: '46px', up: '30px', first: true },
-{ rank: '3', pos: 2, size: 68, h: 54, ring: '#F0A270', metal: 'linear-gradient(145deg,#FFD9BA,#B5683A 48%,#EFAE80 72%,#7A3E1A)', lid: '#B06A40', front: 'linear-gradient(180deg,#7E4726,#2C180C)', num: '#FFE0CB', fs: '30px', up: '0px' }
+{ rank: '2', pos: 1, size: 60, h: 92, ring: '#CBD5E1', block: '#2C2C2E', blockBorder: 'transparent' },
+{ rank: '1', pos: 0, size: 74, h: 124, ring: '#FFD60A', block: '#211B0D', blockBorder: '#4D3D14', first: true },
+{ rank: '3', pos: 2, size: 56, h: 70, ring: '#FF9F0A', block: '#1F160F', blockBorder: '#4A2E19' }
 ];
 const podium = meta.map((m) => {
 const e = list[m.pos];
-return { ...m, first: !!m.first, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', points: e ? fmt(e.pts) : '0', h: g ? m.h : 10, ...ph(e) };
+return { ...m, first: !!m.first, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', initial: e ? (e.name || '?')[0].toUpperCase() : '?', points: e ? fmt(e.pts) : '—', h: g ? m.h : 8, ...ph(e) };
 });
-const rows = list.slice(3, 60).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, points: fmt(e.pts), line: k ? 'rgba(84,84,88,.6)' : 'transparent', bg: e.me ? 'rgba(45,212,191,.14)' : 'transparent', rc: e.me ? '#5EEAD4' : '#98989F', ...ph(e) }));
+const rows = list.slice(3, 10).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, initial: (e.name || '?')[0].toUpperCase(), points: fmt(e.pts), ...ph(e) }));
 const myIdx = list.findIndex((e) => e.me);
 const myRank = myIdx + 1;
 const gap = myIdx > 0 ? list[myIdx - 1].pts - myPts + 1 : 0;
@@ -168,7 +156,7 @@ iosBg: i === 1 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 1 ? '#0F2E2A' : 'transparent'
 }));
 const mp = ph({ me: true, name: V.name || myName });
-const extra = { myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + fmt(gap) + ' ' + pl(gap, 'очко', 'очка', 'очков') : 'Первое место', count: list.length > 1 ? fmt(list.length) + ' ' + pl(list.length, 'игрок', 'игрока', 'игроков') : '', hasRows: rows.length > 0, alone: list.length === 1 && (this.state.tab === 0 || !!TP), aloneT: this.state.tab === 0 ? 'Здесь будут твои друзья' : 'Пока играешь только ты', toFriends: () => UZ.go('Friends') };
+const extra = { myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + gap + ' очков' : (list.length === 1 ? 'Пока в рейтинге только ты. Зови друзей!' : 'Ты на первом месте!') };
 return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 1, navLens: this.navMoved ? 'uzLens .5s ease' : 'none' });
 }
 }
