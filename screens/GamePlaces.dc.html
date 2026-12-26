@@ -10,6 +10,12 @@
 <style>
 .gpg{background:rgba(28,28,30,.72);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:0;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12)}
 .gpm.leaflet-container{background:#0E1C26;outline:none}
+.gpw{margin-top:12px;flex:1 1 0;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.gpb{position:relative;flex:1 1 0;min-height:0;min-width:0;max-height:min(440px,calc(100vw - 40px));border-radius:22px;overflow:hidden}
+.gps{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gps::-webkit-scrollbar{display:none}
+.gps img{display:block;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;-webkit-user-drag:none;user-select:none;animation:uzFade .3s ease both}
+@media (min-width:900px){#root[data-screen="GamePlaces"]{max-width:1000px}.gpw{flex-direction:row;align-items:center;gap:14px;min-height:0}.gpb{height:min(100%,473px);max-height:none}.gpc{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(180px,280px)!important}}
 .gpn::before{display:none!important}
 .gpm .leaflet-image-layer,.gpm .leaflet-tile{image-rendering:auto}
 </style>
@@ -20,7 +26,7 @@
 <div style="display:flex;align-items:center"><a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
 <div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай <span style="color:{{accent}}">место</span></div>
 <div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Смотришь снимок из игры и ставишь метку на её карте. Чем ближе, тем больше очков.</div>
-<div style="margin-top:18px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(108px,1fr);gap:10px">
+<div class="gpc" style="margin-top:18px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(108px,1fr);gap:10px">
 <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
 <button onClick="{{c.pick}}" style="position:relative;width:100%;border:0;border-radius:22px;overflow:hidden;background:{{c.base}};color:#FFFFFF;text-align:left;cursor:pointer;padding:0;animation:uzUp .36s cubic-bezier(.2,.8,.2,1) both">
 <span aria-hidden="true" style="position:absolute;inset:0;background-image:{{c.img}};background-size:cover;background-position:center"></span>
@@ -39,19 +45,22 @@
 <div style="flex:1;min-width:0;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gameName}}</div><div style="margin-top:2px;font-size:13px;color:#98989F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{mapName}}</div></div>
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
 </div>
-<div onClick="{{openPic}}" role="button" aria-label="Открыть снимок на весь экран" style="margin-top:12px;width:100%;height:{{picH}};border-radius:22px;overflow:hidden;position:relative;background:#1C1C1E;cursor:zoom-in;transition:height .3s">
-<div style="position:absolute;inset:0;background-image:{{pic}};background-size:cover;background-position:center;opacity:{{picOp}};transition:opacity .3s"></div>
+<div class="gpw">
+<div class="gpb" onClick="{{openPic}}" role="button" aria-label="Открыть снимок на весь экран" style="background:#1C1C1E;cursor:zoom-in">
+<sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><div id="uz-gp-pic" class="gps" data-uz-gesture="1"><img src="{{pic}}" alt="Снимок места" draggable="false"></div></sc-if>
 <sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">{{loadText}}</div></sc-if>
+<sc-if value="{{panHint}}" hint-placeholder-val="{{false}}"><div class="gpg" style="position:absolute;left:10px;top:10px;pointer-events:none;border-radius:12px;padding:7px 11px;font-size:13px;color:#FFFFFF">Листай снимок вбок</div></sc-if>
 <span class="gpg" aria-hidden="true" style="position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M21 3l-7 7M3 21l7-7M9 21H3v-6"/></svg></span>
 </div>
-<div style="margin-top:10px;flex:1 1 0;min-height:170px;border-radius:22px;overflow:hidden;position:relative;background:#0E1C26">
+<div class="gpb" style="background:#0E1C26">
 <div id="uz-gp-map" class="gpm" data-uz-keep="1" style="position:absolute;inset:0;cursor:crosshair"></div>
 <div style="position:absolute;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:6px">
 <button onClick="{{zoomIn}}" aria-label="Приблизить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">+</button>
 <button onClick="{{zoomOut}}" aria-label="Отдалить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
 </div>
 <sc-if value="{{mapWait}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:400;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">Загружаю карту…</div></sc-if>
-<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="gpg" style="position:absolute;left:10px;top:10px;z-index:500;pointer-events:none;border-radius:12px;padding:7px 11px;font-size:13px;color:#FFFFFF">Нажми туда, где это снято</div></sc-if>
+<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="gpg" style="position:absolute;left:10px;bottom:10px;z-index:500;pointer-events:none;border-radius:12px;padding:7px 11px;font-size:13px;color:#FFFFFF">Нажми туда, где это снято</div></sc-if>
+</div>
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:10px;background:#1C1C1E;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px;animation:uzUp .35s ease both">
@@ -113,7 +122,7 @@ return;
 const open = (s, left) => {
 if (this.gone) return;
 if (!s) { this.setState({ fail: true }); return; }
-this.setState({ spot: s, ready: false });
+this.moved = false; this.setState({ spot: s, ready: false, wide: false, panned: false });
 const pic = C.loadPic(s.src).then((u) => { s.img = u; if (!this.gone) this.setState({ ready: true }); });
 const map = C.loadPic(s.map.img).then((u) => { s.mapUrl = u; if (!this.gone) this.setState({ mapOk: true }); });
 Promise.all([pic, map]).then(() => { if (this.gone) return; this.setState({ loading: false }); if (!this.fix) C.warmGPlace(this.game); }).catch(() => {
@@ -161,6 +170,7 @@ if (window.ResizeObserver) { this.ro = new ResizeObserver(() => { if (this.gmap)
 }
 componentDidRender(root) {
 this.bigView(root);
+this.picView(root);
 const s = this.state, L = UZ.L, el = root && root.querySelector('#uz-gp-map');
 if (!el || !s.spot || !s.spot.mapUrl) return;
 const m = s.spot.map;
@@ -177,8 +187,26 @@ if (s.view === 'done') {
 const t = at([s.spot.x, s.spot.y]);
 if (s.pin) L.polyline([at(s.pin), t], { color: '#FFFFFF', weight: 2, dashArray: '5 5' }).addTo(this.layer);
 L.marker(t, { icon: icon('#FFD60A'), interactive: false }).addTo(this.layer);
-setTimeout(() => { if (!this.gmap) return; this.touched = true; this.gmap.invalidateSize({ animate: false }); const z = this.gmap.getMinZoom() + 1.6; if (s.pin) this.gmap.fitBounds([at(s.pin), t], { paddingTopLeft: [40, 50], paddingBottomRight: [60, 30], maxZoom: z }); else this.gmap.setView(t, z); }, 120);
+setTimeout(() => { if (!this.gmap) return; this.touched = true; this.gmap.invalidateSize({ animate: false }); const z = this.gmap.getMinZoom() + 1.6; if (s.pin) this.gmap.fitBounds([at(s.pin), t], { paddingTopLeft: [40, 50], paddingBottomRight: [78, 30], maxZoom: z }); else this.gmap.setView(t, z); }, 120);
 }
+}
+// снимок заполняет квадрат по высоте, широкий можно листать вбок (пальцем или мышкой); начинаем с середины
+picView(root) {
+const el = root && root.querySelector('#uz-gp-pic'), im = el && el.querySelector('img');
+if (!el || this.pel === el) return;
+this.pel = el;
+const mid = () => { if (this.gone || !el.isConnected || this.moved) return; el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; const wide = el.scrollWidth - el.clientWidth > 40; if (wide !== !!this.state.wide) this.setState({ wide }); };
+if (im.complete) mid(); im.addEventListener('load', mid); setTimeout(mid, 150);
+if (window.ResizeObserver) new ResizeObserver(mid).observe(el);
+const moved = () => { if (this.moved) return; this.moved = true; this.setState({ panned: true }); };
+el.addEventListener('touchmove', moved, { passive: true }); el.addEventListener('wheel', (e) => { if (el.scrollWidth <= el.clientWidth) return; el.scrollLeft += e.deltaX || e.deltaY; e.preventDefault(); moved(); }, { passive: false });
+el.addEventListener('pointerdown', (e) => {
+if (e.pointerType !== 'mouse' || e.button) return;
+const x = e.clientX, from = el.scrollLeft; let drag = false;
+const mv = (k) => { if (Math.abs(k.clientX - x) > 4) drag = true; if (drag) { el.scrollLeft = from - (k.clientX - x); moved(); } };
+const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); if (drag) { this.noOpen = true; setTimeout(() => { this.noOpen = false; }, 60); } };
+window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+});
 }
 // снимок на весь экран: приближение пальцами, двойным нажатием и кнопками, сдвиг в любую сторону
 bigView(root) {
@@ -228,8 +256,7 @@ choices: [
 { name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }],
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: '0:' + String(s.t).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
-pic: !s.ready || !sp ? 'none' : url(sp.img), picOp: s.ready ? 1 : 0, picH: s.view === 'done' ? 'min(22vh,150px)' : 'min(31vh,56vw,270px)',
-loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk,
+pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk,
 mapHint: s.view === 'play' && !s.loading && !s.pin,
 btnLabel: s.pin ? 'Ответить' : 'Поставь метку на карте', btnBg: s.pin ? accent : '#1C1C1E', btnColor: s.pin ? '#062B26' : '#8E8E93',
 guess: () => { if (s.pin) this.finish(); },
@@ -238,7 +265,7 @@ zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.
 exit: () => { if (UZ.session || this.fix) UZ.go('Main'); else UZ.go('GamePlaces', {}); },
 next: () => UZ.next('GamePlaces', { game: this.game || 'all' }),
 big: s.big, bigSrc: sp ? sp.img : '', bigH: (window.innerWidth || 390) > (window.innerHeight || 800) ? '100%' : '62%',
-openPic: () => { if (!s.ready) return; this.setState({ big: true }); },
+openPic: () => { if (!s.ready || this.noOpen) return; this.setState({ big: true }); },
 bigIn: () => this.bmap && this.bmap.zoomIn(), bigOut: () => this.bmap && this.bmap.zoomOut(),
 closePic: () => this.setState({ big: false })
 };
