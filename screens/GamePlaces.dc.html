@@ -139,10 +139,10 @@ const im = document.createElement('img'), k = Math.pow(2, -c.z), w = 256 * k, x 
 const cw = Math.min(Math.round(w), W - x), ch = Math.min(Math.round(w), H - y);
 if (cw < 4 || ch < 4 || x < 0 || y < 0) { setTimeout(() => done(null, im), 0); return im; }
 im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = () => { im.style.width = cw / k + 'px'; im.style.height = ch / k + 'px'; done(null, im); }; im.onerror = () => { im.style.display = 'none'; done(null, im); };
-im.src = m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch + '?cb=uz2';
+im.src = m.t ? './' + m.t + '/' + -c.z + '-' + c.x + '-' + c.y + '.webp' : m.img + '/revision/latest/window-crop/width/' + Math.max(8, Math.round(Math.min(512, w) * cw / w)) + '/x-offset/' + x + '/y-offset/' + y + '/window-width/' + cw + '/window-height/' + ch + '?cb=uz2';
 return im;
 } });
-new T({ zIndex: 1, minZoom: -3, bounds: b, noWrap: true, keepBuffer: 1, updateWhenZooming: false }).addTo(map);
+new T({ zIndex: 1, minZoom: -3, maxNativeZoom: -1, bounds: b, noWrap: true, keepBuffer: 1, updateWhenZooming: false }).addTo(map);
 }
 map.fitBounds(b, { animate: false });
 const fit = () => { if (!this.gmap) return; map.invalidateSize(); const z = map.getBoundsZoom(b); map.setMinZoom(z - 0.05); if (!this.touched) map.fitBounds(b, { animate: false }); };
