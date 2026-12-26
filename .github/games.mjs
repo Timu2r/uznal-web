@@ -124,3 +124,116 @@ if (want('places')) {
   writeFileSync('gplaces.json', JSON.stringify({ maps, places: uniq.map((p) => [p[0], p[1], R(p[2]), R(p[3]), p[4]]) }));
   console.log('мест', places.length, 'карт', maps.length);
 }
+
+// ---------- «Угадай по признакам»: оружие PUBG Mobile, персонажи Genshin, оружие Fortnite (guess.json)
+// PUBG Mobile: список оружия с вики PUBG Mobile на Fandom, магазин и режимы огня с вики PUBG на Fandom (CC BY-SA), записано 26.12.2026
+const PUBGM = [
+  ['AKM','Штурмовая винтовка','7.62mm',30,'Одиночный,Авто','AKM.png'],
+  ['M16A4','Штурмовая винтовка','5.56mm',30,'Одиночный,Очередь','icon_weapon_M16A4.png'],
+  ['SCAR-L','Штурмовая винтовка','5.56mm',30,'Одиночный,Авто','icon_weapon_SCAR-L.png'],
+  ['M416','Штурмовая винтовка','5.56mm',30,'Одиночный,Авто','Icon_weapon_HK416.png'],
+  ['Groza','Штурмовая винтовка','7.62mm',30,'Одиночный,Авто','icon_weapon_Groza.png'],
+  ['AUG A3','Штурмовая винтовка','5.56mm',30,'Одиночный,Авто','Icon weapon AUG A3.png'],
+  ['QBZ','Штурмовая винтовка','5.56mm',30,'Одиночный,Авто','Icon_weapon_QBZ95.png'],
+  ['M762','Штурмовая винтовка','7.62mm',30,'Одиночный,Очередь,Авто','Icon_weapon_M762.png'],
+  ['Mk47 Mutant','Штурмовая винтовка','7.62mm',20,'Одиночный,Очередь','Icon weapon Mk47Mutant.png'],
+  ['G36C','Штурмовая винтовка','5.56mm',30,'Одиночный,Авто','Icon weapon G36C.png'],
+  ['ACE32','Штурмовая винтовка','7.62mm',30,'Одиночный,Авто','Icon_weapon_ACE32.png'],
+  ['Kar98k','Снайперская винтовка','7.62mm',5,'Затвор','icon_weapon_Kar98k.png'],
+  ['M24','Снайперская винтовка','7.62mm',5,'Затвор','icon_weapon_M24.png'],
+  ['AWM','Снайперская винтовка','.300 Magnum',5,'Затвор','icon_weapon_AWM.png'],
+  ['Win94','Снайперская винтовка','.45 ACP',8,'Рычаг','Icon weapon Win94 2021.png'],
+  ['AMR','Снайперская винтовка','.50',10,'Одиночный','icon_weapon_Lynx AMR.png'],
+  ['SKS','Марксманская винтовка','7.62mm',10,'Одиночный','Icon weapon SKS.png'],
+  ['VSS','Марксманская винтовка','9mm',10,'Одиночный,Авто','Icon weapon VSS.png'],
+  ['Mini 14','Марксманская винтовка','5.56mm',20,'Одиночный','icon_weapon_Mini14.png'],
+  ['Mk14','Марксманская винтовка','7.62mm',10,'Одиночный,Авто','Icon weapon Mk14.png'],
+  ['SLR','Марксманская винтовка','7.62mm',10,'Одиночный','Icon weapon SLR.png'],
+  ['QBU','Марксманская винтовка','5.56mm',10,'Одиночный','Icon_weapon_QBU88.png'],
+  ['Mk12','Марксманская винтовка','5.56mm',20,'Одиночный','Icon weapon Mk12.png'],
+  ['UZI','Пистолет-пулемёт','9mm',25,'Одиночный,Авто','icon_weapon_UZI.png'],
+  ['UMP45','Пистолет-пулемёт','.45 ACP',25,'Одиночный,Очередь,Авто','icon_weapon_UMP.png'],
+  ['Vector','Пистолет-пулемёт','9mm',19,'Одиночный,Очередь,Авто','icon_weapon_Vector_01.png'],
+  ['Thompson','Пистолет-пулемёт','.45 ACP',30,'Одиночный,Авто','icon_weapon_Thompson.png'],
+  ['PP-19 Bizon','Пистолет-пулемёт','9mm',53,'Одиночный,Авто','Icon weapon PP-19 Bizon.png'],
+  ['MP5K','Пистолет-пулемёт','9mm',30,'Одиночный,Очередь,Авто','Icon weapon MP5K.png'],
+  ['P90','Пистолет-пулемёт','5.7mm',50,'Авто','icon_weapon_P90.png'],
+  ['S686','Дробовик','12 Gauge',2,'Одиночный','icon_weapon_Berreta686.png'],
+  ['S1897','Дробовик','12 Gauge',5,'Помпа','icon_weapon_Winchester.png'],
+  ['S12K','Дробовик','12 Gauge',5,'Одиночный','icon_weapon_Saiga12.png'],
+  ['DBS','Дробовик','12 Gauge',14,'Помпа','icon_weapon_DBS.png'],
+  ['M249','Пулемёт','5.56mm',75,'Авто','icon_weapon_M249.png'],
+  ['DP-28','Пулемёт','7.62mm',47,'Авто','Icon weapon DP 28.png'],
+  ['P92','Пистолет','9mm',15,'Одиночный','icon_weapon_M9.png'],
+  ['P1911','Пистолет','.45 ACP',7,'Одиночный','icon_weapon_M1911.png'],
+  ['R1895','Пистолет','7.62mm',7,'Одиночный','icon_weapon_NagantM1895.png'],
+  ['P18C','Пистолет','9mm',17,'Одиночный,Авто','icon_weapon_P18C.png'],
+  ['R45','Пистолет','.45 ACP',6,'Одиночный','Icon weapon R45.png'],
+  ['Desert Eagle','Пистолет','.45 ACP',7,'Одиночный','icon_weapon_Deagle.png'],
+  ['Sawed-off','Пистолет','12 Gauge',2,'Одиночный','icon_weapon_Sawed-off.png'],
+  ['Skorpion','Пистолет','9mm',20,'Одиночный,Авто','icon_weapon_Skorpion.png'],
+  ['MG3','Пулемёт','7.62mm',75,'Авто','Icon weapon MG3.png'],
+  ['Crossbow','Другое','Болт',1,'Одиночный','icon_weapon_Crossbow.png']
+];
+if (want('guess')) {
+  const out = { v: 1 };
+  const fp = (w, f) => `https://${w}.fandom.com/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, '_'))}`;
+  out.pubg = { name: 'PUBG Mobile', what: 'оружие', cols: [['Тип', 'eq'], ['Патроны', 'eq'], ['Магазин', 'num'], ['Режимы огня', 'set']], items: PUBGM.map(([n, t, a, m, f, i]) => ({ n, v: [t, a, m, f.split(',')], img: fp('pubg', i) })) };
+  // Genshin: играбельные персонажи, поля из карточки персонажа и русское имя из «Other Languages»
+  {
+    const EL = { Anemo: 'Анемо', Geo: 'Гео', Electro: 'Электро', Dendro: 'Дендро', Hydro: 'Гидро', Pyro: 'Пиро', Cryo: 'Крио' };
+    const WP = { Sword: 'Одноручный меч', Claymore: 'Двуручный меч', Polearm: 'Копьё', Catalyst: 'Катализатор', Bow: 'Лук' };
+    const RG = { Mondstadt: 'Мондштадт', Liyue: 'Ли Юэ', Inazuma: 'Инадзума', Sumeru: 'Сумеру', Fontaine: 'Фонтейн', Natlan: 'Натлан', 'Nod-Krai': 'Нод-Край', Snezhnaya: 'Снежная' };
+    const BD = { 'Tall Male': 'Высокий парень', 'Tall Female': 'Высокая девушка', 'Medium Male': 'Парень', 'Medium Female': 'Девушка', 'Short Female': 'Невысокая девочка' };
+    const cm = async (c) => { const l = []; let k = ''; for (let i = 0; i < 6; i++) { const j = await api('genshin-impact', 'action=query&list=categorymembers&cmlimit=500&cmnamespace=0&cmtitle=' + encodeURIComponent('Category:' + c) + (k ? '&cmcontinue=' + encodeURIComponent(k) : '')); l.push(...(j?.query?.categorymembers || []).map((x) => x.title)); k = j?.continue?.cmcontinue; if (!k) break; await sleep(300); } return l; };
+    const names = (await cm('Playable Characters')).filter((t) => !/^(Traveler|Aether|Lumine|Wonderland Manekin)$/.test(t));
+    const body = new Map(); for (const b of Object.keys(BD)) { for (const t of await cm(b + ' Characters')) body.set(t, BD[b]); await sleep(300); }
+    const items = [], files = new Map();
+    for (const c of chunk(names, 20)) {
+      const j = await api('genshin-impact', 'action=query&prop=revisions&rvprop=content&rvslots=main&titles=' + encodeURIComponent(c.join('|')));
+      for (const p of Object.values(j?.query?.pages || {})) {
+        const w = p.revisions?.[0]?.slots?.main?.['*'] || p.revisions?.[0]?.['*'] || '', g = (k) => (new RegExp('\\|\\s*' + k + '\\s*=\\s*([^\\n|}]*)').exec(w) || [])[1]?.trim() || '';
+        if (/^#REDIRECT/i.test(w) || (g('type') && !/playable/i.test(g('type')))) continue;
+        const q = Number(g('quality')), el = EL[g('element')], wp = WP[g('weapon')], rg = RG[g('region')] || 'Без региона', yr = Number((/(20\d\d)/.exec(g('releaseDate')) || [])[1]);
+        if (!q || !el || !wp || !yr) { console.log('пропуск Genshin', p.title); continue; }
+        let ru = (/\|\s*ru\s*=\s*([^\n|]+)/.exec(w) || [])[1] || ''; ru = ru.split('}}')[0].replace(/<[^>]*>|\[\[|\]\]|\{\{.*?\}\}|'{2,3}/g, '').trim();
+        items.push({ n: ru || p.title, en: p.title, v: [el, wp, rg, q + '★', body.get(p.title) || '—', yr] }); files.set(p.title, 'File:' + p.title + ' Icon.png');
+      }
+      await sleep(400);
+    }
+    const url = new Map();
+    for (const c of chunk([...files.values()], 40)) { const j = await api('genshin-impact', 'action=query&prop=imageinfo&iiprop=url&titles=' + encodeURIComponent(c.join('|'))); for (const p of Object.values(j?.query?.pages || {})) { const u = p.imageinfo?.[0]?.url; if (u) url.set(p.title, clean(u)); } await sleep(400); }
+    const ok = items.map((x) => ({ ...x, img: url.get(files.get(x.en)) || '' })).filter((x) => x.img);
+    if (ok.length > 40) out.genshin = { name: 'Genshin Impact', what: 'персонажа', cols: [['Элемент', 'eq'], ['Оружие', 'eq'], ['Регион', 'eq'], ['Редкость', 'eq'], ['Телосложение', 'eq'], ['Год', 'num']], items: ok };
+    console.log('Genshin персонажей', ok.length, 'из', names.length);
+  }
+  // Fortnite: оружие из категорий вики, поля из карточки оружия
+  {
+    const AM = { 'Light Bullets': 'Лёгкие', 'Medium Bullets': 'Средние', 'Heavy Bullets': 'Тяжёлые', Shells: 'Дробь', Rockets: 'Ракеты', 'Energy Cells': 'Энергия', Arrows: 'Стрелы' };
+    const RR = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Exotic'], RRU = ['Обычное', 'Необычное', 'Редкое', 'Эпическое', 'Легендарное', 'Мифическое', 'Экзотическое'];
+    const CL = { 'Assault Weapon': 'Автомат', 'Assault Rifle': 'Автомат', 'Submachine Gun': 'Пистолет-пулемёт', Shotgun: 'Дробовик', 'Sniper Rifle': 'Снайперка', Pistol: 'Пистолет', 'Marksman Rifle': 'Марксманка', DMR: 'Марксманка', 'Light Machine Gun': 'Пулемёт', 'Rocket Launcher': 'Взрывное', Explosive: 'Взрывное', 'Explosive Weapon': 'Взрывное', Bow: 'Лук' };
+    const cm = async (c) => { const j = await api('fortnite', 'action=query&list=categorymembers&cmlimit=500&cmnamespace=0&cmtitle=' + encodeURIComponent('Category:' + c)); return (j?.query?.categorymembers || []).map((x) => x.title); };
+    const names = new Set(); for (const c of ['Assault Weapons', 'Submachine Guns', 'Shotguns', 'Sniper Rifles', 'Pistols', 'Marksman Rifles', 'Light Machine Guns', 'Explosive Weapons', 'Bows']) { for (const t of await cm(c)) if (!/\//.test(t)) names.add(t); await sleep(300); }
+    const items = [], files = new Map();
+    for (const c of chunk([...names], 20)) {
+      const j = await api('fortnite', 'action=query&prop=revisions&rvprop=content&rvslots=main&rvsection=0&titles=' + encodeURIComponent(c.join('|')));
+      for (const p of Object.values(j?.query?.pages || {})) {
+        const w = p.revisions?.[0]?.slots?.main?.['*'] || p.revisions?.[0]?.['*'] || '', g = (k) => (new RegExp('\\|\\s*' + k + '\\s*=\\s*([^\\n|}]*)', 'i').exec(w) || [])[1]?.trim() || '';
+        if (!/Infobox[ _]Weaponry/i.test(w)) continue;
+        const cl = CL[g('weapon_class').replace(/\[\[|\]\]/g, '').split('|').pop().replace(/s$/, '')] || '', am = AM[g('ammo_type').replace(/\[\[|\]\]/g, '').split('|').pop()] || '', mg = Number((/\d+/.exec(g('magazine_size')) || [])[0]), dm = Number((/[\d.]+/.exec(g('damage')) || [])[0]);
+        const ri = RR.findIndex((r) => g('rarity').toLowerCase().startsWith(r.toLowerCase())), yr = Number((/(20\d\d)/.exec(g('date')) || [])[1]);
+        let im = g('image'); if (!im) im = (/\n([^|\n]+\.(?:png|jpe?g|webp))\|/i.exec(w) || [])[1] || '';
+        if (!cl || !am || !mg || !dm || ri < 0 || !yr || !im) continue;
+        items.push({ n: p.title, v: [cl, am, RRU[ri], mg, Math.round(dm), yr] }); files.set(p.title, 'File:' + im.replace(/^File:/i, '').trim());
+      }
+      await sleep(400);
+    }
+    const url = new Map();
+    for (const c of chunk([...new Set(files.values())], 40)) { const j = await api('fortnite', 'action=query&prop=imageinfo&iiprop=url&titles=' + encodeURIComponent(c.join('|'))); for (const p of Object.values(j?.query?.pages || {})) { const u = p.imageinfo?.[0]?.url; if (u) url.set(p.title.replace(/_/g, ' '), clean(u)); } await sleep(400); }
+    const ok = items.map((x) => ({ ...x, img: url.get(files.get(x.n).replace(/_/g, ' ')) || '' })).filter((x) => x.img);
+    if (ok.length > 30) out.fortnite = { name: 'Fortnite', what: 'оружие', cols: [['Класс', 'eq'], ['Патроны', 'eq'], ['Редкость от', 'eq'], ['Магазин', 'num'], ['Урон', 'num'], ['Год', 'num']], items: ok };
+    console.log('Fortnite оружия', ok.length, 'из', names.size);
+  }
+  writeFileSync('guess.json', JSON.stringify(out));
+  console.log('guess.json', Object.keys(out).join(','));
+}

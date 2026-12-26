@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: 'places, img, steam, snd или all'
+        description: 'places, img, steam, snd, guess или all'
         default: all
   push:
     branches: [main]
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 20
       - run: |
-          save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
+          save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json guess.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json guess.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
           W="${{ inputs.what || 'places' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
           if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; fi
           if [ $W = all ] || [ $W = places ] || [ $W = img ]; then
@@ -30,5 +30,6 @@ jobs:
             cp gplaces.json /tmp/gp-before.json; node .github/ys.mjs || { echo "::warning::карта HoYoLAB не собралась"; cp /tmp/gp-before.json gplaces.json; }
             if node .github/gimg.mjs; then git add -A gp; save "Места в играх: снимки и карты на сайте"; REV=$(git rev-parse HEAD) node -e 'const f=require("fs"),j=JSON.parse(f.readFileSync("gplaces.json"));if(!require("child_process").execSync("git status --porcelain gp").length&&j.rev!==process.env.REV){j.rev=process.env.REV;f.writeFileSync("gplaces.json",JSON.stringify(j))}'; save "Места в играх: адрес снимков на CDN"; else echo "::warning::снимки не собрались, оставляю прошлые"; git checkout -- gplaces.json; fi
           fi
+          if [ $W = all ] || [ $W = guess ] || [ "$GITHUB_EVENT_NAME" = push ]; then node .github/games.mjs guess && save "Угадай по признакам: оружие и персонажи"; fi
           if [ $W = all ] || [ $W = steam ]; then node .github/games.mjs steam; save "Кадры игр"; fi
           if [ $W = all ] || [ $W = snd ]; then node .github/games.mjs snd; save "Саундтреки игр"; fi
