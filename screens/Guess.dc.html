@@ -15,7 +15,8 @@
 .gzic img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));animation:gzFloat 4s ease-in-out infinite}
 .gzic img:nth-child(2){animation-delay:-1.3s}.gzic img:nth-child(3){animation-delay:-2.6s}
 @keyframes gzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.gzhead{display:grid;gap:4px;font-size:10px;font-weight:700;color:#8E8E93;text-transform:uppercase;letter-spacing:.3px;text-align:center}
+.gzhead{display:grid;gap:4px;font-size:9px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
+.gzhead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gzrow{display:grid;gap:4px;align-items:stretch;animation:uzUp .3s ease backwards}
 .gzimg{width:48px;height:48px;border-radius:12px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .gzimg img{width:100%;height:100%;object-fit:contain}
@@ -63,7 +64,7 @@
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;padding:0 10px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:{{leftColor}}">{{leftText}}</div>
 </div>
 <div style="margin-top:14px;flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:8px" id="uz-gz-list">
-<div class="gzhead" style="grid-template-columns:{{grid}}"><span>{{what}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><span>{{c}}</span></sc-for></div>
+<div class="gzhead" style="grid-template-columns:{{grid}}"><span>{{firstCol}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><span>{{c}}</span></sc-for></div>
 <sc-if value="{{empty}}" hint-placeholder-val="{{true}}"><div style="margin-top:40px;text-align:center;font-size:15px;line-height:1.4;color:#98989F">{{emptyText}}</div></sc-if>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
 <div class="gzrow" style="grid-template-columns:{{grid}}">
@@ -173,7 +174,7 @@ return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view === 'play',
 games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…',
-gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => c[0]) : [],
+gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => ({ 'Телосложение': 'Рост', 'Режимы огня': 'Огонь', 'Редкость от': 'Редкость' })[c[0]] || c[0]) : [], firstCol: set && set.what === 'персонажа' ? 'Герой' : 'Пушка',
 grid: '48px repeat(' + (set ? set.cols.length : 4) + ',minmax(0,1fr))',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Напиши название внизу и выбери из списка. Каждая попытка показывает подсказки.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
