@@ -38,12 +38,25 @@ if (!existsSync(mf) || !existsSync(td)) {
   }
 }
 src[mf.slice(3)] = 'https://act.hoyolab.com/ys/app/interactive-map/';
-// места с вики: их карта ровно вдвое мельче официальной
-if (!M.ys) for (const p of j.places) if (p[0] === mi) { p[2] = R4(fx(p[2] * M.w * 2 - 17134)); p[3] = R4(fy(p[3] * M.h * 2 - 9981)); }
-j.maps[mi] = { g: 'genshin', n: 'Тейват', img: mf, w: W, h: H, km: 0, s: 0.4, t: td, ys: ver };
 // ---------- названия: самая маленькая область карты, куда попала точка
 const areas = []; const walk = (l, up) => l.forEach((a) => { areas.push({ n: a.name, up, x0: Math.min(a.l_x, a.r_x), x1: Math.max(a.l_x, a.r_x), y0: Math.min(a.l_y, a.r_y), y1: Math.max(a.l_y, a.r_y) }); walk(a.children || [], a.name); });
 walk((await json('v1/map/map_anchor/list' + Q)).list, '');
+// места с вики: их карта мельче официальной и сдвинута. Масштаб и сдвиг находим по названиям, которые есть на обеих картах
+if (!M.ys) {
+  const nm = (x) => x.toLowerCase().replace(/ё/g, 'е').replace(/[«»"']/g, '').trim(), by = new Map(areas.map((a) => [nm(a.n), a])), P = [];
+  for (const p of j.places) { const a = p[0] === mi && by.get(nm(p[1])); if (a) P.push([p[2] * M.w, p[3] * M.h, (a.x0 + a.x1) / 2, (a.y0 + a.y1) / 2]); }
+  const fit = (u, v) => {
+    let best = [];
+    for (const a of P) for (const b of P) { if (b[u] - a[u] < 1500) continue; const k = (b[v] - a[v]) / (b[u] - a[u]); if (k < 1 || k > 4) continue; const t = a[v] - k * a[u], n = P.filter((p) => Math.abs(k * p[u] + t - p[v]) < 100); if (n.length > best.length) best = n; }
+    const c = (i) => best.reduce((x, p) => x + p[i], 0) / best.length, mx = c(u), my = c(v), k = best.reduce((x, p) => x + (p[u] - mx) * (p[v] - my), 0) / best.reduce((x, p) => x + (p[u] - mx) ** 2, 0);
+    return { n: best.length, k, t: my - k * mx };
+  };
+  const X = fit(0, 2), Y = fit(1, 3); console.log('привязка вики', P.length, X, Y);
+  if (X.n < 120 || Y.n < 120 || Math.abs(X.k / Y.k - 1) > 0.02) throw new Error('карты не сошлись');
+  for (const p of j.places) if (p[0] === mi) { p[2] = R4(fx(p[2] * M.w * X.k + X.t)); p[3] = R4(fy(p[3] * M.h * Y.k + Y.t)); }
+  j.places = j.places.filter((p) => p[2] > 0 && p[2] < 1 && p[3] > 0 && p[3] < 1);
+}
+j.maps[mi] = { g: 'genshin', n: 'Тейват', img: mf, w: W, h: H, km: 0, s: 0.4, t: td, ys: ver };
 const REG = { 1: 'Мондштадт', 2: 'Ли Юэ', 3: 'Инадзума', 4: 'Сумеру', 8: 'Фонтейн', 11: 'Натлан', 13: 'Нод-Край', 16: 'Снежная' };
 const nameOf = (p) => {
   const x = p.x_pos, y = p.y_pos, size = (a) => (a.x1 - a.x0) * (a.y1 - a.y0), d = (a) => Math.hypot((a.x0 + a.x1) / 2 - x, (a.y0 + a.y1) / 2 - y);
@@ -52,8 +65,10 @@ const nameOf = (p) => {
   return a ? a.n + (r && r !== a.n ? ', ' + r : '') : r || 'Тейват';
 };
 // ---------- точки: сундуки всех видов и телепорты, поровну по регионам и не ближе 90 единиц друг к другу
-const LAB = new Set([17, 44, 45, 46, 269, 838, 723, 366, 596, 3]), PER = 125, LIM = 330;
-const list = (await json('v1/map/point/list' + Q)).point_list.filter((p) => LAB.has(p.label_id) && p.z_level === 0 && REG[p.area_id] && !skip.has(String(p.id)));
+const LAB = new Set([17, 44, 45, 46, 269, 838, 723, 366, 596, 3]), PER = 125, LIM = 750;
+// неподходящие снимки запоминаем, чтобы не качать их каждую неделю
+const no = new Set(existsSync('gp/ys-no.json') ? JSON.parse(readFileSync('gp/ys-no.json', 'utf8')) : []);
+const list = (await json('v1/map/point/list' + Q)).point_list.filter((p) => LAB.has(p.label_id) && p.z_level === 0 && REG[p.area_id] && !skip.has(String(p.id)) && !no.has(p.id));
 // порядок постоянный: одни и те же точки остаются в игре от недели к неделе
 const h = (n) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; return (x * 2246822519) >>> 0; };
 list.sort((a, b) => h(a.id) - h(b.id));
@@ -69,10 +84,10 @@ for (const reg of Object.keys(REG)) {
       if (!i?.img || !/^https:\/\/[a-z0-9.-]+\.(hoyoverse|mihoyo|hoyolab)\.com\//.test(i.img)) return;
       const b = (await bin(i.img + '?x-oss-process=image/resize,w_1800/quality,q_92/format,jpg', 2)) || (await bin(i.img, 2)); if (!b) return;
       try {
-        const m = await sharp(b).metadata(), wide = m.width / m.height > 1.55; if (m.width < 900 || m.width / m.height < 1.2) return;
-        const c = await sharp(b).extract(wide ? { left: Math.round(m.width * 0.165), top: Math.round(m.height * 0.03), width: Math.round(m.width * 0.67), height: Math.round(m.height * 0.87) } : { left: Math.round(m.width * 0.05), top: Math.round(m.height * 0.05), width: Math.round(m.width * 0.9), height: Math.round(m.height * 0.87) }).toBuffer();
+        const m = await sharp(b).metadata(), wide = m.width / m.height > 1.55; if (m.width < 900 || m.width / m.height < 1.2) { no.add(p.id); return; }
+        const c = await sharp(b).extract(wide ? { left: Math.round(m.width * 0.165), top: Math.round(m.height * 0.07), width: Math.round(m.width * 0.67), height: Math.round(m.height * 0.83) } : { left: Math.round(m.width * 0.05), top: Math.round(m.height * 0.05), width: Math.round(m.width * 0.9), height: Math.round(m.height * 0.87) }).toBuffer();
         // тёмные, одноцветные и размытые кадры пропускаем
-        const s = await sharp(c).greyscale().stats(), g = s.channels[0]; if (g.mean < 82 || g.mean > 215 || g.stdev < 30 || s.entropy < 6.7 || s.sharpness < 1.2) return;
+        const s = await sharp(c).greyscale().stats(), g = s.channels[0]; if (g.mean < 82 || g.mean > 215 || g.stdev < 30 || s.entropy < 6.7 || s.sharpness < 1.2) { no.add(p.id); return; }
         if (got.length >= PER || got.some((k) => Math.hypot(k.x_pos - p.x_pos, k.y_pos - p.y_pos) < 90)) return;
         await sharp(c).resize({ width: 1100, withoutEnlargement: true }).webp({ quality: 70 }).toFile('gp/' + f);
       } catch { return; }
@@ -84,6 +99,7 @@ for (const reg of Object.keys(REG)) {
 }
 if (out.length < 300) throw new Error('мало снимков: ' + out.length);
 j.places = j.places.filter((p) => !(p[0] === mi && /\/ys-/.test(p[4][0]))).concat(out.map((p) => [mi, nameOf(p), R4(fx(p.x_pos)), R4(fy(p.y_pos)), ['gp/ys-' + p.id + '.webp']]));
+writeFileSync('gp/ys-no.json', JSON.stringify([...no]));
 writeFileSync('gp/sources.json', JSON.stringify(src, null, 1));
 writeFileSync('gplaces.json', JSON.stringify(j));
 console.log('готово: снимков HoYoLAB', out.length, 'запросов', asked, 'всего мест', j.places.length);

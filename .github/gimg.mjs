@@ -10,7 +10,7 @@ const id = (u) => createHash('sha1').update(u).digest('hex').slice(0, 12);
 const j = JSON.parse(readFileSync('gplaces.json', 'utf8'));
 const src = existsSync('gp/sources.json') ? JSON.parse(readFileSync('gp/sources.json', 'utf8')) : {};
 mkdirSync('gp', { recursive: true });
-const seen = new Map(), used = new Set(['sources.json']);
+const seen = new Map(), used = new Set(['sources.json', 'ys-no.json']);
 // карты
 for (const m of j.maps) {
   if (!/^https/.test(m.img)) { used.add(m.img.slice(3)); if (m.t) used.add(m.t.slice(3)); continue; }
