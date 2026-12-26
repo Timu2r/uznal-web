@@ -26,8 +26,10 @@
 .gphint{transform:translateX(-50%);animation:gpHint 2.4s ease-in-out infinite}
 @keyframes gpHint{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
 .gpi{position:absolute;inset:0;z-index:560;background:#000000;overflow:hidden;transform-origin:30px 120px;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s ease,border-radius .6s}
-.gpi .gpii{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity .7s ease,transform 3.4s cubic-bezier(.2,.6,.2,1)}
-.gpi.p .gpii,.gpi.f .gpii{opacity:1;transform:scale(1)}
+.gpi .gpib{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.2);opacity:0;transition:opacity .7s ease}
+.gpi .gpii{position:absolute;left:12px;right:12px;top:50%;width:calc(100% - 24px);height:auto;max-height:calc(100% - 140px);object-fit:contain;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);opacity:0;transform:translateY(-50%) scale(.92);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.gpi.p .gpii,.gpi.f .gpii{opacity:1;transform:translateY(-50%) scale(1)}
+.gpi.p .gpib,.gpi.f .gpib{opacity:1}
 .gpi::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(0,0,0,.7));pointer-events:none}
 .gpil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;color:#FFFFFF;text-shadow:0 6px 30px rgba(0,0,0,.7);transition:opacity .35s,transform .5s}
 .gpil span{font-size:64px;line-height:1;animation:gpRound .9s cubic-bezier(.2,.9,.25,1.25) both;background:linear-gradient(180deg,#FFFFFF,#7CF5E4);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -117,7 +119,7 @@
 </sc-if>
 <sc-if value="{{introOn}}" hint-placeholder-val="{{false}}">
 <div class="gpi {{introCls}}" aria-hidden="true">
-<sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><img class="gpii" src="{{pic}}" alt=""></sc-if>
+<sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><img class="gpib" src="{{pic}}" alt="" referrerpolicy="no-referrer"><img class="gpii" src="{{pic}}" alt="" referrerpolicy="no-referrer"></sc-if>
 <div class="gpil"><span>{{roundLabel}}</span><small>{{roundSub}}</small></div>
 <div class="gpibar"><i></i></div>
 </div>

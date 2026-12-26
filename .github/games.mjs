@@ -1,6 +1,7 @@
 // Игры для «Узнал?»: кадры и ролики из Steam (games.json), саундтреки (gsnd.json), места на картах PUBG, Fortnite и Genshin (gplaces.json).
 // Снимки мест и координаты: вики на Fandom (CC BY-SA). Запускается раз в неделю и вручную.
 import { writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = { headers: { 'user-agent': 'uznal-game/1.0 (https://github.com/Timu2r/uznal-web)' } };
 const get = async (u, n = 4) => { for (let i = 0; i < n; i++) { try { const r = await fetch(u, UA); if (r.ok) return await r.json(); if (r.status === 429 || r.status === 403) await sleep(20000); } catch {} await sleep(2500); } return null; };
@@ -177,7 +178,8 @@ const PUBGM = [
 ];
 if (want('guess')) {
   const out = { v: 1 };
-  const fp = (w, f) => `https://${w}.fandom.com/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, '_'))}`;
+  const DB = { pubg: 'battlegrounds_gamepedia_en' };
+  const fp = (w, f) => { let n = f.replace(/ /g, '_'); n = n[0].toUpperCase() + n.slice(1); const h = createHash('md5').update(n).digest('hex'); return `https://static.wikia.nocookie.net/${DB[w] || w}/images/${h[0]}/${h.slice(0, 2)}/${encodeURIComponent(n)}`; };
   out.pubg = { name: 'PUBG Mobile', what: 'оружие', cols: [['Тип', 'eq'], ['Патроны', 'eq'], ['Магазин', 'num'], ['Режимы огня', 'set']], items: PUBGM.map(([n, t, a, m, f, i]) => ({ n, v: [t, a, m, f.split(',')], img: fp('pubg', i) })) };
   // Genshin: играбельные персонажи, поля из карточки персонажа и русское имя из «Other Languages»
   {

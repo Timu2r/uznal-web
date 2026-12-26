@@ -30,6 +30,18 @@
 .gzsug button{width:100%;display:flex;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:14px;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .gzsug button:active{background:rgba(255,255,255,.08)}
 .gzsug img{width:38px;height:38px;object-fit:contain;flex:none}
+.gzpk{flex:none;height:46%;min-height:250px;display:flex;flex-direction:column;margin:0 -20px -20px;padding:10px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
+.gzchips::-webkit-scrollbar{display:none}
+.gzchip{flex:none;height:30px;padding:0 12px;border-radius:15px;border:0;background:#2C2C2E;color:#D1D1D6;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.gzchip.on{background:#2DD4BF;color:#062B26}
+.gzgrid{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start;padding-bottom:6px}
+.gzti{position:relative;border:0;padding:6px 4px 7px;border-radius:16px;background:#1F1F22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:transform .12s;min-width:0}
+.gzti:active{transform:scale(.93)}
+.gzti img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}
+.gzti span{width:100%;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#E5E5EA}
+.gzti.used{opacity:.28;pointer-events:none}
+.gzq{flex:1;min-width:0;height:40px;box-sizing:border-box;border-radius:20px;border:0;background:#1F1F22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#FFFFFF;padding:0 14px 0 36px;font-size:15px;outline:none}
 .gzwin{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;animation:uzFade .3s ease both}
 .gzcard{width:100%;background:#1C1C1E;border-radius:32px 32px 0 0;padding:22px 20px 24px;box-sizing:border-box;text-align:center;animation:uzUp .45s cubic-bezier(.2,.8,.2,1) both}
 .gzbig{width:150px;height:150px;margin:0 auto;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(45,212,191,.35));animation:gzPop .7s cubic-bezier(.2,.9,.25,1.35) .1s backwards}
@@ -42,7 +54,7 @@
 <div style="display:contents">
 <div style="display:flex;align-items:center"><a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
 <div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай по <span style="color:{{accent}}">признакам</span></div>
-<div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Называешь вариант, и игра показывает, какие признаки совпали. Зелёный: точно, жёлтый: почти, стрелка: больше или меньше.</div>
+<div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Выбираешь вариант по картинке, и игра показывает, какие признаки совпали. Зелёный: точно, жёлтый: почти, стрелка: больше или меньше.</div>
 <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{games}}" as="g" hint-placeholder-count="3">
 <button onClick="{{g.pick}}" class="gzt" style="background:{{g.bg}}">
@@ -73,14 +85,14 @@
 </div>
 </sc-for>
 </div>
-<div style="position:relative;flex:none">
-<sc-if value="{{sugOn}}" hint-placeholder-val="{{false}}">
-<div class="gzsug"><sc-for list="{{sug}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer">{{o.n}}</button></sc-for></div>
-</sc-if>
-<div style="display:flex;gap:8px">
-<input id="uz-gz-q" value="{{query}}" onChange="{{onInput}}" placeholder="{{ph}}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" style="flex:1;min-width:0;height:54px;box-sizing:border-box;border-radius:27px;border:0;background:#1C1C1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#FFFFFF;padding:0 20px;font-size:16px;outline:none">
-<button onClick="{{giveUp}}" style="flex:none;height:54px;padding:0 16px;border-radius:27px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;cursor:pointer">Сдаюсь</button>
+<div class="gzpk">
+<div style="display:flex;gap:8px;align-items:center">
+<div style="position:relative;flex:1;min-width:0;display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:13px;top:12px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="uz-gz-q" value="{{query}}" onChange="{{onInput}}" placeholder="{{ph}}" autocomplete="off" autocorrect="off" spellcheck="false" class="gzq"></div>
+<button onClick="{{giveUp}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;cursor:pointer">Сдаюсь</button>
 </div>
+<div class="gzchips"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="gzchip {{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
+<div class="gzgrid" id="uz-gz-grid"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>{{o.n}}</span></button></sc-for>
+<sc-if value="{{gridEmpty}}" hint-placeholder-val="{{false}}"><div style="grid-column:1/-1;padding:20px 0;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if></div>
 </div>
 </div>
 </sc-if>
@@ -107,7 +119,7 @@ super(props);
 const p = UZ.params || {};
 this.game = p.game || '';
 this.max = 8;
-this.state = { view: this.game ? 'play' : 'pick', data: null, fail: false, query: '', tried: [], over: false, won: false, gained: 0 };
+this.state = { view: this.game ? 'play' : 'pick', data: null, fail: false, query: '', cat: '', tried: [], over: false, won: false, gained: 0 };
 }
 componentDidMount() {
 const load = UZ._guess || (UZ._guess = fetch('./guess.json?v=' + encodeURIComponent((UZ.version || '') + '')).then((r) => r.json()).catch(() => null));
@@ -167,7 +179,9 @@ const keys = d ? ['pubg', 'genshin', 'fortnite'].filter((k) => d[k] && d[k].item
 const games = keys.map((k) => ({ name: d[k].name, sub: k === 'genshin' ? pl(d[k].items.length, 'персонаж', 'персонажа', 'персонажей') : pl(d[k].items.length, 'вид оружия', 'вида оружия', 'видов оружия'), bg: BG[k], icons: d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 3).map((x) => this.pic(x.img, 160)), pick: () => UZ.go('Guess', { game: k }) }));
 if (keys.length > 1) games.push({ name: 'Вперемешку', sub: 'Каждый раунд новая игра', bg: BG.all, icons: [], pick: () => UZ.go('Guess', { game: 'all' }) });
 const q = this.norm(s.query), items = set ? set.items : [];
-const sug = q && !s.over ? items.filter((x) => !s.tried.includes(x.n) && (this.norm(x.n).includes(q) || (x.en && this.norm(x.en).includes(q)))).sort((a, b) => this.norm(a.n).indexOf(q) - this.norm(b.n).indexOf(q)).slice(0, 7) : [];
+const cats = []; items.forEach((x) => { const c = [].concat(x.v[0])[0]; if (c != null && c !== '' && !cats.includes(c)) cats.push(c); });
+const chips = cats.length > 1 && cats.length <= 30 ? [{ t: 'Все', on: s.cat ? '' : 'on', pick: () => this.setState({ cat: '' }) }].concat(cats.map((c) => ({ t: String(c), on: s.cat === c ? 'on' : '', pick: () => this.setState({ cat: s.cat === c ? '' : c }) }))) : [];
+const shown = items.filter((x) => (!s.cat || [].concat(x.v[0])[0] === s.cat) && (!q || this.norm(x.n).includes(q) || (x.en && this.norm(x.en).includes(q))));
 const byN = new Map(items.map((x) => [x.n, x]));
 const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 120), cells: this.cells(it).map((c, i) => ({ ...c, d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
 const left = this.max - s.tried.length;
@@ -178,9 +192,9 @@ games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь
 gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => ({ 'Телосложение': 'Рост', 'Режимы огня': 'Огонь', 'Редкость от': 'Редкость' })[c[0]] || c[0]) : [], firstCol: set && set.what === 'персонажа' ? 'Герой' : 'Пушка',
 grid: '48px repeat(' + (set ? set.cols.length : 4) + ',minmax(0,1fr))',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
-empty: !rows.length, emptyText: set ? 'Напиши название внизу и выбери из списка. Каждая попытка показывает подсказки.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
-rows, sug: sug.map((x) => ({ n: x.n, img: this.pic(x.img, 80), pick: () => this.try(x) })), sugOn: sug.length > 0,
-query: s.query, ph: set ? (set.what === 'персонажа' ? 'Имя персонажа' : 'Название оружия') : '',
+empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + (set.what === 'персонажа' ? 'персонажа' : 'оружие') + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
+rows, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
+query: s.query, ph: 'Поиск',
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
 over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 400) } : { n: '', img: '' },
