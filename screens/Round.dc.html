@@ -14,6 +14,19 @@ body{margin:0;background:#000000}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button{font-family:inherit}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+.rvopt{animation:uzUp .4s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 50%;-webkit-tap-highlight-color:transparent}
+.rvopt:active{transform:scale(.95)}
+.rvopt:nth-child(2){animation-delay:.05s}.rvopt:nth-child(3){animation-delay:.1s}.rvopt:nth-child(4){animation-delay:.15s}
+.rdimg{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.rdimg::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:24px;background:radial-gradient(130% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55));z-index:2}
+.rdstep{height:8px!important;border-radius:4px!important;position:relative;overflow:hidden;transition:background .4s}
+.rdstep::after{content:'';position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:rvShine 2.2s linear infinite}
+@keyframes rvShine{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.rdopen{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(45,212,191,.1);box-shadow:inset 0 0 0 1px rgba(45,212,191,.25);color:#C9FFF6!important}
+.rdhint{background:linear-gradient(135deg,rgba(255,224,102,.22),rgba(255,176,32,.18))!important;box-shadow:inset 0 0 0 1px rgba(255,214,10,.35),0 6px 20px rgba(255,176,32,.2);transition:transform .15s}
+.rdhint:active{transform:scale(.9)}
+.rdno{transition:transform .15s}.rdno:active{transform:scale(.96)}
+
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
@@ -34,30 +47,30 @@ button{font-family:inherit}
 <div style="margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
 <div style="display:flex;flex-direction:column;gap:6px">
-<div style="height:6px;border-radius:3px;background:{{s.bar}}"></div>
+<div class="rdstep" style="height:6px;border-radius:3px;background:{{s.bar}}"></div>
 <div style="font-size:12px;font-weight:600;color:{{s.text}}">{{s.label}}</div>
 </div>
 </sc-for>
 </div>
-<div style="margin-top:14px;flex:1 1 auto;min-height:200px;max-height:380px;animation:uzZoom .45s ease both;box-sizing:border-box;border-radius:24px;background:#1C1C1E;border:1px solid {{frame}};overflow:hidden;position:relative">
+<div style="margin-top:14px;flex:1 1 auto;min-height:200px;max-height:380px;animation:uzZoom .45s ease both;box-sizing:border-box;border-radius:24px;background:#1C1C1E;border:1px solid {{frame}};overflow:hidden;position:relative" class="rdimg">
 <div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.2)"></div>
 <sc-if value="{{plainImg}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:contain;background-repeat:no-repeat;background-position:center"></div></sc-if>
 <sc-if value="{{zoomImg}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="width:100%;aspect-ratio:16/9;flex:none;overflow:hidden;position:relative"><div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:cover;background-position:center;transform-origin:{{zo}};transform:scale({{zs}});transition:transform {{zt}} cubic-bezier(.3,.7,.2,1)"></div></div></div></sc-if>
 <sc-if value="{{cutImg}}" hint-placeholder-val="{{false}}"><svg viewBox="{{cut.v}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><svg x="0" y="0" width="{{cut.w}}" height="{{cut.h}}" viewBox="{{cut.i}}" overflow="hidden"><image href="{{cut.u}}" x="0" y="0" width="{{cut.W}}" height="{{cut.H}}"></image></svg></svg></sc-if>
 </div>
-<div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#98989F">
+<div style="margin-top:12px;display:flex;justify-content:center;font-size:13px"><div class="rdopen">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2L14 2M12 14L15 11M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
 {{openText}}
-</div>
+</div></div>
 <div style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
-<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:15px;font-weight:600;color:{{o.color}};text-decoration:none;opacity:{{o.op}};transition:opacity .25s,background .25s,border-color .25s;animation:{{o.anim}}">{{o.t}}</a>
+<a href="#" onClick="{{o.pick}}" class="rvopt" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:15px;font-weight:600;color:{{o.color}};text-decoration:none;opacity:{{o.op}};transition:opacity .25s,background .25s,border-color .25s;animation:{{o.anim}}">{{o.t}}</a>
 </sc-for>
 </div>
 <div aria-hidden="true" style="flex:1 0 16px"></div>
 <div class="uz-next" style="display:flex;align-items:center;gap:12px">
-<button onClick="{{hint}}" aria-label="{{hintAria}}" style="position:relative;width:48px;height:48px;flex:none;padding:0;border-radius:50%;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{hintOp}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-6px;right:-6px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #000000;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center;gap:2px">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFD60A" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
-<button onClick="{{giveUp}}" style="flex:1;height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#98989F;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">Не знаю</button>
+<button onClick="{{hint}}" aria-label="{{hintAria}}" class="rdhint" style="position:relative;width:48px;height:48px;flex:none;padding:0;border-radius:50%;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{hintOp}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-6px;right:-6px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #000000;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center;gap:2px">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFD60A" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
+<button onClick="{{giveUp}}" class="rdno" style="flex:1;height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#98989F;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">Не знаю</button>
 </div>
 <sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>

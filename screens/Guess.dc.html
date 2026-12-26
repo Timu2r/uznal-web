@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Угадай по признакам</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.gzt{position:relative;width:100%;border:0;border-radius:22px;overflow:hidden;color:#FFFFFF;text-align:left;cursor:pointer;padding:0;min-height:112px;animation:uzUp .4s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .15s}
+.gzt:active{transform:scale(.97)}
+.gzt:nth-child(2){animation-delay:.06s}.gzt:nth-child(3){animation-delay:.12s}
+.gzic{position:absolute;right:-8px;top:50%;display:flex;gap:4px;transform:translateY(-50%) rotate(-8deg)}
+.gzic img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));animation:gzFloat 4s ease-in-out infinite}
+.gzic img:nth-child(2){animation-delay:-1.3s}.gzic img:nth-child(3){animation-delay:-2.6s}
+@keyframes gzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gzhead{display:grid;gap:4px;font-size:10px;font-weight:700;color:#8E8E93;text-transform:uppercase;letter-spacing:.3px;text-align:center}
+.gzrow{display:grid;gap:4px;align-items:stretch;animation:uzUp .3s ease backwards}
+.gzimg{width:48px;height:48px;border-radius:12px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.gzimg img{width:100%;height:100%;object-fit:contain}
+.gzc{min-height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;text-align:center;font-size:10.5px;font-weight:700;line-height:1.15;color:#FFFFFF;word-break:break-word;animation:gzFlip .55s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 50%;backface-visibility:hidden}
+.gzc.y{background:linear-gradient(160deg,#25B36F,#137148);box-shadow:0 0 14px rgba(37,179,111,.35)}
+.gzc.p{background:linear-gradient(160deg,#E7A520,#9C6A08)}
+.gzc.n{background:linear-gradient(160deg,#B7393A,#6E1C1D)}
+.gzc i{font-style:normal;font-size:15px;line-height:1;margin-top:1px}
+@keyframes gzFlip{0%{transform:perspective(300px) rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.gzsug{position:absolute;left:0;right:0;bottom:62px;z-index:20;max-height:300px;overflow-y:auto;background:rgba(28,28,30,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);padding:6px}
+.gzsug button{width:100%;display:flex;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:14px;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.gzsug button:active{background:rgba(255,255,255,.08)}
+.gzsug img{width:38px;height:38px;object-fit:contain;flex:none}
+.gzwin{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;animation:uzFade .3s ease both}
+.gzcard{width:100%;background:#1C1C1E;border-radius:32px 32px 0 0;padding:22px 20px 24px;box-sizing:border-box;text-align:center;animation:uzUp .45s cubic-bezier(.2,.8,.2,1) both}
+.gzbig{width:150px;height:150px;margin:0 auto;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(45,212,191,.35));animation:gzPop .7s cubic-bezier(.2,.9,.25,1.35) .1s backwards}
+@keyframes gzPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.gzpts{display:inline-block;animation:gzPop .6s cubic-bezier(.2,.9,.25,1.4) .45s backwards}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<sc-if value="{{picking}}" hint-placeholder-val="{{false}}">
+<div style="display:contents">
+<div style="display:flex;align-items:center"><a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
+<div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай по <span style="color:{{accent}}">признакам</span></div>
+<div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Называешь вариант, и игра показывает, какие признаки совпали. Зелёный: точно, жёлтый: почти, стрелка: больше или меньше.</div>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" class="gzt" style="background:{{g.bg}}">
+<span class="gzic" aria-hidden="true"><sc-for list="{{g.icons}}" as="i" hint-placeholder-count="3"><img src="{{i}}" alt="" referrerpolicy="no-referrer" loading="lazy"></sc-for></span>
+<span style="position:absolute;left:16px;right:120px;bottom:14px;display:block"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1.1;text-transform:uppercase">{{g.name}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#E5E5EA">{{g.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{noData}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;font-size:14px;color:#98989F;text-align:center">{{noText}}</div></sc-if>
+<div style="flex:1"></div>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Данные и картинки: вики по PUBG Mobile, PUBG, Genshin Impact и Fortnite на Fandom, CC BY-SA</div>
+</div>
+</sc-if>
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<div style="display:contents">
+<div style="display:flex;align-items:center;gap:10px">
+<button onClick="{{exit}}" aria-label="Выйти" style="width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="flex:1;min-width:0;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gameName}}</div><div style="margin-top:2px;font-size:13px;color:#98989F">Угадай {{what}}</div></div>
+<div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;padding:0 10px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:{{leftColor}}">{{leftText}}</div>
+</div>
+<div style="margin-top:14px;flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:8px" id="uz-gz-list">
+<div class="gzhead" style="grid-template-columns:{{grid}}"><span>{{what}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><span>{{c}}</span></sc-for></div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{true}}"><div style="margin-top:40px;text-align:center;font-size:15px;line-height:1.4;color:#98989F">{{emptyText}}</div></sc-if>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
+<div class="gzrow" style="grid-template-columns:{{grid}}">
+<div class="gzimg" title="{{r.n}}"><img src="{{r.img}}" alt="{{r.n}}" referrerpolicy="no-referrer"></div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><div class="gzc {{c.k}}" style="animation-delay:{{c.d}}s">{{c.t}}<i>{{c.a}}</i></div></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="position:relative;flex:none">
+<sc-if value="{{sugOn}}" hint-placeholder-val="{{false}}">
+<div class="gzsug"><sc-for list="{{sug}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer">{{o.n}}</button></sc-for></div>
+</sc-if>
+<div style="display:flex;gap:8px">
+<input id="uz-gz-q" value="{{query}}" onChange="{{onInput}}" placeholder="{{ph}}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" style="flex:1;min-width:0;height:54px;box-sizing:border-box;border-radius:27px;border:0;background:#1C1C1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#FFFFFF;padding:0 20px;font-size:16px;outline:none">
+<button onClick="{{giveUp}}" style="flex:none;height:54px;padding:0 16px;border-radius:27px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;cursor:pointer">Сдаюсь</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{over}}" hint-placeholder-val="{{false}}">
+<div class="gzwin">
+<div class="gzcard">
+<img class="gzbig" src="{{ans.img}}" alt="{{ans.n}}" referrerpolicy="no-referrer">
+<div style="margin-top:10px;font-size:13px;color:#98989F">{{verdict}}</div>
+<div style="margin-top:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase">{{ans.n}}</div>
+<div style="margin-top:6px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;color:{{ptsColor}}"><span class="gzpts">+{{gained}}</span></div>
+<div style="margin-top:16px;display:flex;gap:8px">
+<a href="{{homeHref}}" style="height:56px;flex:1;box-sizing:border-box;border-radius:34px;background:#2C2C2E;display:flex;align-items:center;justify-content:center;color:#FFFFFF;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Меню</a>
+<button onClick="{{next}}" style="flex:1;height:56px;border-radius:34px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Дальше</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const p = UZ.params || {};
+this.game = p.game || '';
+this.max = 8;
+this.state = { view: this.game ? 'play' : 'pick', data: null, fail: false, query: '', tried: [], over: false, won: false, gained: 0 };
+}
+componentDidMount() {
+const load = UZ._guess || (UZ._guess = fetch('./guess.json?v=' + encodeURIComponent((UZ.version || '') + '')).then((r) => r.json()).catch(() => null));
+load.then((d) => {
+if (this.gone) return;
+if (!d) { UZ._guess = null; this.setState({ fail: true }); return; }
+let g = this.game;
+if (g === 'all') { const k = Object.keys(d).filter((x) => d[x] && d[x].items); g = k[Math.floor(Math.random() * k.length)]; this.mix = true; }
+const set = g && d[g];
+if (this.state.view === 'play' && !set) { this.setState({ data: d, view: 'pick' }); return; }
+this.g = g; this.set = set;
+if (set) { const l = set.items; let a = l[Math.floor(Math.random() * l.length)]; const last = UZ._guessLast || []; for (let i = 0; i < 6 && last.includes(a.n); i++) a = l[Math.floor(Math.random() * l.length)]; this.ans = a; UZ._guessLast = last.concat(a.n).slice(-12); }
+this.setState({ data: d });
+});
+}
+componentWillUnmount() { this.gone = true; }
+componentDidRender(root) {
+const el = root && root.querySelector('#uz-gz-list');
+if (el && this.scrollTo !== this.state.tried.length) { this.scrollTo = this.state.tried.length; el.scrollTop = 0; }
+}
+pic(u, w) { if (!u) return ''; return /Special:FilePath/.test(u) ? u + '?width=' + w : u + '/revision/latest/scale-to-width-down/' + w; }
+norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
+cells(it) {
+const a = this.ans, cols = this.set.cols;
+return cols.map(([, kind], i) => {
+const v = it.v[i], t = a.v[i];
+if (kind === 'num') {
+const ok = v === t, near = !ok && Math.abs(v - t) <= Math.max(1, Math.abs(t) * 0.15);
+return { t: String(v), a: ok ? '' : v < t ? '↑' : '↓', k: ok ? 'y' : near ? 'p' : 'n' };
+}
+if (kind === 'set') {
+const A = [].concat(v), B = [].concat(t), same = A.length === B.length && A.every((x) => B.includes(x)), some = A.some((x) => B.includes(x));
+return { t: A.join(', '), a: '', k: same ? 'y' : some ? 'p' : 'n' };
+}
+return { t: String(v), a: '', k: v === t ? 'y' : 'n' };
+});
+}
+try(it) {
+const s = this.state;
+if (s.over || !this.ans || s.tried.includes(it.n)) return;
+const tried = [it.n].concat(s.tried), win = it.n === this.ans.n;
+UZ.vibrate(win ? 'success' : 'light');
+if (win || tried.length >= this.max) this.end(win, tried); else this.setState({ tried, query: '' });
+}
+end(win, tried) {
+const n = tried.length, pts = win ? Math.max(1, 7 - n) : 0;
+this.setState({ tried, query: '', over: true, won: win, gained: pts });
+UZ.roundDone({ ok: win, pts, answer: this.ans.n, img: this.pic(this.ans.img, 400), mode: 'Угадай по признакам', game: 'Игры' });
+UZ.last.next = ['Guess', { game: this.mix ? 'all' : this.g }];
+}
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF', s = this.state, d = s.data, set = this.set, ny = this.props.newYear ?? false;
+const BG = { pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', all: 'linear-gradient(120deg,#0F2E2A,#061412)' };
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return n + ' ' + (x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c); };
+const keys = d ? ['pubg', 'genshin', 'fortnite'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
+const games = keys.map((k) => ({ name: d[k].name, sub: k === 'genshin' ? pl(d[k].items.length, 'персонаж', 'персонажа', 'персонажей') : pl(d[k].items.length, 'вид оружия', 'вида оружия', 'видов оружия'), bg: BG[k], icons: d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 3).map((x) => this.pic(x.img, 160)), pick: () => UZ.go('Guess', { game: k }) }));
+if (keys.length > 1) games.push({ name: 'Вперемешку', sub: 'Каждый раунд новая игра', bg: BG.all, icons: [], pick: () => UZ.go('Guess', { game: 'all' }) });
+const q = this.norm(s.query), items = set ? set.items : [];
+const sug = q && !s.over ? items.filter((x) => !s.tried.includes(x.n) && (this.norm(x.n).includes(q) || (x.en && this.norm(x.en).includes(q)))).sort((a, b) => this.norm(a.n).indexOf(q) - this.norm(b.n).indexOf(q)).slice(0, 7) : [];
+const byN = new Map(items.map((x) => [x.n, x]));
+const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 120), cells: this.cells(it).map((c, i) => ({ ...c, d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
+const left = this.max - s.tried.length;
+return {
+accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
+picking: s.view === 'pick', playing: s.view === 'play',
+games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…',
+gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => c[0]) : [],
+grid: '48px repeat(' + (set ? set.cols.length : 4) + ',minmax(0,1fr))',
+leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
+empty: !rows.length, emptyText: set ? 'Напиши название внизу и выбери из списка. Каждая попытка показывает подсказки.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
+rows, sug: sug.map((x) => ({ n: x.n, img: this.pic(x.img, 80), pick: () => this.try(x) })), sugOn: sug.length > 0,
+query: s.query, ph: set ? (set.what === 'персонажа' ? 'Имя персонажа' : 'Название оружия') : '',
+onInput: (e) => this.setState({ query: e.target.value }),
+giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
+over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 400) } : { n: '', img: '' },
+verdict: s.won ? 'Угадал за ' + pl(s.tried.length, 'попытку', 'попытки', 'попыток') : 'Правильный ответ', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
+exit: () => UZ.go(UZ.session ? 'Main' : 'Guess', {}),
+next: () => UZ.next('Guess', { game: this.mix ? 'all' : this.g })
+};
+}
+}
+</script>
+</body>
+</html>

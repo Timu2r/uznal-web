@@ -16,6 +16,40 @@
 .gps::-webkit-scrollbar{display:none}
 .gps img{display:block;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;-webkit-user-drag:none;user-select:none;animation:uzFade .3s ease both}
 @media (min-width:900px){#root[data-screen="GamePlaces"]{max-width:1000px}.gpw{flex-direction:row;align-items:center;gap:14px;min-height:0}.gpb{height:min(100%,473px);max-height:none}.gpc{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(180px,280px)!important}}
+.gpbm{flex:1 1 0;max-height:none;min-height:340px}
+.gpmini{position:absolute;left:10px;top:10px;z-index:520;width:42%;max-width:220px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#1C1C1E;cursor:zoom-in;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-origin:0 0}
+.gpmini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.gpmini.hid{transform:scale(.6);opacity:0}
+.gpmini.pop{animation:gpMini .5s cubic-bezier(.2,.9,.25,1.2) backwards}
+.gpmini:active{transform:scale(.96)}
+@keyframes gpMini{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.gphint{transform:translateX(-50%);animation:gpHint 2.4s ease-in-out infinite}
+@keyframes gpHint{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.gpi{position:absolute;inset:0;z-index:560;background:#000000;overflow:hidden;transform-origin:30px 120px;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s ease,border-radius .6s}
+.gpi .gpii{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity .7s ease,transform 3.4s cubic-bezier(.2,.6,.2,1)}
+.gpi.p .gpii,.gpi.f .gpii{opacity:1;transform:scale(1)}
+.gpi::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(0,0,0,.7));pointer-events:none}
+.gpil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;color:#FFFFFF;text-shadow:0 6px 30px rgba(0,0,0,.7);transition:opacity .35s,transform .5s}
+.gpil span{font-size:64px;line-height:1;animation:gpRound .9s cubic-bezier(.2,.9,.25,1.25) both;background:linear-gradient(180deg,#FFFFFF,#7CF5E4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gpil small{font-size:15px;letter-spacing:3px;color:#C9FFF6;font-style:normal;font-weight:800;animation:uzFade .6s .25s both}
+.gpi.p .gpil,.gpi.f .gpil{opacity:0;transform:scale(1.4)}
+@keyframes gpRound{0%{transform:scale(2.4) skewX(-8deg);opacity:0;filter:blur(10px)}60%{transform:scale(.94);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+.gpibar{position:absolute;z-index:2;left:24px;right:24px;bottom:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;opacity:0;transition:opacity .3s}
+.gpibar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#2DD4BF,#A7F3EA)}
+.gpi.p .gpibar{opacity:1}.gpi.p .gpibar i{width:100%;transition:width 2.4s linear}
+.gpi.f{transform:scale(.36);opacity:0;border-radius:60px;pointer-events:none}
+.gpk{position:relative;width:30px;height:30px}
+.gpk-me i{position:absolute;inset:7px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 0 3px #062B26,0 0 0 5px #2DD4BF,0 0 18px rgba(45,212,191,.8);animation:gpDrop .35s cubic-bezier(.2,.9,.25,1.3) both}
+.gpk-me::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #2DD4BF;animation:gpPulse 1.6s ease-out infinite}
+.gpk-ok svg{position:absolute;left:3px;bottom:13px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(255,214,10,.7));animation:gpFlag .7s .5s cubic-bezier(.2,.9,.25,1.3) both;transform-origin:50% 100%}
+.gpk-ok b{position:absolute;left:9px;bottom:9px;width:12px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);animation:uzFade .4s .6s both}
+@keyframes gpDrop{0%{transform:translateY(-26px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gpPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes gpFlag{0%{transform:translateY(-40px) scale(.3);opacity:0}70%{transform:translateY(2px) scale(1.08);opacity:1}100%{transform:none}}
+.gpline{stroke-dasharray:2 9;stroke-linecap:round;animation:gpDash .9s linear infinite,uzFade .5s .4s both}
+@keyframes gpDash{to{stroke-dashoffset:-22}}
+.gppts{display:inline-block;animation:gpPts .6s .9s cubic-bezier(.2,.9,.25,1.4) both}
+@keyframes gpPts{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
 .gpn::before{display:none!important}
 .gpm .leaflet-image-layer,.gpm .leaflet-tile{image-rendering:auto}
 </style>
@@ -46,26 +80,25 @@
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
 </div>
 <div class="gpw">
-<div class="gpb" onClick="{{openPic}}" role="button" aria-label="Открыть снимок на весь экран" style="background:#1C1C1E;cursor:zoom-in">
-<sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><div id="uz-gp-pic" class="gps" data-uz-gesture="1"><img src="{{pic}}" alt="Снимок места" draggable="false"></div></sc-if>
-<sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">{{loadText}}</div></sc-if>
-<sc-if value="{{panHint}}" hint-placeholder-val="{{false}}"><div class="gpg" style="position:absolute;left:10px;top:10px;pointer-events:none;border-radius:12px;padding:7px 11px;font-size:13px;color:#FFFFFF">Листай снимок вбок</div></sc-if>
-<span class="gpg" aria-hidden="true" style="position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M21 3l-7 7M3 21l7-7M9 21H3v-6"/></svg></span>
-</div>
-<div class="gpb" style="background:#0E1C26">
+<div class="gpb gpbm" style="background:#0E1C26">
 <div id="uz-gp-map" class="gpm" data-uz-keep="1" style="position:absolute;inset:0;cursor:crosshair"></div>
+<div class="gpmini {{miniCls}}" onClick="{{openPic}}" role="button" aria-label="Открыть снимок на весь экран">
+<sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><img src="{{pic}}" alt="Снимок места" draggable="false"></sc-if>
+<sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;font-size:11px;color:#98989F">{{loadText}}</div></sc-if>
+<span class="gpg" aria-hidden="true" style="position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M21 3l-7 7M3 21l7-7M9 21H3v-6"/></svg></span>
+</div>
 <div style="position:absolute;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:6px">
 <button onClick="{{zoomIn}}" aria-label="Приблизить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">+</button>
 <button onClick="{{zoomOut}}" aria-label="Отдалить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
 </div>
 <sc-if value="{{mapWait}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:400;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">Загружаю карту…</div></sc-if>
-<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="gpg" style="position:absolute;left:10px;bottom:10px;z-index:500;pointer-events:none;border-radius:12px;padding:7px 11px;font-size:13px;color:#FFFFFF">Нажми туда, где это снято</div></sc-if>
+<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="gpg gphint" style="position:absolute;left:50%;bottom:12px;z-index:500;pointer-events:none;border-radius:999px;padding:8px 14px;font-size:13px;color:#FFFFFF;white-space:nowrap">Нажми туда, где это снято</div></sc-if>
 </div>
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:10px;background:#1C1C1E;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px;animation:uzUp .35s ease both">
 <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2">{{placeName}}</div><div style="margin-top:3px;font-size:13px;color:#98989F">{{distText}}</div></div>
-<div style="flex:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{ptsColor}}">+{{gained}}</div>
+<div style="flex:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{ptsColor}}"><span class="gppts">+{{gained}}</span></div>
 </div>
 </sc-if>
 <div style="flex:none;height:12px" aria-hidden="true"></div>
@@ -80,6 +113,13 @@
 <button onClick="{{next}}" style="flex:1;height:56px;border-radius:34px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Дальше</button>
 </div>
 </sc-if>
+</div>
+</sc-if>
+<sc-if value="{{introOn}}" hint-placeholder-val="{{false}}">
+<div class="gpi {{introCls}}" aria-hidden="true">
+<sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><img class="gpii" src="{{pic}}" alt=""></sc-if>
+<div class="gpil"><span>{{roundLabel}}</span><small>{{roundSub}}</small></div>
+<div class="gpibar"><i></i></div>
 </div>
 </sc-if>
 <sc-if value="{{big}}" hint-placeholder-val="{{false}}">
@@ -103,10 +143,11 @@ const p = UZ.params || {};
 this.fix = p.fix || null;
 this.game = p.game || (UZ.session ? 'all' : '');
 this.limit = this.fix ? 45 : 60;
-this.state = { view: this.fix || this.game ? 'play' : 'pick', t: this.limit, spot: null, pin: null, loading: true, fail: false, gained: 0, d: 0, big: false, art: {}, n: {} };
+if (UZ.session && UZ.session.round) this.round = UZ.session.round; else if (this.fix || this.game) this.round = UZ._gpN = (UZ._gpN || 0) + 1; else UZ._gpN = 0;
+this.state = { view: this.fix || this.game ? 'play' : 'pick', t: this.limit, intro: this.fix || this.game ? 'l' : null, spot: null, pin: null, loading: true, fail: false, gained: 0, d: 0, big: false, art: {}, n: {} };
 }
 componentDidMount() {
-const C = UZ.C;
+const C = UZ.C; this.born = Date.now();
 if (this.state.view === 'pick') {
 C.loadGPlaces().then((g) => {
 if (!g || this.gone) return;
@@ -121,26 +162,26 @@ return;
 // раунд начинается, когда есть и снимок, и карта; если снимок не открылся, берём другое место
 const open = (s, left) => {
 if (this.gone) return;
-if (!s) { this.setState({ fail: true }); return; }
+if (!s) { this.setState({ fail: true, intro: null }); return; }
 this.moved = false; this.setState({ spot: s, ready: false, wide: false, panned: false });
 const pic = C.loadPic(s.src).then((u) => { s.img = u; if (!this.gone) this.setState({ ready: true }); });
 const map = C.loadPic(s.map.img).then((u) => { s.mapUrl = u; if (!this.gone) this.setState({ mapOk: true }); });
-Promise.all([pic, map]).then(() => { if (this.gone) return; this.setState({ loading: false }); if (!this.fix) C.warmGPlace(this.game); }).catch(() => {
+Promise.all([pic, map]).then(() => { if (this.gone) return; this.setState({ loading: false }); this.intro(); if (!this.fix) C.warmGPlace(this.game); }).catch(() => {
 if (this.gone) return;
-if (left > 0) (this.fix ? Promise.resolve(s) : C.pickGPlace(this.game)).then((x) => open(x, left - 1)); else this.setState({ fail: true });
+if (left > 0) (this.fix ? Promise.resolve(s) : C.pickGPlace(this.game)).then((x) => open(x, left - 1)); else this.setState({ fail: true, intro: null });
 });
 };
 (this.fix ? C.gplaceOf(this.fix) : C.pickGPlace(this.game)).then((s) => open(s, 2));
 // в батле раунд не ждёт вечно: через 20 секунд время пойдёт в любом случае
-if (this.fix) this.late = setTimeout(() => { if (!this.gone && this.state.loading) this.setState({ loading: false }); }, 20000);
+if (this.fix) this.late = setTimeout(() => { if (!this.gone && this.state.loading) this.setState({ loading: false, intro: null }); }, 20000);
 this.iv = setInterval(() => {
 const s = this.state;
-if (s.view !== 'play' || s.loading || !s.spot) return;
+if (s.view !== 'play' || s.loading || !s.spot || s.intro) return;
 if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
 }
-componentWillUnmount() { this.gone = true; clearInterval(this.iv); clearTimeout(this.late); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
+componentWillUnmount() { this.gone = true; (this.it || []).forEach(clearTimeout); clearInterval(this.iv); clearTimeout(this.late); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
 // карта-картинка: общий план одной картинкой, у Тейвата крупный план догружается плитками
 buildMap(el, m) {
 const L = UZ.L, W = m.w, H = m.h, b = [[-H, 0], [0, W]];
@@ -181,13 +222,14 @@ if (this.drawn === key && this.drawnM === m) return;
 this.drawn = key; this.drawnM = m;
 this.layer.clearLayers();
 const at = (p) => [-p[1] * m.h, p[0] * m.w];
-const icon = (c) => L.divIcon({ className: '', iconSize: [26, 34], iconAnchor: [13, 33], html: '<svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33s11-11.5 11-20A11 11 0 002 13c0 8.5 11 20 11 20z" fill="' + c + '" stroke="#000000" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#000000"/></svg>' });
-if (s.pin) L.marker(at(s.pin), { icon: icon('#2DD4BF'), interactive: false }).addTo(this.layer);
+const me = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="gpk gpk-me"><i></i></div>' });
+const ok = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 24], html: '<div class="gpk gpk-ok"><b></b><svg width="24" height="34" viewBox="0 0 24 34"><path d="M4 33V3" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3h15l-4 6 4 6H5z" fill="#FFD60A" stroke="#1A1400" stroke-width="1.4" stroke-linejoin="round"/></svg></div>' });
+if (s.pin) L.marker(at(s.pin), { icon: me, interactive: false }).addTo(this.layer);
 if (s.view === 'done') {
 const t = at([s.spot.x, s.spot.y]);
-if (s.pin) L.polyline([at(s.pin), t], { color: '#FFFFFF', weight: 2, dashArray: '5 5' }).addTo(this.layer);
-L.marker(t, { icon: icon('#FFD60A'), interactive: false }).addTo(this.layer);
-setTimeout(() => { if (!this.gmap) return; this.touched = true; this.gmap.invalidateSize({ animate: false }); const z = this.gmap.getMinZoom() + 1.6; if (s.pin) this.gmap.fitBounds([at(s.pin), t], { paddingTopLeft: [40, 50], paddingBottomRight: [78, 30], maxZoom: z }); else this.gmap.setView(t, z); }, 120);
+if (s.pin) L.polyline([at(s.pin), t], { color: '#FFFFFF', weight: 3, opacity: 0.95, className: 'gpline' }).addTo(this.layer);
+L.marker(t, { icon: ok, interactive: false, zIndexOffset: 500 }).addTo(this.layer);
+setTimeout(() => { if (!this.gmap) return; this.touched = true; this.gmap.invalidateSize({ animate: false }); const z = this.gmap.getMinZoom() + 2.2; if (s.pin) this.gmap.flyToBounds([at(s.pin), t], { paddingTopLeft: [40, 60], paddingBottomRight: [70, 40], maxZoom: z, duration: 1.2 }); else this.gmap.flyTo(t, z, { duration: 1.2 }); }, 150);
 }
 }
 // снимок заполняет квадрат по высоте, широкий можно листать вбок (пальцем или мышкой); начинаем с середины
@@ -228,6 +270,15 @@ setTimeout(() => { if (this.bmap === map) { fit(); map.fitBounds(b, { animate: f
 };
 im.src = src;
 }
+// начало раунда: «Раунд N», снимок на весь экран, потом он уезжает в окошко над картой
+intro() {
+const t = (ms, f) => { (this.it = this.it || []).push(setTimeout(() => { if (!this.gone) f(); }, ms)); };
+const w = Math.max(0, 850 - (Date.now() - this.born));
+this.setState({ intro: 'l', mini: 'hid' });
+t(w, () => { this.setState({ intro: 'p' }); UZ.vibrate && UZ.vibrate('light'); });
+t(w + 2600, () => this.setState({ intro: 'f', mini: 'pop' }));
+t(w + 3200, () => { this.setState({ intro: null }); if (this.gmap) this.gmap.invalidateSize({ animate: false }); });
+}
 finish() {
 const s = this.state;
 if (s.view !== 'play' || !s.spot) return;
@@ -264,6 +315,7 @@ placeName: sp ? sp.name : '', distText: s.pin ? 'Мимо на ' + far : 'Мет
 zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.gmap.zoomOut(),
 exit: () => { if (UZ.session || this.fix) UZ.go('Main'); else UZ.go('GamePlaces', {}); },
 next: () => UZ.next('GamePlaces', { game: this.game || 'all' }),
+introOn: !!s.intro, introCls: s.intro || '', miniCls: s.intro ? 'hid' : (s.mini === 'pop' ? 'pop' : ''), roundLabel: this.round ? 'Раунд ' + this.round : 'Поехали', roundSub: m ? m.n : '',
 big: s.big, bigSrc: sp ? sp.img : '', bigH: (window.innerWidth || 390) > (window.innerHeight || 800) ? '100%' : '62%',
 openPic: () => { if (!s.ready || this.noOpen) return; this.setState({ big: true }); },
 bigIn: () => this.bmap && this.bmap.zoomIn(), bigOut: () => this.bmap && this.bmap.zoomOut(),
