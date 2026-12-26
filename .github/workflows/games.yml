@@ -5,17 +5,17 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: 'places, steam, snd или all'
+        description: 'places, img, steam, snd или all'
         default: all
   push:
     branches: [main]
-    paths: ['.github/games.mjs', '.github/workflows/games.yml']
+    paths: ['.github/games.mjs', '.github/gimg.mjs', '.github/workflows/games.yml']
 permissions:
   contents: write
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +23,11 @@ jobs:
           node-version: 20
       - run: |
           save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
-          W="${{ inputs.what || 'steam' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
-          if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; save "Места в играх"; fi
+          W="${{ inputs.what || 'img' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
+          if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; fi
+          if [ $W = all ] || [ $W = places ] || [ $W = img ]; then
+            mkdir -p /tmp/sharp && (cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1)
+            if node .github/gimg.mjs; then git add -A gp; save "Места в играх: снимки и карты на сайте"; else echo "::warning::снимки не собрались, оставляю прошлые"; git checkout -- gplaces.json; fi
+          fi
           if [ $W = all ] || [ $W = steam ]; then node .github/games.mjs steam; save "Кадры игр"; fi
           if [ $W = all ] || [ $W = snd ]; then node .github/games.mjs snd; save "Саундтреки игр"; fi
