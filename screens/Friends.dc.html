@@ -57,31 +57,37 @@
 
 <sc-if value="{{palOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{close}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
-<div role="dialog" aria-modal="true" aria-label="{{pal.name}}" style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#1C1C1E;border-radius:34px 34px 0 0;padding:10px 18px 18px">
-<div style="width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.3);margin:0 auto"></div>
-<div style="margin-top:14px;display:flex;align-items:center;gap:14px">
-<span style="position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:{{pal.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:27px">{{pal.ch}}<span style="position:absolute;right:1px;bottom:1px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:3px solid #1C1C1E;background:#30D158;opacity:{{pal.on}}"></span></span>
-<div style="flex:1;min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{pal.name}}</div><div style="margin-top:4px;font-size:14px;color:#98989F">{{pal.line}}</div></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="{{pal.name}}" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;background:#1C1C1E;border-radius:34px;border:0;padding:18px 16px 10px">
+<button onClick="{{close}}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:#2C2C2E;color:#D1D1D6;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="display:flex;align-items:center;gap:12px;padding-right:44px">
+<span style="position:relative;flex:none;width:52px;height:52px;border-radius:50%;background:{{pal.bg}};color:#A78BFA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px">{{pal.ch}}<span style="position:absolute;right:1px;bottom:1px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:3px solid #1C1C1E;background:#30D158;opacity:{{pal.on}}"></span></span>
+<div style="flex:1;min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{pal.name}}</div><div style="margin-top:3px;font-size:13px;color:#98989F">{{pal.line}}</div></div>
 </div>
-<div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:22px;background:rgba(120,120,128,.24)">
-<sc-for list="{{kinds}}" as="k" hint-placeholder-count="2"><button onClick="{{k.pick}}" aria-pressed="{{k.sel}}" style="height:40px;border-radius:20px;border:0;background:{{k.bg}};color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">{{k.name}}</button></sc-for>
+<div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="6">
+<button onClick="{{m.pick}}" aria-pressed="{{m.sel}}" class="uz-cat" style="height:clamp(76px,12vh,104px);padding:0;border:0;border-radius:18px;background:{{m.base}};color:#FFFFFF;text-align:left;cursor:pointer;box-shadow:{{m.ring}}">
+<sc-if value="{{m.vin}}" hint-placeholder-val="{{false}}"><span class="d" style="--cv:{{m.img}};left:40%;top:7%;width:70%;aspect-ratio:1"></span><span class="s" style="left:9%;top:10%;width:58%;aspect-ratio:1;background-image:{{m.img}}"></span></sc-if>
+<sc-if value="{{m.pic}}" hint-placeholder-val="{{true}}"><span class="p" style="background-image:{{m.img}};background-size:{{m.bs}};background-position:{{m.bp}};background-repeat:no-repeat"></span></sc-if>
+<span class="g"></span>
+<span style="position:absolute;left:10px;bottom:9px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px;line-height:1">{{m.name}}</span>
+</button>
+</sc-for>
 </div>
+<button onClick="{{duoPick}}" aria-pressed="{{duoSel}}" class="uz-tl uz-duo" style="--a:#0F4F43;--b:#051A17;margin-top:8px;width:100%;height:66px;box-sizing:border-box;border-radius:18px;border:0;display:flex;align-items:center;padding:0 14px;color:#FFFFFF;text-align:left;font-family:inherit;cursor:pointer"><span class="ar" aria-hidden="true"><span class="wd" style="background-image:{{duoArt}}"></span></span><span style="min-width:0;padding-right:128px"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;line-height:1;text-transform:uppercase;white-space:nowrap">Вордли вдвоём</span><span style="display:block;margin-top:4px;font-size:12px;line-height:1.2;color:#C3D3CF">Одно слово на двоих, ходите по очереди</span></span></button>
 <sc-if value="{{isB}}" hint-placeholder-val="{{true}}">
-<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-<sc-for list="{{modes}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" aria-pressed="{{m.sel}}" style="height:42px;border-radius:21px;border:0;background:{{m.bg}};color:{{m.c}};cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{m.name}}</button></sc-for>
-</div>
 <sc-if value="{{mIsG}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F">Режим</div>
 <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><sc-for list="{{mSubs}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:40px;padding:0 6px;border-radius:20px;border:0;background:{{c.bg}};color:{{c.c}};cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.name}}</button></sc-for></div>
 <sc-if value="{{mIsP}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F">Игра</div><div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{mGames}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:40px;padding:0 6px;border-radius:20px;border:0;background:{{c.bg}};color:{{c.c}};cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.name}}</button></sc-for></div></sc-if>
 </sc-if>
 </sc-if>
-<sc-if value="{{isD}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;height:90px;display:flex;align-items:center;font-size:14px;line-height:1.45;color:#98989F">Одно слово и шесть попыток на двоих. Ходите по очереди, видите буквы друг друга и советуете слова.</div></sc-if>
 <div style="margin-top:14px;font-size:15px;font-weight:600;color:#98989F">Сложность</div>
-<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:20px;background:rgba(120,120,128,.24)">
-<sc-for list="{{levels}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.sel}}" style="height:36px;border-radius:18px;border:0;background:{{l.bg}};color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px">{{l.name}}</button></sc-for>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:26px;background:rgba(120,120,128,.24)">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button onClick="{{l.pick}}" aria-pressed="{{l.sel}}" style="height:48px;border-radius:24px;border:0;background:{{l.bg}};color:#FFFFFF;cursor:pointer;padding:0;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px"><span style="display:block;font-size:14px">{{l.name}}</span><span style="display:block;font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:500;text-transform:none;font-size:12px;color:#D1D1D6">{{l.sub}}</span></button>
+</sc-for>
 </div>
-<button onClick="{{play}}" style="margin-top:18px;width:100%;height:54px;border-radius:27px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">Позвать</button>
+<button onClick="{{play}}" style="margin-top:16px;width:100%;height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer">{{playLbl}}</button>
 <button onClick="{{remove}}" style="margin-top:4px;width:100%;height:44px;border:0;background:transparent;color:#FF453A;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">{{removeLbl}}</button>
 </div>
 </sc-if>
@@ -93,10 +99,11 @@ constructor(props) { super(props); this.state = { pal: null, kind: 'b', mode: UZ
 componentDidMount() {
 this.fF = () => { if (!this.gone) this.forceUpdate(); };
 UZ.F.onChange = this.fF;
+this.offArt = UZ.C.onArt((a) => { if (!this.gone) this.setState({ art: a }); });
 UZ.F.load(UZ.F.state === 'sleep');
 this.iv = setInterval(() => { if (!document.hidden && UZ.F.state === 'ok') UZ.F.load(); }, 7000);
 }
-componentWillUnmount() { this.gone = true; clearInterval(this.iv); if (UZ.F.onChange === this.fF) UZ.F.onChange = null; }
+componentWillUnmount() { this.gone = true; this.offArt && this.offArt(); clearInterval(this.iv); if (UZ.F.onChange === this.fF) UZ.F.onChange = null; }
 async act(name, p, ok) { const n = await UZ.F.send(name, { id: p.id }); if (this.gone) return; UZ.vibrate(n === null ? 'error' : 'light'); this.setState({ msg: n === null ? 'Сервер не ответил, попробуй ещё раз' : (ok || ''), good: n !== null }); }
 renderVals() {
 const gSub = (cur, set, ac) => { const p = String(cur || '').split('-'), chip = (name, sel, v) => ({ name, sel: sel ? 'true' : 'false', bg: sel ? ac : '#2C2C2E', c: sel ? '#062B26' : '#FFFFFF', pick: () => { UZ.vibrate(); set(v); } }); const L = { games: [['Вперемешку', ''], ['Угадай место', 'place'], ['Кадр', 'frame'], ['Саундтрек', 'sound']], music: [['Вперемешку', ''], ['Обложка + звук', 'cover'], ['Трек по звуку', 'sound']], memes: [['Вперемешку', ''], ['Картинка', 'image'], ['Картинка + звук', 'sound']] }[p[0]]; return { isG: !!L, isP: p[0] === 'games' && p[1] === 'place', subs: (L || []).map(([n, k]) => chip(n, (p[1] || '') === k, k ? p[0] + '-' + k : p[0])), games: [chip('Все', !p[2], 'games-place'), chip('PUBG', p[2] === 'pubg', 'games-place-pubg'), chip('Genshin', p[2] === 'genshin', 'games-place-genshin'), chip('Fortnite', p[2] === 'fortnite', 'games-place-fortnite')] }; };
@@ -124,11 +131,11 @@ retry: F.state === 'sleep', retryLbl: s.busy ? 'Проверяем…' : 'Про
 hasRec: up && D.rec.length > 0, rec: D.rec.slice(0, 6).map((x, i) => ({ ...face(x), name: x.name, line: line(i), when: ago(x.t), lbl: x.sent ? 'Отправлено' : 'В друзья', c: x.sent ? '#8E8E93' : '#FFFFFF', ask: () => { if (!x.sent) this.act('ask', x, 'Заявка отправлена: ' + x.name); } })),
 palOpen: !!p, close: () => this.setState({ pal: null }),
 pal: p ? { ...face(p), name: p.name, on: up && p.on ? 1 : 0, line: (up && p.on ? 'В сети' : p.seen ? 'В игре ' + ago(p.seen) : 'Не в сети') + ' · ' + pl(p.pts, 'очко', 'очка', 'очков') } : { name: '', ch: '', bg: '', on: 0, line: '' },
-kinds: [['b', 'Батл 1 на 1'], ['d', 'Вордли вдвоём']].map(([k, name]) => ({ name, sel: s.kind === k, bg: seg(s.kind === k), pick: () => this.setState({ kind: k }) })),
-isB: s.kind === 'b', isD: s.kind === 'd',
-modes: UZ.B.MODES.map((m) => { const on = String(s.mode).split('-')[0] === m.k; return { name: m.name, sel: on, bg: on ? accent : '#2C2C2E', c: on ? '#062B26' : '#FFFFFF', pick: () => this.setState({ mode: String(s.mode).split('-')[0] === m.k ? s.mode : m.k }) }; }),
+isB: s.kind === 'b', playLbl: s.kind === 'b' ? 'Позвать на батл' : 'Позвать в Вордли',
+duoPick: () => { UZ.vibrate(); this.setState({ kind: 'd' }); }, duoSel: s.kind === 'd' ? 'true' : 'false', duoArt: "url('" + UZ.C.wordArt() + "')",
+modes: UZ.C.battleTiles(s.art).map((t) => { const cur = String(s.mode).split('-')[0] === t.k, sel = s.kind === 'b' && cur; return { ...t, sel: sel ? 'true' : 'false', ring: sel ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { UZ.vibrate(); this.setState({ kind: 'b', mode: cur ? s.mode : t.k }); } }; }),
 ...(() => { const g = gSub(s.mode, (v) => this.setState({ mode: v }), accent); return { mIsG: g.isG, mIsP: g.isP, mSubs: g.subs, mGames: g.games }; })(),
-levels: UZ.B.LEVELS.map((name, i) => ({ name, sel: s.level === i, bg: seg(s.level === i), pick: () => this.setState({ level: i }) })),
+levels: UZ.B.LEVELS.map((name, i) => ({ name, sub: s.kind === 'b' ? UZ.B.ROUNDS[i] + (i ? ' раундов' : ' раунда') : ['частые слова', 'посложнее', 'редкие слова'][i], sel: s.level === i ? 'true' : 'false', bg: seg(s.level === i), pick: () => { UZ.vibrate(); this.setState({ level: i }); } })),
 play: () => { if (!p) return; if (s.kind === 'b') { UZ.s.bMode = s.mode; UZ.s.bLevel = s.level; UZ.save(); } this.setState({ pal: null }); F.play(p, s.kind, s.mode, s.level); },
 removeLbl: s.sure ? 'Точно удалить? Нажми ещё раз' : 'Удалить из друзей',
 remove: () => { if (!p) return; if (!s.sure) { this.setState({ sure: true }); return; } this.setState({ pal: null, sure: false }); this.act('del', p, p.name + ' больше не в друзьях'); }

@@ -389,16 +389,7 @@ battleOpen: !!s.battle, closeBattle: () => this.setState({ battle: null }),
 battleSub: (() => { const w = UZ.s.battle, q = UZ.B.waiting()[0]; if (q) return 'Ещё идёт: ' + q.opp.name + ', раунд ' + Math.min(q.n, UZ.B.shownOp(q).length + 1) + ' из ' + q.n; return w && w.w + w.l + w.d ? 'Побед: ' + w.w + ', поражений: ' + w.l : 'Кто узнает больше?'; })(),
 openBattle: () => { UZ.vibrate(); this.setState({ battle: { m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 } }); this.offArt && this.offArt(); this.offArt = UZ.C.onArt((a) => this.setState({ art: a })); },
 ...(() => { const g = gSub(s.battle && s.battle.m, (v) => this.setState({ battle: { ...this.state.battle, m: v } }), accent); return { bIsG: g.isG, bIsP: g.isP, bSubs: g.subs, bGames: g.games }; })(),
-bModes: (() => {
-const A = s.art || { music: [], memes: [], games: [], places: [] }, u = (x) => x ? "url('" + x + "')" : 'none';
-const W = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><rect width="120" height="110" fill="#0E1615"/>' + ['УЗНАЛ', 'ВОРДЛ', 'СЛОВО'].map((w, r) => [...w].map((c, i) => { const f = r === 0 ? '#2DD4BF' : (r + i) % 3 === 0 ? '#D97706' : '#2A3337'; return '<rect x="' + (6 + i * 22) + '" y="' + (8 + r * 22) + '" width="19" height="19" rx="4" fill="' + f + '"/><text x="' + (15.5 + i * 22) + '" y="' + (22 + r * 22) + '" font-family="Arial" font-weight="800" font-size="12" text-anchor="middle" fill="' + (f === '#2DD4BF' ? '#062B26' : '#fff') + '">' + c + '</text>'; }).join('')).join('') + '</svg>').replace(/'/g, '%27') + "\")";
-const base = { random: '#123B36', music: '#33204A', memes: '#4A3F10', games: '#4A1826', places: '#12355C', wordle: '#0E1615' };
-return UZ.B.MODES.map((m) => {
-const img = m.k === 'places' ? cu(SG[1]) : m.k === 'wordle' ? W : m.k === 'random' ? [A.memes[1], A.music[1], A.games[1], SG[2]].map(u).join(',') : u((A[m.k] || [])[0]);
-const sel = !!s.battle && String(s.battle.m).split('-')[0] === m.k;
-return { name: m.name, img, vin: m.k === 'music', pic: m.k !== 'music', bs: m.k === 'random' ? '50% 50%' : 'cover', bp: m.k === 'random' ? '0 0,100% 0,0 100%,100% 100%' : 'center', base: base[m.k], sel: sel ? 'true' : 'false', ring: sel ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { UZ.vibrate(); this.setState({ battle: { ...s.battle, m: String(s.battle.m).split('-')[0] === m.k ? s.battle.m : m.k } }); } };
-});
-})(),
+bModes: UZ.C.battleTiles(s.art).map((t) => { const k = t.k, sel = !!s.battle && String(s.battle.m).split('-')[0] === k; return { ...t, sel: sel ? 'true' : 'false', ring: sel ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { UZ.vibrate(); this.setState({ battle: { ...s.battle, m: String(s.battle.m).split('-')[0] === k ? s.battle.m : k } }); } }; }),
 bLevels: UZ.B.LEVELS.map((name, i) => { const sel = !!s.battle && s.battle.l === i; return { name, sub: UZ.B.ROUNDS[i] + (i ? ' раундов' : ' раунда'), sel: sel ? 'true' : 'false', bg: sel ? '#636366' : 'transparent', pick: () => { UZ.vibrate(); this.setState({ battle: { ...s.battle, l: i } }); } }; }),
 bFind: () => { UZ.s.bMode = s.battle.m; UZ.s.bLevel = s.battle.l; UZ.save(); UZ.B.start(s.battle.m, s.battle.l, 'find'); },
 bHist: () => UZ.go('BattleHist'), bLive: UZ.B.waiting().length ? String(UZ.B.waiting().length) : '',
