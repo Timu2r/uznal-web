@@ -30,10 +30,12 @@
 .gzsug button{width:100%;display:flex;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:14px;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .gzsug button:active{background:rgba(255,255,255,.08)}
 .gzsug img{width:38px;height:38px;object-fit:contain;flex:none}
-.gzpk{flex:none;height:46%;min-height:250px;display:flex;flex-direction:column;margin:0 -20px -20px;padding:10px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.gzpk{flex:none;height:46%;min-height:180px;max-height:calc(100% - 150px);display:flex;flex-direction:column;margin:0 -20px -20px;padding:4px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
 .gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
 .gzchips::-webkit-scrollbar{display:none}
-.gzchip{flex:none;height:30px;padding:0 12px;border-radius:15px;border:0;background:#2C2C2E;color:#D1D1D6;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.gzgrab{flex:none;height:22px;margin:0 -14px 4px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
+.gzgrab i{width:40px;height:5px;border-radius:3px;background:#48484A}
+.gzchip{flex:none;height:30px;padding:0 12px;border-radius:15px;border:0;background:#2C2C2E;color:#D1D1D6;font-family:'Exo 2',sans-serif;font-style:italic;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
 .gzchip.on{background:#2DD4BF;color:#062B26}
 .gzgrid{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start;padding-bottom:6px}
 .gzti{position:relative;border:0;padding:6px 4px 7px;border-radius:16px;background:#1F1F22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:transform .12s;min-width:0}
@@ -85,7 +87,8 @@
 </div>
 </sc-for>
 </div>
-<div class="gzpk">
+<div class="gzpk" id="uz-gz-pk" style="height:{{pkH}}">
+<div class="gzgrab" id="uz-gz-grab" aria-hidden="true"><i></i></div>
 <div style="display:flex;gap:8px;align-items:center">
 <div style="position:relative;flex:1;min-width:0;display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:13px;top:12px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="uz-gz-q" value="{{query}}" onChange="{{onInput}}" placeholder="{{ph}}" autocomplete="off" autocorrect="off" spellcheck="false" class="gzq"></div>
 <button onClick="{{giveUp}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;cursor:pointer">Сдаюсь</button>
@@ -137,7 +140,16 @@ this.setState({ data: d });
 });
 }
 componentWillUnmount() { this.gone = true; }
+get pkH() { if (this._pkH) return this._pkH; let h = 0; try { h = Number(localStorage.getItem('uz_gz_h')) || 0; } catch (x) {} return (this._pkH = h >= 180 ? h + 'px' : '46%'); }
+set pkH(v) { this._pkH = v; }
 componentDidRender(root) {
+const pk = root && root.querySelector('#uz-gz-pk'), gb = root && root.querySelector('#uz-gz-grab');
+if (gb && !gb._uzD) { gb._uzD = 1; let y0 = 0, h0 = 0, on = false;
+const box = () => pk.parentElement.getBoundingClientRect().height;
+gb.addEventListener('pointerdown', (e) => { on = true; y0 = e.clientY; h0 = pk.getBoundingClientRect().height; try { gb.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+gb.addEventListener('pointermove', (e) => { if (!on) return; const h = Math.max(180, Math.min(box() - 150, h0 + (y0 - e.clientY))); pk.style.height = h + 'px'; });
+const up = () => { if (!on) return; on = false; const h = Math.round(pk.getBoundingClientRect().height); this.pkH = h + 'px'; try { localStorage.setItem('uz_gz_h', String(h)); } catch (x) {} };
+gb.addEventListener('pointerup', up); gb.addEventListener('pointercancel', up); }
 if (root) root.querySelectorAll('img').forEach((i) => { if (!i._uzE) { i._uzE = 1; i.addEventListener('error', () => { i.style.visibility = 'hidden'; }); } });
 const el = root && root.querySelector('#uz-gz-list');
 if (el && this.scrollTo !== this.state.tried.length) { this.scrollTo = this.state.tried.length; el.scrollTop = 0; }
@@ -196,7 +208,7 @@ gameName: set ? set.name : 'Угадай по признакам', what: set ? s
 grid: 'repeat(' + ((set ? set.cols.length : 4) + 1) + ',minmax(0,1fr))',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + (set.what === 'персонажа' ? 'персонажа' : 'оружие') + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
-rows, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
+rows, pkH: this.pkH, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
 query: s.query, ph: 'Поиск',
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
