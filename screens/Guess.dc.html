@@ -65,7 +65,7 @@
 </div>
 <sc-if value="{{noData}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;font-size:14px;color:#98989F;text-align:center">{{noText}}</div></sc-if>
 <div style="flex:1"></div>
-<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Данные и картинки: вики по PUBG Mobile, PUBG, Genshin Impact и Fortnite на Fandom, CC BY-SA</div>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Данные и картинки: вики по PUBG Mobile, PUBG, Genshin Impact, Fortnite и Rust на Fandom, CC BY-SA</div>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -173,9 +173,9 @@ UZ.last.next = ['Guess', { game: this.mix ? 'all' : this.g }];
 }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, d = s.data, set = this.set, ny = this.props.newYear ?? false;
-const BG = { pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', all: 'linear-gradient(120deg,#0F2E2A,#061412)' };
+const BG = { pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', rust: 'linear-gradient(120deg,#3A1A0E,#1A0B06)', all: 'linear-gradient(120deg,#0F2E2A,#061412)' };
 const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return n + ' ' + (x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c); };
-const keys = d ? ['pubg', 'genshin', 'fortnite'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
+const keys = d ? ['pubg', 'genshin', 'fortnite', 'rust'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
 const games = keys.map((k) => ({ name: d[k].name, sub: k === 'genshin' ? pl(d[k].items.length, 'персонаж', 'персонажа', 'персонажей') : pl(d[k].items.length, 'вид оружия', 'вида оружия', 'видов оружия'), bg: BG[k], icons: d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 3).map((x) => this.pic(x.img, 160)), pick: () => UZ.go('Guess', { game: k }) }));
 if (keys.length > 1) games.push({ name: 'Вперемешку', sub: 'Каждый раунд новая игра', bg: BG.all, icons: [], pick: () => UZ.go('Guess', { game: 'all' }) });
 const q = this.norm(s.query), items = set ? set.items : [];

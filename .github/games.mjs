@@ -236,6 +236,29 @@ if (want('guess')) {
     if (ok.length > 30) out.fortnite = { name: 'Fortnite', what: 'оружие', cols: [['Класс', 'eq'], ['Патроны', 'eq'], ['Редкость от', 'eq'], ['Магазин', 'num'], ['Урон', 'num'], ['Год', 'num']], items: ok };
     console.log('Fortnite оружия', ok.length, 'из', names.size);
   }
+  // Rust: огнестрел и луки из категории Ranged Weapon, поля из Infobox-Item
+  {
+    const FM = (x) => /full|auto/i.test(x) && !/semi/i.test(x) ? 'Автомат' : /semi/i.test(x) ? 'Полуавтомат' : /burst/i.test(x) ? 'Очередь' : /bolt|single|pump|break|manual/i.test(x) ? 'Одиночный' : x ? 'Другой' : '';
+    const RC = { low: 'Низкая', medium: 'Средняя', high: 'Высокая', 'very high': 'Очень высокая', none: 'Нет' };
+    const AM = (x) => /5\.56/.test(x) ? '5.56' : /pistol/i.test(x) ? 'Пистолетные' : /gauge|shell|buckshot|slug/i.test(x) ? 'Дробь' : /arrow/i.test(x) ? 'Стрелы' : /rocket/i.test(x) ? 'Ракеты' : /40mm|grenade/i.test(x) ? 'Гранаты' : /nail/i.test(x) ? 'Гвозди' : /bolt/i.test(x) ? 'Болты' : x ? 'Другие' : '';
+    const names = []; let k = '';
+    for (let i = 0; i < 4; i++) { const j = await api('rust', 'action=query&list=categorymembers&cmlimit=500&cmnamespace=0&cmtitle=' + encodeURIComponent('Category:Ranged Weapon') + (k ? '&cmcontinue=' + encodeURIComponent(k) : '')); names.push(...(j?.query?.categorymembers || []).map((x) => x.title)); k = j?.continue?.cmcontinue; if (!k) break; await sleep(300); }
+    const items = [];
+    for (const c of chunk(names, 20)) {
+      const j = await api('rust', 'action=query&prop=revisions|pageimages&piprop=original&rvprop=content&rvslots=main&rvsection=0&titles=' + encodeURIComponent(c.join('|')));
+      for (const p of Object.values(j?.query?.pages || {})) {
+        const w = p.revisions?.[0]?.slots?.main?.['*'] || p.revisions?.[0]?.['*'] || '', g = (k) => (new RegExp('\\|\\s*' + k + '\\s*=\\s*([^|}\\n]*)', 'i').exec(w) || [])[1]?.trim() || '';
+        if (!/Infobox-Item/i.test(w)) continue;
+        const am = AM((/\|\s*ammunition\s*=\s*(?:\{\{ItemCount\|)?([^|}\n]+)/i.exec(w) || [])[1] || ''), fm = FM(g('firemode')), cap = Number((/\d+/.exec(g('capacity')) || [])[0]), dm = Number((/\d+/.exec(g('dmgchest')) || [])[0]), rc = RC[g('recoil').toLowerCase()] || '';
+        const img = clean(p.original?.source || '');
+        if (!am || !fm || !cap || !dm || !img) { console.log('пропуск Rust', p.title); continue; }
+        items.push({ n: p.title, v: [am, fm, rc || '—', cap, dm], img });
+      }
+      await sleep(400);
+    }
+    if (items.length > 10) out.rust = { name: 'Rust', what: 'оружие', cols: [['Патроны', 'eq'], ['Режимы огня', 'eq'], ['Отдача', 'eq'], ['Магазин', 'num'], ['Урон', 'num']], items };
+    console.log('Rust оружия', items.length, 'из', names.length);
+  }
   writeFileSync('guess.json', JSON.stringify(out));
   console.log('guess.json', Object.keys(out).join(','));
 }
