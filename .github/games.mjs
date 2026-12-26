@@ -62,6 +62,19 @@ if (want('places')) {
     'Санок': ['a/a2/Sanhok_Minimap.jpg', 4, `Лагерь (Bootcamp)|480|480|0/06/Sanhok_Landmark_Bootcamp.jpg;Бхан|720|490|a/a0/Sanhok_Landmark_Bhan.jpg;Пещера|650|750|6/6d/Sanhok_Landmark_Cave.jpg;Доки|810|850|b/be/Sanhok_Landmark_Docks.jpg;Лакави|860|550|4/41/Sanhok_Landmark_Lakawi.jpg;Монгнай|775|190|3/34/Sanhok_Landmark_Mongnai.jpg;На Кхам|280|810|9/9f/Sanhok_Landmark_Na_Kham.jpg;Карьер|665|620|3/3c/Sanhok_Landmark_Quarry.jpg;Курорт Парадайз|615|335|3/33/Sanhok_Landmark_Resort.jpg;Тамбанг|195|710|b/b2/Sanhok_Landmark_Tambang.jpg;Руины|300|630|b/bf/Sanhok_Ruins_Reworked.jpg`]
   };
   for (const [n, [img, km, l]] of Object.entries(P)) { const m = maps.push({ g: 'pubg', n, img: PW + img, w: 1000, h: 1000, km, s: 1 }) - 1; for (const x of l.split(';')) { const [name, a, b, u] = x.split('|'); places.push([m, name, a / 1000, b / 1000, u.split(',').map((y) => PW + y)]); } }
+  // PUBG: у мест Эрангеля, Мирамара и Санока больше снимков. Страницу места на вики узнаём по снимку, который уже есть, и берём с неё остальные широкие кадры
+  for (const [pre, mi] of [['Erangel/', 0], ['Miramar/', 1], ['Sanhok/', 2]]) {
+    const pages = ((await api('pubg', 'action=query&list=allpages&aplimit=500&apprefix=' + encodeURIComponent(pre)))?.query?.allpages || []).map((p) => p.title);
+    const fl = new Map();
+    for (const c of chunk(pages, 40)) { const j = await api('pubg', 'action=query&prop=images&imlimit=500&titles=' + encodeURIComponent(c.join('|'))); for (const p of Object.values(j?.query?.pages || {})) fl.set(p.title, (p.images || []).map((i) => i.title)); await sleep(400); }
+    const own = (u) => 'File:' + decodeURIComponent(u.split('/').pop()).replace(/_/g, ' ');
+    const want = new Map();
+    for (const pl of places.filter((x) => x[0] === mi)) { const mine = new Set(pl[4].map(own)); for (const l of fl.values()) if (l.some((t) => mine.has(t))) for (const t of l) if (!mine.has(t) && !/icon|logo|minimap|emblem|badge|map|\.gif$|\.svg$/i.test(t)) { if (!want.has(pl)) want.set(pl, new Set()); want.get(pl).add(t); } }
+    const info = new Map();
+    for (const c of chunk([...new Set([...want.values()].flatMap((x) => [...x]))], 40)) { const j = await api('pubg', 'action=query&prop=imageinfo&iiprop=url|size&titles=' + encodeURIComponent(c.join('|'))); for (const p of Object.values(j?.query?.pages || {})) { const i = p.imageinfo?.[0]; if (i && i.width >= 900 && i.width > i.height * 1.2) info.set(p.title, clean(i.url)); } await sleep(400); }
+    let k2 = 0; for (const [pl, l] of want) { const u = [...l].map((t) => info.get(t)).filter(Boolean); for (const x of u) if (pl[4].length < 6 && !pl[4].includes(x)) { pl[4].push(x); k2++; } }
+    console.log('PUBG снимков добавлено', pre, k2);
+  }
   // PUBG: остальные карты берём с интерактивных карт вики (города и ориентиры), снимки со страниц этих мест
   for (const [title, n, km] of [['Vikendi', 'Викенди', 6], ['Karakin', 'Каракин', 2], ['Taego', 'Тэго', 8], ['Deston', 'Дестон', 8], ['Paramo', 'Парамо', 3], ['Haven', 'Хейвен', 1]]) {
     const f = await getmap('pubg', title); if (!f) { console.log('нет карты PUBG', title); continue; }
