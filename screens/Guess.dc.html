@@ -133,10 +133,10 @@ pic(u, w) { if (!u) return ''; return /Special:FilePath/.test(u) ? u + '?width='
 norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
 cells(it) {
 const a = this.ans, cols = this.set.cols;
-return cols.map(([, kind], i) => {
+return cols.map(([name, kind], i) => {
 const v = it.v[i], t = a.v[i];
 if (kind === 'num') {
-const ok = v === t, near = !ok && Math.abs(v - t) <= Math.max(1, Math.abs(t) * 0.15);
+const ok = v === t, near = !ok && Math.abs(v - t) <= (name === 'Год' ? 1 : Math.max(1, Math.abs(t) * 0.15));
 return { t: String(v), a: ok ? '' : v < t ? '↑' : '↓', k: ok ? 'y' : near ? 'p' : 'n' };
 }
 if (kind === 'set') {
