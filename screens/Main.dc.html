@@ -15,20 +15,11 @@ a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button{font-family:inherit}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
-.mrl{position:absolute;right:0;bottom:0;width:min(132px,calc(100% - 206px));height:84px;box-sizing:border-box;padding:0 10px 0 0;border-radius:20px;background:linear-gradient(135deg,#134E4A,#07211F);color:#FFFFFF;text-decoration:none;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;transition:transform .15s}
-.mrl:active{transform:scale(.96)}.mrl:hover{color:#FFFFFF}
-.mrl.ny{background:linear-gradient(135deg,#7F1D33,#2A0912)}
-.mrl b{position:relative;white-space:nowrap;font:italic 900 14px/1.08 'Exo 2',sans-serif;text-transform:uppercase;text-align:left}
-.mrl em{position:absolute;right:8px;top:8px;font:700 10px/1 Inter,system-ui,sans-serif;color:#FFD60A}
-.mrw{position:absolute;left:-16px;top:50%;width:54px;height:54px;margin-top:-27px}
-.mrw svg{display:block;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.16);animation:mrs 9s cubic-bezier(.3,0,.2,1) infinite}
-.mrw i{position:absolute;right:-6px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:9px solid #FFD60A;border-left:0}
-@keyframes mrs{0%{transform:none}45%,100%{transform:rotate(1080deg)}}
-.pt{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;border:0;border-radius:18px;background:#2C2C2E;color:#FFFFFF;text-align:left;text-decoration:none;cursor:pointer}
-.pt:hover{color:#FFFFFF}
-.pt i{flex:none;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center}
-.pt span{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.2}
-.pt b{flex:none;font:italic 900 22px/1 'Exo 2',sans-serif;color:#2DD4BF;white-space:nowrap}
+.pt{position:relative;overflow:hidden;height:92px;padding:0 14px 12px;border:0;border-radius:20px;color:#FFFFFF;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;transition:transform .15s}
+.pt:active{transform:scale(.97)}
+.pt::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 52%,rgba(255,255,255,.09) 52.4% 68%,transparent 68.4% 72%,rgba(255,255,255,.06) 72.4%)}
+.pt b{position:relative;font:italic 900 28px/1 'Exo 2',sans-serif}
+.pt span{position:relative;font:italic 900 14px/1.1 'Exo 2',sans-serif;text-transform:uppercase}
 </style>
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:#F0F3F3;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
@@ -65,9 +56,19 @@ button{font-family:inherit}
 <div style="display:inline-flex;align-items:center;gap:6px;background:#2A0E14;color:#FDA4AF;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17ZM12 22v-3"/></svg>Новогодний сезон</div>
 </sc-if>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:40px;line-height:.98;text-transform:uppercase">Во что<br>играем<span style="color:{{accent}}">?</span></div>
-<a href="{{L.prizes}}" aria-label="Крутить рулетку" class="mrl{{rlCls}}"><span class="mrw" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 54 54"><sc-for list="{{wheel}}" as="w" hint-placeholder-count="8"><path d="{{w.d}}" fill="{{w.c}}"/></sc-for><circle cx="27" cy="27" r="7" fill="#0B0D0E"/><circle cx="27" cy="27" r="3.4" fill="#FFFFFF"/></svg><i></i></span><b>Крутить<br>рулетку</b><sc-if value="{{freeSpin}}" hint-placeholder-val="{{true}}"><em>1 бесплатно</em></sc-if></a>
+<sc-if value="{{notNy}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:8px;font-size:13px;color:#8C9698">Выбери игру или доверься рандому</div>
+</sc-if>
 </div>
 
+
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<a href="PrizesNY.dc.html" style="position:relative;margin:14px 20px 0;height:56px;box-sizing:border-box;border-radius:18px;background:#1F0C12;border:1.5px solid #7F1D33;display:flex;align-items:center;gap:12px;padding:0 14px;text-decoration:none;color:#F0F3F3">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/></svg>
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">Новогодняя рулетка</span><span style="display:block;font-size:11px;color:#FDA4AF">Праздничные рамки и подарки до 31 декабря</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+</a>
+</sc-if>
 
 <div style="position:relative;margin:{{gridMargin}};display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
 <sc-for list="{{games}}" as="g" hint-placeholder-count="6">
@@ -235,8 +236,8 @@ button{font-family:inherit}
 <div style="flex:1"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase">{{uz.pointsFmt}} очков</div><div style="margin-top:4px;font-size:13px;color:#98989F">Их тратят на рулетку и магазин</div></div>
 <button onClick="{{closePanel}}" aria-label="Закрыть" style="width:36px;height:36px;border-radius:50%;border:none;background:#2C2C2E;color:#98989F;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
-<div style="margin-top:18px;display:flex;flex-direction:column;gap:6px">
-<sc-for list="{{earn}}" as="e" hint-placeholder-count="4"><button onClick="{{e.go}}" class="pt"><i style="background:{{e.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{e.color}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{e.icon}}"/></svg></i><span>{{e.t}}</span><b>{{e.v}}</b></button></sc-for>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{earn}}" as="e" hint-placeholder-count="4"><button onClick="{{e.go}}" class="pt" style="background:{{e.bg}}"><b>{{e.v}}</b><span>{{e.t}}</span></button></sc-for>
 </div>
 <div style="margin-top:16px;font-size:15px;font-weight:600;color:#98989F;">Последние</div>
 <div style="margin-top:6px">
@@ -305,21 +306,21 @@ bellRing: 'M10.268 21a2 2 0 0 0 3.464 0M22 8c0-2.3-.8-4.3-2-6M3.262 15.326A1 1 0
 };
 const sheets = {
 music: { name: 'Музыка', color: '#BF5AF2', tint: 'rgba(191,90,242,.18)', icon: IC.music, options: [
-['Трек по звуку', 'Напиши название', 'RoundMusic', IC.sound],
-['Угадай трек', '4 варианта', 'MemeSound', IC.image],
-['Трек по клипу', '4 варианта', 'RoundVideo', IC.video]] },
+['Трек по звуку', 'От 0,5 до 15 секунд, пишешь название', 'RoundMusic', IC.sound],
+['Угадай трек', 'Играет песня, 4 варианта с обложками', 'MemeSound', IC.image],
+['Трек по клипу', 'Кусочек клипа, 4 варианта ответа', 'RoundVideo', IC.video]] },
 memes: { name: 'Мемы', color: '#FFD60A', tint: 'rgba(255,214,10,.16)', icon: IC.meme, options: [
-['Видео', '4 варианта', 'RoundVideo', IC.video],
-['Картинка', '4 варианта', 'Round', IC.image],
-['Картинка + звук', '4 картинки', 'MemeSound', IC.sound],
-['Вперемешку', 'Всё сразу', 'Spin', IC.shuffle]] },
+['Видео', 'Кусочек видео-мема', 'RoundVideo', IC.video],
+['Картинка', 'Мем целиком, 4 варианта ответа', 'Round', IC.image],
+['Картинка + звук', 'Звук мема и 4 картинки', 'MemeSound', IC.sound],
+['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] },
 games: { name: 'Игры', color: '#FF375F', tint: 'rgba(255,55,95,.18)', icon: IC.pad, options: [
-['Видео', '4 варианта', 'RoundVideo', IC.video],
-['Угадай место', 'Метка на карте', 'GamePlaces', IC.pin],
-['Угадай по признакам', 'Оружие, герои, пилоты', 'Guess', IC.target],
-['Кадр из игры', '4 варианта', 'Round', IC.image],
-['Обложка + саундтрек', '4 обложки', 'MemeSound', IC.sound],
-['Вперемешку', 'Всё сразу', 'Spin', IC.shuffle]] }
+['Видео', 'Отрывок геймплея', 'RoundVideo', IC.video],
+['Угадай место', 'Снимок из игры, метка на карте', 'GamePlaces', IC.pin],
+['Угадай по признакам', 'Оружие, герои и пилоты Формулы-1', 'Guess', IC.target],
+['Кадр из игры', 'Кусочек кадра, который отъезжает', 'Round', IC.image],
+['Обложка + саундтрек', 'Играет музыка из игры, выбираешь обложку', 'MemeSound', IC.sound],
+['Вперемешку', 'Всё сразу, формат меняется каждый раунд', 'Spin', IC.shuffle]] }
 };
 // фон каждой кнопки: косые полосы с картинками, пластинка с обложкой, клетки с буквами
 const MA = s.ma || {}, cu = (u) => (u ? "url('" + u + "')" : 'none');
@@ -355,15 +356,14 @@ const wd = (new Date().getDay() + 6) % 7; const sn = UZ.view().streak; const pla
 return { n, bg: done ? 'rgba(255,159,10,.18)' : '#1C1C1E', border: done ? '#FF9F0A' : (today ? '#FF9F0A' : 'transparent'), borderStyle: today ? 'dashed' : 'solid', fill: done ? '#FF9F0A' : 'none', stroke: done ? '#FF9F0A' : (today ? '#FF9F0A' : '#636366'), label: today ? '#FF9F0A' : (done ? '#FFFFFF' : '#8E8E93') };
 });
 const sn2 = UZ.view().streak; const rewards = [['3 дня', '+20 очков', sn2 >= 3], ['7 дней', '+50 очков', sn2 >= 7], ['14 дней', 'Рамка «Огонь»', sn2 >= 14], ['30 дней', '+300 и значок', sn2 >= 30]].map((r) => ({ days: r[0], prize: r[1], bg: r[2] ? 'rgba(255,159,10,.18)' : '#2C2C2E', border: r[2] ? '#7C3A12' : 'transparent', color: r[2] ? '#FF9F0A' : '#FFFFFF' }));
-const earn = [['до +6', 'Угадай раунд', IC.check, '#30D158', () => this.setState({ panel: null })], ['+30', 'Выполни задание дня', IC.target, '#BF5AF2', () => UZ.go('Profile')], ['+100', 'Позови друга в игру', IC.users, '#0A84FF', () => UZ.go('Friends')], ['до +300', 'Заходи каждый день', IC.flame, '#FF9F0A', () => this.setState({ panel: 'streak' })]].map((e) => ({ v: e[0], t: e[1], icon: e[2], color: e[3], bg: e[3] + '26', go: () => { UZ.vibrate(); e[4](); } }));
-const wheel = ['#2DD4BF', '#134E4A', '#FFD60A', '#0F766E', '#F97066', '#134E4A', '#A78BFA', '#0F766E'].map((c, i) => { const p = (a) => (27 + 27 * Math.cos(a)).toFixed(2) + ' ' + (27 + 27 * Math.sin(a)).toFixed(2), a = i * Math.PI / 4; return { c, d: 'M27 27L' + p(a) + 'A27 27 0 0 1 ' + p(a + Math.PI / 4) + 'Z' }; });
+const earn = [['до +6', 'За раунд', '#0E6356,#06201D', () => this.setState({ panel: null })], ['+30', 'Задание дня', '#55278A,#170B27', () => UZ.go('Profile')], ['+100', 'За друга', '#124C80,#06182A', () => UZ.go('Friends')], ['до +300', 'За серию дней', '#7A4306,#241302', () => this.setState({ panel: 'streak' })]].map((e) => ({ v: e[0], t: e[1], bg: 'linear-gradient(150deg,' + e[2] + ')', go: () => { UZ.vibrate(); e[3](); } }));
 const history = (UZ.s.history.length ? UZ.s.history.slice(0, 4) : [{ t: 'Пока пусто. Сыграй раунд!', v: 0, when: '' }]).map((h) => ({ t: h.t, when: h.when, v: h.v ? (h.v > 0 ? '+' + h.v : '−' + Math.abs(h.v)) : '', color: h.v < 0 ? '#FF453A' : accent }));
 const remind = s.remind
 ? { label: 'Напомним', icon: IC.bellRing, bg: '#2A1214', border: '#F87171', color: '#FCA5A5' }
 : { label: 'Напомнить', icon: IC.bell, bg: 'transparent', border: '#2A3236', color: '#F0F3F3' };
 const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
 return {
-accent, ny, wheel, rlCls: ny ? ' ny' : '', freeSpin: UZ.s.freeSpin !== new Date().toISOString().slice(0, 10), L, tiles, games, nav, sheet, week, rewards, earn, history, remind,
+accent, ny, notNy: !ny, L, tiles, games, nav, sheet, week, rewards, earn, history, remind,
 bg: ny ? '#060A0D' : '#07090A', qTop: ny ? 70 : 40,
 headPad: ny ? '26px 20px 8px' : '16px 20px 8px',
 titleMargin: ny ? '12px 20px 0' : '22px 20px 0',

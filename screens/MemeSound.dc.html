@@ -14,7 +14,7 @@ body{margin:0;background:#000000}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button,input{font-family:inherit}
 input::placeholder{color:#8E8E93}
-.gtv{flex:1 1 0;min-height:104px;max-height:230px;margin-top:16px;display:flex;align-items:center;justify-content:center}
+.gtv{--fx:566px;flex:none;height:clamp(100px,calc(var(--uz-h,100vh) - var(--uz-st,0px) - var(--fx)),230px);margin-top:16px;display:flex;align-items:center;justify-content:center}
 .gtb{position:relative;height:100%;aspect-ratio:1.46}
 .gtb>span{position:absolute;right:0;top:4%;height:92%;aspect-ratio:1;background:none;overflow:visible;isolation:auto;animation:gtOut .7s .15s cubic-bezier(.2,.8,.2,1) both}
 .gtb>span::before{display:none}
@@ -32,7 +32,8 @@ input::placeholder{color:#8E8E93}
 .gtpt b small{font-size:13px;color:#D1D1D6}
 .gtpt>div:last-child{height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden}
 .gtpy{flex:1;height:52px;border:0;border-radius:26px;background:#FFDB4D;color:#1A1400;font:italic 900 16px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer;animation:uzUp .3s ease both}
-@media (max-height:700px){.gtr{height:56px;border-radius:18px}.gtr i{width:42px;height:42px}}
+@media (max-height:700px){.gtv{--fx:526px}}
+.uz-battle-on .gtv{--fx:600px}
 @keyframes gtOut{from{transform:translateX(-44%)}to{transform:none}}
 @keyframes gtSpin{to{transform:rotate(360deg)}}
 .gtr{width:100%;height:66px;padding:0 14px 0 8px;border:2px solid transparent;border-radius:20px;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;transition:opacity .3s,border-color .3s}
@@ -41,6 +42,7 @@ input::placeholder{color:#8E8E93}
 .gtr b,.gtr em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gtr b{font-size:16px;font-weight:600;line-height:1.2}
 .gtr em{margin-top:3px;font-size:13px;font-style:normal;color:#98989F}
+@media (max-height:700px){.gtr{height:56px;border-radius:18px}.gtr i{width:42px;height:42px}}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>

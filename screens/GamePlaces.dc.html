@@ -52,6 +52,7 @@
 <div style="display:contents">
 <div style="display:flex;align-items:center"><a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
 <div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай <span style="color:{{accent}}">место</span></div>
+<div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Смотришь снимок из игры и ставишь метку на её карте. Чем ближе, тем больше очков.</div>
 <div class="gpc" style="margin-top:18px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(108px,1fr);gap:10px">
 <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
 <button onClick="{{c.pick}}" style="position:relative;width:100%;border:0;border-radius:22px;overflow:hidden;background:{{c.base}};color:#FFFFFF;text-align:left;cursor:pointer;padding:0;animation:uzUp .36s cubic-bezier(.2,.8,.2,1) both">
@@ -61,7 +62,7 @@
 </button>
 </sc-for>
 </div>
-<details class="uz-src"><summary>Источники</summary>Вики по PUBG Mobile, Fortnite и Genshin Impact на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse. Трассы: Викисклад, автор под каждым снимком. Схемы трасс: f1-circuits, MIT</details>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG Mobile, Fortnite и Genshin Impact на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse. Трассы: Викисклад, автор под каждым снимком. Схемы трасс: f1-circuits, MIT</div>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -292,11 +293,11 @@ return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view !== 'pick', guessing: s.view === 'play', done: s.view === 'done',
 choices: [
-{ name: 'PUBG Mobile', sub: n('pubg'), base: '#3A2E14', img: url(s.art.pubg), pick: pick('pubg') },
-{ name: 'Genshin Impact', sub: n('genshin'), base: '#143A4A', img: url(s.art.genshin), pick: pick('genshin') },
-{ name: 'Fortnite', sub: n('fortnite'), base: '#2A1E4A', img: url(s.art.fortnite), pick: pick('fortnite') },
+{ name: 'PUBG Mobile', sub: ['Эрангель, Мирамар, Викенди и другие', n('pubg')].filter(Boolean).join(' · '), base: '#3A2E14', img: url(s.art.pubg), pick: pick('pubg') },
+{ name: 'Genshin Impact', sub: ['Весь Тейват', n('genshin')].filter(Boolean).join(' · '), base: '#143A4A', img: url(s.art.genshin), pick: pick('genshin') },
+{ name: 'Fortnite', sub: ['Карты с 1 по 7 главу', n('fortnite')].filter(Boolean).join(' · '), base: '#2A1E4A', img: url(s.art.fortnite), pick: pick('fortnite') },
 { name: 'Формула-1', sub: ['Трассы на карте мира', n('f1')].filter(Boolean).join(' · '), base: '#5A0E0E', img: url(s.art.f1), pick: pick('f1') },
-{ name: 'Вперемешку', sub: 'Все игры', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }],
+{ name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }],
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: '0:' + String(s.t).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
 pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk, by: sp && sp.by ? 'Фото: ' + sp.by : '', hasBy: !!(s.view === 'done' && sp && sp.by),
