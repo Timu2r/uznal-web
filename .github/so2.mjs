@@ -15,7 +15,7 @@ if (process.argv[2] === 'places') {
   if (drop.size) { const old = j.maps, keep = old.filter((m, i) => !drop.has(i)); j.places = j.places.filter((x) => !drop.has(x[0])).map((x) => [keep.indexOf(old[x[0]]), ...x.slice(1)]); j.maps = keep; }
   // файлы на вики переименованы, а на картах остались старые имена: сводим оба к одному виду
   const nz = (s, m) => s.replace(/^Файл:/, '').replace(/_/g, ' ').replace(/\.(png|jpe?g)$/i, '').replace(/В-плент/, 'Точка Б').replace(/А-плент/, 'Точка А').replace(/ё/g, 'е').replace(/\b0\.\d+\.\d+/g, '').replace(new RegExp('^(Карта|Позиции —|Дополнительно —) ' + m + '( —|,)'), '').replace(/Позици[яи] /, '').replace(/["«»]/g, '').replace(/Строение у (.*) \((\d)-й этаж\)/, 'Локация у $1 ($2)').replace(/\s+/g, ' ').trim().toLowerCase();
-  const JUNK = /пасхалка|магазин 6-ten|надпись|отсылка|^карта /i;
+  const JUNK = /пасхалка|яхта|магазин 6-ten|надпись|отсылка|^карта /i;
   let all = 0;
   for (const k of ['Sandstone', 'Rust', 'Arena 0.30.0', 'Breeze 0.23.2', 'Dune 0.28.3', 'Hanami 0.35.2', 'Hanari 0.35.2', 'Province 0.30.0', 'Sakura 0.26.0', 'Zone 7 0.29.0', 'Prison 0.38.0', 'Calypso 0.23.0', 'Lakeside 0.23.1', 'Favelas 0.33.0', 'Perimeter 0.38.0', 'Block 0.38.0']) {
     const n = k.replace(/ 0\.[\d.]+$/, ''), v = k.split(' ').pop();
