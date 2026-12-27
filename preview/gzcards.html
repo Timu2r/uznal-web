@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Карточки: варианты</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
+.w{width:390px;margin:0 auto;padding:16px 20px 30px;box-sizing:border-box}
+h1{margin:0;font:italic 900 26px/1 'Exo 2',sans-serif;text-transform:uppercase}
+h1 span{color:#2DD4BF}
+.g{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t{position:relative;height:132px;border-radius:22px;overflow:hidden}
+.t::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent);z-index:2}
+.n{position:absolute;z-index:3;left:14px;right:10px;bottom:12px}
+.n b{display:block;font:italic 900 18px/1.1 'Exo 2',sans-serif;text-transform:uppercase}
+.n s{display:block;margin-top:3px;font-size:13px;color:#E5E5EA;text-decoration:none}
+.a{position:absolute;inset:0;pointer-events:none}
+.a i{position:absolute;display:block}
+.a img{display:block;width:100%;height:100%;object-fit:contain}
+/* 1: один крупный, уходит за край */
+.v1 .a i:first-child{width:150px;height:150px;right:-34px;top:-26px;transform:rotate(-14deg)}
+.v1 .a i:not(:first-child){display:none}
+.v1 .a img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.v1 .c .a i:first-child{width:112px;height:132px;right:-6px;top:0;transform:none;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
+.v1 .c .a img{object-fit:cover;object-position:50% 20%;transform:scale(var(--s,1));filter:none}
+.v1 .p .a i:first-child{width:120px;height:132px;right:-8px;top:4px;transform:none}
+.v1 .p .a img{object-position:center bottom}
+/* 2: ровный ряд из трёх */
+.v2 .a{top:12px;left:12px;right:12px;height:54px;display:flex;gap:6px;justify-content:flex-end}
+.v2 .a i{position:static;width:46px;height:46px;padding:4px;border-radius:12px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.v2 .c .a img,.v2 .p .a img{object-fit:cover;object-position:50% 20%;border-radius:9px;transform:scale(var(--s,1))}
+.v2 .c .a i,.v2 .p .a i{padding:0;overflow:hidden}
+/* 3: веер */
+.v3 .a i{width:84px;height:84px;top:6px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.v3 .a i:nth-child(1){right:64px;transform:rotate(-16deg)}
+.v3 .a i:nth-child(2){right:34px;top:-2px;z-index:1;transform:rotate(-2deg)}
+.v3 .a i:nth-child(3){right:4px;transform:rotate(14deg)}
+.v3 .c .a i,.v3 .p .a i{width:56px;height:70px;top:14px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.85);filter:none;background:#222}
+.v3 .c .a i:nth-child(1),.v3 .p .a i:nth-child(1){right:70px}
+.v3 .c .a i:nth-child(2),.v3 .p .a i:nth-child(2){right:40px;top:8px}
+.v3 .c .a i:nth-child(3),.v3 .p .a i:nth-child(3){right:10px}
+.v3 .c .a img,.v3 .p .a img{object-fit:cover;object-position:50% 20%;transform:scale(var(--s,1))}
+</style></head><body><div class="w"><h1>Угадай по <span>признакам</span></h1><div class="g" id="g"></div></div>
+<script>
+const v = (location.hash.match(/v(\d)/) || [0, '1'])[1]; document.body.className = 'v' + v;
+const BG = { freefire: 'linear-gradient(120deg,#8A3A08,#1F0C03)', standoff2: 'linear-gradient(120deg,#22324A,#0A0F18)', pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', rust: 'linear-gradient(120deg,#5A2412,#1A0B06)', cs2: 'linear-gradient(120deg,#5A3A0C,#1A1004)', valorant: 'linear-gradient(120deg,#5E1420,#1C060A)', dota2: 'linear-gradient(120deg,#541A10,#170705)', gta5: 'linear-gradient(120deg,#1E4A26,#08170B)', f1: 'linear-gradient(120deg,#6A0F0F,#1C0404)' };
+const H = { cs2: ['AK-47', 'AWP', 'Desert Eagle'], valorant: ['Vandal', 'Operator', 'Phantom'], dota2: ['Pudge', 'Juggernaut', 'Invoker'], gta5: ['Assault Rifle', 'RPG', 'Pistol .50'], genshin: ['Raiden Shogun', 'Hu Tao', 'Zhongli'], pubg: ['M416', 'AWM', 'AKM'], freefire: ['AK', 'AWM', 'GROZA'], standoff2: ['AKR', 'AWM', 'Desert Eagle'], fortnite: ['Assault Rifle', 'Auto Shotgun', 'Burst Assault Rifle'], rust: ['Assault Rifle', 'Bolt Action Rifle', 'Python Revolver'], f1: ['Max Verstappen', 'Lewis Hamilton', 'Charles Leclerc'] };
+const L = { dota2: 'c', genshin: 'c', f1: 'p' };
+fetch('../guess.json').then((r) => r.json()).then((d) => {
+  document.getElementById('g').innerHTML = ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'freefire', 'standoff2', 'fortnite', 'rust', 'f1'].map((k) => {
+    const it = d[k].items, im = H[k].map((n) => it.find((x) => x.en === n || x.n === n)).filter(Boolean).map((x) => x.img);
+    return `<div class="t ${L[k] || 'w'}" style="background:${BG[k]}"><span class="a">${im.map((s) => `<i style="--s:${k === 'dota2' ? 1.8 : 1}"><img src="../${s}" alt=""></i>`).join('')}</span><span class="n"><b>${d[k].name}</b><s>${it.length}</s></span></div>`;
+  }).join('');
+});
+</script></body></html>
