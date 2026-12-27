@@ -343,14 +343,23 @@ return this.findSpot();
 async findSpot() {
 // случайный населённый пункт страны и случайная точка рядом; нет панорамы: берём следующую точку
 const C = UZ.C;
-const pick = async () => {
-if (this.opts.level === 0) { const c = this.opts.scope === 1 ? this.opts.country : ''; return C.geoSpot({ scope: 1, country: c || C.GEO_COUNTRIES[Math.floor(Math.random() * C.GEO_COUNTRIES.length)], city: null, level: 0 }); }
-const country = this.opts.scope === 1 ? this.opts.country : C.GEO_COUNTRIES[Math.floor(Math.random() * C.GEO_COUNTRIES.length)];
-return (await C.geoRandom(country, this.opts.level)) || C.geoSpot({ scope: 1, country, city: null, level: this.opts.level });
-};
 const YSET = ['Россия', 'Беларусь', 'Армения'];
 const YPROBE = ['Казахстан', 'Узбекистан', 'Турция', 'Грузия', 'Азербайджан', 'Киргизия', 'Сербия', 'Латвия', 'Литва', 'Эстония'];
 const yTry = (this.yTry = this.yTry || {}), yOk = (this.yOk = this.yOk || {});
+// весь мир: страна с панорамами Яндекса выпадает с шансом по сложности (лёгкий 75%, средний 50%, сложный 25%), из них чаще Россия
+const rnd = (l) => l[Math.floor(Math.random() * l.length)];
+const wc = () => {
+const L = C.GEO_COUNTRIES, yc = L.filter((c) => YSET.includes(c) || yOk[c]), oc = L.filter((c) => !YSET.includes(c) && !YPROBE.includes(c));
+if (!this.useY || !yc.length || !(this.useM || this.gm) || !oc.length) return rnd(L);
+if (Math.random() < ([0.75, 0.5, 0.25][this.opts.level] ?? 0.5)) return yc.includes('Россия') && Math.random() < 0.6 ? 'Россия' : rnd(yc);
+return rnd(oc);
+};
+this.wc = wc;
+const pick = async () => {
+if (this.opts.level === 0) { const c = this.opts.scope === 1 ? this.opts.country : ''; return C.geoSpot({ scope: 1, country: c || wc(), city: null, level: 0 }); }
+const country = this.opts.scope === 1 ? this.opts.country : wc();
+return (await C.geoRandom(country, this.opts.level)) || C.geoSpot({ scope: 1, country, city: null, level: this.opts.level });
+};
 // одна проверка кандидата: Яндекс там, где у него есть панорамы, иначе Mapillary
 const check = async (raw) => {
 const cn = raw.country;
@@ -384,7 +393,7 @@ const first = (ps) => new Promise((res) => { let left = ps.length; ps.forEach((p
 let spot = null;
 // лёгкий уровень: чаще всего известное место, иногда просто улица в центре большого города
 if (this.opts.level === 0 && Math.random() < 0.78) {
-const g = await C.geoSight(this.opts.scope === 1 ? this.opts.country : '', { y: this.useY, m: this.useM });
+const g = this.opts.scope === 1 ? await C.geoSight(this.opts.country, { y: this.useY, m: this.useM }) : (await C.geoSight(wc(), { y: this.useY, m: this.useM })) || (await C.geoSight('', { y: this.useY, m: this.useM }));
 if (g && g.mid) spot = { ...g, src: 'm' };
 else if (g) { const p = await this.yLocate(g.lat, g.lng, false); if (p) { const q = p.getPosition(); if (C.distKm(g, { lat: q[0], lng: q[1] }) < 0.4) spot = { ...g, lat: q[0], lng: q[1], src: 'y', ypano: p }; } }
 }
