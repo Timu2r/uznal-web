@@ -82,11 +82,46 @@
 </div>
 <div style="margin:14px 20px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">Уровень {{fp.level}}</div><div style="font-size:12px;color:#98989F">{{fp.xp}} / 100 опыта</div></div>
 <div style="margin-top:6px;height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden"><div style="width:{{fp.xp}}%;height:6px;background:{{accent}}"></div></div></div>
-<button onClick="{{profCall}}" style="margin:14px 20px 0;width:calc(100% - 40px);height:44px;border-radius:22px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;cursor:pointer">Позвать</button>
+<sc-if value="{{notAdm}}" hint-placeholder-val="{{true}}"><button onClick="{{profCall}}" style="margin:14px 20px 0;width:calc(100% - 40px);height:44px;border-radius:22px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;cursor:pointer">Позвать</button></sc-if>
+<sc-if value="{{admReady}}" hint-placeholder-val="{{false}}">
+<div style="margin:14px 20px 0;display:flex;gap:8px">
+<button onClick="{{adm.ban}}" style="display:{{adm.banShow}};flex:1;height:44px;border-radius:22px;border:none;background:{{adm.banBg}};color:{{adm.banC}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:13px;cursor:pointer;align-items:center;justify-content:center">{{adm.banLbl}}</button>
+</div>
+<div style="display:{{adm.banNoteD}};margin:6px 20px 0;font-size:12px;color:#FF8A84">{{adm.banNote}}</div>
+<div style="margin:8px 20px 0;display:flex;gap:6px"><input value="{{adm.aName}}" onChange="{{adm.onName}}" maxlength="24" placeholder="Новое имя игрока" style="flex:1;min-width:0;box-sizing:border-box;height:42px;border-radius:12px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 12px;font-size:15px;font-family:inherit;outline:none"><button onClick="{{adm.rename}}" style="height:42px;flex:none;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer">Сменить</button></div>
+</sc-if>
 <div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{fp.stats}}" as="x" hint-placeholder-count="4"><div class="st"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px;line-height:1.1">{{x.v}}</div><div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F;line-height:1.2">{{x.l}}</div></div></sc-for></div>
+<sc-if value="{{notAdm}}" hint-placeholder-val="{{true}}">
 <div style="margin:18px 20px 0;display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px">Достижения</div><div style="font-size:13px;font-weight:600;color:#98989F"><span style="color:{{accent}}">{{fp.achGot}}</span> из {{fp.achTotal}}</div></div>
 <div style="margin:10px 20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{fp.ach}}" as="a" hint-placeholder-count="6"><div style="height:108px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:1.5px solid {{a.border}};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between"><img src="{{a.art}}" alt="" width="70" height="70" style="width:70px;height:70px;opacity:{{a.op}}"><span style="font-size:12px;font-weight:600;text-align:center;line-height:1.15">{{a.name}}</span><span style="width:80%;height:4px;border-radius:2px;background:#3A3A3C;overflow:hidden"><span style="display:block;width:{{a.pct}}%;height:4px;background:{{a.color}}"></span></span></div></sc-for></div>
 <sc-if value="{{fp.noAch}}" hint-placeholder-val="{{false}}"><div style="margin:-14px 20px 24px;font-size:13px;color:#98989F">{{fp.achMsg}}</div></sc-if>
+</sc-if>
+<sc-if value="{{isAdm}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{admReady}}" hint-placeholder-val="{{true}}">
+<div style="margin:10px 20px 0;border-radius:16px;background:#1C1C1E;padding:4px 14px"><sc-for list="{{adm.info}}" as="i" hint-placeholder-count="8"><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:.5px solid rgba(84,84,88,.6);font-size:13px"><span style="color:#98989F">{{i.k}}</span><span style="font-weight:600;text-align:right;word-break:break-all">{{i.v}}</span></div></sc-for></div>
+<div style="margin:18px 20px 0;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px">Баланс</div>
+<div style="margin:8px 20px 0;display:flex;flex-direction:column;gap:6px"><sc-for list="{{adm.cur}}" as="c" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:6px;border-radius:16px;background:#1C1C1E;padding:6px 6px 6px 14px"><span style="flex:1;font-size:15px;font-weight:600">{{c.label}}</span><input type="number" inputmode="numeric" min="1" max="100000" value="{{c.val}}" onChange="{{c.set}}" style="width:96px;box-sizing:border-box;height:42px;border-radius:12px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 12px;font-size:15px;font-family:inherit;outline:none;text-align:center"><button onClick="{{c.minus}}" aria-label="Списать" style="width:42px;height:42px;border-radius:12px;border:none;background:rgba(255,69,58,.16);color:#FF8A84;font-size:20px;font-weight:700;cursor:pointer">−</button><button onClick="{{c.plus}}" aria-label="Начислить" style="width:42px;height:42px;border-radius:12px;border:none;background:{{accent}};color:#062B26;font-size:20px;font-weight:700;cursor:pointer">+</button></div></sc-for></div>
+<div style="margin:6px 20px 0;font-size:12px;color:#8E8E93;line-height:1.4">Это игровой баланс. Начисление попадёт игроку, когда он откроет игру. Настоящие Telegram Stars с бота не уходят.</div>
+<sc-if value="{{adm.hasPend}}" hint-placeholder-val="{{false}}"><div style="margin:14px 20px 0;font-size:13px;font-weight:600;color:#98989F">Ждут, когда игрок зайдёт</div><div style="margin:6px 20px 0;display:flex;flex-direction:column;gap:6px"><sc-for list="{{adm.pend}}" as="g" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:8px;border-radius:14px;background:#1C1C1E;padding:8px 8px 8px 12px;font-size:13px"><span style="flex:1;min-width:0">{{g.t}}</span><button onClick="{{g.cancel}}" style="height:32px;border-radius:10px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer">Отменить</button></div></sc-for></div></sc-if>
+<div role="tablist" style="margin:18px 20px 0;display:flex;gap:4px;padding:4px;border-radius:16px;background:#1C1C1E;overflow-x:auto;scrollbar-width:none"><sc-for list="{{adm.secs}}" as="t" hint-placeholder-count="6"><button role="tab" onClick="{{t.pick}}" style="flex:none;height:34px;border-radius:12px;border:none;background:{{t.bg}};color:{{t.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer">{{t.label}}</button></sc-for></div>
+<sc-if value="{{adm.sAch}}" hint-placeholder-val="{{true}}"><div style="margin:8px 20px 0;font-size:13px;color:#98989F">Есть {{adm.achGot}} из {{adm.achTot}}. Нажми, чтобы выдать или забрать</div>
+<div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{adm.ach}}" as="a" hint-placeholder-count="6"><button onClick="{{a.tap}}" style="height:116px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:1.5px solid {{a.border}};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FFFFFF;cursor:pointer"><img src="{{a.art}}" alt="" width="60" height="60" style="width:60px;height:60px;opacity:{{a.op}}"><span style="font-size:12px;font-weight:600;text-align:center;line-height:1.15">{{a.name}}</span><span style="font-size:11px;font-weight:600;color:{{a.mc}}">{{a.mark}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{adm.sFr}}" hint-placeholder-val="{{false}}"><div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{adm.frames}}" as="d" hint-placeholder-count="6"><button onClick="{{d.tap}}" style="height:104px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:0;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FFFFFF;cursor:pointer"><span style="width:{{d.w}};height:40px;border-radius:{{d.rad}};background:{{d.bg}};opacity:{{d.op}};position:relative"><span style="display:{{d.inner}};position:absolute;inset:4px;border-radius:50%;background:#1C1C1E"></span></span><span style="font-size:12px;font-weight:600;text-align:center;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{d.name}}</span><span style="font-size:11px;font-weight:600;color:{{d.mc}}">{{d.mark}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{adm.sBn}}" hint-placeholder-val="{{false}}"><div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{adm.banners}}" as="d" hint-placeholder-count="6"><button onClick="{{d.tap}}" style="height:104px;box-sizing:border-box;border-radius:22px;background:#1C1C1E;border:0;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FFFFFF;cursor:pointer"><span style="width:{{d.w}};height:40px;border-radius:{{d.rad}};background:{{d.bg}};opacity:{{d.op}}"></span><span style="font-size:12px;font-weight:600;text-align:center;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{d.name}}</span><span style="font-size:11px;font-weight:600;color:{{d.mc}}">{{d.mark}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{adm.sHist}}" hint-placeholder-val="{{false}}"><div style="margin:8px 20px 0;border-radius:16px;background:#1C1C1E;padding:4px 14px"><sc-for list="{{adm.hist}}" as="h" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid rgba(84,84,88,.6);font-size:13px"><span style="flex:1;min-width:0"><span style="display:block;font-weight:600">{{h.t}}</span><span style="display:block;color:#98989F;font-size:12px">{{h.d}} {{h.when}}</span></span><b style="color:{{h.c}}">{{h.v}}</b></div></sc-for><sc-if value="{{adm.noHist}}" hint-placeholder-val="{{false}}"><div style="padding:10px 0;font-size:13px;color:#98989F">Истории пока нет</div></sc-if></div></sc-if>
+<sc-if value="{{adm.sFriends}}" hint-placeholder-val="{{false}}"><div style="margin:8px 20px 0;display:flex;flex-direction:column;gap:6px"><sc-for list="{{adm.friends}}" as="f" hint-placeholder-count="0"><button onClick="{{f.open}}" style="display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;border:none;background:#1C1C1E;color:#FFFFFF;padding:10px 12px;text-align:left;cursor:pointer"><span style="font-size:15px;font-weight:600">{{f.name}}</span><span style="font-size:12px;color:#98989F">{{f.sub}}</span></button></sc-for><sc-if value="{{adm.noFriends}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#98989F">Друзей пока нет</div></sc-if></div></sc-if>
+<sc-if value="{{adm.sLog}}" hint-placeholder-val="{{false}}"><div style="margin:8px 20px 0;border-radius:16px;background:#1C1C1E;padding:4px 14px"><sc-for list="{{adm.log}}" as="l" hint-placeholder-count="0"><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:.5px solid rgba(84,84,88,.6);font-size:13px"><span>{{l.t}}</span><span style="color:#98989F;flex:none">{{l.when}}</span></div></sc-for><sc-if value="{{adm.noLog}}" hint-placeholder-val="{{false}}"><div style="padding:10px 0;font-size:13px;color:#98989F">Действий админа пока не было</div></sc-if></div></sc-if>
+<div style="height:28px"></div>
+</sc-if>
+<sc-if value="{{aConf}}" hint-placeholder-val="{{false}}">
+<div onClick="{{aConfNo}}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6)"></div>
+<div data-uz-center role="dialog" aria-modal="true" aria-label="Подтверди" style="position:fixed;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:61;box-sizing:border-box;background:#1C1C1E;border-radius:26px;padding:18px 16px 14px">
+<div style="font-size:16px;font-weight:600;line-height:1.35">{{aConfT}}</div>
+<div style="margin-top:14px;display:flex;gap:8px"><button onClick="{{aConfNo}}" style="flex:1;height:46px;border-radius:23px;border:none;background:#2C2C2E;color:#FFFFFF;font-size:14px;font-weight:600;cursor:pointer">Отмена</button><button onClick="{{aConfRun}}" style="flex:1;height:46px;border-radius:23px;border:none;background:{{aConfBg}};color:{{aConfC}};font-size:14px;font-weight:700;cursor:pointer">{{aConfYes}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{aToastOn}}" hint-placeholder-val="{{false}}"><div role="status" style="position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:calc(100% - 40px);padding:11px 16px;border-radius:14px;background:#FFFFFF;color:#000000;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)">{{aToast}}</div></sc-if>
+</sc-if>
 </div>
 </sc-if>
 <sc-if value="{{palOpen}}" hint-placeholder-val="{{false}}">
@@ -139,15 +174,81 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.prof = UZ.current === 'Friend' ? (UZ._fid = (UZ.params || {}).id || UZ._fid) : null; this.looks = UZ._looks || (UZ._looks = {}); this.state = { pal: null, kind: 'b', mode: UZ.s.bMode || 'random', level: UZ.s.bLevel ?? 1, tog: UZ.s.kMode || 'wordle', msg: '', sure: false, copied: false, busy: false }; }
+constructor(props) { super(props); this.prof = UZ.current === 'Friend' ? (UZ._fid = (UZ.params || {}).id || UZ._fid) : null; if (this.prof && (UZ.params || {}).id) UZ._fadm = !!(UZ.params || {}).adm; this.adm = !!(this.prof && UZ._fadm && UZ.isAdmin && UZ.isAdmin() && UZ.adminPost); this.admP = null; this.looks = UZ._looks || (UZ._looks = {}); this.state = { pal: null, kind: 'b', mode: UZ.s.bMode || 'random', level: UZ.s.bLevel ?? 1, tog: UZ.s.kMode || 'wordle', msg: '', sure: false, copied: false, busy: false, aBusy: false, aConf: null, aToast: '', aName: '', aN: { points: '100', stars: '100', uzy: '100' }, aSec: 'ach' }; }
 componentDidMount() {
-if (this.prof) this.look(this.prof);
+if (this.adm) this.admLoad(); else if (this.prof) this.look(this.prof);
 this.fF = () => { if (!this.gone) this.forceUpdate(); };
 UZ.F.onChange = this.fF;
 this.offArt = UZ.C.onArt((a) => { if (!this.gone) this.setState({ art: a }); });
 UZ.F.load(UZ.F.state === 'sleep');
 UZ.C.loadGuess().then((d) => { if (!d || this.gone) return; const im = (g, n) => { const q = d[g] && d[g].items; return q ? (q.find((i) => n.includes(i.n) || n.includes(i.en)) || q[0]).img : ''; }; this.setState({ gun: [im('f1', ['Max Verstappen']), im('genshin', ['Amber', 'Эмбер']), im('cs2', ['AK-47'])].filter(Boolean).map((u) => "url('" + u + "')").join(',') }); });
 this.iv = setInterval(() => { if (!document.hidden && UZ.F.state === 'ok') UZ.F.load(); }, 7000);
+}
+// ---------- админ: тот же профиль, только с кнопками управления игроком (сервер проверяет, что это админ)
+async admLoad() {
+try { const j = await UZ.adminPost('/admin-player', { id: this.prof }); if (this.gone) return; this.admP = j; (this.looks = this.looks || {})[this.prof] = { ...j.look, t: Date.now() + 864e5 }; this.forceUpdate(); }
+catch (e) { if (!this.gone) this.admSay(e && e.message ? e.message : 'Не получилось открыть профиль'); }
+}
+admSay(t) { this.setState({ aToast: t }); clearTimeout(this.aT); this.aT = setTimeout(() => { if (!this.gone) this.setState({ aToast: '' }); }, 2600); }
+async admDo(path, body, ok) {
+if (this.state.aBusy) return;
+this.setState({ aBusy: true, aConf: null });
+try { await UZ.adminPost(path, Object.assign({ id: this.prof }, body)); if (String(this.prof) === String(UZ.tgId && UZ.tgId()) && window.UZhb) setTimeout(() => window.UZhb(), 300); await this.admLoad(); if (ok) this.admSay(ok); UZ.vibrate && UZ.vibrate('success'); }
+catch (e) { this.admSay(e && e.message ? e.message : 'Не получилось'); }
+if (!this.gone) this.setState({ aBusy: false });
+}
+admAsk(text, yes, run, danger) { UZ.vibrate && UZ.vibrate(); this.setState({ aConf: { text, yes, run, danger: !!danger } }); }
+admVals(L) {
+const P = this.admP, C = UZ.C, s = this.state, accent = this.props.accent ?? '#2DD4BF';
+if (!P) return { ready: false };
+const pr = P.prof || {}, own = new Set(pr.owned || []), gotA = new Set(pr.ach || []), pend = P.gifts || [];
+const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c); };
+const date = (t) => (t ? new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : 'нет');
+const when = (t) => (t ? new Date(t).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'нет');
+const days = pr.since ? Math.max(1, Math.ceil((Date.now() - pr.since) / 864e5)) : 0;
+const isWait = (what, ref) => pend.some((g) => g.what === what && g.ref === ref);
+const name = (L && L.nick) || P.name;
+const gift = (what, ref, has, label) => () => has
+? this.admAsk('Забрать у игрока ' + label + '?', 'Забрать', () => this.admDo('/admin-gift', { what, ref, op: 'take' }, 'Заберём, когда игрок зайдёт в игру'), true)
+: this.admAsk('Выдать игроку ' + label + '?', 'Выдать', () => this.admDo('/admin-gift', { what, ref, op: 'add' }, 'Выдадим, когда игрок зайдёт в игру'));
+let ach = [];
+try { ach = C.achList((L && L.ach && L.ach.c) || {}, (L && L.ach && L.ach.got) || {}).map((x) => { const has = gotA.has(x.id); return { name: x.name, art: C.achArt ? C.achArt(x, true, false) : x.art, op: has ? 1 : 0.45, border: has ? (C.ACH_TIERS[x.tier] || [])[3] + '88' : 'transparent', mark: isWait('ach', x.id) ? 'ждёт' : has ? 'есть' : 'нет', mc: has ? accent : '#8E8E93', tap: gift('ach', x.id, has, 'достижение «' + x.name + '»') }; }); } catch (e) {}
+const deco = (list, what) => list.map((d) => { const has = own.has(d.id) || !!d.free, v = what === 'frame' ? C.frameView(d) : null; return { name: d.name, bg: what === 'frame' ? v.ring : d.bg, rad: what === 'frame' ? '50%' : '10px', w: what === 'frame' ? '40px' : '64px', inner: what === 'frame' ? 'block' : 'none', op: has ? 1 : 0.4, mark: d.free ? 'у всех' : isWait(what, d.id) ? 'ждёт' : has ? 'есть' : 'нет', mc: has ? accent : '#8E8E93', tap: d.free ? () => this.admSay('Эта есть у всех бесплатно') : gift(what, d.id, has, (what === 'frame' ? 'рамку' : 'баннер') + ' «' + d.name + '»') }; });
+const cur = (k, label) => { const v = Math.floor(Number(s.aN[k]) || 0), set = (e) => this.setState({ aN: Object.assign({}, s.aN, { [k]: String(e.target.value).replace(/[^0-9]/g, '').slice(0, 6) }) });
+const go = (op) => () => { if (v < 1 || v > 100000) { this.admSay('Число от 1 до 100 000'); return; } const txt = (op === 'add' ? 'Начислить ' : 'Списать ') + v + ' ' + label + ' игроку ' + name + '?'; const run = () => this.admDo('/admin-gift', { what: k, n: v, op }, op === 'add' ? 'Начислим, когда игрок зайдёт в игру' : 'Спишем, когда игрок зайдёт в игру'); if (op === 'take' || v >= 1000) this.admAsk(txt, op === 'add' ? 'Начислить' : 'Списать', run, op === 'take'); else run(); };
+return { label, val: s.aN[k], set, plus: go('add'), minus: go('take') }; };
+const GN = { frame: 'рамка', banner: 'баннер', ach: 'достижение', points: 'очки', stars: 'Stars', uzy: 'узы', nick: 'имя' };
+const gtext = (g) => (g.op === 'take' ? 'Забрать: ' : 'Выдать: ') + GN[g.what] + (g.n ? ' ' + g.n : '') + (g.ref ? ' ' + ((((g.what === 'frame' ? C.FRAMES : g.what === 'banner' ? C.BANNERS : C.ACH) || []).find((x) => x.id === g.ref) || {}).name || g.ref) : '') + (g.t ? ' «' + g.t + '»' : '');
+const banned = !!P.banned;
+return {
+ready: true, isMe: !!P.admin,
+banLbl: banned ? 'Разблокировать' : 'Заблокировать', banBg: banned ? accent : 'rgba(255,69,58,.16)', banC: banned ? '#062B26' : '#FF8A84', banShow: P.admin ? 'none' : 'flex',
+banNote: banned ? 'Заблокирован ' + date(P.banned.at) + (P.banned.why ? ': ' + P.banned.why : '') : '', banNoteD: banned ? 'block' : 'none',
+ban: () => banned ? this.admDo('/admin-ban', { on: false }, 'Игрок разблокирован') : this.admAsk('Заблокировать ' + name + '? Он не сможет играть, попасть в рейтинг и писать боту.', 'Заблокировать', () => this.admDo('/admin-ban', { on: true, why: '' }, 'Игрок заблокирован'), true),
+aName: s.aName, onName: (e) => this.setState({ aName: e.target.value.slice(0, 24) }),
+rename: () => { const t = s.aName.trim(); if (!t) { this.admSay('Напиши новое имя'); return; } this.admAsk('Поменять имя на «' + t + '»?', 'Поменять', () => this.admDo('/admin-gift', { what: 'nick', t }, 'Имя поменяется, когда игрок зайдёт')); },
+info: [
+{ k: 'Telegram ID', v: P.id }, { k: 'Юзернейм', v: P.un ? '@' + P.un : 'нет' },
+{ k: 'Очки в профиле', v: pr.points }, { k: 'Очки в рейтинге', v: P.pts + (P.wpts ? ', за неделю ' + P.wpts : '') },
+{ k: 'Stars', v: pr.stars }, { k: 'Узы', v: pr.uzy }, { k: 'Уровень', v: pr.level },
+{ k: 'В игре с', v: pr.since ? date(pr.since) + ', ' + pl(days, 'день', 'дня', 'дней') : 'нет данных' },
+{ k: 'Дней подряд', v: pr.streak + ', лучшая серия ' + pr.best },
+{ k: 'Угадано', v: pr.won + ' из ' + pr.played + (pr.played ? ', ' + Math.round(pr.won / pr.played * 100) + '%' : '') },
+{ k: 'Друзей', v: (P.friends || []).length }, { k: 'Был в игре', v: P.on ? 'сейчас в сети' : when(P.seen) },
+{ k: 'Первый вход', v: date(P.first) }, { k: 'Профиль сохранён', v: when(pr.synced) }
+],
+secs: [['ach', 'Достижения'], ['frames', 'Рамки'], ['banners', 'Баннеры'], ['hist', 'История'], ['friends', 'Друзья'], ['log', 'Журнал']].map(([k, l]) => ({ label: l, bg: s.aSec === k ? '#636366' : 'transparent', c: s.aSec === k ? '#FFFFFF' : '#98989F', pick: () => this.setState({ aSec: k }) })),
+sAch: s.aSec === 'ach', sFr: s.aSec === 'frames', sBn: s.aSec === 'banners', sHist: s.aSec === 'hist', sFriends: s.aSec === 'friends', sLog: s.aSec === 'log',
+ach, achGot: ach.filter((x) => x.mark === 'есть').length, achTot: ach.length,
+frames: deco(C.FRAMES || [], 'frame'), banners: deco(C.BANNERS || [], 'banner'),
+cur: [cur('points', 'очков'), cur('stars', 'Stars'), cur('uzy', 'узов')],
+hist: (pr.history || []).map((h) => ({ t: h.t, d: h.d || '', v: (h.v > 0 ? '+' : '') + h.v, c: h.v > 0 ? accent : '#FF8A84', when: when(h.ts) })).concat((pr.starsHist || []).map((h) => ({ t: 'Stars: ' + h.t, d: '', v: (h.v > 0 ? '+' : '') + h.v, c: '#FFD60A', when: when(h.ts) }))),
+noHist: !(pr.history || []).length && !(pr.starsHist || []).length,
+friends: (P.friends || []).map((f) => ({ name: f.name, sub: (f.un ? '@' + f.un + ' · ' : '') + f.pts + ' очков', open: () => { UZ.vibrate && UZ.vibrate(); UZ.go('Friend', { id: f.id, adm: 1 }); } })), noFriends: !(P.friends || []).length,
+log: (P.log || []).map((l) => ({ t: ({ ban: 'Заблокирован', unban: 'Разблокирован', gift: 'Подарок' }[l.act] || l.act) + (l.what ? ': ' + l.what.replace('add:', 'выдать ').replace('take:', 'забрать ') : '') + (l.n ? ' ' + l.n : '') + (l.ref ? ' ' + l.ref : ''), when: when(l.at) })), noLog: !(P.log || []).length,
+pend: pend.map((g) => ({ t: gtext(g), cancel: () => this.admDo('/admin-gift-cancel', { g: g.g }, 'Отменено') })), hasPend: pend.length > 0,
+busy: s.aBusy
+};
 }
 async look(id) { if (this.looks && this.looks[id] && Date.now() - this.looks[id].t < 60000) return; const n = await UZ.F.send('look', { id }); if (this.gone || typeof n !== 'string' || n.indexOf('look:') !== 0) return; try { (this.looks = this.looks || {})[id] = { ...JSON.parse(n.slice(5)), t: Date.now() }; this.forceUpdate(); } catch (e) {} }
 componentWillUnmount() { this.gone = true; this.offArt && this.offArt(); clearInterval(this.iv); if (UZ.F.onChange === this.fF) UZ.F.onChange = null; }
@@ -160,7 +261,7 @@ const face = (p) => ({ ch: p.photo ? '' : (p.name[0] || 'И').toUpperCase(), bg:
 const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c); };
 const ago = (t) => { if (!t) return ''; const m = Math.floor((Date.now() - t) / 60000); return m < 2 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.floor(m / 60) + ' ч назад' : m < 2880 ? 'вчера' : pl(Math.floor(m / 1440), 'день', 'дня', 'дней') + ' назад'; };
 const line = (i) => (i ? 'rgba(84,84,88,.6)' : 'transparent');
-const n = D.friends.length, p = s.pal && (D.friends.find((x) => x.id === s.pal) || null), has = !!D.code; const fq = this.prof && (D.friends.find((x) => x.id === this.prof) || null);
+const n = D.friends.length, p = s.pal && (D.friends.find((x) => x.id === s.pal) || null), has = !!D.code; const fq = this.prof && (D.friends.find((x) => x.id === this.prof) || (this.admP ? { id: this.admP.id, name: this.admP.name, pts: this.admP.pts, photo: this.admP.ava || '', on: this.admP.on, seen: this.admP.seen } : null));
 const seg = (on) => (on ? '#636366' : 'transparent');
 const none = !n && !D.req.length;
 return {
@@ -177,7 +278,7 @@ empty: none, emptyT: F.state === 'load' ? 'Загружаем' : F.state === 'sl
 emptyD: F.state === 'load' ? 'Секунду' : F.state === 'sleep' ? 'Список друзей появится, когда он включится' : F.state === 'guest' ? 'Друзья привязаны к твоему Telegram, в браузере их не видно' : 'Добавь первого друга, и его можно будет позвать в игру одной кнопкой',
 retry: F.state === 'sleep', retryLbl: s.busy ? 'Проверяем…' : 'Проверить ещё раз', reload: async () => { if (s.busy) return; this.setState({ busy: true }); await F.load(true); if (!this.gone) this.setState({ busy: false }); },
 hasRec: up && D.rec.length > 0, rec: D.rec.slice(0, 6).map((x, i) => ({ ...face(x), name: nm(x), line: line(i), when: ago(x.t), lbl: x.sent ? 'Отправлено' : 'В друзья', c: x.sent ? '#8E8E93' : '#FFFFFF', ask: () => { if (!x.sent) this.act('ask', x, 'Заявка отправлена: ' + x.name); } })),
-palOpen: !!p, close: () => this.setState({ pal: null }), isProf: !!this.prof, isList: !this.prof, pad: this.prof ? '0 0 24px' : '16px 20px 24px', profCall: () => { if (fq) this.setState({ pal: fq.id, sure: false }); },
+palOpen: !!p, close: () => this.setState({ pal: null }), isProf: !!this.prof, isList: !this.prof, isAdm: this.adm, notAdm: !this.adm, adm: this.adm ? this.admVals(this.prof && this.looks && this.looks[this.prof]) : { ready: false }, admReady: this.adm && !!this.admP, aConf: !!s.aConf, aConfT: s.aConf ? s.aConf.text : '', aConfYes: s.aConf ? s.aConf.yes : '', aConfBg: s.aConf && s.aConf.danger ? '#FF453A' : (this.props.accent ?? '#2DD4BF'), aConfC: s.aConf && s.aConf.danger ? '#FFFFFF' : '#062B26', aConfRun: () => { const c = this.state.aConf; if (c) c.run(); }, aConfNo: () => this.setState({ aConf: null }), aToastOn: !!s.aToast, aToast: s.aToast, pad: this.prof ? '0 0 24px' : '16px 20px 24px', profCall: () => { if (fq) this.setState({ pal: fq.id, sure: false }); },
 fp: (() => { const C = UZ.C, L = fq && this.looks && this.looks[fq.id], fr = L && C.FRAMES[L.frame] && L.frame ? C.frameView(C.FRAMES[L.frame]) : { ring: '#2C2C2E', glow: 'none', anim: 'none', w: '0px' }, bn = (L && C.BANNERS[L.banner]) || C.BANNERS[0], pat = [0, .5, 0, .8, .2, 0, .6, 0, .3, .4, 0, .9, 0, .5, .2, 0, .7, 0, 0, .3, .6, 0, .4, 1, 0, .2, .5, .2, 0, .5, 0, .7, .3, 0, .6, 0, .8, 0, .4, 0, .5, 0, .2, .7, 0], NC = ['#FFFFFF', '#2DD4BF', '#FFD60A', '#DA8FFF'], q = fq || { name: '', pts: 0 }, f = face(q), dk = (x) => { const t = Date.parse(x); return isFinite(t) ? Math.floor((Date.now() - t) / 864e5) : 99; };
 const streak = L ? (L.last && dk(L.last) <= 1 ? L.streak : 0) : '…', acc = L ? (L.played ? Math.round(L.won / L.played * 100) : 0) + '%' : '…';
 let ach = [], got = 0, tot = 0; if (L && L.ach && C.achList) { try { const AL = C.achList(L.ach.c || {}, L.ach.got || {}), TI = C.ACH_TIERS; got = AL.filter((x) => x.done).length; tot = AL.length; ach = AL.slice(0, 6).map((x) => ({ name: x.title, art: x.art, pct: x.pct, color: x.done ? TI[x.tier][3] : '#8E8E93', border: x.done ? TI[x.tier][3] + '88' : 'transparent', op: x.done ? 1 : 0.6 })); } catch (e) {} }

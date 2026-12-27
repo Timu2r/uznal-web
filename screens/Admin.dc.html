@@ -16,12 +16,30 @@
 <a href="Profile.dc.html" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Админ-панель</div>
-<div style="margin-top:4px;font-size:13px;color:#98989F">Кнопки сверху меняют только твой профиль, разделы ниже меняют игру для всех</div>
+<div style="margin-top:4px;font-size:13px;color:#98989F">Онлайн, игроки, база и настройки игры</div>
 <div style="margin-top:3px;font-size:12px;color:#55605F">Сборка {{build}}</div>
 </div>
 </div>
 
-<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+
+<div style="margin-top:26px;display:flex;align-items:center;gap:10px"><span style="width:4px;height:22px;border-radius:2px;background:{{accent}}"></span><div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;text-transform:uppercase">Управление игрой</div><div style="margin-top:3px;font-size:13px;color:#98989F">Всё проверяет сервер бота: менять может только твой Telegram</div></div></div>
+<div role="tablist" style="margin-top:12px;display:flex;gap:4px;padding:4px;border-radius:16px;background:#1C1C1E;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="8"><button role="tab" onClick="{{t.pick}}" style="flex:none;height:38px;border-radius:12px;border:none;background:{{t.bg}};color:{{t.color}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{tHome}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:10px;border-radius:22px;background:#1C1C1E;padding:14px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;border-radius:50%;background:#30D158;flex:none"></span><div style="flex:1"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:34px;line-height:1">{{home.online}}</div><div style="margin-top:2px;font-size:13px;color:#98989F">сейчас в игре</div></div><button onClick="{{home.refresh}}" style="min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer">Обновить</button></div>
+<div style="display:{{home.onErrD}};margin-top:8px;font-size:13px;color:#FF8A84">{{home.onErr}}</div>
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{home.kpis}}" as="k" hint-placeholder-count="9"><div style="border-radius:14px;background:#2C2C2E;padding:8px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px;line-height:1.1">{{k.v}}</div><div style="margin-top:2px;font-size:11px;font-weight:600;color:#98989F">{{k.l}}</div></div></sc-for></div>
+<sc-if value="{{home.hasOn}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;font-size:13px;font-weight:600;color:#98989F">Кто в сети</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{home.onList}}" as="o" hint-placeholder-count="3"><button onClick="{{o.open}}" style="height:32px;border-radius:16px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer">{{o.name}}</button></sc-for></div></sc-if>
+</div>
+<button onClick="{{home.toggleHide}}" style="margin-top:8px;width:100%;display:flex;align-items:center;gap:12px;border-radius:22px;border:0;background:{{home.hideBg}};color:#FFFFFF;padding:14px;text-align:left;cursor:pointer"><span style="font-size:20px;width:24px;text-align:center">{{home.hideMark}}</span><span style="flex:1"><span style="display:block;font-size:15px;font-weight:600">Скрыть меня из рейтинга</span><span style="display:block;margin-top:2px;font-size:12px;color:#98989F">{{home.hideSub}}</span></span></button>
+<button onClick="{{home.myProfile}}" style="margin-top:8px;width:100%;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;border-radius:22px;background:#1C1C1E;text-align:left;padding:14px">Мой профиль глазами админа</button>
+<div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Себе на баланс</div>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><sc-for list="{{home.self}}" as="x" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:6px;border-radius:16px;background:#1C1C1E;padding:6px 6px 6px 14px"><span style="flex:1;font-size:15px;font-weight:600">{{x.l}}</span><button onClick="{{x.b100}}" style="height:38px;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer">+100</button><button onClick="{{x.b1000}}" style="height:38px;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer">+1000</button><button onClick="{{x.b10000}}" style="height:38px;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer">+10 000</button></div></sc-for></div>
+<div style="margin-top:6px;font-size:12px;color:#8E8E93">Каждое начисление сервер проверяет и пишет в журнал</div>
+<div style="margin-top:20px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">Мой профиль на этом телефоне</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
 <sc-for list="{{stats}}" as="x" hint-placeholder-count="3"><div style="border-radius:14px;background:#1C1C1E;padding:9px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.1;color:{{x.c}}">{{x.v}}</div><div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F">{{x.l}}</div></div></sc-for>
 </div>
 
@@ -31,13 +49,39 @@
 <sc-for list="{{g.items}}" as="b" hint-placeholder-count="4"><button onClick="{{b.run}}" style="min-height:52px;border-radius:14px;border:1px solid {{b.border}};background:{{b.bg}};color:{{b.color}};padding:8px 12px;text-align:left;font-size:13px;font-weight:600;line-height:1.25;cursor:pointer">{{b.label}}<span style="display:block;margin-top:2px;font-size:12px;font-weight:500;color:#98989F">{{b.sub}}</span></button></sc-for>
 </div>
 </sc-for>
-
-<div style="margin-top:26px;display:flex;align-items:center;gap:10px"><span style="width:4px;height:22px;border-radius:2px;background:{{accent}}"></span><div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;text-transform:uppercase">Для всех игроков</div><div style="margin-top:3px;font-size:13px;color:#98989F">Меняет игру у всех, сохраняется через сервер бота</div></div></div>
-<div role="tablist" style="margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#1C1C1E">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{t.pick}}" style="height:38px;border-radius:12px;border:none;background:{{t.bg}};color:{{t.color}};font-size:13px;font-weight:600;cursor:pointer">{{t.label}}</button></sc-for>
+<div style="margin-top:20px;font-size:15px;font-weight:600;color:#98989F">Сведения</div>
+<div style="margin-top:8px;border-radius:16px;background:#1C1C1E;padding:6px 14px">
+<sc-for list="{{info}}" as="i" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:.5px solid rgba(84,84,88,.6);font-size:13px"><span style="color:#98989F">{{i.k}}</span><span style="font-weight:600;text-align:right;word-break:break-all">{{i.v}}</span></div></sc-for>
 </div>
+<div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Журнал админа</div></div>
+<div style="margin-top:8px;border-radius:16px;background:#1C1C1E;padding:4px 14px"><sc-for list="{{home.log}}" as="l" hint-placeholder-count="0"><button onClick="{{l.open}}" style="width:100%;display:flex;justify-content:space-between;gap:10px;padding:8px 0;border:0;border-bottom:.5px solid rgba(84,84,88,.6);background:none;color:#FFFFFF;font-size:13px;text-align:left;cursor:pointer"><span style="min-width:0;word-break:break-word">{{l.t}}</span><span style="color:#98989F;flex:none">{{l.when}}</span></button></sc-for><sc-if value="{{home.noLog}}" hint-placeholder-val="{{false}}"><div style="padding:10px 0;font-size:13px;color:#98989F">Пока пусто</div></sc-if></div>
+</sc-if>
+<sc-if value="{{tPlayers}}" hint-placeholder-val="{{false}}">
+<input value="{{pl.pq}}" onChange="{{pl.onPq}}" placeholder="Ник, @юзернейм или ID" style="margin-top:10px;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none">
+<div style="margin-top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"><sc-for list="{{pl.filters}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" style="flex:none;height:34px;border-radius:17px;border:none;background:{{f.bg}};color:{{f.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{f.label}}</button></sc-for></div>
+<div style="margin-top:8px;font-size:12px;color:#98989F">{{pl.pTotal}}</div>
+<div style="display:{{pl.pErrD}};margin-top:6px;font-size:13px;color:#FF8A84">{{pl.pErr}}</div>
+<div style="margin-top:6px;display:flex;flex-direction:column;gap:6px"><sc-for list="{{pl.list}}" as="p" hint-placeholder-count="0"><button onClick="{{p.open}}" style="display:flex;align-items:center;gap:10px;border-radius:18px;border:none;background:#1C1C1E;color:#FFFFFF;padding:10px 12px;text-align:left;cursor:pointer"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:#251D3D;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;color:#5EEAD4">{{p.ch}}</span><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span><span style="display:block;font-size:12px;color:#98989F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.sub}}</span></span><span style="flex:none;text-align:right"><span style="display:block;font-size:13px;font-weight:600">{{p.pts}}</span><span style="display:block;font-size:11px;font-weight:600;color:{{p.sc}}">{{p.status}}</span></span></button></sc-for></div>
+<sc-if value="{{pl.empty}}" hint-placeholder-val="{{false}}"><div style="margin-top:10px;font-size:13px;color:#98989F;text-align:center">Никого не нашёл</div></sc-if>
+</sc-if>
+<sc-if value="{{tDb}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"><sc-for list="{{db.secs}}" as="s" hint-placeholder-count="4"><button onClick="{{s.pick}}" style="flex:none;height:34px;border-radius:17px;border:none;background:{{s.bg}};color:{{s.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{s.label}}</button></sc-for></div>
+<sc-if value="{{db.hasGames}}" hint-placeholder-val="{{false}}"><div style="margin-top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"><sc-for list="{{db.games}}" as="g" hint-placeholder-count="4"><button onClick="{{g.pick}}" style="flex:none;height:34px;border-radius:17px;border:none;background:{{g.bg}};color:{{g.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{g.label}}</button></sc-for></div></sc-if>
+<div style="margin-top:8px;font-size:13px;color:#98989F">{{db.desc}}</div>
+<button onClick="{{db.add}}" style="margin-top:10px;width:100%;min-height:48px;border-radius:24px;border:none;background:{{accent}};color:#062B26;padding:8px 14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px;cursor:pointer">{{db.addLbl}}</button>
+<input value="{{db.dbQ}}" onChange="{{db.onDbQ}}" placeholder="Поиск по базе" style="margin-top:10px;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none">
+<div style="margin-top:8px;font-size:12px;color:#98989F">{{db.count}}</div>
+<sc-if value="{{db.loading}}" hint-placeholder-val="{{false}}"><div style="margin-top:10px;font-size:13px;color:#98989F;text-align:center">Загружаю базу…</div></sc-if>
+<div style="margin-top:6px;display:flex;flex-direction:column;gap:6px"><sc-for list="{{db.rows}}" as="r" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:10px;border-radius:18px;background:#1C1C1E;padding:8px 8px 8px 8px;opacity:{{r.op}}"><button onClick="{{r.view}}" aria-label="Посмотреть" style="width:{{r.tw}};height:48px;flex:none;border-radius:12px;border:none;background:{{r.thumb}};color:#FFFFFF;font-size:18px;cursor:pointer">{{r.icon}}</button><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}} <span style="display:{{r.bd}};margin-left:4px;font-size:11px;font-weight:700;color:{{r.bc}}">{{r.badge}}</span></div><div style="margin-top:2px;font-size:12px;color:#98989F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.sub}}</div></div><sc-for list="{{r.acts}}" as="a" hint-placeholder-count="1"><button onClick="{{a.run}}" style="flex:none;height:34px;border-radius:10px;border:none;background:{{a.bg}};color:{{a.c}};padding:0 10px;font-size:12px;font-weight:600;cursor:pointer">{{a.lbl}}</button></sc-for></div></sc-for></div>
+<sc-if value="{{db.more}}" hint-placeholder-val="{{false}}"><button onClick="{{db.showMore}}" style="margin-top:8px;width:100%;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer">{{db.moreLbl}}</button></sc-if>
+</sc-if>
+<sc-if value="{{tAch}}" hint-placeholder-val="{{false}}">
+<button onClick="{{newAch}}" style="margin-top:10px;width:100%;min-height:48px;border-radius:24px;border:none;background:{{accent}};color:#062B26;padding:8px 14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px;cursor:pointer">+ Достижение</button>
+<div style="margin-top:8px;font-size:12px;color:#8E8E93;line-height:1.4">Стандартные можно скрыть у всех игроков и вернуть, свои можно менять и удалять. Выдать или забрать у конкретного игрока можно в его профиле.</div>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><sc-for list="{{achRows}}" as="r" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:10px;border-radius:18px;background:#1C1C1E;padding:8px;opacity:{{r.op}}"><img src="{{r.art}}" alt="" width="48" height="48" style="width:48px;height:48px;flex:none"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{r.name}} <span style="display:{{r.bd}};margin-left:4px;font-size:11px;font-weight:700;color:{{r.bc}}">{{r.badge}}</span></div><div style="margin-top:2px;font-size:12px;color:#98989F;line-height:1.3">{{r.sub}}</div></div><div style="display:flex;flex-direction:column;gap:4px;flex:none"><sc-for list="{{r.acts}}" as="a" hint-placeholder-count="1"><button onClick="{{a.run}}" style="height:32px;border-radius:10px;border:none;background:{{a.bg}};color:{{a.c}};padding:0 10px;font-size:12px;font-weight:600;cursor:pointer">{{a.lbl}}</button></sc-for></div></div></sc-for></div>
+</sc-if>
 
-<sc-if value="{{tOdds}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{tOdds}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:10px;border-radius:22px;background:#1C1C1E;border:0;padding:14px">
 <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px"><sc-for list="{{oddsRows}}" as="o" hint-placeholder-count="4"><span style="width:{{o.bar}}%;background:{{o.color}};min-width:3px"></span></sc-for></div>
 <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{presets}}" as="pr" hint-placeholder-count="3"><button onClick="{{pr.on}}" style="height:32px;border-radius:16px;border:0;background:#1C1C1E;color:#FFFFFF;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer">{{pr.name}}</button></sc-for></div>
@@ -131,13 +175,9 @@
 <button onClick="{{pl.del}}" aria-label="Убрать" style="width:36px;height:36px;border-radius:12px;border:none;background:rgba(255,69,58,.14);color:#FF8A84;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
 </div>
 </sc-for>
-<div style="margin-top:10px;font-size:12px;color:#8E8E93;line-height:1.4">Мемы, ребусы и игры добавляются через «Стать автором»: заявка приходит тебе в бота.</div>
+<div style="margin-top:10px;font-size:12px;color:#8E8E93;line-height:1.4">Мемы, ребусы, игры и всё остальное добавляется во вкладке «База».</div>
 </sc-if>
 
-<div style="margin-top:20px;font-size:15px;font-weight:600;color:#98989F">Сведения</div>
-<div style="margin-top:8px;border-radius:16px;background:#1C1C1E;padding:6px 14px">
-<sc-for list="{{info}}" as="i" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:.5px solid rgba(84,84,88,.6);font-size:13px"><span style="color:#98989F">{{i.k}}</span><span style="font-weight:600;text-align:right;word-break:break-all">{{i.v}}</span></div></sc-for>
-</div>
 
 <sc-if value="{{edOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeEd}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
@@ -161,6 +201,73 @@
 </div>
 </sc-if>
 
+<sc-if value="{{edOn}}" hint-placeholder-val="{{false}}">
+<div onClick="{{dbe.close}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.55)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="{{dbe.title}}" style="position:absolute;left:12px;right:12px;top:50%;z-index:41;box-sizing:border-box;overflow-y:auto;background:#1C1C1E;border-radius:26px;border:0;padding:16px 14px 14px;">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px">{{dbe.title}}</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{dbe.isGame}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:6px"><input value="{{dbe.steamQ}}" onChange="{{dbe.onSteamQ}}" placeholder="Название игры в Steam" style="flex:1;min-width:0;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"><button onClick="{{dbe.steamFind}}" style="min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;flex:none">Найти</button></div><div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{dbe.steamFound}}" as="g" hint-placeholder-count="0"><button onClick="{{g.add}}" style="display:flex;align-items:center;gap:10px;border-radius:14px;border:none;background:#2C2C2E;color:#FFFFFF;padding:6px;text-align:left;cursor:pointer"><span style="width:76px;height:36px;flex:none;border-radius:8px;background:{{g.img}}"></span><span style="flex:1;font-size:13px;font-weight:600">{{g.name}}</span><span style="font-size:13px;font-weight:700;color:{{accent}};padding-right:6px">Добавить</span></button></sc-for></div></sc-if>
+<sc-if value="{{dbe.hasName}}" hint-placeholder-val="{{true}}"><input value="{{dbe.name}}" onChange="{{dbe.onName}}" maxlength="80" placeholder="{{dbe.namePh}}" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"></sc-if>
+<sc-if value="{{dbe.isMeme}}" hint-placeholder-val="{{false}}"><button onClick="{{dbe.pickFile}}" style="width:100%;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#2C2C2E">{{dbe.fileLbl}}</button><input value="{{dbe.opts}}" onChange="{{dbe.onOpts}}" placeholder="Неверные варианты через запятую (по желанию)" style="margin-top:8px;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"></sc-if>
+<sc-if value="{{dbe.isRebus}}" hint-placeholder-val="{{false}}"><button onClick="{{dbe.pickFile}}" style="width:100%;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#2C2C2E">{{dbe.fileLbl}}</button></sc-if>
+<div style="display:{{dbe.prevD}};height:160px;border-radius:16px;background:#000000 {{dbe.prevImg}}"></div>
+<audio controls src="{{dbe.prevSnd}}" style="display:{{dbe.prevSndD}};width:100%"></audio>
+<video controls playsinline src="{{dbe.prevVid}}" style="display:{{dbe.prevVidD}};width:100%;max-height:200px;border-radius:16px;background:#000000"></video>
+<sc-if value="{{dbe.isGuess}}" hint-placeholder-val="{{false}}"><input value="{{dbe.en}}" onChange="{{dbe.onEn}}" placeholder="Название по-английски (по желанию)" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none">
+<div style="margin-top:8px;display:flex;gap:6px"><button onClick="{{dbe.pickImg}}" style="flex:1;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#2C2C2E">{{dbe.imgLbl}}</button></div>
+<input value="{{dbe.imgUrl}}" onChange="{{dbe.onImgUrl}}" placeholder="или ссылка на картинку https://" style="margin-top:8px;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none">
+<div style="display:{{dbe.imgPrevD}};margin-top:8px;height:120px;border-radius:16px;background:#000000 {{dbe.imgPrev}}"></div>
+<sc-for list="{{dbe.cols}}" as="c" hint-placeholder-count="4"><label style="display:block;margin-top:8px;font-size:13px;color:#98989F">{{c.name}}<input type="{{c.type}}" value="{{c.val}}" onChange="{{c.on}}" placeholder="{{c.ph}}" style="margin-top:4px;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"></label></sc-for></sc-if>
+<sc-if value="{{dbe.isSnd}}" hint-placeholder-val="{{false}}"><input value="{{dbe.t}}" onChange="{{dbe.onT}}" placeholder="Название трека" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"><input value="{{dbe.a}}" onChange="{{dbe.onA}}" placeholder="Исполнитель (по желанию)" style="margin-top:8px;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"><div style="margin-top:8px;display:flex;gap:6px"><button onClick="{{dbe.pickSnd}}" style="flex:1;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#2C2C2E">{{dbe.sndLbl}}</button><button onClick="{{dbe.pickCover}}" style="flex:1;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#2C2C2E">{{dbe.coverLbl}}</button></div></sc-if>
+<sc-if value="{{dbe.isPlace}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{dbe.maps}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" style="flex:none;height:34px;border-radius:17px;border:none;background:{{m.bg}};color:{{m.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{m.label}}</button></sc-for></div>
+<div data-map onClick="{{dbe.tapMap}}" style="display:{{dbe.mapD}};margin-top:8px;position:relative;width:100%;border-radius:14px;overflow:hidden;cursor:crosshair"><img src="{{dbe.mapImg}}" alt="Карта" style="display:block;width:100%;height:auto;pointer-events:none"><span style="display:{{dbe.dotD}};position:absolute;left:{{dbe.dotX}};top:{{dbe.dotY}};width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:{{accent}};border:3px solid #000000;pointer-events:none"></span></div>
+<div style="margin-top:4px;font-size:12px;color:#98989F">Нажми на карту там, где это место</div>
+<button onClick="{{dbe.pickShots}}" style="margin-top:8px;width:100%;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#2C2C2E">{{dbe.shotsLbl}}</button></sc-if>
+<div style="font-size:13px;color:#98989F;min-height:0">{{dbe.msg}}</div>
+<div style="display:flex;gap:8px"><sc-if value="{{dbe.hasName}}" hint-placeholder-val="{{true}}"><button onClick="{{dbe.save}}" style="flex:1;min-height:44px;border-radius:14px;border:none;background:{{accent}};color:#062B26;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer">{{dbe.saveLbl}}</button></sc-if><button onClick="{{dbe.close}}" style="flex:1;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer">Отмена</button></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{achOn}}" hint-placeholder-val="{{false}}">
+<div onClick="{{achEd.close}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.55)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="{{achEd.title}}" style="position:absolute;left:12px;right:12px;top:50%;z-index:41;box-sizing:border-box;overflow-y:auto;background:#1C1C1E;border-radius:26px;border:0;padding:16px 14px 14px;">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px">{{achEd.title}}</div>
+<div style="margin-top:12px;display:flex;justify-content:center"><img src="{{achEd.art}}" alt="" width="88" height="88" style="width:88px;height:88px"></div>
+<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+<input value="{{achEd.name}}" onChange="{{achEd.onName}}" maxlength="30" placeholder="Название" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none">
+<input value="{{achEd.desc}}" onChange="{{achEd.onDesc}}" maxlength="80" placeholder="Описание, например «Угадай 20 мемов»" style="width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none">
+<div style="font-size:13px;color:#98989F">За что даётся</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;max-height:150px;overflow-y:auto"><sc-for list="{{achEd.keys}}" as="k" hint-placeholder-count="6"><button onClick="{{k.pick}}" style="flex:none;height:34px;border-radius:17px;border:none;background:{{k.bg}};color:{{k.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{k.label}}</button></sc-for></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#98989F">Сколько нужно<input type="number" inputmode="numeric" min="1" value="{{achEd.need}}" onChange="{{achEd.onNeed}}" style="flex:1;width:100%;box-sizing:border-box;height:44px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:15px;font-family:inherit;outline:none"></label>
+<div style="font-size:13px;color:#98989F">Редкость</div>
+<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{achEd.tiers}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="flex:none;height:34px;border-radius:17px;border:none;background:{{t.bg}};color:{{t.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{t.label}}</button></sc-for></div>
+<div style="font-size:13px;color:#98989F">Цвет</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{achEd.hues}}" as="h" hint-placeholder-count="8"><button onClick="{{h.pick}}" aria-label="Цвет" style="width:32px;height:32px;border-radius:50%;border:2px solid {{h.ring}};background:{{h.h}};cursor:pointer"></button></sc-for></div>
+<div style="font-size:13px;color:#98989F">Значок</div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px"><sc-for list="{{achEd.icons}}" as="i" hint-placeholder-count="14"><button onClick="{{i.pick}}" aria-label="Значок" style="height:38px;border-radius:10px;border:none;background:{{i.bg}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.d}}"/></svg></button></sc-for></div>
+<button onClick="{{achEd.toggleHid}}" style="height:38px;border-radius:12px;border:0;background:{{achEd.hidBg}};color:#FFFFFF;font-size:13px;font-weight:600;text-align:left;padding:0 12px">{{achEd.hidMark}} Скрытое, пока не получишь</button>
+<div style="font-size:13px;color:#FF8A84">{{achEd.msg}}</div>
+<div style="display:flex;gap:8px"><button onClick="{{achEd.save}}" style="flex:1;min-height:44px;border-radius:14px;border:none;background:{{accent}};color:#062B26;font-size:13px;font-weight:600;cursor:pointer">{{achEd.saveLbl}}</button><button onClick="{{achEd.close}}" style="flex:1;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer">Отмена</button></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{confOn}}" hint-placeholder-val="{{false}}">
+<div onClick="{{confNo}}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6)"></div>
+<div data-uz-center role="dialog" aria-modal="true" aria-label="Подтверди" style="position:fixed;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:61;box-sizing:border-box;background:#1C1C1E;border-radius:26px;padding:18px 16px 14px">
+<div style="font-size:16px;font-weight:600;line-height:1.35">{{confT}}</div>
+<div style="margin-top:14px;display:flex;gap:8px"><button onClick="{{confNo}}" style="flex:1;height:46px;border-radius:23px;border:none;background:#2C2C2E;color:#FFFFFF;font-size:14px;font-weight:600;cursor:pointer">Отмена</button><button onClick="{{confRun}}" style="flex:1;height:46px;border-radius:23px;border:none;background:{{confBg}};color:{{confC}};font-size:14px;font-weight:700;cursor:pointer">{{confYes}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{viewOn}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeView}}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85)"></div>
+<div data-uz-center role="dialog" aria-modal="true" aria-label="{{vTitle}}" style="position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);z-index:61;box-sizing:border-box;background:#1C1C1E;border-radius:22px;padding:12px">
+<div style="font-size:15px;font-weight:600;margin-bottom:8px">{{vTitle}}</div>
+<img src="{{vImg}}" alt="" style="display:{{vImgD}};width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#000000">
+<audio controls src="{{vSnd}}" style="display:{{vSndD}};width:100%"></audio>
+<video controls playsinline src="{{vVid}}" style="display:{{vVidD}};width:100%;max-height:60vh;border-radius:14px;background:#000000"></video>
+<button onClick="{{closeView}}" style="margin-top:10px;width:100%;min-height:44px;border-radius:14px;border:0;background:#2C2C2E;color:#FFFFFF;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer">Закрыть</button>
+</div>
+</sc-if>
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
 <div role="status" style="position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;max-width:calc(100% - 40px);padding:11px 16px;border-radius:14px;background:#FFFFFF;color:#000000;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:uzFade .2s ease both">{{toast}}</div>
 </sc-if>
@@ -170,10 +277,296 @@
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], lnk: '', lnkMsg: '', tab: 0, q: '', found: [], mPicked: [], pPicked: [] };
+this.state = { toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], lnk: '', lnkMsg: '', tab: 0, q: '', found: [], mPicked: [], pPicked: [], stats2: null, hideMe: false, log: [], pq: '', pOnly: '', players: [], pTotal: 0, pBusy: false, pErr: '', db: {}, content: null, dbSec: 'memes', dbG: 'pubg', dbQ: '', dbN: 40, dbEd: null, achEd: null, conf: null, view: null };
 if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
 }
-componentWillUnmount() { this.gone = true; clearTimeout(this.tq); if (this.rngOff) this.rngOff(); }
+componentWillUnmount() { this.gone = true; clearTimeout(this.tq); clearTimeout(this.tpq); clearInterval(this.ivs); if (this.rngOff) this.rngOff(); }
+// ---------- обзор: онлайн, статистика, журнал
+async loadStats() {
+try { const j = await UZ.adminPost('/admin-stats', {}); if (!this.gone) this.setState({ stats2: j, hideMe: !!j.hideMe }); } catch (e) { if (!this.gone) this.setState({ stats2: { err: e && e.message ? e.message : 'Сервер не ответил' } }); }
+}
+async loadLog() { try { const j = await UZ.adminPost('/admin-log', {}); if (!this.gone) this.setState({ log: j.log || [] }); } catch (e) {} }
+// подарок себе идёт тем же путём, что и другим игрокам: с записью в журнал, игра применяет сразу
+async selfGift(what, n, op) {
+const id = UZ.tgId && UZ.tgId();
+if (!id) { this.say('Открой игру в Telegram'); return; }
+await this.run(async () => { await UZ.adminPost('/admin-gift', { id, what, n, op: op || 'add' }); if (window.UZhb) await window.UZhb(); this.loadLog(); }, (op === 'take' ? '−' : '+') + n + ' ' + ({ points: 'очков', stars: 'Stars', uzy: 'узов' }[what]));
+}
+// ---------- игроки
+onPq(q) { this.setState({ pq: q }); clearTimeout(this.tpq); this.tpq = setTimeout(() => this.loadPlayers(), 300); }
+async loadPlayers() {
+const st = this.state;
+this.setState({ pBusy: true });
+try { const j = await UZ.adminPost('/admin-players', { q: st.pq, only: st.pOnly }); if (!this.gone) this.setState({ players: j.list || [], pTotal: j.total || 0, pBusy: false, pErr: '' }); }
+catch (e) { if (!this.gone) this.setState({ pBusy: false, pErr: e && e.message ? e.message : 'Сервер не ответил' }); }
+}
+openPlayer(id) { UZ.vibrate && UZ.vibrate(); UZ.go('Friend', { id: String(id), adm: 1 }); }
+// ---------- база
+raw(path) { return fetch(path + (path.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', uzRaw: true }).then((r) => (r.ok ? (/\.(json)$/.test(path) ? r.json() : r.text()) : null)).catch(() => null); }
+async loadContent() {
+let c = null;
+try { const u = await UZ.apiBase(); if (u) c = await fetch(u + '/content', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)); } catch (e) {}
+if (!c) c = await this.raw('./content.json');
+if (c && window.UZcontent) window.UZcontent.take(c);
+const n = (window.UZcontent && window.UZcontent.get()) || null;
+if (!this.gone) this.setState({ content: n || c || null });
+return n || c;
+}
+async loadDb(sec) {
+const D = Object.assign({}, this.state.db);
+if (!this.state.content) await this.loadContent();
+const memeUrl = (k, f) => (k === 'i' ? (f[0] === '@' ? 'https://i.imgflip.com/' + f.slice(1) : f[0] === '~' ? 'https://memepedia.world/wp-content/uploads/' + encodeURI(f.slice(1)) : f[0] === '^' ? 'https://image.zeh.media/i/' + f.slice(1) + '/860.jpg' : f) : k === 's' ? 'https://www.myinstants.com/media/sounds/' + f : f[0] === '!' ? 'https://i.imgflip.com/' + f.slice(1) + '.mp4' : './memes/' + f);
+try {
+if (sec === 'memes' || sec === 'rebus' || sec === 'games') D.comm = (await this.raw('./community.json')) || { memes: [], rebus: [], games: [] };
+if (sec === 'memes' && !D.memes) { const t = (await this.raw('./memes.txt')) || ''; D.memes = t.split('\n').filter((l) => /^[isv]\|/.test(l)).map((l) => { const p = l.trim().split('|'); return { kind: p[0], tag: p[1], name: p[2], url: memeUrl(p[0], p[3] || '') }; }).filter((x) => x.name); }
+if (sec === 'games' && !D.games) { const t = (await this.raw('./games.txt')) || ''; D.games = t.trim().split('\n').map((l) => { const p = l.split('|'); return { id: Number(p[0]), name: p[1] }; }).filter((x) => x.id && x.name); }
+if ((sec === 'guess') && !D.guess) D.guess = (await this.raw('./guess.json')) || {};
+if (sec === 'gsnd' && !D.gsnd) D.gsnd = (await this.raw('./gsnd.json')) || [];
+if (sec === 'places' && !D.places) D.places = (await this.raw('./gplaces.json')) || { maps: [], places: [] };
+if (sec === 'songs' && !D.songs) { const t = (await this.raw('./timur.txt')) || ''; D.songs = t.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const p = l.split('|'); return { a: p[0], t: p.slice(1).join('|') }; }).filter((x) => x.a && x.t); }
+} catch (e) {}
+if (!this.gone) this.setState({ db: D });
+}
+pickDbSec(sec) {
+const D = this.state.db;
+let g = this.state.dbG;
+if (sec === 'guess') g = g && D.guess && D.guess[g] ? g : 'pubg';
+if (sec === 'places') g = g && ['pubg', 'genshin', 'fortnite', 'cs2', 'valorant', 'gta5', 'standoff2'].includes(g) ? g : 'pubg';
+this.setState({ dbSec: sec, dbG: g, dbQ: '', dbN: 40 });
+this.loadDb(sec);
+}
+async dbAct(body, ok) {
+await this.run(async () => { const j = await UZ.adminPost('/admin-db', body); await this.loadContent(); const D = Object.assign({}, this.state.db); if (body.sec === 'songs') delete D.songs; if (['memes', 'rebus', 'games'].includes(body.sec)) delete D.comm; this.setState({ db: D, conf: null }); await this.loadDb(body.sec); return j; }, (j) => (typeof ok === 'function' ? ok(j) : ok) + (j && j.live === false ? '. На сайт попадёт, когда будет GITHUB_TOKEN' : ''));
+}
+ask(text, yes, run, danger) { UZ.vibrate && UZ.vibrate(); this.setState({ conf: { text, yes, run, danger: !!danger } }); }
+// окно добавления в базу
+openDb() {
+const sec = this.state.dbSec, D = this.state.db;
+if (sec === 'songs') { this.setState({ tab: 6 }); return; }
+const base = { sec, g: this.state.dbG, name: '', en: '', file: '', kind: '', prev: '', opts: '', v: [], img: '', imgPrev: '', t: '', a: '', u: '', c: '', m: '', x: -1, y: -1, imgs: [], msg: '', up: false, steamQ: '', steamFound: [] };
+if (sec === 'guess') { const set = D.guess && D.guess[base.g]; base.v = set ? set.cols.map(() => '') : []; }
+if (sec === 'places') { const maps = ((D.places && D.places.maps) || []).filter((m) => m.g === base.g); base.m = maps[0] ? maps[0].img : ''; }
+this.setState({ dbEd: base });
+}
+setDbEd(o) { this.setState({ dbEd: Object.assign({}, this.state.dbEd, o) }); }
+pickFile(accept, multi) {
+return new Promise((ok) => {
+const i = document.createElement('input');
+i.type = 'file'; i.accept = accept; i.multiple = !!multi; i.style.display = 'none';
+document.body.appendChild(i);
+i.addEventListener('change', () => { const f = Array.from(i.files || []); i.remove(); ok(f); });
+i.click();
+});
+}
+async dbUpload(field, accept, to, multi) {
+const files = await this.pickFile(accept, multi);
+if (!files.length || this.gone) return;
+this.setDbEd({ up: true, msg: 'Загружаю…' });
+try {
+const out = [];
+for (const f of files.slice(0, 6)) { const j = await UZ.adminUpload(f, to); out.push({ file: j.file, kind: j.kind, prev: URL.createObjectURL(f) }); }
+if (this.gone) return;
+const e = this.state.dbEd;
+if (field === 'imgs') this.setDbEd({ imgs: [...e.imgs, ...out.map((x) => x.file)].slice(0, 6), up: false, msg: 'Загружено снимков: ' + Math.min(6, e.imgs.length + out.length) });
+else if (field === 'file') this.setDbEd({ file: out[0].file, kind: out[0].kind, prev: out[0].prev, up: false, msg: 'Файл загружен' });
+else if (field === 'img') this.setDbEd({ img: out[0].file, imgPrev: out[0].prev, up: false, msg: 'Картинка загружена' });
+else if (field === 'u') this.setDbEd({ u: out[0].file, up: false, msg: 'Звук загружен' });
+else if (field === 'c') this.setDbEd({ c: out[0].file, up: false, msg: 'Обложка загружена' });
+} catch (err) { this.setDbEd({ up: false, msg: err && err.message ? err.message : 'Не загрузилось' }); }
+}
+async steamFind() {
+const e = this.state.dbEd; if (!e || e.steamQ.trim().length < 2) return;
+this.setDbEd({ msg: 'Ищу в Steam…' });
+try { const j = await UZ.adminPost('/admin-steam', { q: e.steamQ.trim() }); this.setDbEd({ steamFound: j.items || [], msg: (j.items || []).length ? '' : 'Ничего не нашёл, попробуй по-английски' }); } catch (err) { this.setDbEd({ msg: err && err.message ? err.message : 'Steam не ответил' }); }
+}
+async saveDb() {
+const e = this.state.dbEd; if (!e || this.state.busy || e.up) return;
+const D = this.state.db, sec = e.sec;
+let item = null;
+if (sec === 'memes') { if (!e.file) return this.setDbEd({ msg: 'Выбери картинку, видео или звук' }); item = { file: e.file, kind: e.kind, name: e.name.trim(), opts: e.opts.split(',').map((x) => x.trim()).filter(Boolean) }; }
+else if (sec === 'rebus') { if (!e.file) return this.setDbEd({ msg: 'Выбери картинку ребуса' }); item = { file: e.file, answer: e.name.trim() }; }
+else if (sec === 'guess') {
+const set = D.guess && D.guess[e.g]; if (!set) return this.setDbEd({ msg: 'Выбери игру' });
+const img = e.img || (/^https:\/\//.test(e.imgUrl || '') ? e.imgUrl.trim() : '');
+const v = set.cols.map((c, i) => { const x = String(e.v[i] || '').trim(); return c[1] === 'num' ? Number(x.replace(',', '.')) || 0 : c[1] === 'set' ? x.split(',').map((y) => y.trim()).filter(Boolean) : x || '—'; });
+item = { n: e.name.trim(), en: e.en.trim(), img, v };
+}
+else if (sec === 'gsnd') item = { n: e.name.trim(), t: e.t.trim(), a: e.a.trim(), u: e.u, c: e.c };
+else if (sec === 'places') { if (e.x < 0) return this.setDbEd({ msg: 'Нажми на карту, где это место' }); item = { m: e.m, n: e.name.trim(), x: e.x, y: e.y, imgs: e.imgs }; }
+if (!item) return;
+this.setState({ busy: true });
+try {
+const j = await UZ.adminPost('/admin-db', { sec, op: 'add', g: e.g, item });
+await this.loadContent();
+const D2 = Object.assign({}, this.state.db); if (['memes', 'rebus', 'games'].includes(sec)) delete D2.comm;
+this.setState({ dbEd: null, busy: false, db: D2 });
+this.loadDb(sec);
+this.say('Добавлено' + (j.live === false ? ', на сайт попадёт с GITHUB_TOKEN' : '. У игроков появится через пару минут'));
+} catch (err) { this.setState({ busy: false }); this.setDbEd({ msg: err && err.message ? err.message : 'Не получилось' }); }
+}
+addGame(g) {
+this.run(async () => { await UZ.adminPost('/admin-db', { sec: 'games', op: 'add', item: { appid: g.id } }); const D2 = Object.assign({}, this.state.db); delete D2.comm; this.setState({ dbEd: null, db: D2 }); this.loadDb('games'); }, 'Игра «' + g.name + '» добавлена');
+}
+dbRows() {
+const st = this.state, D = st.db, C = st.content || { hide: { memes: [], games: [], guess: {}, gsnd: [], places: [] }, guess: {}, gsnd: [], places: [] }, H = C.hide || {};
+const has = (a, x) => (a || []).map(String).includes(String(x));
+const q = st.dbQ.trim().toLowerCase(), sec = st.dbSec, g = st.dbG, rows = [];
+const row = (o) => rows.push(o);
+const hideBtn = (hidden, body, label) => ({ lbl: hidden ? 'Вернуть' : 'Скрыть', kind: hidden ? 'ok' : 'warn', run: () => (hidden ? this.dbAct(Object.assign({}, body, { op: 'unhide' }), 'Вернул в игру') : this.ask('Скрыть «' + label + '» из игры? Вернуть можно здесь же.', 'Скрыть', () => this.dbAct(Object.assign({}, body, { op: 'hide' }), 'Скрыто из игры'), true)) });
+const delBtn = (body, label) => ({ lbl: 'Удалить', kind: 'del', run: () => this.ask('Удалить «' + label + '» из базы насовсем?', 'Удалить', () => this.dbAct(Object.assign({}, body, { op: 'del' }), 'Удалено'), true) });
+if (sec === 'memes') {
+((D.comm && D.comm.memes) || []).forEach((m) => row({ title: m.name, sub: 'Свой · ' + ({ i: 'картинка', s: 'звук', v: 'видео' }[m.kind] || 'картинка') + (m.author ? ' · ' + m.author : ''), url: './' + m.file, media: m.kind, own: true, hidden: has(H.memes, m.name), acts: [delBtn({ sec, id: m.id }, m.name)] }));
+(D.memes || []).forEach((m) => { const hd = has(H.memes, m.name); row({ title: m.name, sub: ({ i: 'Картинка', s: 'Звук', v: 'Видео' }[m.kind]) + ' · ' + ({ ru: 'русский', en: 'зарубежный', new: 'свежий' }[m.tag] || m.tag), url: m.url, media: m.kind, hidden: hd, acts: [hideBtn(hd, { sec, name: m.name }, m.name)] }); });
+} else if (sec === 'rebus') {
+((D.comm && D.comm.rebus) || []).forEach((m) => row({ title: m.answer, sub: 'Свой ребус' + (m.author ? ' · ' + m.author : ''), url: './' + m.file, media: 'i', own: true, acts: [delBtn({ sec, id: m.id }, m.answer)] }));
+} else if (sec === 'games') {
+((D.comm && D.comm.games) || []).forEach((m) => { const hd = has(H.games, m.appid); row({ title: m.name, sub: 'Своя · Steam ' + m.appid, url: m.shots && m.shots[0] || '', media: 'i', own: true, hidden: hd, acts: [delBtn({ sec, id: m.id }, m.name)] }); });
+(D.games || []).forEach((m) => { const hd = has(H.games, m.id); row({ title: m.name, sub: 'Steam ' + m.id, url: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + m.id + '/capsule_231x87.jpg', media: 'i', wide: true, hidden: hd, acts: [hideBtn(hd, { sec, appid: m.id }, m.name)] }); });
+} else if (sec === 'guess') {
+const set = D.guess && D.guess[g];
+((C.guess && C.guess[g]) || []).forEach((x) => row({ title: x.n, sub: 'Своё · ' + (x.v || []).map((v) => (Array.isArray(v) ? v.join(', ') : v)).join(' · '), url: x.img, media: 'i', own: true, acts: [delBtn({ sec, g, n: x.n }, x.n)] }));
+if (set) set.items.forEach((x) => { const hd = has((H.guess || {})[g], x.n); row({ title: x.n, sub: (x.v || []).map((v) => (Array.isArray(v) ? v.join(', ') : v)).join(' · '), url: x.img, media: 'i', hidden: hd, acts: [hideBtn(hd, { sec, g, n: x.n }, x.n)] }); });
+} else if (sec === 'gsnd') {
+(C.gsnd || []).forEach((x) => row({ title: x.n + ': ' + x.t, sub: 'Свой · ' + (x.a || ''), url: x.u, cover: x.c, media: 's', own: true, acts: [delBtn({ sec, u: x.u }, x.t)] }));
+(D.gsnd || []).forEach((x) => { const hd = has(H.gsnd, x.u); row({ title: x.n + ': ' + x.t, sub: x.a, url: x.u, cover: x.c, media: 's', hidden: hd, acts: [hideBtn(hd, { sec, u: x.u }, x.t)] }); });
+} else if (sec === 'places') {
+const P = D.places || { maps: [], places: [] }, maps = P.maps || [];
+(C.places || []).forEach((p) => { const m = maps.find((y) => y.img === p.m); if (m && m.g === g) row({ title: p.n, sub: 'Своё · ' + m.n, url: p.imgs[0], media: 'i', own: true, acts: [delBtn({ sec, key: p.imgs[0] }, p.n)] }); });
+(P.places || []).forEach((p) => { const m = maps[p[0]]; if (!m || m.g !== g) return; const k = (p[4] || [])[0] || '', hd = has(H.places, k); row({ title: p[1], sub: m.n + ' · снимков ' + (p[4] || []).length, url: /^https/.test(k) ? k + '/revision/latest/scale-to-width-down/400' : './' + k, media: 'i', hidden: hd, acts: k ? [hideBtn(hd, { sec, key: k }, p[1])] : [] }); });
+} else if (sec === 'songs') {
+(D.songs || []).forEach((x) => row({ title: x.t, sub: x.a, media: '', acts: [delBtn({ sec, a: x.a, t: x.t }, x.a + ' - ' + x.t)] }));
+}
+return q ? rows.filter((r) => (r.title + ' ' + r.sub).toLowerCase().includes(q)) : rows;
+}
+// ---------- достижения: свои добавить, изменить, удалить; стандартные скрыть или вернуть
+achKeys() {
+const L = { rounds: 'Сыграть раундов', wins: 'Угадать раз', streak: 'Дней подряд', spins: 'Покрутить рулетку', owned: 'Собрать украшений', legend: 'Выбить легенду', geo25: 'Метка ближе 25 км', geo1: 'Метка ближе 1 км', countries: 'Разных стран', wordleHard: 'Сложных слов в Вордли', author: 'Прислать заявку', stylist: 'Сменить рамку и баннер' };
+const keys = new Set(((UZ.achBase && UZ.achBase()) || UZ.C.ACH).map((a) => a.key));
+['Музыка', 'Мемы', 'Игры', 'Где ты?', 'Вордли'].forEach((g) => { keys.add('w:' + g); keys.add('r:' + g); keys.add('fast:' + g); });
+return [...keys].map((k) => ({ k, l: L[k] || (k.startsWith('w:') ? 'Угадать: ' + k.slice(2) : k.startsWith('r:') ? 'Сыграть: ' + k.slice(2) : k.startsWith('fast:') ? 'С первого кусочка: ' + k.slice(5) : k) }));
+}
+openAch(a) {
+const icons = [...new Set(((UZ.achBase && UZ.achBase()) || UZ.C.ACH).map((x) => x.icon).filter(Boolean))];
+this.setState({ achEd: Object.assign({ id: '', name: '', desc: '', key: 'rounds', need: 10, tier: 1, hue: '#2DD4BF', icon: icons[0] || '', hidden: false, msg: '' }, a || {}) });
+}
+setAch(o) { this.setState({ achEd: Object.assign({}, this.state.achEd, o) }); }
+async saveAch() {
+const e = this.state.achEd; if (!e || this.state.busy) return;
+if (e.name.trim().length < 2) return this.setAch({ msg: 'Напиши название' });
+const need = Math.max(1, Math.round(Number(e.need) || 0));
+const c = this.cfgCopy(), list = c.ach || [], d = { id: e.id || 'ca-' + Date.now().toString(36), name: e.name.trim(), desc: e.desc.trim(), key: e.key, need, tier: e.tier, hue: e.hue, icon: e.icon, hidden: !!e.hidden };
+const at = list.findIndex((x) => x.id === d.id); if (at >= 0) list[at] = d; else list.push(d);
+c.ach = list;
+this.setState({ busy: true });
+try { await UZ.adminSaveCfg(c); this.setState({ achEd: null, busy: false }); this.say('Достижение сохранено, у игроков появится через пару минут'); }
+catch (err) { this.setState({ busy: false }); this.setAch({ msg: err && err.message ? err.message : 'Не получилось' }); }
+}
+achSave(fn, msg) { this.run(async () => { const c = this.cfgCopy(); fn(c); await UZ.adminSaveCfg(c); this.setState({ conf: null }); }, msg); }
+extraVals(accent) {
+const st = this.state, C = UZ.C, cfg = UZ.adminCfg ? UZ.adminCfg() : {};
+const ago = (t) => { if (!t) return 'давно'; const m = Math.floor((Date.now() - t) / 60000); return m < 2 ? 'сейчас' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.floor(m / 60) + ' ч назад' : Math.floor(m / 1440) + ' дн назад'; };
+const when = (t) => (t ? new Date(t).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+const chip = (label, on, pick) => ({ label, pick, bg: on ? accent : '#2C2C2E', c: on ? '#062B26' : '#FFFFFF' });
+// обзор
+const S2 = st.stats2 || {};
+const kpi = (v, l) => ({ v: v === undefined ? '…' : v, l });
+const ACTS = { ban: 'Блокировка', unban: 'Разблокировка', gift: 'Подарок', 'hide-me': 'Скрыт из рейтинга', 'show-me': 'Снова в рейтинге', db: 'База', cfg: 'Настройки', upload: 'Файл' };
+const home = {
+online: S2.online === undefined ? '…' : S2.online, onErr: S2.err || '', onErrD: S2.err ? 'block' : 'none',
+kpis: [kpi(S2.h1, 'за час'), kpi(S2.d1, 'за сутки'), kpi(S2.d7, 'за неделю'), kpi(S2.fresh, 'новых за сутки'), kpi(S2.known, 'всего игроков'), kpi(S2.rated, 'в рейтинге'), kpi(S2.bans, 'заблокировано'), kpi(S2.battles, 'батлов сейчас'), kpi(S2.subs, 'заявок ждут')],
+onList: (S2.onList || []).map((p) => ({ name: p.name + (p.un ? ' @' + p.un : ''), open: () => this.openPlayer(p.id) })), hasOn: !!(S2.onList || []).length,
+refresh: () => { this.loadStats(); this.loadLog(); },
+hideMark: st.hideMe ? '✓' : '○', hideBg: st.hideMe ? '#0F2E2A' : '#1C1C1E', hideSub: st.hideMe ? 'Тебя не видно в рейтинге' : 'Ты виден в рейтинге, как все',
+toggleHide: () => this.run(async () => { const j = await UZ.adminPost('/admin-mod', { hideMe: !st.hideMe }); this.setState({ hideMe: !!j.hideMe }); return j; }, (j) => (j.hideMe ? 'Ты скрыт из рейтинга' : 'Ты снова в рейтинге')),
+myProfile: () => { const id = UZ.tgId && UZ.tgId(); if (id) this.openPlayer(id); else this.say('Открой игру в Telegram'); },
+self: [['uzy', 'Узы'], ['stars', 'Stars'], ['points', 'Очки']].map(([k, l]) => ({ l, b100: () => this.selfGift(k, 100), b1000: () => this.selfGift(k, 1000), b10000: () => this.ask('Начислить себе 10 000 ' + l.toLowerCase() + '?', 'Начислить', () => { this.setState({ conf: null }); this.selfGift(k, 10000); }) })),
+log: (st.log || []).slice(0, 40).map((l) => ({ t: (ACTS[l.act] || l.act) + (l.what ? ': ' + l.what : '') + (l.n ? ' ' + l.n : '') + (l.ref ? ' ' + String(l.ref).slice(0, 60) : '') + (l.id ? ' · игрок ' + l.id : ''), when: when(l.at), open: l.id ? () => this.openPlayer(l.id) : () => {} })), noLog: !(st.log || []).length
+};
+// игроки
+const pl = {
+pq: st.pq, onPq: (e) => this.onPq(e.target.value),
+filters: [['', 'Все'], ['online', 'В сети'], ['banned', 'Заблокированы']].map(([k, l]) => chip(l, st.pOnly === k, () => { this.setState({ pOnly: k }, () => this.loadPlayers()); })),
+list: (st.players || []).map((p) => ({ name: p.name, ch: (p.name[0] || 'И').toUpperCase(), sub: (p.un ? '@' + p.un + ' · ' : '') + 'ID ' + p.id, status: p.banned ? 'Заблокирован' : p.on ? 'В сети' : ago(p.seen), sc: p.banned ? '#FF8A84' : p.on ? '#30D158' : '#98989F', pts: p.pts, open: () => this.openPlayer(p.id) })),
+pTotal: st.pBusy ? 'Ищу…' : 'Найдено: ' + st.pTotal + (st.pTotal > 80 ? ', показаны первые 80' : ''), pErr: st.pErr, pErrD: st.pErr ? 'block' : 'none', empty: !st.pBusy && !(st.players || []).length && !st.pErr
+};
+// база
+const SECS = [['memes', 'Мемы'], ['rebus', 'Ребусы'], ['games', 'Игры Steam'], ['guess', 'Признаки'], ['gsnd', 'Саундтреки'], ['places', 'Места'], ['songs', 'Песни']];
+const D = st.db;
+const gk = st.dbSec === 'guess' ? Object.keys(D.guess || {}).filter((k) => k !== 'v' && D.guess[k] && D.guess[k].items) : st.dbSec === 'places' ? [...new Set(((D.places && D.places.maps) || []).map((m) => m.g))] : [];
+const GN = UZ.gname || {};
+const all = this.dbRows(), shown = all.slice(0, st.dbN);
+const SECDESC = { memes: 'Картинки, видео и звуки для режима «Мемы»', rebus: 'Свои ребусы', games: 'Игры для «Кадр из игры»: скриншоты берутся из Steam', guess: 'Оружие, персонажи и пилоты для «Угадай по признакам»', gsnd: 'Музыка из игр для режима «Саундтрек»', places: 'Места на картах для «Угадай место»', songs: 'Песни «Плейлиста Тимура». Добавлять во вкладке «Музыка»' };
+const db = {
+secs: SECS.map(([k, l]) => chip(l, st.dbSec === k, () => this.pickDbSec(k))),
+games: gk.map((k) => chip(GN[k] || (D.guess && D.guess[k] && D.guess[k].name) || k, st.dbG === k, () => this.setState({ dbG: k, dbN: 40 }))), hasGames: gk.length > 0,
+desc: SECDESC[st.dbSec] || '', dbQ: st.dbQ, onDbQ: (e) => this.setState({ dbQ: e.target.value, dbN: 40 }),
+count: (all.length ? 'Всего: ' + all.length : 'Пусто') + (all.filter((r) => r.hidden).length ? ', скрыто: ' + all.filter((r) => r.hidden).length : ''),
+rows: shown.map((r) => ({ title: r.title, sub: r.sub, thumb: r.media === 'i' && r.url ? "url('" + r.url + "') center/cover" : r.cover ? "url('" + r.cover + "') center/cover" : '#2C2C2E', tw: r.wide ? '84px' : '48px', icon: r.media === 's' ? '♪' : r.media === 'v' ? '▶' : '', badge: r.hidden ? 'скрыто' : r.own ? 'своё' : '', bc: r.hidden ? '#FF8A84' : accent, bd: r.hidden || r.own ? 'inline-block' : 'none', op: r.hidden ? 0.5 : 1,
+view: () => (r.url ? this.setState({ view: { url: r.url, media: r.media, title: r.title } }) : null),
+acts: r.acts.map((a) => ({ lbl: a.lbl, run: a.run, bg: a.kind === 'del' ? 'rgba(255,69,58,.16)' : a.kind === 'warn' ? '#2C2C2E' : '#0F2E2A', c: a.kind === 'del' ? '#FF8A84' : a.kind === 'warn' ? '#FFFFFF' : accent })) })),
+more: all.length > st.dbN, moreLbl: 'Показать ещё ' + Math.min(40, all.length - st.dbN), showMore: () => this.setState({ dbN: st.dbN + 40 }),
+addLbl: st.dbSec === 'songs' ? 'Добавить песни во вкладке «Музыка»' : st.dbSec === 'games' ? '+ Игра из Steam' : '+ Добавить', add: () => this.openDb(),
+loading: !this.dbLoaded(st.dbSec)
+};
+// окно добавления
+const e = st.dbEd, set = e && e.sec === 'guess' && D.guess && D.guess[e.g];
+const mapsG = e && e.sec === 'places' ? ((D.places && D.places.maps) || []).filter((m) => m.g === e.g) : [];
+const sample = (i) => { if (!set) return ''; const vals = [...new Set(set.items.map((x) => x.v[i]).flat().filter((v) => v !== '' && v !== '—'))].slice(0, 5); return vals.join(', '); };
+const ed = !e ? { open: false } : {
+open: true, title: { memes: 'Новый мем', rebus: 'Новый ребус', games: 'Игра из Steam', guess: 'Новое в «' + ((set && set.name) || '') + '»', gsnd: 'Новый саундтрек', places: 'Новое место' }[e.sec],
+isMeme: e.sec === 'memes', isRebus: e.sec === 'rebus', isGame: e.sec === 'games', isGuess: e.sec === 'guess', isSnd: e.sec === 'gsnd', isPlace: e.sec === 'places', hasName: e.sec !== 'games',
+namePh: { memes: 'Как называется мем (это правильный ответ)', rebus: 'Ответ ребуса', guess: 'Название, например «AKM»', gsnd: 'Игра, например «GTA V»', places: 'Название места' }[e.sec] || '',
+name: e.name, onName: (x) => this.setDbEd({ name: x.target.value.slice(0, 80) }),
+fileLbl: e.file ? 'Другой файл' : e.sec === 'rebus' ? 'Выбрать картинку' : 'Выбрать картинку, видео или звук',
+pickFile: () => this.dbUpload('file', e.sec === 'rebus' ? 'image/*' : 'image/*,video/mp4,video/webm,video/quicktime,audio/*', 'community'),
+prevImg: e.prev && e.kind === 'i' ? "url('" + e.prev + "') center/contain no-repeat" : '', prevD: e.prev && e.kind === 'i' ? 'block' : 'none',
+prevSnd: e.prev && e.kind === 's' ? e.prev : '', prevSndD: e.prev && e.kind === 's' ? 'block' : 'none', prevVid: e.prev && e.kind === 'v' ? e.prev : '', prevVidD: e.prev && e.kind === 'v' ? 'block' : 'none',
+opts: e.opts, onOpts: (x) => this.setDbEd({ opts: x.target.value.slice(0, 200) }),
+steamQ: e.steamQ, onSteamQ: (x) => this.setDbEd({ steamQ: x.target.value }), steamFind: () => this.steamFind(),
+steamFound: (e.steamFound || []).map((g) => ({ name: g.name, img: g.img ? "url('" + g.img + "') center/cover" : '#2C2C2E', add: () => this.addGame(g) })),
+en: e.en, onEn: (x) => this.setDbEd({ en: x.target.value.slice(0, 60) }),
+imgLbl: e.img ? 'Другая картинка' : 'Загрузить картинку', pickImg: () => this.dbUpload('img', 'image/*', 'custom'), imgPrev: e.imgPrev ? "url('" + e.imgPrev + "') center/contain no-repeat" : (/^https:\/\//.test(e.imgUrl || '') ? "url('" + e.imgUrl + "') center/contain no-repeat" : ''), imgPrevD: e.imgPrev || /^https:\/\//.test(e.imgUrl || '') ? 'block' : 'none',
+imgUrl: e.imgUrl || '', onImgUrl: (x) => this.setDbEd({ imgUrl: x.target.value.trim(), img: '', imgPrev: '' }),
+cols: set ? set.cols.map((c, i) => ({ name: c[0], ph: (c[1] === 'num' ? 'Число' : c[1] === 'set' ? 'Через запятую' : 'Текст') + (sample(i) ? ', например: ' + sample(i) : ''), val: e.v[i] || '', type: c[1] === 'num' ? 'number' : 'text', on: (x) => { const v = e.v.slice(); v[i] = x.target.value.slice(0, 120); this.setDbEd({ v }); } })) : [],
+t: e.t, onT: (x) => this.setDbEd({ t: x.target.value.slice(0, 100) }), a: e.a, onA: (x) => this.setDbEd({ a: x.target.value.slice(0, 100) }),
+sndLbl: e.u ? 'Другой звук' : 'Загрузить звук (MP3, M4A)', pickSnd: () => this.dbUpload('u', 'audio/*', 'custom'), coverLbl: e.c ? 'Другая обложка' : 'Обложка (по желанию)', pickCover: () => this.dbUpload('c', 'image/*', 'custom'),
+maps: mapsG.map((m) => chip(m.n, e.m === m.img, () => this.setDbEd({ m: m.img, x: -1, y: -1 }))),
+mapImg: e.m ? './' + e.m : '', mapD: e.m ? 'block' : 'none', dotD: e.x >= 0 ? 'block' : 'none', dotX: (e.x * 100) + '%', dotY: (e.y * 100) + '%',
+tapMap: (ev) => { const el = (ev.currentTarget && ev.currentTarget.getBoundingClientRect) ? ev.currentTarget : ev.target && ev.target.closest && ev.target.closest('[data-map]'); if (!el) return; const r = el.getBoundingClientRect(); const x = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)); this.setDbEd({ x: Math.round(x * 1e4) / 1e4, y: Math.round(y * 1e4) / 1e4 }); },
+shotsLbl: 'Снимки места: ' + e.imgs.length + ' из 6', pickShots: () => this.dbUpload('imgs', 'image/*', 'custom', true),
+msg: e.msg, save: () => this.saveDb(), saveLbl: e.up ? 'Загружаю…' : st.busy ? 'Сохраняю…' : 'Добавить', close: () => this.setState({ dbEd: null })
+};
+// достижения
+const base = (UZ.achBase && UZ.achBase()) || C.ACH, hid = new Set(cfg.achHide || []), keys = this.achKeys(), kl = (k) => (keys.find((x) => x.k === k) || { l: k }).l;
+const TI = C.ACH_TIERS || [], art = (a, on) => { try { return C.achArt(a, on, false); } catch (x) { return ''; } };
+const achRows = [...(cfg.ach || []).map((a) => ({ a, own: true })), ...base.map((a) => ({ a, own: false }))].map(({ a, own }) => {
+const hd = !own && hid.has(a.id);
+return { name: a.name, sub: (a.desc ? a.desc + ' · ' : '') + kl(a.key) + ': ' + a.need, art: art(Object.assign({ icon: base[0] && base[0].icon }, a), !hd), op: hd ? 0.45 : 1, badge: own ? 'своё' : hd ? 'скрыто' : '', bc: own ? accent : '#FF8A84', bd: own || hd ? 'inline-block' : 'none',
+acts: own ? [{ lbl: 'Изменить', bg: '#2C2C2E', c: '#FFFFFF', run: () => this.openAch(a) }, { lbl: 'Удалить', bg: 'rgba(255,69,58,.16)', c: '#FF8A84', run: () => this.ask('Удалить достижение «' + a.name + '»? У игроков оно пропадёт из списка.', 'Удалить', () => this.achSave((c) => { c.ach = (c.ach || []).filter((x) => x.id !== a.id); }, 'Достижение удалено'), true) }]
+: [hd ? { lbl: 'Вернуть', bg: '#0F2E2A', c: accent, run: () => this.achSave((c) => { c.achHide = (c.achHide || []).filter((x) => x !== a.id); }, 'Достижение вернулось') } : { lbl: 'Скрыть', bg: '#2C2C2E', c: '#FFFFFF', run: () => this.ask('Скрыть достижение «' + a.name + '» у всех игроков?', 'Скрыть', () => this.achSave((c) => { c.achHide = [...new Set([...(c.achHide || []), a.id])]; }, 'Достижение скрыто'), true) }] };
+});
+const ae = st.achEd, icons = [...new Set(base.map((x) => x.icon).filter(Boolean))];
+const achEd = !ae ? { open: false } : {
+open: true, title: ae.id ? 'Изменить достижение' : 'Новое достижение', name: ae.name, onName: (x) => this.setAch({ name: x.target.value.slice(0, 30) }), desc: ae.desc, onDesc: (x) => this.setAch({ desc: x.target.value.slice(0, 80) }),
+need: ae.need, onNeed: (x) => this.setAch({ need: String(x.target.value).replace(/[^0-9]/g, '').slice(0, 7) }),
+keys: keys.map((k) => chip(k.l, ae.key === k.k, () => this.setAch({ key: k.k }))),
+tiers: [0, 1, 2, 3].map((t) => chip((TI[t] && TI[t][0]) || ['Бронза', 'Серебро', 'Золото', 'Легенда'][t], ae.tier === t, () => this.setAch({ tier: t }))),
+hues: ['#2DD4BF', '#38BDF8', '#A78BFA', '#F472B6', '#FACC15', '#FB923C', '#EF4444', '#4ADE80'].map((h) => ({ h, ring: ae.hue === h ? '#FFFFFF' : 'transparent', pick: () => this.setAch({ hue: h }) })),
+icons: icons.map((ic) => ({ d: ic, bg: ae.icon === ic ? '#3A3A3C' : '#1C1C1E', pick: () => this.setAch({ icon: ic }) })),
+hidMark: ae.hidden ? '✓' : '○', hidBg: ae.hidden ? '#0F2E2A' : '#2C2C2E', toggleHid: () => this.setAch({ hidden: !ae.hidden }),
+art: art({ id: 'x', name: ae.name, key: ae.key, need: 1, tier: ae.tier, hue: ae.hue, icon: ae.icon }, true),
+msg: ae.msg, save: () => this.saveAch(), saveLbl: st.busy ? 'Сохраняю…' : 'Сохранить', close: () => this.setState({ achEd: null })
+};
+const cf = st.conf, vw = st.view;
+return {
+tHome: st.tab === 0, tPlayers: st.tab === 1, tDb: st.tab === 2, tAch: st.tab === 3,
+home, pl, db, dbe: ed, edOn: !!e, achRows, newAch: () => this.openAch(), achEd, achOn: !!ae,
+confOn: !!cf, confT: cf ? cf.text : '', confYes: cf ? cf.yes : '', confBg: cf && cf.danger ? '#FF453A' : accent, confC: cf && cf.danger ? '#FFFFFF' : '#062B26', confRun: () => { const c = this.state.conf; if (c) c.run(); }, confNo: () => this.setState({ conf: null }),
+viewOn: !!vw, vImg: vw && vw.media === 'i' ? vw.url : '', vImgD: vw && vw.media === 'i' ? 'block' : 'none', vSnd: vw && vw.media === 's' ? vw.url : '', vSndD: vw && vw.media === 's' ? 'block' : 'none', vVid: vw && vw.media === 'v' ? vw.url : '', vVidD: vw && vw.media === 'v' ? 'block' : 'none', vTitle: vw ? vw.title : '', closeView: () => this.setState({ view: null })
+};
+}
+dbLoaded(sec) { const D = this.state.db; return sec === 'memes' ? !!D.memes : sec === 'rebus' ? !!D.comm : sec === 'games' ? !!D.games : sec === 'guess' ? !!D.guess : sec === 'gsnd' ? !!D.gsnd : sec === 'places' ? !!D.places : sec === 'songs' ? !!D.songs : true; }
+
 rngSet(key, v) {
 const [t, k] = key.split(':');
 if (t === 'ed') { if (this.state.ed && this.state.ed[k] !== v) this.setEd(k, v); }
@@ -210,6 +603,8 @@ this.tq = setTimeout(() => UZ.C.searchTracks(q).then((l) => { if (!this.gone && 
 componentDidMount() {
 this.rngBind();
 this.loadPls();
+this.loadStats(); this.loadLog(); this.loadPlayers(); this.loadDb('memes');
+this.ivs = setInterval(() => { if (!document.hidden && this.state.tab === 0) this.loadStats(); }, 30000);
 // проверка серверов
 UZ.apiBase(true).then((u) => this.setState({ info: Object.assign({}, this.state.info, { api: u || 'не отвечает' }) }));
 UZ.topBase().then((u) => this.setState({ info: Object.assign({}, this.state.info, { top: u || 'нет' }) }));
@@ -326,7 +721,7 @@ if (n) return this.canon(n.artist ? n : { artist: d.author_name ? String(d.autho
 return null;
 }
 addTracks(list) {
-const st = this.state, pk = st.tab === 3 ? 'pPicked' : 'mPicked', cur = st[pk];
+const st = this.state, pk = st.tab === 7 ? 'pPicked' : 'mPicked', cur = st[pk];
 const have = new Set(cur.map((t) => (t.artist + '|' + t.title).toLowerCase()));
 const add = [];
 for (const t of list) { const k = (t.artist + '|' + t.title).toLowerCase(); if (t.artist && t.title && !have.has(k)) { have.add(k); add.push({ artist: t.artist, title: t.title }); } }
@@ -414,14 +809,10 @@ const accent = this.props.accent ?? '#2DD4BF';
 const S = UZ.s, C = UZ.C, u = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user) || {};
 const today = new Date().toISOString().slice(0, 10);
 const btn = (label, sub, run, kind) => ({ label, sub, run, bg: kind === 'danger' ? 'rgba(255,69,58,.14)' : '#1C1C1E', border: kind === 'danger' ? '#3A1A1C' : 'transparent', color: kind === 'danger' ? '#FF8A84' : '#FFFFFF' });
-const stars = (n) => this.act(() => { S.stars = Math.max(0, S.stars + n); UZ.starsLog(n, 'Админ: начисление'); }, (n > 0 ? '+' : '') + n + ' Stars');
-const pts = (n) => this.act(() => UZ.addPoints(n, 'Админ', 'начислено вручную'), '+' + n + ' очков');
+const stars = (n) => () => this.selfGift('stars', n);
+const pts = (n) => () => this.selfGift('points', n);
 const groups = [
 { title: 'Валюта', items: [
-btn('+100 Stars', 'на баланс', stars(100)),
-btn('+1000 Stars', 'на баланс', stars(1000)),
-btn('+100 очков', 'в рейтинг тоже', pts(100)),
-btn('+1000 очков', 'в рейтинг тоже', pts(1000)),
 btn('Обнулить Stars', 'баланс станет 0', this.act(() => { UZ.starsLog(-S.stars, 'Админ: обнуление'); S.stars = 0; }, 'Stars обнулены'), 'danger')
 ] },
 { title: 'Открыть всё', items: [
@@ -470,20 +861,21 @@ const sliders = !ed ? [] : [...(ed.img ? [sl('scale', 'Размер картин
 const tg = (k, name) => ({ name, mark: ed && ed[k] ? '✓' : '○', bg: ed && ed[k] ? '#0F2E2A' : '#1C1C1E', on: () => this.setEd(k, !(ed && ed[k])) });
 const toggles = !ed ? [] : [...(ed.kind === 'f' ? [tg('glow', 'Свечение'), tg('spin', 'Вращается')] : []), tg('hidden', 'Скрыть из магазина')];
 
-const pk = st.tab === 3 ? 'pPicked' : 'mPicked', pList = st[pk];
+const pk = st.tab === 7 ? 'pPicked' : 'mPicked', pList = st[pk];
 const pSet = new Set(pList.map((t) => t.artist + '|' + t.title));
 const found = st.found.map((t) => { const k = t.artist + '|' + t.title, has = pSet.has(k); return { title: t.title, artist: t.artist, cover: t.cover ? 'url(' + t.cover + ')' : '', mark: has ? '✓' : '+', btnBg: has ? accent : '#3A3A3C', btnColor: has ? '#062B26' : '#FFFFFF',
 toggle: () => this.setState({ [pk]: has ? pList.filter((x) => x.artist + '|' + x.title !== k) : [...pList, { artist: t.artist, title: t.title }].slice(0, 300) }) }; });
 const picked = pList.map((t, i) => ({ label: t.artist + ' - ' + t.title, remove: () => this.setState({ [pk]: pList.filter((_, j) => j !== i) }) }));
 const nSongs = st.mPicked.length + this.tracksOf(st.plSongs).length;
-const tabs = ['Шансы', 'Украшения', 'Музыка', 'Плейлисты'].map((label, i) => ({ label, bg: st.tab === i ? '#636366' : 'transparent', color: st.tab === i ? '#FFFFFF' : '#98989F', pick: () => this.setState({ tab: i, q: '', found: [], lnk: '', lnkMsg: '' }) }));
+const tabs = ['Обзор', 'Игроки', 'База', 'Достижения', 'Украшения', 'Шансы', 'Музыка', 'Плейлисты'].map((label, i) => ({ label, bg: st.tab === i ? '#636366' : 'transparent', color: st.tab === i ? '#FFFFFF' : '#98989F', pick: () => { this.setState({ tab: i, q: '', found: [], lnk: '', lnkMsg: '' }); if (i === 0) { this.loadStats(); this.loadLog(); } if (i === 1) this.loadPlayers(); } }));
 const preset = (name, o) => ({ name, on: () => this.setState({ odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, o) }) });
 return {
 accent,
-build: window.UZ_BUILD || 'старая', tabs, tOdds: st.tab === 0, tDeco: st.tab === 1, tMusic: st.tab === 2, tPl: st.tab === 3,
+...this.extraVals(accent),
+build: window.UZ_BUILD || 'старая', tabs, tOdds: st.tab === 5, tDeco: st.tab === 4, tMusic: st.tab === 6, tPl: st.tab === 7,
 presets: [preset('Обычно', {}), preset('Щедро', { epic: 2, legend: 3 }), preset('Праздник', { rare: 1.5, epic: 3, legend: 5 })],
 q: st.q, onQ: (e) => this.onQ(e.target.value), lnk: st.lnk, onLnk: (e) => this.setState({ lnk: e.target.value }), addLnk: () => this.addLink(), addFiles: () => this.pickFiles(), lnkMsg: st.lnkMsg, lnkMsgD: st.lnkMsg ? 'block' : 'none', found, picked, hasPicked: picked.length > 0,
-pickedLabel: st.tab === 3 ? 'В плейлисте: ' + picked.length + (picked.length < 5 ? ' из 5 минимум' : '') : 'Выбрано: ' + picked.length,
+pickedLabel: st.tab === 7 ? 'В плейлисте: ' + picked.length + (picked.length < 5 ? ' из 5 минимум' : '') : 'Выбрано: ' + picked.length,
 addSongsLabel: nSongs ? 'Добавить ' + nSongs + ' ' + (nSongs % 10 === 1 && nSongs % 100 !== 11 ? 'песню' : nSongs % 10 >= 2 && nSongs % 10 <= 4 && (nSongs % 100 < 10 || nSongs % 100 >= 20) ? 'песни' : 'песен') : 'Добавить песни',
 decoEmpty: decoList.length ? 'none' : 'block',
 stats: [{ v: S.stars, l: 'Stars', c: '#FFD60A' }, { v: S.points, l: 'Очки', c: accent }, { v: Object.keys(S.ach.got).length + '/' + C.ACH.length, l: 'Достижения', c: '#FFFFFF' }],

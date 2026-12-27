@@ -23,7 +23,21 @@
       return { id: d.id, name: d.name, r: d.r, price: d.price || undefined, free: !d.price, hidden: d.hidden, custom: true, tile: d.c1,
         bg: d.img ? img(d) + ',' + d.c2 : 'linear-gradient(120deg,' + d.c1 + ',' + d.c2 + ')' };
     };
+    // достижения: стандартные можно скрыть, свои добавляются в конец; исходный список запоминаем один раз
+    var ACH0 = null;
+    UZ.achBase = function () { return ACH0 || UZ.C.ACH.slice(); };
+    function applyAch() {
+      var A = UZ.C.ACH; if (!A) return;
+      if (!ACH0) ACH0 = A.filter(function (a) { return !a.custom; });
+      var hide = {}; (cfg.achHide || []).forEach(function (id) { hide[id] = 1; });
+      var icon0 = (ACH0[0] && ACH0[0].icon) || '';
+      var list = ACH0.filter(function (a) { return !hide[a.id]; }).concat((cfg.ach || []).map(function (a) {
+        return { id: a.id, name: a.name, desc: a.desc || '', key: a.key, need: Math.max(1, Number(a.need) || 1), tier: Math.max(0, Math.min(3, Number(a.tier) || 0)), hue: a.hue || '#2DD4BF', icon: a.icon || icon0, hidden: !!a.hidden, custom: true };
+      }));
+      A.length = 0; list.forEach(function (a) { A.push(a); });
+    }
     function apply() {
+      try { applyAch(); } catch (e) {}
       var F = UZ.C.FRAMES, B = UZ.C.BANNERS, i;
       for (i = F.length - 1; i >= 0; i--) if (F[i].custom) F.splice(i, 1);
       for (i = B.length - 1; i >= 0; i--) if (B[i].custom) B.splice(i, 1);
@@ -56,6 +70,28 @@
         return fetch(u + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ('Ошибка ' + r.status)); return j; }); });
       });
+    };
+    // файл для базы: картинка, звук или видео уходит на сервер бота, он кладёт его на сайт
+    UZ.adminUpload = function (file, to) {
+      function send(blob) {
+        return UZ.apiBase(true).then(function (u) {
+          if (!u) throw new Error('Сервер бота не отвечает. Проверь, что он запущен');
+          if (!UZ.initData()) throw new Error('Открой игру в Telegram');
+          if (blob.size > 20 * 1024 * 1024) throw new Error('Файл больше 20 МБ');
+          return fetch(u + '/admin-media' + (to === 'community' ? '?to=community' : ''), { method: 'POST', headers: { 'Content-Type': blob.type || 'application/octet-stream', 'X-Init-Data': UZ.initData() }, body: blob })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ('Ошибка ' + r.status)); return j; }); });
+        });
+      }
+      // большие картинки уменьшаем до 1600 точек, чтобы игра грузилась быстро
+      if (/^image\/(jpeg|png|webp)$/.test(file.type) && file.size > 1.5 * 1024 * 1024) {
+        return new Promise(function (ok) {
+          var im = new Image(), url = URL.createObjectURL(file);
+          im.onload = function () { var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(function (b) { ok(b || file); }, 'image/webp', 0.88); };
+          im.onerror = function () { URL.revokeObjectURL(url); ok(file); };
+          im.src = url;
+        }).then(send);
+      }
+      return send(file);
     };
     UZ.adminSaveCfg = function (c) {
       return UZ.adminPost('/admin-cfg', { cfg: c }).then(function (j) { take(j.cfg); return j; });
