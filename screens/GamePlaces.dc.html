@@ -86,7 +86,7 @@
 <button onClick="{{zoomOut}}" aria-label="Отдалить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
 </div>
 <sc-if value="{{mapWait}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:400;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">Загружаю карту…</div></sc-if>
-<sc-if value="{{canGo}}" hint-placeholder-val="{{false}}"><button onClick="{{guess}}" class="gpgo">Ответить</button></sc-if>
+<sc-if value="{{canGo}}" hint-placeholder-val="{{false}}"><button onClick="{{guess}}" class="gpgo">{{goText}}</button></sc-if>
 </div>
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
@@ -128,14 +128,15 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 const p = UZ.params || {};
-this.fix = p.fix || null;
+this.fix = p.fix || null; this.coop = !!p.coop && !!UZ.K.cur;
 this.game = p.game || (UZ.session ? 'all' : '');
-this.limit = this.fix ? 45 : 60;
+this.limit = this.coop ? 90 : this.fix ? 45 : 60;
 if (UZ.session && UZ.session.round) this.round = UZ.session.round; else if (this.fix || this.game) this.round = UZ._gpN = (UZ._gpN || 0) + 1; else UZ._gpN = 0;
 this.state = { view: this.fix || this.game ? 'play' : 'pick', t: this.limit, intro: this.fix || this.game ? 'l' : null, spot: null, pin: null, loading: true, fail: false, gained: 0, d: 0, big: false, art: {}, n: {} };
 }
 componentDidMount() {
 const C = UZ.C; this.born = Date.now();
+if (this.coop) { this.kr = UZ.K.cur.r; this.offK = UZ.K.on(() => this.pull()); }
 if (this.state.view === 'pick') {
 C.loadGPlaces().then((g) => {
 if (!g || this.gone) return;
@@ -165,12 +166,20 @@ if (left > 0) (this.fix ? Promise.resolve(s) : C.pickGPlace(this.game)).then((x)
 if (this.fix) this.late = setTimeout(() => { if (!this.gone && this.state.loading) this.setState({ loading: false, intro: null }); }, 20000);
 this.iv = setInterval(() => {
 const s = this.state;
-if (s.view !== 'play' || s.loading || !s.spot || s.intro) return;
+if (s.view !== 'play' || s.loading || !s.spot || s.intro || s.sent) return;
 if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
 }
-componentWillUnmount() { this.gone = true; (this.it || []).forEach(clearTimeout); clearInterval(this.iv); clearTimeout(this.late); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
+// вдвоём: видно метку напарника, раунд кончается, когда ответили оба, засчитывается лучшая метка
+pt(v) { const m = /^([\d.]+),([\d.]+)$/.exec(v || ''); return m ? [Number(m[1]), Number(m[2])] : null; }
+pull() {
+const k = UZ.K.cur; if (this.gone || !k || k.r !== this.kr || this.state.view !== 'play') return;
+const t = UZ.K.theirs(), pin2 = this.pt(t ? t.v : k.mate && k.mate.draft);
+if (JSON.stringify(pin2) !== JSON.stringify(this.state.pin2 || null)) this.setState({ pin2 }); else this.forceUpdate();
+if (k.over && this.state.spot) { const me = UZ.K.mine(); this.setState({ pin: this.pt(me && me.v) || this.state.pin }); this.finish(true); }
+}
+componentWillUnmount() { this.gone = true; this.offK && this.offK(); (this.it || []).forEach(clearTimeout); clearInterval(this.iv); clearTimeout(this.late); if (this.gmap) { this.gmap.remove(); this.gmap = null; } if (this.bmap) { this.bmap.remove(); this.bmap = null; } }
 // карта-картинка: общий план одной картинкой, у Тейвата крупный план догружается плитками
 buildMap(el, m) {
 const L = UZ.L, W = m.w, H = m.h, b = [[-H, 0], [0, W]];
@@ -192,7 +201,7 @@ new T({ zIndex: 1, minZoom: -3, maxNativeZoom: -1, bounds: b, noWrap: true, keep
 map.fitBounds(b, { animate: false });
 const fit = () => { if (!this.gmap) return; map.invalidateSize(); const z = map.getBoundsZoom(b); map.setMinZoom(z - 0.05); if (!this.touched) map.fitBounds(b, { animate: false }); };
 map.on('zoomstart dragstart', () => { if (this.gmap) this.touched = true; });
-map.on('click', (e) => { if (this.state.view !== 'play' || this.state.loading) return; const x = e.latlng.lng / W, y = -e.latlng.lat / H; if (x < 0 || y < 0 || x > 1 || y > 1) return; this.setState({ pin: [x, y] }); UZ.vibrate('light'); });
+map.on('click', (e) => { if (this.state.view !== 'play' || this.state.loading) return; const x = e.latlng.lng / W, y = -e.latlng.lat / H; if (x < 0 || y < 0 || x > 1 || y > 1 || this.state.sent) return; this.setState({ pin: [x, y] }); if (this.coop) UZ.K.setDraft(x.toFixed(4) + ',' + y.toFixed(4)); UZ.vibrate('light'); });
 this.gmap = map; this.layer = L.layerGroup().addTo(map); this.m = m;
 // первая подгонка, когда экран разложился; дальше следим за размером
 this.touched = false; setTimeout(() => { this.touched = false; fit(); setTimeout(() => { this.touched = false; }, 60); }, 60);
@@ -206,7 +215,7 @@ if (!el || !s.spot || !s.spot.mapUrl) return;
 const m = s.spot.map;
 if (this.gmap && this.m !== m) { this.gmap.remove(); this.gmap = null; }
 if (!this.gmap) this.buildMap(el, m);
-const key = JSON.stringify([s.pin, s.view]);
+const key = JSON.stringify([s.pin, s.view, s.pin2]);
 if (this.drawn === key && this.drawnM === m) return;
 this.drawn = key; this.drawnM = m;
 this.layer.clearLayers();
@@ -217,6 +226,7 @@ const ink = 'rgb(' + [[142, 45], [142, 212], [147, 191]].map(([a, b]) => Math.ro
 const dot = (cls, st) => L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="gpk ' + cls + '" style="' + st + '"><i></i></div>' });
 const me = dot('gpk-me' + (end ? ' end' : ''), '--k:' + (end ? ink : '#8E8E93')), ok = dot('gpk-ok', '');
 if (s.pin) L.marker(at(s.pin), { icon: me, interactive: false }).addTo(this.layer);
+if (s.pin2) L.marker(at(s.pin2), { icon: dot('gpk-mate', ''), interactive: false }).addTo(this.layer);
 if (s.view === 'done') {
 const t = at([s.spot.x, s.spot.y]);
 if (s.pin) L.polyline([at(s.pin), t], { color: '#FFFFFF', weight: 3, opacity: 0.95, className: 'gpline' }).addTo(this.layer);
@@ -271,14 +281,17 @@ t(w, () => { this.setState({ intro: 'p' }); UZ.vibrate && UZ.vibrate('light'); }
 t(w + 2600, () => this.setState({ intro: 'f', mini: 'pop' }));
 t(w + 3200, () => { this.setState({ intro: null }); if (this.gmap) this.gmap.invalidateSize({ animate: false }); });
 }
-finish() {
+finish(both) {
 const s = this.state;
 if (s.view !== 'play' || !s.spot) return;
+if (this.coop && !both) { if (!UZ.K.mine()) UZ.K.say(s.pin ? s.pin.map((x) => x.toFixed(4)).join(',') : '-'); this.setState({ sent: true }); return; }
 const m = s.spot.map;
 let d = 9, pts = 0, real = 0;
 if (s.pin && m.geo) { real = UZ.C.distKm({ lat: 90 - s.pin[1] * 180, lng: s.pin[0] * 360 - 180 }, { lat: 90 - s.spot.y * 180, lng: s.spot.x * 360 - 180 }); const T = [200, 500, 1000, 2000, 3500, 6000]; pts = Math.max(0, 6 - T.filter((x) => real >= x).length); d = Math.min(1, real / 6500) * 0.45 * m.s; }
 else if (s.pin) { d = Math.hypot((s.pin[0] - s.spot.x) * m.w, (s.pin[1] - s.spot.y) * m.h) / m.w; const T = [0.04, 0.08, 0.13, 0.2, 0.3, 0.45]; for (let i = 0; i < 6; i++) if (d < T[i] * m.s) { pts = 6 - i; break; } }
-this.setState({ view: 'done', gained: pts, d, real });
+let best = '';
+if (this.coop) { const f = (p) => { const e = Math.hypot((p[0] - s.spot.x) * m.w, (p[1] - s.spot.y) * m.h) / m.w, T = [0.04, 0.08, 0.13, 0.2, 0.3, 0.45]; return [e, Math.max(0, 6 - T.filter((x) => e >= x * m.s).length)]; }; const q = s.pin2 ? f(s.pin2) : null; if (q && (!s.pin || q[0] < d)) { d = q[0]; pts = q[1]; best = UZ.K.cur && UZ.K.cur.mate ? UZ.K.cur.mate.name : 'напарник'; } }
+this.setState({ view: 'done', gained: pts, d, real, best });
 UZ.roundDone({ ok: pts >= 3, pts, answer: s.spot.name, img: s.spot.img, mode: 'Угадай место', game: 'Игры' });
 UZ.last.next = ['GamePlaces', { game: this.game || 'all' }];
 }
@@ -303,14 +316,14 @@ choices: [
 { name: 'Формула-1', sub: s.n.f1 ? s.n.f1 + ' трассы' : 'Трассы', base: '#5A0E0E', img: url(s.art.f1), pick: () => UZ.go('F1Track', { game: 1 }) },
 { name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }].filter((c) => !c.k || s.n[c.k]).map((c, i, a) => ({ ...c, span: i === a.length - 1 && a.length % 2 ? '1/-1' : 'auto' })),
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
-clock: '0:' + String(s.t).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
+clock: Math.floor(s.t / 60) + ':' + String(s.t % 60).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
 pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk, by: sp && sp.by ? 'Фото: ' + sp.by : '', hasBy: !!(s.view === 'done' && sp && sp.by),
-canGo: s.view === 'play' && !!s.pin && !s.intro, tip: !!s.tip, tipExp: s.tip ? 'true' : 'false', tipToggle: () => this.setState({ tip: !s.tip }),
-guess: () => { if (s.pin) this.finish(); },
-placeName: sp ? sp.name : '', distText: s.pin ? 'Мимо на ' + far : 'Метки не было', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
+canGo: s.view === 'play' && !!s.pin && !s.intro, goText: s.sent ? 'Ждём ответ' : 'Ответить', tip: !!s.tip, tipExp: s.tip ? 'true' : 'false', tipToggle: () => this.setState({ tip: !s.tip }),
+guess: () => { if (s.pin && !s.sent) this.finish(); },
+placeName: sp ? sp.name : '', distText: s.best ? s.best + ' ближе: мимо на ' + far : s.pin ? (this.coop && s.pin2 ? 'Твоя метка ближе: мимо на ' : 'Мимо на ') + far : 'Метки не было', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.gmap.zoomOut(),
 exit: () => UZ.back(),
-next: () => UZ.next('GamePlaces', { game: this.game || 'all' }),
+next: () => this.coop ? UZ.nextRandom() : UZ.next('GamePlaces', { game: this.game || 'all' }),
 introOn: !!s.intro, introCls: s.intro || '', miniCls: s.intro ? 'hid' : (s.mini === 'pop' ? 'pop' : ''), roundLabel: this.round ? 'Раунд ' + this.round : 'Поехали', roundSub: m ? m.n : '',
 big: s.big, bigSrc: sp ? sp.img : '', bigH: (window.innerWidth || 390) > (window.innerHeight || 800) ? '100%' : '62%',
 openPic: () => { if (!s.ready || this.noOpen) return; this.setState({ big: true }); },

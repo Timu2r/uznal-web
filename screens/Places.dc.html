@@ -164,12 +164,13 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 const p = UZ.params || {};
-this.fix = p.fix || null;
+this.fix = p.fix || null; this.coop = !!p.coop && !!UZ.K.cur;
 this.opts = { scope: p.scope === 1 ? 1 : 0, country: p.country || 'Россия', cityName: p.city || '', level: p.level ?? 0 };
-this.limit = [180, 60, 30][this.opts.level] || 180;
+this.limit = this.coop ? [240, 150, 90][this.opts.level] || 180 : [180, 60, 30][this.opts.level] || 180;
 this.state = { round: 1, view: 'explore', t: this.limit, pin: null, spot: null, loading: true, loadingText: 'Ищу место…', km: 0, gained: 0, addr: null, results: [], used: 0, fs: false };
 }
 componentDidMount() {
+if (this.coop) { this.kr = UZ.K.cur.r; this.offK = UZ.K.on(() => this.pull()); }
 // окошко карты можно перетащить в любое место; короткий тап открывает карту
 const mp = UZ.s.miniPos || [0, 0];
 this.mx = mp[0]; this.my = mp[1];
@@ -205,7 +206,7 @@ const warm = document.getElementById('uz-warm');
 if (warm) setTimeout(() => warm.remove(), 3000);
 this.iv = setInterval(() => {
 const s = this.state;
-if (s.view === 'done' || s.view === 'final' || s.loading || UZ.introOn()) return;
+if (s.view === 'done' || s.view === 'final' || s.loading || s.sent || UZ.introOn()) return;
 if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
@@ -259,6 +260,7 @@ if (band) band.style.transform = 'translateX(' + (85 - (this.heading + 360) * 1.
 });
 }
 componentWillUnmount() {
+this.gone = true; this.offK && this.offK();
 clearInterval(this.iv);
 document.removeEventListener('pointerdown', this.onMiniDown, true);
 document.removeEventListener('pointermove', this.onMiniMove);
@@ -331,7 +333,7 @@ return { id: x.id, lat: c[1], lng: c[0] };
 async makeSpot() {
 // батл: место одно на двоих, отдаёт тот, кто нашёл первым
 if (this.fix) {
-const v = await UZ.B.spot(() => this.findSpot());
+const v = await (this.coop ? UZ.K : UZ.B).spot(() => this.findSpot());
 if (v.src === 'y' && !v.ypano) { await this.ymP; v.ypano = this.ym ? await this.yLocate(v.lat, v.lng, false) : null; if (!v.ypano) v.src = 'e'; }
 if (!v.addrP) v.addrP = UZ.C.geoAddress(v.lat, v.lng);
 return v;
@@ -510,14 +512,14 @@ if (!this.gmap) {
 const [c, z] = this.home();
 const m = L.map(el, { zoomControl: false, attributionControl: false, worldCopyJump: true, minZoom: 1 }).setView(c, z);
 this.tiles().addTo(m);
-m.on('click', (e) => { if (this.state.view !== 'map') return; const ll = e.latlng.wrap(); this.setState({ pin: { lat: ll.lat, lng: ll.lng } }); UZ.vibrate('light'); });
+m.on('click', (e) => { if (this.state.view !== 'map') return; const ll = e.latlng.wrap(); if (this.state.sent) return; this.setState({ pin: { lat: ll.lat, lng: ll.lng } }); UZ.vibrate('light'); if (this.coop) UZ.K.setDraft(ll.lat.toFixed(5) + ',' + ll.lng.toFixed(5)); });
 this.gmap = m;
 this.layer = L.layerGroup().addTo(m);
 }
 // размер карты пересчитываем только когда она появилась, а не каждую секунду таймера: иначе щипок дёргается
 if (this.gmapView !== s.view) { this.gmapView = s.view; setTimeout(() => this.gmap && this.gmap.invalidateSize(), 60); }
 // метки рисуются заново только когда что-то изменилось, иначе анимация дёргается каждую секунду
-const mkey = JSON.stringify([s.pin, s.view, s.round, s.km]);
+const mkey = JSON.stringify([s.pin, s.view, s.round, s.km, s.pin2]);
 if (this.mkey !== mkey || this.mmap !== this.gmap) {
 this.mkey = mkey; this.mmap = this.gmap;
 this.layer.clearLayers();
@@ -526,12 +528,13 @@ const end = s.view === 'done', q = end ? Math.max(0, Math.min(1, 1 - Math.log(Ma
 const ink = 'rgb(' + [[142, 45], [142, 212], [147, 191]].map(([a, b]) => Math.round(a + (b - a) * q)).join(',') + ')';
 const dot = (cls, st) => L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="gpk ' + cls + '" style="' + st + '"><i></i></div>' });
 if (s.pin) L.marker([s.pin.lat, s.pin.lng], { icon: dot('gpk-me' + (end ? ' end' : ''), '--k:' + (end ? ink : '#8E8E93')), interactive: false }).addTo(this.layer);
+if (s.pin2) L.marker([s.pin2.lat, s.pin2.lng], { icon: dot('gpk-mate', ''), interactive: false }).addTo(this.layer);
 if (s.view === 'done' && s.spot) {
 const t = [s.spot.lat, s.spot.lng];
 L.marker(t, { icon: dot('gpk-ok', ''), interactive: false, zIndexOffset: 500 }).addTo(this.layer);
 if (s.pin) {
 L.polyline([[s.pin.lat, s.pin.lng], t], { color: '#FFFFFF', weight: 3, className: 'gpline' }).addTo(this.layer);
-if (!this.fitted) { this.fitted = true; setTimeout(() => this.gmap && this.gmap.fitBounds([[s.pin.lat, s.pin.lng], t], { paddingTopLeft: [40, 40], paddingBottomRight: [60, 40], maxZoom: 15 }), 80); }
+if (!this.fitted) { this.fitted = true; setTimeout(() => this.gmap && this.gmap.fitBounds([[s.pin.lat, s.pin.lng], t].concat(s.pin2 ? [[s.pin2.lat, s.pin2.lng]] : []), { paddingTopLeft: [40, 40], paddingBottomRight: [60, 40], maxZoom: 15 }), 80); }
 } else if (!this.fitted) { this.fitted = true; this.gmap.setView(t, 12); }
 }
 }
@@ -542,14 +545,24 @@ const T = this.opts.scope === 2 ? [0.3, 1, 2, 4, 8, 20] : this.opts.scope === 1 
 for (let i = 0; i < T.length; i++) if (km < T[i]) return 6 - i;
 return 0;
 }
-finish(skipped) {
-const s = this.state;
+// вдвоём: видно метку напарника, раунд кончается, когда ответили оба, засчитывается лучшая
+pt(v) { const m = /^(-?[\d.]+),(-?[\d.]+)$/.exec(v || ''); return m ? { lat: Number(m[1]), lng: Number(m[2]) } : null; }
+pull() {
+const k = UZ.K.cur, s = this.state; if (this.gone || !k || k.r !== this.kr || s.view === 'done') return;
+const t = UZ.K.theirs(), pin2 = this.pt(t ? t.v : k.mate && k.mate.draft);
+if (JSON.stringify(pin2) !== JSON.stringify(s.pin2 || null)) this.setState({ pin2 }); else this.forceUpdate();
+if (k.over && s.spot) { const me = UZ.K.mine(), p = this.pt(me && me.v); this.setState({ pin: p }); this.finish(!p, true); }
+}
+finish(skipped, both) {
+let s = this.state;
 if (s.view === 'done' || !s.spot) return;
-const pin = skipped ? null : s.pin;
+if (this.coop && !both) { if (!UZ.K.mine()) UZ.K.say(!skipped && s.pin ? s.pin.lat.toFixed(5) + ',' + s.pin.lng.toFixed(5) : '-'); this.setState({ sent: true, view: s.view === 'explore' && !s.pin ? 'explore' : 'map' }); return; }
+let pin = skipped ? null : s.pin, best = '';
+if (this.coop && s.pin2 && (!pin || UZ.C.distKm(s.pin2, s.spot) < UZ.C.distKm(pin, s.spot))) { best = UZ.K.cur && UZ.K.cur.mate ? UZ.K.cur.mate.name : 'напарник'; pin = s.pin2; skipped = false; }
 const km = pin ? UZ.C.distKm(pin, s.spot) : 0;
 const gained = pin ? this.pts(km) : 0;
 if (skipped) this.setState({ pin: null, skipped: true });
-this.setState({ view: 'done', km, gained, used: this.limit - s.t });
+this.setState({ view: 'done', best, skipped: !!skipped, km, gained, used: this.limit - s.t });
 UZ.roundDone({ ok: gained >= 3, pts: gained, answer: (s.spot.city ? s.spot.city + ', ' : '') + s.spot.country, mode: 'Где ты?', game: 'Где ты?' });
 // достижения: точность метки и страны, где угадал
 if (pin && km < 1) UZ.achBump('geo1');
@@ -601,7 +614,7 @@ return;
 this.setState({ hints: n, hintList: list, hintMsg: '' });
 UZ.vibrate('light');
 },
-skip: () => { if (s.view === 'done' || s.loading) return; this.finish(true); },
+skip: () => { if (s.view === 'done' || s.loading || s.sent) return; this.finish(true); },
 homeHref: (this.props.newYear ? 'MainNY' : 'Main') + '.dc.html',
 loading: s.loading && !final, loadingText: s.loadingText,
 clock: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
@@ -609,16 +622,16 @@ timerColor: s.t <= 10 && !done ? '#FF8A84' : '#FFFFFF',
 dots: (this.fix ? [] : [1, 2, 3, 4, 5]).map((n) => ({ bg: n < s.round || (n === s.round && done) ? accent : 'transparent', border: n <= s.round ? accent : 'rgba(255,255,255,.25)' })),
 exploring: s.view === 'explore',
 sheetDisplay: s.view === 'map' || done ? 'flex' : 'none',
-sheetTitle: done ? 'Результат раунда' : 'Где это?',
+sheetTitle: done ? (this.coop && s.pin2 && s.pin ? 'Ближе ' + (s.best || 'ты') : 'Результат раунда') : 'Где это?',
 guessing: s.view === 'map', done, final,
 mapHint: s.view === 'map' && !s.pin,
 miniLabel: s.pin ? 'Метка стоит' : 'Поставить метку',
-btnLabel: s.pin ? 'Угадать' : 'Нажми на карту',
-btnBg: s.pin ? accent : '#2C2C2E', btnColor: s.pin ? '#062B26' : '#8E8E93',
+btnLabel: s.sent ? 'Ждём ответ' : s.pin ? 'Угадать' : 'Нажми на карту',
+btnBg: s.pin && !s.sent ? accent : '#2C2C2E', btnColor: s.pin && !s.sent ? '#062B26' : '#8E8E93',
 placeName: [city, country].filter(Boolean).join(', ') || 'Определяю адрес…',
 placeStreet: addr ? (addr.street || 'Без названия улицы') : 'Загружаю адрес…',
-kmText: s.skipped ? 'пропуск' : (s.pin ? fmtKm(s.km) : 'нет метки'), usedText: String(Math.floor(s.used / 60)).padStart(2, '0') + ':' + String(s.used % 60).padStart(2, '0'), gained: s.gained,
-nextLabel: UZ.session ? 'Дальше' : (s.round >= 5 ? 'Итоги' : 'Дальше'),
+kmText: s.best ? fmtKm(s.km) : s.skipped ? 'пропуск' : (s.pin ? fmtKm(s.km) : 'нет метки'), usedText: String(Math.floor(s.used / 60)).padStart(2, '0') + ':' + String(s.used % 60).padStart(2, '0'), gained: s.gained,
+nextLabel: UZ.session || this.coop ? 'Дальше' : (s.round >= 5 ? 'Итоги' : 'Дальше'),
 canFs: !mobile, fsLabel: s.fs ? 'Свернуть' : 'Во весь экран',
 fsIcon: s.fs ? 'M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3' : 'M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3',
 results: s.results.map((r, i) => ({ n: i + 1, place: r.place, km: r.km, pts: r.pts })),
@@ -635,9 +648,9 @@ miniTf: 'translate(' + (this.mx || 0) + 'px,' + (this.my || 0) + 'px)',
 closeMap: () => this.setState({ view: 'explore' }),
 zoomIn: () => this.gmap && this.gmap.zoomIn(),
 zoomOut: () => this.gmap && this.gmap.zoomOut(),
-guess: () => { if (!s.pin) { UZ.vibrate('error'); return; } this.finish(); },
+guess: () => { if (s.sent) return; if (!s.pin) { UZ.vibrate('error'); return; } this.finish(); },
 next: () => {
-if (UZ.session) { UZ.nextRandom(); return; }
+if (UZ.session || this.coop) { UZ.nextRandom(); return; }
 const r = { place: [s.spot.city, s.spot.country].filter(Boolean).join(', '), km: s.skipped ? 'пропуск' : (s.pin ? fmtKm(s.km) : 'нет метки'), pts: s.gained };
 const results = s.results.concat([r]);
 if (s.round >= 5) { this.setState({ results, view: 'final' }); return; }

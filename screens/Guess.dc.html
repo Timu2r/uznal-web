@@ -44,6 +44,7 @@
 .gzsug button:active{background:rgba(255,255,255,.08)}
 .gzsug img{width:38px;height:38px;object-fit:contain;flex:none}
 .gzpk{flex:none;height:46%;min-height:154px;box-sizing:border-box;max-height:calc(100% - 110px);display:flex;flex-direction:column;margin:0 -20px -20px;padding:4px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(167,139,250,.18);color:#D9CCFF;font-size:14px;line-height:1.25;text-align:center}
 .gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
 .gzchips::-webkit-scrollbar{display:none}
 .gzgrab{position:relative;z-index:2;flex:none;height:38px;margin:-16px -14px 4px;padding-top:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
@@ -98,9 +99,10 @@
 <div class="gzgrab" id="uz-gz-grab" aria-hidden="true"><i></i></div>
 <div style="display:flex;gap:8px;align-items:center">
 <div style="position:relative;flex:1;min-width:0;display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:13px;top:12px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="uz-gz-q" value="{{query}}" onChange="{{onInput}}" placeholder="{{ph}}" autocomplete="off" autocorrect="off" spellcheck="false" class="gzq"></div>
-<button onClick="{{giveUp}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;cursor:pointer">Сдаюсь</button>
+<sc-if value="{{canGive}}" hint-placeholder-val="{{true}}"><button onClick="{{giveUp}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;cursor:pointer">Сдаюсь</button></sc-if>
 </div>
 <div class="gzchips"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="gzchip {{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
+<sc-if value="{{tipOn}}" hint-placeholder-val="{{false}}"><div class="gzadv">{{tipText}}</div></sc-if>
 <div class="gzgrid" id="uz-gz-grid"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>{{o.n}}</span></button></sc-for>
 <sc-if value="{{gridEmpty}}" hint-placeholder-val="{{false}}"><div style="grid-column:1/-1;padding:20px 0;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if></div>
 </div>
@@ -127,12 +129,13 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 const p = UZ.params || {};
-this.fix = p.fix || null;
+this.fix = p.fix || null; this.coop = !!p.coop && !!UZ.K.cur;
 this.game = this.fix ? this.fix.g : p.game || '';
 this.max = 8;
 this.state = { view: this.game ? 'play' : 'pick', data: null, fail: false, query: '', cat: '', tried: [], over: false, won: false, gained: 0 };
 }
 componentDidMount() {
+if (this.coop) { this.kr = UZ.K.cur.r; this.offK = UZ.K.on(() => this.pull()); }
 UZ.C.loadGuess().then((d) => {
 if (this.gone) return;
 if (!d) { this.setState({ fail: true }); return; }
@@ -143,10 +146,17 @@ if (this.state.view === 'play' && !set) { this.setState({ data: d, view: 'pick' 
 this.g = g; this.set = set;
 if (set && this.fix) this.ans = set.items.find((x) => x.n === this.fix.n) || set.items[0];
 else if (set) { const l = set.items; let a = l[Math.floor(Math.random() * l.length)]; const last = UZ._guessLast || []; for (let i = 0; i < 6 && last.includes(a.n); i++) a = l[Math.floor(Math.random() * l.length)]; this.ans = a; UZ._guessLast = last.concat(a.n).slice(-12); }
-this.setState({ data: d });
+this.setState({ data: d }); if (this.coop) this.pull();
 });
 }
-componentWillUnmount() { this.gone = true; }
+componentWillUnmount() { this.gone = true; this.offK && this.offK(); }
+// вдвоём ходы приходят с сервера: одни и те же попытки у обоих
+pull() {
+const k = UZ.K.cur; if (this.gone || !k || k.r !== this.kr || !this.ans || this.state.over) return;
+const tried = k.ev.concat(k.say ? [{ v: k.say.v }] : []).map((e) => e.v).filter((n) => this.set.items.some((x) => x.n === n)).reverse();
+if (k.over) { this.end(tried[0] === this.ans.n, tried); return; }
+if (tried.join() !== this.state.tried.join()) { UZ.vibrate('light'); this.setState({ tried, query: '' }); } else this.forceUpdate();
+}
 get pkH() { if (this._pkH) return this._pkH; let h = 0; try { h = Number(localStorage.getItem('uz_gz_h')) || 0; } catch (x) {} return (this._pkH = h >= 154 ? h + 'px' : '46%'); }
 set pkH(v) { this._pkH = v; }
 componentDidRender(root) {
@@ -183,6 +193,7 @@ return { t: String(v), a: '', k: v === t ? 'y' : 'n' };
 try(it) {
 const s = this.state;
 if (s.over || !this.ans || s.tried.includes(it.n)) return;
+if (this.coop) { if (UZ.K.myTurn()) UZ.K.say(it.n, it.n === this.ans.n); else { UZ.K.setDraft(it.n); this.setState({ adv: it.n }); UZ.vibrate(); } return; }
 const tried = [it.n].concat(s.tried), win = it.n === this.ans.n;
 UZ.vibrate(win ? 'success' : 'light');
 if (win || tried.length >= this.max) this.end(win, tried); else this.setState({ tried, query: '' });
@@ -220,13 +231,13 @@ gameName: set ? set.name : 'Угадай по признакам', what: set ? s
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + set.what + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
 rows, pkH: this.pkH, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
-query: s.query, ph: 'Поиск',
+query: s.query, ph: 'Поиск', canGive: !this.coop, ...(() => { const k = this.coop && UZ.K.cur, m = k && k.mate; if (!k || !m || s.over) return { tipOn: false, tipText: '' }; const my = UZ.K.myTurn(); return { tipOn: true, tipText: my ? (m.draft ? m.name + ' советует: ' + m.draft : 'Твой ход') : s.adv && !k.say ? 'Ты советуешь: ' + s.adv : 'Ходит ' + m.name + '. Нажми на вариант, чтобы посоветовать' }; })(),
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
 over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 160) } : { n: '', img: '' },
 verdict: s.won ? 'Угадал за ' + pl(s.tried.length, 'попытку', 'попытки', 'попыток') : 'Правильный ответ', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 exit: () => UZ.back(),
-next: () => UZ.next('Guess', { game: this.mix ? 'all' : this.g })
+next: () => this.coop ? UZ.nextRandom() : UZ.next('Guess', { game: this.mix ? 'all' : this.g })
 };
 }
 }
