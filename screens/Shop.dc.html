@@ -146,8 +146,10 @@ componentWillUnmount() { this.gone = true; if (this.unsub) this.unsub(); }
 async doBuy(id, cur, isUb) {
 const E = UZ.eco;
 if (!E || this.state.busy) return;
-const t = E.price(id);
-if (!t) { this.setState({ msg: E.ok ? 'Этого пока нет в продаже' : 'Магазин работает в Telegram, когда сервер на связи', msgBad: true }); UZ.vibrate('error'); return; }
+let t = E.price(id);
+// цены могли измениться, пока магазин открыт: спрашиваем сервер ещё раз
+if (!t) { this.setState({ busy: true, msg: '' }); try { await E.refresh(); } catch (e) { /* нет связи */ } if (this.gone) return; this.setState({ busy: false }); t = E.price(id); }
+if (!t) { this.setState({ msg: E.ok ? 'Сервер обновляется, попробуй через минуту' : 'Магазин работает в Telegram, когда сервер на связи', msgBad: true }); UZ.vibrate('error'); return; }
 this.setState({ busy: true, msg: '', more: null });
 const j = await E.buy(id, cur);
 if (this.gone) return;

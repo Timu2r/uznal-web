@@ -121,6 +121,7 @@
     if (b.opp.bot) { if (Math.random() < .5) botSay(any([[0, 0, 7], [6, 5], [2, 0], [2, 3], [0, 2, 1], [0, 5, 6], [6, 5, 0], [0, 7], [0, 8], [0, 9]][k] || [0, 1, 2, 6, 8]), rnd(900, 3200), 1); }
     else if (UZ.B.pushNow) UZ.B.pushNow();
   }
+  BX.showMe = (k) => show(k, true);
   // смайлик соперника пришёл с сервера
   BX.got = (e, b) => { if (!e || !(e.n > (b.emS || 0))) return; b.emS = e.n; if (!UZ.s.emOff) show(e.k | 0, false); };
   function botSay(k, ms, force) {
