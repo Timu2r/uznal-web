@@ -86,6 +86,7 @@
 <div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай по <span style="color:{{accent}}">признакам</span></div>
 <div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Выбираешь вариант по картинке, и игра показывает, какие признаки совпали. Зелёный: точно, жёлтый: почти, стрелка: больше или меньше.</div>
 <div class="gzts">
+<sc-if value="{{hasMix}}" hint-placeholder-val="{{true}}"><button onClick="{{mix.pick}}" class="uz-tl uz-mix" style="--a:#0E5A50;--b:#06201D"><span class="ar" aria-hidden="true"><sc-for list="{{mix.sl}}" as="x" hint-placeholder-count="4"><span class="sl it" style="left:{{x.l}};width:{{x.w}};background:{{x.bg}}"><i style="background-image:{{x.i}}"></i></span></sc-for></span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14l4 4-4 4M18 2l4 4-4 4M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg><b>Вперемешку<small>Каждый раунд новая игра</small></b></button></sc-if>
 <sc-for list="{{games}}" as="g" hint-placeholder-count="3">
 <button onClick="{{g.pick}}" class="gzt" style="background:{{g.bg}}">
 <span class="gzic" aria-hidden="true"><sc-for list="{{g.icons}}" as="i" hint-placeholder-count="3"><img src="{{i}}" alt="" referrerpolicy="no-referrer" loading="lazy"></sc-for></span>
@@ -95,7 +96,7 @@
 </div>
 <sc-if value="{{noData}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;font-size:14px;color:#98989F;text-align:center">{{noText}}</div></sc-if>
 <div style="flex:1"></div>
-<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Данные и картинки: вики по PUBG Mobile, Genshin Impact, Fortnite, Rust и GTA на Fandom (CC BY-SA), CSGO-API, Valorant-API, OpenDota, Jolpica</div>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Данные и картинки: вики по PUBG Mobile, Free Fire, Standoff 2, Genshin Impact, Fortnite, Rust и GTA на Fandom (CC BY-SA), CSGO-API, Valorant-API, OpenDota, Jolpica</div>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -228,11 +229,12 @@ if (!this.fix) UZ.last.next = ['Guess', { game: this.mix ? 'all' : this.g }];
 }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, d = s.data, set = this.set, ny = this.props.newYear ?? false;
-const BG = { pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', rust: 'linear-gradient(120deg,#5A2412,#1A0B06)', cs2: 'linear-gradient(120deg,#5A3A0C,#1A1004)', valorant: 'linear-gradient(120deg,#5E1420,#1C060A)', dota2: 'linear-gradient(120deg,#541A10,#170705)', gta5: 'linear-gradient(120deg,#1E4A26,#08170B)', f1: 'linear-gradient(120deg,#6A0F0F,#1C0404)', all: 'linear-gradient(120deg,#0F2E2A,#061412)' };
+const BG = { freefire: 'linear-gradient(120deg,#8A3A08,#1F0C03)', standoff2: 'linear-gradient(120deg,#22324A,#0A0F18)', pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', rust: 'linear-gradient(120deg,#5A2412,#1A0B06)', cs2: 'linear-gradient(120deg,#5A3A0C,#1A1004)', valorant: 'linear-gradient(120deg,#5E1420,#1C060A)', dota2: 'linear-gradient(120deg,#541A10,#170705)', gta5: 'linear-gradient(120deg,#1E4A26,#08170B)', f1: 'linear-gradient(120deg,#6A0F0F,#1C0404)', all: 'linear-gradient(120deg,#0F2E2A,#061412)' };
 const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return n + ' ' + (x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c); };
-const keys = d ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'fortnite', 'rust', 'f1'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
+const keys = d ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'freefire', 'standoff2', 'fortnite', 'rust', 'f1'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
 const games = keys.map((k) => ({ name: d[k].name, sub: pl(d[k].items.length, ...({ персонажа: ['персонаж', 'персонажа', 'персонажей'], героя: ['герой', 'героя', 'героев'], пилота: ['пилот', 'пилота', 'пилотов'] }[d[k].what] || ['ствол', 'ствола', 'стволов'])), bg: BG[k], icons: d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 2).map((x) => this.pic(x.img, 160)), pick: () => UZ.go('Guess', { game: k }) }));
-if (keys.length > 1) games.push({ name: 'Вперемешку', sub: 'Каждый раунд новая игра', bg: BG.all, icons: [], pick: () => UZ.go('Guess', { game: 'all' }) });
+const one = (k, n) => { const l = d && d[k] ? d[k].items : null; return l ? "url('" + this.pic((l.find((x) => x.en === n || x.n === n) || l[0]).img, 160) + "')" : 'none'; };
+const mix = { pick: () => UZ.go('Guess', { game: 'all' }), sl: ((l) => l.map(([i, bg], k) => { const w = 46 / l.length; return { l: 54 + k * w + '%', w: 'calc(' + (w + (k === l.length - 1 ? 12 : 0)) + '% - 2.5px)', i, bg }; }))([[one('cs2', 'AK-47'), 'linear-gradient(160deg,#B4741A,#3A2208)'], [one('genshin', 'Amber'), 'linear-gradient(160deg,#2A7C9C,#0D2B38)'], [one('dota2', 'Juggernaut'), 'linear-gradient(160deg,#A03A26,#34100A)'], [one('f1', 'Max Verstappen'), 'linear-gradient(160deg,#2B4FB8,#0E1A3E)']]) };
 const q = this.norm(s.query), items = set ? set.items : [];
 const cats = []; items.forEach((x) => { const c = [].concat(x.v[0])[0]; if (c != null && c !== '' && !cats.includes(c)) cats.push(c); });
 const chips = cats.length > 1 && cats.length <= 30 ? [{ t: 'Все', on: s.cat ? '' : 'on', pick: () => this.setState({ cat: '' }) }].concat(cats.map((c) => ({ t: String(c), on: s.cat === c ? 'on' : '', pick: () => this.setState({ cat: s.cat === c ? '' : c }) }))) : [];
@@ -248,7 +250,7 @@ const left = this.max - s.tried.length;
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view === 'play',
-games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…',
+games, mix, hasMix: keys.length > 1, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…',
 gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + set.what + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),

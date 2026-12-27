@@ -54,6 +54,7 @@
 <div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай <span style="color:{{accent}}">место</span></div>
 <div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Смотришь снимок из игры и ставишь метку на её карте. Чем ближе, тем больше очков.</div>
 <div class="gpc" style="margin-top:18px;flex:1 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(112px,1fr);gap:10px">
+<button onClick="{{mix.pick}}" class="uz-tl uz-mix" style="--a:#0E5A50;--b:#06201D"><span class="ar" aria-hidden="true"><sc-for list="{{mix.sl}}" as="x" hint-placeholder-count="4"><span class="sl " style="left:{{x.l}};width:{{x.w}};background:{{x.bg}}"><i style="background-image:{{x.i}}"></i></span></sc-for></span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14l4 4-4 4M18 2l4 4-4 4M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg><b>Вперемешку<small>Каждый раунд новая игра</small></b></button>
 <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
 <button onClick="{{c.pick}}" style="position:relative;grid-column:{{c.span}};width:100%;border:0;border-radius:22px;overflow:hidden;background:{{c.base}};color:#FFFFFF;text-align:left;cursor:pointer;padding:0;animation:uzUp .36s cubic-bezier(.2,.8,.2,1) both">
 <span aria-hidden="true" style="position:absolute;inset:0;background-image:{{c.img}};background-size:cover;background-position:center"></span>
@@ -62,7 +63,7 @@
 </button>
 </sc-for>
 </div>
-<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG Mobile, Fortnite, Genshin Impact, CS, Valorant и GTA на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse. Трассы: Викисклад, автор под каждым снимком. Схемы трасс: f1-circuits, MIT</div>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG Mobile, Fortnite, Genshin Impact, CS, Valorant, Standoff 2 и GTA на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse. Трассы: Викисклад, автор под каждым снимком. Схемы трасс: f1-circuits, MIT</div>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -70,7 +71,7 @@
 <div style="display:flex;align-items:center;gap:10px">
 <button onClick="{{exit}}" aria-label="Выйти" style="width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 <div style="flex:1;min-width:0;text-align:center;position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gameName}}</div><button onClick="{{tipToggle}}" aria-label="Как играть" aria-expanded="{{tipExp}}" style="max-width:100%;margin:0 auto;padding:3px 8px;border:0;background:transparent;color:#98989F;font-family:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{mapName}}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"/></svg></button>
-<sc-if value="{{tip}}" hint-placeholder-val="{{false}}"><div onClick="{{tipToggle}}" style="position:fixed;inset:0;z-index:610"></div><div role="tooltip" class="gptip">Нажми на карте туда, где сделан снимок. Чем ближе, тем больше очков.</div></sc-if></div>
+<sc-if value="{{tip}}" hint-placeholder-val="{{false}}"><div onClick="{{tipToggle}}" style="position:fixed;inset:0;z-index:610"></div><div role="tooltip" class="gptip">Нажми на карте туда, где сделан снимок. Чем ближе, тем больше очков.</div></sc-if><sc-if value="{{done}}" hint-placeholder-val="{{false}}"><button onClick="{{flag}}" class="uz-fl" aria-label="Сообщить об ошибке в месте"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></button></sc-if></div>
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
 </div>
 <div class="gpw">
@@ -143,7 +144,7 @@ if (!g || this.gone) return;
 const n = {};
 const put = (k, l) => { if (l.length) C.loadPic(C.pick(l).imgs[0]).then((u) => { if (!this.gone) this.setState({ art: { ...this.state.art, [k]: u } }); }).catch(() => {}); };
 C.loadF1().then((l) => { if (this.gone || !l.length) return; this.setState({ n: { ...this.state.n, f1: l.length, f1p: l.reduce((a, t) => a + t.ph.length, 0) }, art: { ...this.state.art, f1: './' + (l.find((t) => t.n === 'Монако') || l[0]).ph[0][0] } }); });
-for (const k of ['pubg', 'fortnite', 'genshin', 'cs2', 'valorant', 'gta5']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; put(k, l); }
+for (const k of ['pubg', 'fortnite', 'genshin', 'cs2', 'valorant', 'gta5', 'standoff2']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; put(k, l); }
 put('all', g.places);
 this.setState({ n: { ...this.state.n, ...n } });
 });
@@ -297,7 +298,7 @@ UZ.last.next = ['GamePlaces', { game: this.game || 'all' }];
 }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, sp = s.spot, m = sp && sp.map, ny = this.props.newYear ?? false;
-const NAMES = { cs2: 'CS2', valorant: 'Valorant', gta5: 'GTA 5', pubg: 'PUBG Mobile', fortnite: 'Fortnite', genshin: 'Genshin Impact' };
+const NAMES = { cs2: 'CS2', valorant: 'Valorant', gta5: 'GTA 5', standoff2: 'Standoff 2', pubg: 'PUBG Mobile', fortnite: 'Fortnite', genshin: 'Genshin Impact' };
 const pick = (k) => () => UZ.go('GamePlaces', { game: k });
 const url = (u) => u ? "url('" + u + "')" : 'none';
 const n = (k) => { const x = s.n[k], a = x % 10, b = x % 100; return x ? x + (a === 1 && b !== 11 ? ' место' : a > 1 && a < 5 && (b < 12 || b > 14) ? ' места' : ' мест') : ''; };
@@ -306,20 +307,22 @@ const far = m && m.geo ? (s.real < 10 ? 'пару км' : Math.round(s.real).toL
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view !== 'pick', guessing: s.view === 'play', done: s.view === 'done',
+mix: { pick: pick('all'), sl: ((l) => l.map(([i, bg], k) => { const w = 46 / l.length; return { l: 54 + k * w + '%', w: 'calc(' + (w + (k === l.length - 1 ? 12 : 0)) + '% - 2.5px)', i, bg }; }))(['pubg', 'genshin', 'cs2', 'gta5'].map((k) => [url(s.art[k]), 'rgba(255,255,255,.06)'])) },
 choices: [
 { name: 'PUBG Mobile', sub: ['4 карты', n('pubg')].filter(Boolean).join(' · '), base: '#3A2E14', img: url(s.art.pubg), pick: pick('pubg') },
 { name: 'Genshin Impact', sub: ['Тейват', n('genshin')].filter(Boolean).join(' · '), base: '#143A4A', img: url(s.art.genshin), pick: pick('genshin') },
 { name: 'Fortnite', sub: ['8 карт', n('fortnite')].filter(Boolean).join(' · '), base: '#2A1E4A', img: url(s.art.fortnite), pick: pick('fortnite') },
 { name: 'CS2', sub: ['9 карт', n('cs2')].filter(Boolean).join(' · '), k: 'cs2', base: '#5A3A0C', img: url(s.art.cs2), pick: pick('cs2') },
 { name: 'Valorant', sub: ['12 карт', n('valorant')].filter(Boolean).join(' · '), k: 'valorant', base: '#5E1420', img: url(s.art.valorant), pick: pick('valorant') },
+{ name: 'Standoff 2', sub: ['16 карт', n('standoff2')].filter(Boolean).join(' · '), k: 'standoff2', base: '#22324A', img: url(s.art.standoff2), pick: pick('standoff2') },
 { name: 'GTA 5', sub: ['Вся карта', n('gta5')].filter(Boolean).join(' · '), k: 'gta5', base: '#1E4A26', img: url(s.art.gta5), pick: pick('gta5') },
-{ name: 'Формула-1', sub: s.n.f1 ? s.n.f1 + ' трассы · ' + s.n.f1p + ' снимков' : 'Трассы', base: '#5A0E0E', img: url(s.art.f1), pick: () => UZ.go('F1Track', { game: 1 }) },
-{ name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }].filter((c) => !c.k || s.n[c.k]).map((c, i, a) => ({ ...c, span: i === a.length - 1 && a.length % 2 ? '1/-1' : 'auto' })),
+{ name: 'Формула-1', sub: s.n.f1 ? s.n.f1 + ' трассы · ' + s.n.f1p + ' снимков' : 'Трассы', base: '#5A0E0E', img: url(s.art.f1), pick: () => UZ.go('F1Track', { game: 1 }) }].filter((c) => !c.k || s.n[c.k]).map((c, i, a) => ({ ...c, span: i === a.length - 1 && a.length % 2 ? '1/-1' : 'auto' })),
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: Math.floor(s.t / 60) + ':' + String(s.t % 60).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
 pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk, by: sp && sp.by ? 'Фото: ' + sp.by : '', hasBy: !!(s.view === 'done' && sp && sp.by),
 canGo: s.view === 'play' && !!s.pin && !s.intro, goText: s.sent ? 'Ждём ответ' : 'Ответить', tip: !!s.tip, tipExp: s.tip ? 'true' : 'false', tipToggle: () => this.setState({ tip: !s.tip }),
 guess: () => { if (s.pin && !s.sent) this.finish(); },
+flag: (e) => { if (sp) UZ.flag(e.currentTarget || e.target, { game: m.g, map: m.n, name: sp.name, img: sp.src }); },
 placeName: sp ? sp.name : '', distText: s.best ? s.best + ' ближе: мимо на ' + far : s.pin ? (this.coop && s.pin2 ? 'Твоя метка ближе: мимо на ' : 'Мимо на ') + far : 'Метки не было', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.gmap.zoomOut(),
 exit: () => UZ.back(),

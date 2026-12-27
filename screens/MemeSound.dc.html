@@ -20,9 +20,11 @@ input::placeholder{color:#8E8E93}
 .gtb>span::before{display:none}
 .gtv .vn{inset:0;animation:gtSpin 3.2s linear infinite paused}
 .gtv.on .vn{animation-play-state:running}
-.gtb>i{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#3A1D63 center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background-image .3s}
-.gtb>i::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.16),transparent 22%,transparent 78%,rgba(0,0,0,.35))}
-.gtb>i::after{content:'';position:absolute;right:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.45))}
+.gtb>i{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#6D3BC4 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.gtb .vn{box-shadow:none!important}
+.gtb{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (hover:hover){.gtb:hover .vn{animation-play-state:running}}
+.gtv.hold .vn{animation-play-state:running}
 .gtb b{position:relative;font:italic 900 min(17vw,74px)/1 'Exo 2',sans-serif;color:#FFFFFF}
 .gtp{margin-top:14px;display:flex;align-items:center;gap:14px;min-height:52px}
 .gtpb{flex:none;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:#2DD4BF;color:#062B26;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -31,7 +33,12 @@ input::placeholder{color:#8E8E93}
 .gtpt b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
 .gtpt b small{font-size:13px;color:#D1D1D6}
 .gtpt>div:last-child{height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden}
-.gtpy{flex:1;height:52px;border:0;border-radius:26px;background:#FFDB4D;color:#1A1400;font:italic 900 16px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer;animation:uzUp .3s ease both}
+.gtpn{flex:1;min-width:0;animation:uzUp .3s ease both}
+.gtpn b,.gtpn span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtpn b{font:italic 900 17px/1.15 'Exo 2',sans-serif;text-transform:none}
+.gtpn span{margin-top:3px;font-size:13px;color:#98989F}
+.gtpy{flex:none;height:40px;padding:0 13px 0 9px;border:0;border-radius:20px;background:#2C2C2E;color:#FFFFFF;display:flex;align-items:center;gap:7px;font:italic 800 13px/1 'Exo 2',sans-serif;cursor:pointer;animation:uzUp .3s ease both}
+.gtpy i{width:22px;height:22px;border-radius:50%;background:#FFDB4D;color:#1A1400;display:flex;align-items:center;justify-content:center}
 @media (max-height:700px){.gtv{--fx:526px}}
 .uz-battle-on .gtv{--fx:600px}
 @keyframes gtOut{from{transform:translateX(-44%)}to{transform:none}}
@@ -74,10 +81,10 @@ input::placeholder{color:#8E8E93}
 </div>
 <div style="display:{{topB}};margin-top:8px;height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden"><div style="height:6px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div>
 <sc-if value="{{isRows}}" hint-placeholder-val="{{false}}">
-<div class="gtv {{spin}}" aria-hidden="true"><div class="gtb"><span class="uz-tl"><span class="vn" style="--cv:{{discCv}}"></span></span><i style="background-image:{{sleeve}}"><b>{{disc}}</b></i></div></div>
+<div class="gtv {{spin}}"><div class="gtb" id="uz-gt-disc" role="button" aria-label="Зажми пластинку, чтобы послушать"><span class="uz-tl"><span class="vn" style="--cv:{{discCv}}"></span></span><i style="background-image:{{sleeve}}"><b>{{disc}}</b></i></div></div>
 <div class="gtp"><button onClick="{{playBtn}}" aria-label="{{playAria}}" class="gtpb"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playPath}}"/></svg></button>
 <sc-if value="{{guessing}}" hint-placeholder-val="{{true}}"><div class="gtpt"><div><b>{{t}} <small>сек</small></b><span style="color:{{ptsColor}}">{{ptsLabel}}</span></div><div><div style="height:8px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div></div></sc-if>
-<sc-if value="{{revealed}}" hint-placeholder-val="{{false}}"><button onClick="{{openYandex}}" class="gtpy">Яндекс Музыка</button></sc-if></div>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{false}}"><div class="gtpn"><b>{{ans.title}}</b><span>{{ans.sub}}</span></div><button onClick="{{openYandex}}" class="gtpy"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0"/></svg></i>Яндекс Музыка</button></sc-if></div>
 <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><sc-for list="{{cards}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-label="{{c.name}}" class="gtr" style="border-color:{{c.border}};opacity:{{c.opacity}};animation:{{c.anim}}"><i style="background-image:{{c.cov}}"></i><span><b>{{c.name}}</b><em>{{c.sub}}</em></span></button></sc-for></div>
 </sc-if>
 <sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
@@ -215,6 +222,13 @@ UZ.stop();
 if (i === this.right) { const p = this.pts(s.t); this.setState({ phase: 'win', picked: i, gained: p }); this.finish(true, p); }
 else { this.setState({ phase: 'lose', picked: i }); this.finish(false, 0); }
 }
+// зажали пластинку: крутится и играет, как на проигрывателе; отпустили, и она останавливается
+componentDidRender(root) {
+const d = root && root.querySelector('#uz-gt-disc'); if (!d || d._uz) return; d._uz = 1;
+const off = () => { if (!this.held) return; this.held = false; UZ.vinylOff(); setTimeout(() => { if (!this.held) this.setState({ hold: false, playing: false, listening: false }); }, 420); };
+d.addEventListener('pointerdown', (e) => { e.preventDefault(); const s = this.state; if (!s.preview) return; this.held = true; try { d.setPointerCapture(e.pointerId); } catch (x) {} UZ.vibrate('light'); UZ.stop(); UZ.vinyl(s.preview, s.phase === 'guess' ? Math.max(1, s.t) : 30, () => this.setState({ hold: true, playing: s.phase === 'guess', listening: false }), off); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => d.addEventListener(n, off)); d.addEventListener('contextmenu', (e) => e.preventDefault());
+}
 renderVals() {
 const v = this._rv();
 const ny = this.props.newYear ?? false;
@@ -247,7 +261,7 @@ return { name, sub: it.sub, cov: it.img ? 'url(' + it.img + ')' : 'none', anim, 
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;
 const v0 = {
-accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: (guessing ? s.playing : s.listening) ? 'on' : '', spFlex: s.mode === 'music' ? '0 0 0px' : '1 0 14px', topD2: s.mode === 'music' ? 'none' : 'flex', playBtn: () => (guessing ? v0.togglePlay() : v0.listen()), playAria: (guessing ? s.playing : s.listening) ? 'Пауза' : 'Проиграть', playPath: (guessing ? s.playing : s.listening) ? 'M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM14 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' : 'M6 4.8a1.8 1.8 0 0 1 2.7-1.56l11.6 7.2a1.8 1.8 0 0 1 0 3.12L8.7 20.76A1.8 1.8 0 0 1 6 19.2z', disc: guessing ? '?' : '', topD: s.mode === 'music' ? 'none' : 'flex', topB: s.mode === 'music' ? 'none' : 'block', sleeve: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : 'linear-gradient(140deg,#7A3FD0,#2A1450 70%)', discCv: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : '#A855F7',
+accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: s.hold ? 'hold' : (guessing ? s.playing : s.listening) ? 'on' : '', spFlex: s.mode === 'music' ? '0 0 0px' : '1 0 14px', topD2: s.mode === 'music' ? 'none' : 'flex', playBtn: () => (guessing ? v0.togglePlay() : v0.listen()), playAria: (guessing ? s.playing : s.listening) ? 'Пауза' : 'Проиграть', playPath: (guessing ? s.playing : s.listening) ? 'M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM14 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' : 'M6 4.8a1.8 1.8 0 0 1 2.7-1.56l11.6 7.2a1.8 1.8 0 0 1 0 3.12L8.7 20.76A1.8 1.8 0 0 1 6 19.2z', disc: guessing ? '?' : '', topD: s.mode === 'music' ? 'none' : 'flex', topB: s.mode === 'music' ? 'none' : 'block', sleeve: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : 'none', discCv: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : '#A855F7',
 timePct: s.t / 20 * 100, score: s.score,
 ptsLabel: p === 1 ? '+1 очко' : '+' + p + ' очка', ptsColor: p > 0 ? accent : '#8E8E93',
 playing: s.playing && s.mode !== 'memes', paused: !s.playing && s.mode !== 'memes', replay: s.mode === 'memes',
