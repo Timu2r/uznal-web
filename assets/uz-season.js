@@ -135,7 +135,7 @@
       try {
         const i = await this.topBase(), o = this.initData();
         if (!i || !o) return push0();
-        return (await fetch(i + '/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: o, pts: num(this.s.points), sp: num(this.s.points), sn: this.s.sn || 0, wpts: this.topWeek(), name: (this.s.profile && this.s.profile.nick) || '' }) })).ok;
+        return (await fetch(i + '/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: o, pts: num(this.s.points), sp: num(this.s.points), sn: this.s.sn || 0, srv: this.s.srv || 0, wpts: this.topWeek(), name: (this.s.profile && this.s.profile.nick) || '' }) })).ok;
       } catch (e) { return false; }
     };
     first = UZ.eco.refresh().catch(() => {});
