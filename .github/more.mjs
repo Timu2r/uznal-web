@@ -29,7 +29,7 @@ if (what === 'guess') {
   out.cs2 = { name: 'CS2', what: 'оружие', cols: [['Тип', 'eq'], ['Сторона', 'eq'], ['Цена', 'num'], ['Магазин', 'num'], ['Огонь', 'eq']], items: cs.filter((x) => x.img) };
   // ---------- Valorant
   const va = (await get('https://valorant-api.com/v1/weapons'))?.data || [];
-  const VT = { Sidearms: P, SMGs: S, Shotguns: D, Rifles: A, 'Sniper Rifles': N, 'Machine Guns': M, Heavy: M }, WP = { Low: 'Слабое', Medium: 'Среднее', High: 'Сильное' };
+  const VT = { Sidearms: P, SMGs: S, Shotguns: D, Rifles: A, 'Sniper Rifles': N, 'Machine Guns': M, Heavy: M, 'Heavy Weapons': M, 'Assault Rifles': A, 'Submachine Guns': S }, WP = { Low: 'Слабое', Medium: 'Среднее', High: 'Сильное' };
   const vl = va.filter((x) => x.weaponStats && x.shopData).map((x) => ({ n: x.displayName, v: [VT[x.shopData.categoryText] || x.shopData.categoryText, x.shopData.cost, x.weaponStats.magazineSize, Math.round(x.weaponStats.damageRanges?.[0]?.headDamage || 0), WP[(x.weaponStats.wallPenetration || '').split('::').pop()] || '—'], img: x.displayIcon }));
   console.log('Valorant', vl.length, JSON.stringify(vl.slice(0, 3)), [...new Set(va.map((x) => x.shopData?.categoryText))].join());
   if (vl.length > 12) out.valorant = { name: 'Valorant', what: 'оружие', cols: [['Тип', 'eq'], ['Цена', 'num'], ['Магазин', 'num'], ['В голову', 'num'], ['Прострел', 'eq']], items: vl };
@@ -51,9 +51,11 @@ if (what === 'guess') {
   if (dt.length > 100) out.dota2 = { name: 'Dota 2', what: 'героя', cols: [['Атрибут', 'eq'], ['Бой', 'eq'], ['Роли', 'set'], ['Дальность', 'num'], ['Скорость', 'num']], items: dt };
   // ---------- Формула-1: победители гонок и нынешние пилоты, данные Jolpica (jolpica-f1). Вместо фото значок: флаг и фамилия
   const F = 'https://api.jolpi.ca/ergast/f1/', page = async (u, pick) => { const l = []; for (let i = 0; i < 40; i++) { const j = await get(`${F}${u}.json?limit=100&offset=${i * 100}`); const M = j?.MRData; if (!M) break; l.push(...pick(M)); if ((i + 1) * 100 >= Number(M.total)) break; await sleep(1100); } return l; };
-  const wins = await page('results/1', (m) => m.RaceTable.Races.map((r) => ({ d: r.Results[0].Driver, t: r.Results[0].Constructor.name })));
-  const champ = await page('driverStandings/1', (m) => m.StandingsTable.StandingsLists.map((x) => ({ y: Number(x.season), id: x.DriverStandings[0].Driver.driverId })));
+  const wins = await page('results/1', (m) => m.RaceTable.Races.filter((r) => !/Indianapolis 500/i.test(r.raceName)).map((r) => ({ d: r.Results[0].Driver, t: r.Results[0].Constructor.name })));
   const cur = await get(F + 'current/driverStandings.json?limit=100'), year = Number(cur?.MRData?.StandingsTable?.season) || new Date().getFullYear();
+  // чемпионы по годам: одним запросом за все сезоны сервер их не отдаёт
+  const champ = []; for (let y = 1950; y < year; y++) { const q = (await get(`${F}${y}/driverStandings/1.json`))?.MRData?.StandingsTable?.StandingsLists?.[0]; if (q) champ.push({ y, id: q.DriverStandings[0].Driver.driverId }); await sleep(1100); }
+  console.log('чемпионов', champ.length, 'из', year - 1950);
   const DR = new Map(); const add = (d) => { if (!DR.has(d.driverId)) DR.set(d.driverId, { d, w: 0, t: new Map() }); return DR.get(d.driverId); };
   for (const x of wins) { const r = add(x.d); r.w++; r.t.set(x.t, (r.t.get(x.t) || 0) + 1); }
   for (const x of cur?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings || []) { const r = add(x.Driver); for (const c of x.Constructors.slice(-1)) if (!r.t.size) r.t.set(c.name, 1); }
@@ -72,7 +74,7 @@ if (what === 'guess') {
   }
   const top = (x) => x.v[2] * 100 + x.v[3] + (x.v[5] >= year ? 500 : 0); items.sort((p, q) => top(q) - top(p));
   console.log('F1 пилотов', items.length, 'сезон', year, JSON.stringify(items.slice(0, 3)), 'не по-русски:', items.filter((x) => !/[а-я]/i.test(x.n)).length);
-  if (items.length > 60) out.f1 = { name: 'Формула-1', what: 'пилота', cols: [['Страна', 'eq'], ['Команда', 'set'], ['Титулы', 'num'], ['Победы', 'num'], ['Дебют', 'num'], ['Посл. сезон', 'num']], items };
+  if (items.length > 60 && champ.length > 60) out.f1 = { name: 'Формула-1', what: 'пилота', cols: [['Страна', 'eq'], ['Команда', 'set'], ['Титулы', 'num'], ['Победы', 'num'], ['Дебют', 'num'], ['Посл. сезон', 'num']], items };
   writeFileSync('guess.json', JSON.stringify(out));
 }
 

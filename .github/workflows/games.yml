@@ -12,6 +12,9 @@ on:
     paths: ['.github/games.mjs', '.github/guessimg.mjs', '.github/more.mjs', '.github/f1-photos.json', '.github/gimg.mjs', '.github/ys.mjs', '.github/ys-skip.txt', '.github/workflows/games.yml']
 permissions:
   contents: write
+concurrency:
+  group: games
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -22,7 +25,7 @@ jobs:
         with:
           node-version: 20
       - run: |
-          save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json guess.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json guess.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done); }
+          save() { git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"; git add -A games.json gsnd.json gplaces.json guess.json 2>/dev/null || true; for f in games.json gsnd.json gplaces.json guess.json; do [ -f $f ] && git add $f; done; git diff --cached --quiet || (git commit -m "$1" && for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done); }
           W="${{ inputs.what || 'places' }}"; if [ "$GITHUB_EVENT_NAME" = schedule ]; then W=all; fi
           if [ $W = all ] || [ $W = places ]; then node .github/games.mjs places; fi
           if [ $W = all ] || [ $W = places ] || [ $W = img ]; then
