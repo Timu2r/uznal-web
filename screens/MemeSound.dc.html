@@ -20,7 +20,7 @@ input::placeholder{color:#8E8E93}
 .gtb>span::before{display:none}
 .gtv .vn{inset:0;animation:gtSpin 3.2s linear infinite paused}
 .gtv.on .vn{animation-play-state:running}
-.gtb>i{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#6D3BC4 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.gtb>i{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#48484A center/cover no-repeat;display:flex;align-items:center;justify-content:center}
 .gtb .vn{box-shadow:none!important}
 .gtb{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (hover:hover){.gtb:hover .vn{animation-play-state:running}}
@@ -261,7 +261,7 @@ return { name, sub: it.sub, cov: it.img ? 'url(' + it.img + ')' : 'none', anim, 
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;
 const v0 = {
-accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: s.hold ? 'hold' : (guessing ? s.playing : s.listening) ? 'on' : '', spFlex: s.mode === 'music' ? '0 0 0px' : '1 0 14px', topD2: s.mode === 'music' ? 'none' : 'flex', playBtn: () => (guessing ? v0.togglePlay() : v0.listen()), playAria: (guessing ? s.playing : s.listening) ? 'Пауза' : 'Проиграть', playPath: (guessing ? s.playing : s.listening) ? 'M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM14 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' : 'M6 4.8a1.8 1.8 0 0 1 2.7-1.56l11.6 7.2a1.8 1.8 0 0 1 0 3.12L8.7 20.76A1.8 1.8 0 0 1 6 19.2z', disc: guessing ? '?' : '', topD: s.mode === 'music' ? 'none' : 'flex', topB: s.mode === 'music' ? 'none' : 'block', sleeve: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : 'none', discCv: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : '#A855F7',
+accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: s.hold ? 'hold' : (guessing ? s.playing : s.listening) ? 'on' : '', spFlex: s.mode === 'music' ? '0 0 0px' : '1 0 14px', topD2: s.mode === 'music' ? 'none' : 'flex', playBtn: () => (guessing ? v0.togglePlay() : v0.listen()), playAria: (guessing ? s.playing : s.listening) ? 'Пауза' : 'Проиграть', playPath: (guessing ? s.playing : s.listening) ? 'M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM14 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' : 'M6 4.8a1.8 1.8 0 0 1 2.7-1.56l11.6 7.2a1.8 1.8 0 0 1 0 3.12L8.7 20.76A1.8 1.8 0 0 1 6 19.2z', disc: guessing ? '?' : '', topD: s.mode === 'music' ? 'none' : 'flex', topB: s.mode === 'music' ? 'none' : 'block', sleeve: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : 'none', discCv: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : '#8E8E93',
 timePct: s.t / 20 * 100, score: s.score,
 ptsLabel: p === 1 ? '+1 очко' : '+' + p + ' очка', ptsColor: p > 0 ? accent : '#8E8E93',
 playing: s.playing && s.mode !== 'memes', paused: !s.playing && s.mode !== 'memes', replay: s.mode === 'memes',

@@ -59,6 +59,15 @@ button{font-family:inherit}
 </div>
 </sc-for>
 </div>
+<div style="margin:12px 20px 0;padding-left:2px;font-size:13px;font-weight:600;color:#98989F">Батлы 1 на 1</div>
+<div style="margin:6px 20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{bstats}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.tap}}" style="border:0;border-radius:14px;background:#1C1C1E;padding:10px 4px;text-align:center;color:#FFFFFF;cursor:pointer;font-family:inherit">
+<span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;color:{{s.c}}">{{s.v}}</span>
+<span style="display:block;margin-top:3px;font-size:12px;font-weight:600;color:#98989F;line-height:1.2">{{s.l}}</span>
+</button>
+</sc-for>
+</div>
 <button onClick="{{openFriends}}" aria-label="Друзья" style="margin:8px 20px 0;width:calc(100% - 40px);height:52px;box-sizing:border-box;border-radius:16px;border:0;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 14px;cursor:pointer;text-align:left">
 <span class="uz-ic" style="--c:#A78BFA;width:32px;height:32px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
 <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Друзья</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">{{friendsSub}}</span></span>
@@ -97,6 +106,14 @@ button{font-family:inherit}
 </sc-for>
 </div>
 <a href="Achievements.dc.html" style="margin:8px 20px 0;height:44px;border-radius:22px;border:0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;text-decoration:none;background:rgba(120,120,128,.24)">Все достижения<span style="color:#98989F;font-weight:600">{{achGot}} из {{achTotal}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Смайлики в батле</div>
+<div style="font-size:13px;font-weight:600;color:#98989F">{{emoSub}}</div>
+</div>
+<button onClick="{{openEmo}}" aria-label="Выбрать смайлики для батла" style="margin:10px 20px 0;width:calc(100% - 40px);border-radius:22px;border:0;background:#1C1C1E;color:#FFFFFF;padding:14px 12px 12px;cursor:pointer">
+<span style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;justify-items:center"><sc-for list="{{emoL}}" as="e" hint-placeholder-count="10"><i class="uz-em-i" style="width:44px;height:44px;{{e.s}}"></i></sc-for></span>
+<span style="display:block;margin-top:12px;height:40px;line-height:40px;border-radius:20px;background:#2C2C2E;font-size:14px;font-weight:600">Изменить набор</span>
+</button>
 <div style="margin:22px 20px 0;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Стать автором</div>
 <div style="margin:10px 20px 0;border-radius:22px;background:#1C1C1E;border:0;padding:14px">
 <div style="display:flex;gap:12px;align-items:flex-start">
@@ -268,6 +285,14 @@ pick: () => this.setState({ tab: i })
 }));
 const V = UZ.view();
 const stats = [[V.pointsFmt, 'Очков'], [String(V.streak), 'Дней подряд'], [V.acc + '%', 'Угадано'], [String(V.played), 'Игр']].map((x) => ({ v: x[0], l: x[1] }));
+const BS = UZ.BX ? UZ.BX.stats() : { win: -1, fin: -1, warn: 0, pause: '', mark: 0 };
+const say = (t) => () => { UZ.vibrate && UZ.vibrate('light'); UZ.BX && UZ.BX.info(t); };
+const bstats = [
+[BS.mark ? BS.mark.toFixed(1).replace('.', ',') : '?', 'Оценка', BS.mark >= 7 ? accent : '#FFFFFF', 0],
+[BS.win < 0 ? '?' : BS.win + '%', 'Побед', '#FFFFFF', 1],
+[BS.fin < 0 ? '?' : BS.fin + '%', 'Доигрывает', BS.fin >= 0 && BS.fin < 70 ? '#FF9F0A' : '#FFFFFF', 2],
+[BS.pause ? 'Пауза' : BS.warn + ' из 3', 'Предупр.', BS.warn || BS.pause ? '#FF9F0A' : '#FFFFFF', 3]
+].map((x) => ({ v: x[0], l: x[1], c: x[2], tap: say(x[3]) }));
 const badges = [
 { name: 'Полсекунды', color: accent, icon: 'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z', opacity: 1 },
 { name: 'Меломан', color: '#BF5AF2', icon: 'M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', opacity: 1 },
@@ -300,7 +325,7 @@ iosBg: i === 3 ? 'rgba(255,255,255,.12)' : 'transparent',
 mdBg: i === 3 ? '#0F2E2A' : 'transparent'
 }));
 return {
-accent, tabs, items, stats, badges, nav, bannerTiles, f, ach, achGot: AL.filter((x) => x.done).length, achTotal: AL.length,
+accent, tabs, items, stats, bstats, openEmo: () => { if (UZ.BX) UZ.BX.emoEdit(() => { if (!this.gone) this.forceUpdate(); }); }, emoL: UZ.BX ? UZ.BX.emoMine().map((k) => ({ s: UZ.BX.emoPic(k) })) : [], emoSub: UZ.BX ? UZ.BX.emoMine().length + ' из ' + UZ.BX.emoMax : '', badges, nav, bannerTiles, f, ach, achGot: AL.filter((x) => x.done).length, achTotal: AL.length,
 invite: () => { if (UZ.F.share()) return; const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || {}; const link = 'https://t.me/uznal_game?start=ref_' + (u.id || 0); const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Го угадывать треки и мемы по кусочкам в «Узнал?»'); const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); },
 photoBg: V.photo ? 'url(' + V.photo + ')' : 'none', photoTxt: V.photo ? '' : V.initial,
 subline: (V.username ? V.username + ' · ' : '') + 'в игре с ' + new Date(UZ.s.since || Date.now()).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''),

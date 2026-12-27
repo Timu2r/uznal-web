@@ -32,7 +32,7 @@ button{font-family:inherit}
 <div style="display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;background:rgba(45,212,191,.13);border-radius:999px;padding:0 12px"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:5px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;line-height:1;flex:none">?</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px">{{uzBal}}</span></div><button onClick="{{topOpen}}" aria-label="Пополнить звёзды" style="border:0;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;background:rgba(255,214,10,.13);border-radius:999px;padding:0 13px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px">{{stBal}}</span><span style="font-size:15px;font-weight:700;color:#FFD60A">+</span></button>
 <button onClick="{{toggleFind}}" aria-label="{{findLbl}}" style="width:38px;height:38px;flex:none;padding:0;border:0;border-radius:50%;background:rgba(120,120,128,.24);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{findIc}}"/></svg></button>
 </div>
-<sc-if value="{{finding}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;padding:0 20px;flex:none"><input id="uz-find" value="{{q}}" onInput="{{onFind}}" placeholder="Название рамки, баннера или бонуса" aria-label="Поиск в магазине" autocomplete="off" style="width:100%;height:40px;box-sizing:border-box;border-radius:20px;border:0;outline:none;background:rgba(120,120,128,.24);color:#FFFFFF;font:400 16px -apple-system,Inter,system-ui,sans-serif;padding:0 16px"></div></sc-if>
+<sc-if value="{{finding}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;padding:0 20px;flex:none"><input id="uz-find" value="{{q}}" onInput="{{onFind}}" placeholder="Название рамки, баннера или пака" aria-label="Поиск в магазине" autocomplete="off" style="width:100%;height:40px;box-sizing:border-box;border-radius:20px;border:0;outline:none;background:rgba(120,120,128,.24);color:#FFFFFF;font:400 16px -apple-system,Inter,system-ui,sans-serif;padding:0 16px"></div></sc-if>
 <sc-if value="{{notFinding}}" hint-placeholder-val="{{true}}"><div class="scr" style="margin-top:8px;padding:0 20px;flex:none;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" style="height:36px;flex:none;border-radius:18px;border:0;background:{{t.bg}};color:{{t.color}};padding:0 13px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s">{{t.t}}</button></sc-for>
 </div></sc-if>
@@ -73,6 +73,7 @@ button{font-family:inherit}
 <button onClick="{{it.open}}" aria-label="{{it.aria}}" aria-pressed="{{it.on}}" style="{{it.css}}">
 <sc-if value="{{it.isFrame}}" hint-placeholder-val="{{true}}"><span style="width:58px;height:58px;flex:none;box-sizing:border-box;border-radius:50%;padding:{{it.fw}};box-shadow:{{it.glow}};background:{{it.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:2px;box-sizing:border-box;background:#000000"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;background-image:{{avaBg}};background-size:cover;background-position:center;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#5EEAD4">{{avaTxt}}</span></span></span></sc-if>
 <sc-if value="{{it.isBanner}}" hint-placeholder-val="{{false}}"><span style="width:100%;height:68px;border-radius:14px;background:{{it.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-3px;top:-3px;display:grid;grid-template-columns:repeat(9,12px);gap:3px"><sc-for list="{{it.tiles}}" as="tt" hint-placeholder-count="21"><span style="width:12px;height:12px;border-radius:3px;background:{{it.tile}};opacity:{{tt}}"></span></sc-for></span></span></sc-if>
+<sc-if value="{{it.isEmo}}" hint-placeholder-val="{{false}}"><span class="uz-ec" style="width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px"><sc-for list="{{it.emo}}" as="e" hint-placeholder-count="5"><i class="uz-em-i" style="width:44px;height:44px;{{e.s}}"></i></sc-for></span></sc-if>
 <sc-if value="{{it.isBonus}}" hint-placeholder-val="{{false}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{it.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{it.icon}}"/></svg></sc-if>
 <span style="{{it.txt}}"><span style="{{it.nm}}">{{it.name}}</span><sc-if value="{{it.isBonus}}" hint-placeholder-val="{{false}}"><span style="display:block;margin-top:2px;font-size:13px;line-height:1.3;color:#98989F">{{it.desc}}</span></sc-if></span>
 <span style="display:flex;align-items:center;justify-content:center;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:{{it.priceColor}}"><sc-if value="{{it.showSt}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if><sc-if value="{{it.showUz}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:4px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:10px;line-height:1;flex:none">?</span></sc-if>{{it.priceLabel}}</span>
@@ -114,6 +115,7 @@ button{font-family:inherit}
 <sc-if value="{{sel.isBanner}}" hint-placeholder-val="{{false}}">
 <span style="width:100%;height:96px;border-radius:22px;background:{{sel.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-4px;top:-4px;display:grid;grid-template-columns:repeat(12,20px);gap:5px"><sc-for list="{{sel.bigTiles}}" as="tt" hint-placeholder-count="48"><span style="width:20px;height:20px;border-radius:5px;background:{{sel.tile}};opacity:{{tt}}"></span></sc-for></span></span>
 </sc-if>
+<sc-if value="{{sel.isEmo}}" hint-placeholder-val="{{false}}"><span style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;max-width:270px"><sc-for list="{{sel.emo}}" as="e" hint-placeholder-count="5"><i class="uz-em-i" style="width:76px;height:76px;{{e.s}}"></i></sc-for></span></sc-if>
 <sc-if value="{{sel.isBonus}}" hint-placeholder-val="{{false}}">
 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="{{sel.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.icon}}"/></svg>
 </sc-if>
@@ -160,6 +162,7 @@ if (j.need === 'st' && isUb) E.topupSheet(t.p - E.st);
 return;
 }
 if (cur === 'pts') UZ.addPoints(-t.p * ((E.w && E.w.rate) || 10), 'Магазин');
+if (/^e-/.test(id) && UZ.BX) { UZ.s.owned = Object.assign({}, UZ.s.owned, { [id]: true }); UZ.BX.emoAdd(id); }
 UZ.achMax('owned', Object.keys(UZ.s.owned || {}).length); UZ.save(); UZ.vibrate('success');
 const bought = Object.assign({}, UZ.s.owned, this.state.bought.pack || id === 'pack' ? { pack: true } : {}, isUb ? {} : { [id]: true });
 this.setState({ busy: false, bought, msg: isUb ? 'Узы добавлены, теперь можно купить' : '', msgBad: false });
@@ -184,6 +187,7 @@ const pat = (n, seed) => Array.from({ length: n }, (_, i) => [0.9, 0.25, 0.6, 0.
 const ITEMS = [
 ...UZ.C.FRAMES.map((f, n) => ({ ...f, n })).filter((f) => !f.hidden || s.bought[f.id]).sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)).map((f) => ({ n: f.n, r: f.r, spin: !!f.spin, free: !!f.free || !f.price, id: f.id, g: 'frames', kind: 'Рамка', name: f.name, price: f.price, ring: f.ring, fw: (f.w || 3) + 'px', glow: f.glow || 'none', desc: 'Рамка вокруг аватарки: ' + UZ.C.RARITY[f.r][0].toLowerCase() + (f.spin ? ', медленно вращается.' : '.') + ' Видно в профиле и в рейтинге.' })),
 ...UZ.C.BANNERS.map((b, n) => ({ ...b, n })).filter((b) => !b.hidden || s.bought[b.id]).sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)).map((b) => ({ n: b.n, r: b.r, spin: false, free: !!b.free || !b.price, id: b.id, g: 'banners', kind: 'Баннер', name: b.name, price: b.price, bg: b.bg, tile: b.tile || 'transparent', desc: 'Шапка профиля: ' + UZ.C.RARITY[b.r][0].toLowerCase() + '.' })),
+...(UZ.BX ? UZ.BX.packs : []).map((p) => ({ id: p.id, g: 'emo', kind: 'Смайлики для батла', name: p.name, price: 30, emo: p.l.map((k) => ({ s: UZ.BX.emoPic(k) })), desc: 'Пять анимированных смайликов, таких больше нигде нет. Кидай их сопернику прямо в батле.', done: 'Пак твой. Выбери, какие взять в батл', cta: 'Выбрать' })),
 { id: 'h1', g: 'bonus', kind: 'Бонус', name: '5 подсказок', price: 15, icon: IC.bulb, color: '#FFD60A', tint: 'rgba(255,214,10,.16)', desc: 'Подсказка убирает лишний вариант или открывает букву.', done: 'Подсказки добавлены: теперь их 5', cta: 'Играть' },
 { id: 'h2', g: 'bonus', kind: 'Бонус', name: 'Заморозка серии', price: 10, icon: IC.snow, color: '#64D2FF', tint: 'rgba(10,132,255,.2)', desc: 'Пропустишь день, а серия не сгорит.', done: 'Заморозка добавлена', cta: 'Играть' },
 { id: 'h3', g: 'bonus', kind: 'Бонус', name: 'Без рекламы', price: 99, icon: IC.ban, color: '#FF453A', tint: 'rgba(255,69,58,.18)', desc: '30 дней без рекламы между раундами.', done: 'Реклама отключена на 30 дней', cta: 'Играть' }
@@ -195,14 +199,14 @@ for (let k = 0; k < ITEMS.length; k++) ITEMS[k] = priced(ITEMS[k]);
 const owned = Object.assign({}, s.bought);
 const has = (it) => it.g !== 'bonus' && (it.free || !!owned[it.id]);
 const wornN = (g) => (g === 'frames' ? UZ.s.profile.frame : UZ.s.profile.banner) || 0;
-const worn = (it) => it.g !== 'bonus' && wornN(it.g) === it.n;
+const worn = (it) => it.g !== 'bonus' && it.g !== 'emo' && wornN(it.g) === it.n;
 const wear = (it) => { UZ.s.profile[it.g === 'frames' ? 'frame' : 'banner'] = it.n; UZ.save(); UZ.vibrate('success'); this.forceUpdate(); };
 const RAR = UZ.C.RARITY;
 const V = UZ.view();
-const TABS = [['Всё', null], ['Рамки', 'frames'], ['Баннеры', 'banners'], ['Бонусы', 'bonus'], ['Мои', 'mine']];
+const TABS = [['Всё', null], ['Рамки', 'frames'], ['Баннеры', 'banners'], ['Смайлики', 'emo'], ['Бонусы', 'bonus'], ['Мои', 'mine']];
 const cur = TABS[s.tab][1], finding = s.q !== null, isTry = !finding && (cur === 'frames' || cur === 'banners');
 const openTab = (g, id) => { const i = TABS.findIndex((t) => t[1] === g); this.setState({ tab: i, q: null, rar: -1, pick: id ? { ...s.pick, [g]: id } : s.pick }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; };
-const pickIt = (it) => { UZ.vibrate('light'); if (it.g === 'bonus') this.setState({ sel: it.id }); else if (isTry) this.setState({ pick: { ...s.pick, [it.g]: it.id } }); else openTab(it.g, it.id); };
+const pickIt = (it) => { UZ.vibrate('light'); if (it.g === 'bonus' || it.g === 'emo') this.setState({ sel: it.id }); else if (isTry) this.setState({ pick: { ...s.pick, [it.g]: it.id } }); else openTab(it.g, it.id); };
 // что сейчас примеряем: выбранное, иначе надетое
 const tryIt = isTry ? (ITEMS.find((i) => i.id === s.pick[cur]) || ITEMS.find((i) => worn(i) && i.g === cur) || ITEMS.find((i) => i.g === cur)) : null;
 const base = 'border:0;color:#FFFFFF;cursor:pointer;min-width:0;';
@@ -210,13 +214,13 @@ const deco = (it, wide) => {
 const own = has(it), on = !!tryIt && tryIt.id === it.id;
 const col = 'display:flex;flex-direction:column;align-items:center;gap:8px;background:#1C1C1E;';
 return Object.assign({}, it, {
-isFrame: it.g === 'frames', isBanner: it.g === 'banners', isBonus: it.g === 'bonus',
+isFrame: it.g === 'frames', isBanner: it.g === 'banners', isBonus: it.g === 'bonus', isEmo: it.g === 'emo', emo: it.emo || [],
 tiles: pat(27, it.id.length + (it.price || 0)), bigTiles: pat(48, it.price || 3),
 notOwned: !own, priceLabel: own ? (worn(it) ? 'Надето' : 'Есть') : String(it.price), priceColor: own ? '#5EEAD4' : (it.cur === 'st' ? '#FFD60A' : '#5EEAD4'), showSt: !own && it.cur === 'st', showUz: !own && it.cur !== 'st', isSt: it.cur === 'st', isUz: it.cur !== 'st', ptsPrice: (it.price * RT).toLocaleString('ru-RU'),
 done: it.done || 'Готово! Уже в «Мои»', cta: it.cta || 'Надеть', on: on ? 'true' : 'false',
 aria: it.kind + ' «' + it.name + '», ' + (own ? 'есть' : it.price + (it.cur === 'st' ? ' Stars' : ' уз')),
 css: it.g === 'bonus' ? base + 'width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#1C1C1E;border-radius:20px;padding:14px 16px'
-: base + col + (it.g === 'frames' ? (wide ? 'width:104px;flex:none;border-radius:20px;padding:14px 8px 11px;scroll-snap-align:start' : 'border-radius:18px;padding:12px 4px 9px;box-shadow:inset 0 0 0 2px ' + (on ? '#FFFFFF' : 'transparent'))
+: it.g === 'emo' ? base + col + 'border-radius:20px;padding:12px 6px 11px' : base + col + (it.g === 'frames' ? (wide ? 'width:104px;flex:none;border-radius:20px;padding:14px 8px 11px;scroll-snap-align:start' : 'border-radius:18px;padding:12px 4px 9px;box-shadow:inset 0 0 0 2px ' + (on ? '#FFFFFF' : 'transparent'))
 : (wide ? 'width:172px;flex:none;' : '') + 'border-radius:20px;padding:6px 6px 10px;scroll-snap-align:start;box-shadow:inset 0 0 0 2px ' + (on ? '#FFFFFF' : 'transparent')),
 txt: it.g === 'bonus' ? 'flex:1;min-width:0' : it.g === 'frames' && !wide && isTry ? 'display:none' : 'display:block;width:100%;min-width:0',
 nm: it.g === 'bonus' ? 'display:block;font-size:16px;font-weight:600' : 'display:block;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px',
@@ -224,7 +228,7 @@ open: () => pickIt(it)
 });
 };
 const GRID = (n, top) => 'margin-top:' + (top || 0) + 'px;display:grid;grid-template-columns:repeat(' + n + ',minmax(0,1fr));gap:8px';
-const G = [['frames', 'Рамки'], ['banners', 'Баннеры'], ['bonus', 'Бонусы']];
+const G = [['frames', 'Рамки'], ['banners', 'Баннеры'], ['emo', 'Смайлики'], ['bonus', 'Бонусы']];
 const of = (g) => ITEMS.filter((i) => i.g === g);
 const sorts = [['Новые', null], ['Дешевле', (a, b) => (a.price || 0) - (b.price || 0)], ['Дороже', (a, b) => (b.price || 0) - (a.price || 0)]];
 let groups = [];
@@ -236,9 +240,10 @@ let l = of(cur).filter((i) => s.rar < 0 || (s.rar === 9 ? i.spin : i.r === s.rar
 if (sorts[s.sort][1]) l = l.slice().sort(sorts[s.sort][1]);
 if (l.length) groups = [{ head: false, box: GRID(cur === 'frames' ? 4 : 2), items: l.map((i) => deco(i, false)) }];
 } else if (cur === 'bonus') groups = [{ head: false, box: GRID(1), items: of('bonus').map((i) => deco(i, false)) }];
-else if (cur === 'mine') groups = G.slice(0, 2).map(([g, t]) => { const l = of(g).filter(has); return { head: true, title: t, note: String(l.length), all: () => openTab(g), box: GRID(g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
+else if (cur === 'emo') groups = [{ head: false, box: GRID(2), items: of('emo').map((i) => deco(i, false)) }];
+else if (cur === 'mine') groups = G.slice(0, 3).map(([g, t]) => { const l = of(g).filter(has); return { head: true, title: t, note: String(l.length), all: () => openTab(g), box: GRID(g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
 // «Всё»: по 6 рамок и баннеров, сначала те, которых ещё нет; если куплено всё, показываем купленные
-else groups = G.map(([g, t]) => { const all = of(g).filter((i) => i.r !== 0), l = g === 'bonus' ? of(g) : [...all.filter((i) => !has(i)), ...all.filter(has)].slice(0, 6); return { head: true, title: t, note: g === 'bonus' ? '' + l.length : 'Все ' + of(g).length, all: () => openTab(g), box: GRID(g === 'bonus' ? 1 : g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
+else groups = G.map(([g, t]) => { const all = of(g).filter((i) => i.r !== 0), l = g === 'bonus' ? of(g) : [...all.filter((i) => !has(i)), ...all.filter(has)].slice(0, g === 'emo' ? 4 : 6); return { head: true, title: t, note: g === 'bonus' ? '' + l.length : 'Все ' + of(g).length, all: () => openTab(g), box: GRID(g === 'bonus' ? 1 : g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
 const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => { this.setState({ tab: i, rar: -1 }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; }, bg: s.tab === i ? '#FFFFFF' : 'rgba(120,120,128,.24)', color: s.tab === i ? '#000000' : '#D1D1D6' }));
 const chips = isTry ? [[-1, 'Все'], ...(cur === 'frames' ? [[9, 'Крутятся']] : []), ...[4, 3, 2, 1].map((r) => [r, RAR[r][0]])].filter(([r]) => r < 0 || of(cur).some((i) => (r === 9 ? i.spin : i.r === r))).map(([r, t]) => ({ t, sel: s.rar === r ? 'true' : 'false', bg: s.rar === r ? '#FFFFFF' : 'rgba(120,120,128,.24)', c: s.rar === r ? '#000000' : '#D1D1D6', dot: r > 0 && r < 9 ? RAR[r][1] : 'transparent', dotD: r > 0 && r < 9 ? 'block' : 'none', pick: () => { this.setState({ rar: r }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; } })) : [];
 const tr = tryIt ? (() => { const own = has(tryIt), w = worn(tryIt); return { ...deco(tryIt, false), rn: RAR[tryIt.r][0] + (tryIt.spin ? ', вращается' : ''), rc: RAR[tryIt.r][1], pad: tryIt.g === 'frames' ? '12px 14px' : '10px 14px 12px', buyable: !own, actT: own ? (w ? 'Надето' : 'Надеть') : 'Купить', actBg: own ? (w ? '#2C2C2E' : accent) : '#FFD60A', actC: own ? (w ? '#98989F' : '#062B26') : '#000000', act: () => { if (!own) this.setState({ sel: tryIt.id }); else if (!w) wear(tryIt); } }; })() : { tiles: [] };
@@ -261,7 +266,7 @@ showHero: !cur && !finding && !(s.bought.pack || (s.bought['f-gold'] && s.bought
 toggleFind: () => { this.setState({ q: finding ? null : '' }); if (!finding) setTimeout(() => { const i = document.getElementById('uz-find'); if (i) i.focus(); }, 60); }, onFind: (e) => this.setState({ q: e.target.value }), findLbl: finding ? 'Закрыть поиск' : 'Искать', findIc: finding ? 'M18 6 6 18M6 6l12 12' : 'M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3',
 empty: !groups.length, emptyT: finding ? 'Попробуй другое слово, например «огонь» или «эпик»' : 'Таких пока нет, выбери другой фильтр',
 avaBg: V.photo ? 'url(' + V.photo + ')' : 'none', avaTxt: V.photo ? '' : V.initial,
-wearSel: (e) => { if (selRaw.g === 'bonus' && selRaw.id !== 'pack') return; e.preventDefault(); if (selRaw.id === 'pack') { UZ.s.profile.frame = UZ.C.FRAMES.findIndex((f) => f.id === 'f-gold'); UZ.s.profile.banner = UZ.C.BANNERS.findIndex((b) => b.id === 'b-gold'); UZ.save(); UZ.vibrate('success'); } else wear(selRaw); this.setState({ sel: null }); },
+wearSel: (e) => { if (selRaw.g === 'emo') { e.preventDefault(); this.setState({ sel: null }); UZ.BX.emoEdit(); return; } if (selRaw.g === 'bonus' && selRaw.id !== 'pack') return; e.preventDefault(); if (selRaw.id === 'pack') { UZ.s.profile.frame = UZ.C.FRAMES.findIndex((f) => f.id === 'f-gold'); UZ.s.profile.banner = UZ.C.BANNERS.findIndex((b) => b.id === 'b-gold'); UZ.save(); UZ.vibrate('success'); } else wear(selRaw); this.setState({ sel: null }); },
 heroTiles: pat(27, 2),
 buyOpen: !!s.sel, bought: isBought, notBought: !isBought,
 openPack: () => this.setState({ sel: 'pack' }),
