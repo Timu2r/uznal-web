@@ -9,7 +9,7 @@ on:
         default: all
   push:
     branches: [main]
-    paths: ['.github/games.mjs', '.github/guessimg.mjs', '.github/more.mjs', '.github/f1-skip.txt', '.github/gimg.mjs', '.github/ys.mjs', '.github/ys-skip.txt', '.github/workflows/games.yml']
+    paths: ['.github/games.mjs', '.github/guessimg.mjs', '.github/more.mjs', '.github/f1-photos.json', '.github/gimg.mjs', '.github/ys.mjs', '.github/ys-skip.txt', '.github/workflows/games.yml']
 permissions:
   contents: write
 jobs:

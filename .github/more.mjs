@@ -1,6 +1,6 @@
 // Дополнение к games.mjs. «Угадай по признакам»: CS2, Valorant, GTA V, пилоты Формулы-1 (guess.json).
 // «Угадай место»: трассы Формулы-1 (gplaces.json), снимки с Викисклада со свободными лицензиями, автор указан у каждого.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -43,6 +43,12 @@ if (what === 'guess') {
   const gt = GT.map(([n, t, m, f, b]) => ({ n, v: [t, m, f, b ? 'Да' : 'Нет'], img: gi.get(n) || '' }));
   console.log('GTA', gt.length, 'без картинки:', gt.filter((x) => !x.img).map((x) => x.n).join(', '));
   out.gta5 = { name: 'GTA V', what: 'оружие', cols: [['Тип', 'eq'], ['Магазин', 'num'], ['Огонь', 'eq'], ['На старте', 'eq']], items: gt.filter((x) => x.img) };
+  // ---------- Dota 2: герои из OpenDota
+  const dh = Object.values(await get('https://api.opendota.com/api/constants/heroes') || {}), AT = { str: 'Сила', agi: 'Ловкость', int: 'Интеллект', all: 'Универсал' };
+  const RL = { Carry: 'Керри', Support: 'Поддержка', Nuker: 'Нюкер', Disabler: 'Контроль', Initiator: 'Инициатор', Durable: 'Танк', Escape: 'Побег', Pusher: 'Пушер' };
+  const dt = dh.filter((x) => x.localized_name && AT[x.primary_attr] && x.img).map((x) => ({ n: x.localized_name, v: [AT[x.primary_attr], x.attack_type === 'Melee' ? 'Ближний' : 'Дальний', x.roles.filter((r) => RL[r]).slice(0, 3).map((r) => RL[r]), x.attack_range, x.move_speed], img: 'https://cdn.cloudflare.steamstatic.com' + x.img.replace(/\?$/, '') })).sort((p, q) => p.n.localeCompare(q.n));
+  console.log('Dota 2', dt.length, JSON.stringify(dt.slice(0, 2)));
+  if (dt.length > 100) out.dota2 = { name: 'Dota 2', what: 'героя', cols: [['Атрибут', 'eq'], ['Бой', 'eq'], ['Роли', 'set'], ['Дальность', 'num'], ['Скорость', 'num']], items: dt };
   // ---------- Формула-1: победители гонок и нынешние пилоты, данные Jolpica (jolpica-f1). Вместо фото значок: флаг и фамилия
   const F = 'https://api.jolpi.ca/ergast/f1/', page = async (u, pick) => { const l = []; for (let i = 0; i < 40; i++) { const j = await get(`${F}${u}.json?limit=100&offset=${i * 100}`); const M = j?.MRData; if (!M) break; l.push(...pick(M)); if ((i + 1) * 100 >= Number(M.total)) break; await sleep(1100); } return l; };
   const wins = await page('results/1', (m) => m.RaceTable.Races.map((r) => ({ d: r.Results[0].Driver, t: r.Results[0].Constructor.name })));
@@ -73,7 +79,7 @@ if (what === 'guess') {
 if (what === 'places') {
   const sharp = createRequire('/tmp/sharp/')('sharp');
   const j = JSON.parse(readFileSync('gplaces.json', 'utf8'));
-  const skip = new Set(existsSync('.github/f1-skip.txt') ? readFileSync('.github/f1-skip.txt', 'utf8').split('\n').map((x) => x.trim()).filter(Boolean) : []);
+  const PH = JSON.parse(readFileSync('.github/f1-photos.json', 'utf8')); // снимки отобраны вручную
   const cm = (q) => get('https://commons.wikimedia.org/w/api.php?format=json&' + q);
   const T = [['Монако', 43.7347, 7.4206, 'Circuit de Monaco Grand Prix'], ['Монца, Италия', 45.6156, 9.2811, 'Autodromo Nazionale Monza Formula One'], ['Сильверстоун, Великобритания', 52.0786, -1.0169, 'Silverstone Circuit Formula One'], ['Спа-Франкоршам, Бельгия', 50.4372, 5.9714, 'Circuit de Spa-Francorchamps Eau Rouge'], ['Сузука, Япония', 34.8431, 136.541, 'Suzuka Circuit Formula One'], ['Интерлагос, Бразилия', -23.7036, -46.6997, 'Autódromo José Carlos Pace Interlagos'], ['Альберт-Парк, Австралия', -37.8497, 144.968, 'Albert Park Circuit Australian Grand Prix'], ['Марина-Бэй, Сингапур', 1.2914, 103.864, 'Marina Bay Street Circuit Singapore Grand Prix'], ['Яс Марина, Абу-Даби', 24.4672, 54.6031, 'Yas Marina Circuit'], ['Сахир, Бахрейн', 26.0325, 50.5106, 'Bahrain International Circuit'], ['Джидда, Саудовская Аравия', 21.6319, 39.1044, 'Jeddah Corniche Circuit'], ['Баку, Азербайджан', 40.3725, 49.8533, 'Baku City Circuit Azerbaijan Grand Prix'], ['Хунгароринг, Венгрия', 47.5789, 19.2486, 'Hungaroring Formula One'], ['Ред Булл Ринг, Австрия', 47.2197, 14.7647, 'Red Bull Ring Spielberg'], ['Зандворт, Нидерланды', 52.3888, 4.5409, 'Circuit Zandvoort Dutch Grand Prix'], ['Барселона, Испания', 41.57, 2.2611, 'Circuit de Barcelona-Catalunya Formula One'], ['Остин, США', 30.1328, -97.6411, 'Circuit of the Americas'], ['Майами, США', 25.9581, -80.2389, 'Miami International Autodrome Grand Prix'], ['Лас-Вегас, США', 36.1147, -115.173, 'Las Vegas Grand Prix Strip Circuit'], ['Монреаль, Канада', 45.5, -73.5228, 'Circuit Gilles Villeneuve'], ['Мехико, Мексика', 19.4042, -99.0907, 'Autódromo Hermanos Rodríguez Grand Prix'], ['Шанхай, Китай', 31.3389, 121.22, 'Shanghai International Circuit'], ['Имола, Италия', 44.3439, 11.7167, 'Autodromo Enzo e Dino Ferrari Imola'], ['Лусаил, Катар', 25.49, 51.4542, 'Lusail International Circuit'], ['Нюрбургринг, Германия', 50.3356, 6.9475, 'Nürburgring Grand Prix track'], ['Хоккенхаймринг, Германия', 49.3278, 8.5658, 'Hockenheimring'], ['Сочи, Россия', 43.4057, 39.9578, 'Sochi Autodrom'], ['Сепанг, Малайзия', 2.7608, 101.738, 'Sepang International Circuit'], ['Истанбул-Парк, Турция', 40.9517, 29.405, 'Istanbul Park Circuit'], ['Портимао, Португалия', 37.227, -8.6267, 'Algarve International Circuit Portimão'], ['Индианаполис, США', 39.795, -86.2347, 'Indianapolis Motor Speedway'], ['Кьялами, ЮАР', -25.9894, 28.0767, 'Kyalami circuit'], ['Поль-Рикар, Франция', 43.2506, 5.7917, 'Circuit Paul Ricard']];
   mkdirSync('gp', { recursive: true });
@@ -89,12 +95,15 @@ if (what === 'places') {
   j.maps = j.maps.filter((m) => m.g !== 'f1'); const mi = j.maps.push({ g: 'f1', n: 'Весь мир', img: W, w: 2048, h: 1024, km: 0, s: 1, geo: 1 }) - 1;
   let all = 0;
   for (const [n, la, lo, q] of T) {
-    const p = await cm('action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280');
-    const L = Object.values(p?.query?.pages || {}).sort((a, b) => a.index - b.index).filter((x) => { const i = x.imageinfo?.[0], t = x.title; return i && i.mime === 'image/jpeg' && i.width >= 1400 && i.width / i.height > 1.25 && i.width / i.height < 2.4 && !/map|layout|logo|podium|portrait|press|helmet|trophy|museum|ticket|poster|plan\b|diagram|satellite|aerial view of the city|hotel|statue|autograph/i.test(t) && /CC|public domain|PD/i.test(i.extmetadata?.LicenseShortName?.value || '') && !skip.has(t); });
+    const want = PH[n.split(',')[0]]; if (!want) { console.log('нет списка F1', n); continue; }
+    const p = await cm('action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&titles=' + encodeURIComponent(want.map((x) => 'File:' + x).join('|')));
+    const L = Object.values(p?.query?.pages || {}).filter((x) => x.imageinfo?.[0] && /CC|public domain|PD/i.test(x.imageinfo[0].extmetadata?.LicenseShortName?.value || ''));
+    if (L.length < want.length) console.log('не нашлось', n, want.length - L.length);
     const im = [], cr = [];
     for (const x of L) { if (im.length >= 5) break; const i = x.imageinfo[0], f = 'gp/f1-' + id(x.title) + '.webp'; if (!existsSync(f)) { const b = await load(i.thumburl || i.url); await sleep(500); if (!b) continue; try { await sharp(b).resize({ width: 1280, height: 1280, fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(f); } catch { continue; } } im.push(f); cr.push(((i.extmetadata?.Artist?.value || 'Викисклад').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Викисклад') + ', ' + i.extmetadata.LicenseShortName.value); console.log(n, '|', f, '|', x.title); }
     if (im.length) { j.places.push([mi, n, Math.round((lo + 180) / 360 * 1e4) / 1e4, Math.round((90 - la) / 180 * 1e4) / 1e4, im, cr]); all += im.length; } else console.log('нет снимков F1', n);
     await sleep(600);
   }
+  const live = new Set(j.places.flatMap((x) => x[4])); for (const f of readdirSync('gp')) if (f.startsWith('f1-') && !live.has('gp/' + f)) rmSync('gp/' + f);
   writeFileSync('gplaces.json', JSON.stringify(j)); console.log('трасс', j.places.filter((x) => x[0] === mi).length, 'снимков', all);
 }
