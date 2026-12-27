@@ -75,7 +75,7 @@
 </button>
 </sc-for>
 </div>
-<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG, Fortnite и Genshin Impact на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse</div>
+<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Снимки и карты: вики по PUBG, Fortnite и Genshin Impact на Fandom, CC BY-SA. Карта Тейвата и часть снимков: HoYoLAB, © HoYoverse. Трассы: Викисклад, автор под каждым снимком; карта мира: NASA</div>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -104,7 +104,7 @@
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:10px;background:#1C1C1E;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px;animation:uzUp .35s ease both">
-<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2">{{placeName}}</div><div style="margin-top:3px;font-size:13px;color:#98989F">{{distText}}</div></div>
+<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2">{{placeName}}</div><div style="margin-top:3px;font-size:13px;color:#98989F">{{distText}}</div><sc-if value="{{hasBy}}" hint-placeholder-val="{{false}}"><div style="margin-top:3px;font-size:11px;color:#8E8E93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{by}}</div></sc-if></div>
 <div style="flex:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{ptsColor}}"><span class="gppts">+{{gained}}</span></div>
 </div>
 </sc-if>
@@ -154,7 +154,7 @@ C.loadGPlaces().then((g) => {
 if (!g || this.gone) return;
 const n = {};
 const put = (k, l) => { if (l.length) C.loadPic(C.pick(l).imgs[0]).then((u) => { if (!this.gone) this.setState({ art: { ...this.state.art, [k]: u } }); }).catch(() => {}); };
-for (const k of ['pubg', 'fortnite', 'genshin']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; put(k, l); }
+for (const k of ['pubg', 'fortnite', 'genshin', 'f1']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; put(k, l); }
 put('all', g.places);
 this.setState({ n });
 });
@@ -287,20 +287,21 @@ finish() {
 const s = this.state;
 if (s.view !== 'play' || !s.spot) return;
 const m = s.spot.map;
-let d = 9, pts = 0;
-if (s.pin) { d = Math.hypot((s.pin[0] - s.spot.x) * m.w, (s.pin[1] - s.spot.y) * m.h) / m.w; const T = [0.04, 0.08, 0.13, 0.2, 0.3, 0.45]; for (let i = 0; i < 6; i++) if (d < T[i] * m.s) { pts = 6 - i; break; } }
-this.setState({ view: 'done', gained: pts, d });
+let d = 9, pts = 0, real = 0;
+if (s.pin && m.geo) { real = UZ.C.distKm({ lat: 90 - s.pin[1] * 180, lng: s.pin[0] * 360 - 180 }, { lat: 90 - s.spot.y * 180, lng: s.spot.x * 360 - 180 }); const T = [200, 500, 1000, 2000, 3500, 6000]; pts = Math.max(0, 6 - T.filter((x) => real >= x).length); d = Math.min(1, real / 6500) * 0.45 * m.s; }
+else if (s.pin) { d = Math.hypot((s.pin[0] - s.spot.x) * m.w, (s.pin[1] - s.spot.y) * m.h) / m.w; const T = [0.04, 0.08, 0.13, 0.2, 0.3, 0.45]; for (let i = 0; i < 6; i++) if (d < T[i] * m.s) { pts = 6 - i; break; } }
+this.setState({ view: 'done', gained: pts, d, real });
 UZ.roundDone({ ok: pts >= 3, pts, answer: s.spot.name, img: s.spot.img, mode: 'Угадай место', game: 'Игры' });
 UZ.last.next = ['GamePlaces', { game: this.game || 'all' }];
 }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, sp = s.spot, m = sp && sp.map, ny = this.props.newYear ?? false;
-const NAMES = { pubg: 'PUBG', fortnite: 'Fortnite', genshin: 'Genshin Impact' };
+const NAMES = { f1: 'Формула-1', pubg: 'PUBG', fortnite: 'Fortnite', genshin: 'Genshin Impact' };
 const pick = (k) => () => UZ.go('GamePlaces', { game: k });
 const url = (u) => u ? "url('" + u + "')" : 'none';
 const n = (k) => { const x = s.n[k], a = x % 10, b = x % 100; return x ? x + (a === 1 && b !== 11 ? ' место' : a > 1 && a < 5 && (b < 12 || b > 14) ? ' места' : ' мест') : ''; };
 const km = m && m.km, dist = km ? s.d * km * 1000 : 0;
-const far = km ? (dist >= 1000 ? (dist / 1000).toFixed(1).replace('.', ',') + ' км' : Math.round(dist / 10) * 10 + ' м') : (s.d * 100 < 1 ? 'меньше 1%' : Math.round(s.d * 100) + '%') + ' ширины карты';
+const far = m && m.geo ? (s.real < 10 ? 'пару км' : Math.round(s.real).toLocaleString('ru-RU') + ' км') : km ? (dist >= 1000 ? (dist / 1000).toFixed(1).replace('.', ',') + ' км' : Math.round(dist / 10) * 10 + ' м') : (s.d * 100 < 1 ? 'меньше 1%' : Math.round(s.d * 100) + '%') + ' ширины карты';
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view !== 'pick', guessing: s.view === 'play', done: s.view === 'done',
@@ -308,10 +309,11 @@ choices: [
 { name: 'PUBG', sub: ['Эрангель, Мирамар, Викенди и другие', n('pubg')].filter(Boolean).join(' · '), base: '#3A2E14', img: url(s.art.pubg), pick: pick('pubg') },
 { name: 'Genshin Impact', sub: ['Весь Тейват', n('genshin')].filter(Boolean).join(' · '), base: '#143A4A', img: url(s.art.genshin), pick: pick('genshin') },
 { name: 'Fortnite', sub: ['Карты с 1 по 7 главу', n('fortnite')].filter(Boolean).join(' · '), base: '#2A1E4A', img: url(s.art.fortnite), pick: pick('fortnite') },
+{ name: 'Формула-1', sub: ['Трассы на карте мира', n('f1')].filter(Boolean).join(' · '), base: '#5A0E0E', img: url(s.art.f1), pick: pick('f1') },
 { name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }],
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: '0:' + String(s.t).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
-pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk,
+pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk, by: sp && sp.by ? 'Фото: ' + sp.by : '', hasBy: !!(s.view === 'done' && sp && sp.by),
 canGo: s.view === 'play' && !!s.pin && !s.intro, tip: !!s.tip, tipExp: s.tip ? 'true' : 'false', tipToggle: () => this.setState({ tip: !s.tip }),
 guess: () => { if (s.pin) this.finish(); },
 placeName: sp ? sp.name : '', distText: s.pin ? 'Мимо на ' + far : 'Метки не было', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
