@@ -15,12 +15,12 @@
 .gzic img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));animation:gzFloat 4s ease-in-out infinite}
 .gzic img:nth-child(2){animation-delay:-1.3s}.gzic img:nth-child(3){animation-delay:-2.6s}
 @keyframes gzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.gzhead{flex:none;display:grid;width:100%;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-size:10px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
-.gzhead span{white-space:nowrap;overflow:hidden}
-.gzrow{flex:none;display:grid;width:100%;gap:4px;align-items:stretch;animation:uzUp .3s ease backwards}
-.gzimg{width:100%;min-width:0;aspect-ratio:1;border-radius:12px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.gzhead{flex:none;display:grid;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-size:10px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
+.gzhead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gzrow{flex:none;display:grid;gap:4px;align-items:stretch;animation:uzUp .3s ease backwards}
+.gzimg{width:48px;height:48px;border-radius:12px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .gzimg img{width:100%;height:100%;object-fit:contain}
-.gzc{aspect-ratio:1;min-width:0;overflow:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-size:11.5px;font-weight:800;line-height:1.1;color:#FFFFFF;word-break:normal;overflow-wrap:normal;hyphens:none;animation:gzFlip .55s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 50%;backface-visibility:hidden}
+.gzc{min-height:48px;min-width:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-size:11.5px;font-weight:800;line-height:1.1;color:#FFFFFF;word-break:break-word;animation:gzFlip .55s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 50%;backface-visibility:hidden}
 .gzc.y{background:linear-gradient(160deg,#25B36F,#137148);box-shadow:0 0 14px rgba(37,179,111,.35)}
 .gzc.p{background:linear-gradient(160deg,#E7A520,#9C6A08)}
 .gzc.n{background:linear-gradient(160deg,#B7393A,#6E1C1D)}
@@ -78,12 +78,12 @@
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;padding:0 10px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:{{leftColor}}">{{leftText}}</div>
 </div>
 <div style="margin-top:14px;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;padding-bottom:8px" id="uz-gz-list">
-<div class="gzhead" style="grid-template-columns:{{grid}}"><span style="font-size:{{firstFs}}px">{{firstCol}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><span style="font-size:{{c.fs}}px">{{c.t}}</span></sc-for></div>
+<div class="gzhead" style="grid-template-columns:{{grid}}"><span>{{firstCol}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><span>{{c}}</span></sc-for></div>
 <sc-if value="{{empty}}" hint-placeholder-val="{{true}}"><div style="margin-top:40px;text-align:center;font-size:15px;line-height:1.4;color:#98989F">{{emptyText}}</div></sc-if>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
 <div class="gzrow" style="grid-template-columns:{{grid}}">
 <div class="gzimg" title="{{r.n}}"><img src="{{r.img}}" alt="{{r.n}}" referrerpolicy="no-referrer"></div>
-<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><div class="gzc {{c.k}}" style="animation-delay:{{c.d}}s;font-size:{{c.fs}}px">{{c.t}}<i>{{c.a}}</i></div></sc-for>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><div class="gzc {{c.k}}" style="animation-delay:{{c.d}}s">{{c.t}}<i>{{c.a}}</i></div></sc-for>
 </div>
 </sc-for>
 </div>
@@ -156,21 +156,19 @@ if (el && this.scrollTo !== this.state.tried.length) { this.scrollTo = this.stat
 }
 pic(u, w) { if (!u) return ''; if (!/^https?:/.test(u)) return u; return /Special:FilePath/.test(u) ? u + '?width=' + w : u + '/revision/latest/scale-to-width-down/' + w; }
 norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
-fit(t, up) { const n = (this.set ? this.set.cols.length : 4) + 1, W = 350, w = (W - 4 * (n - 1)) / n, L = Math.max(1, ...String(t).split(/\s+/).map((x) => x.length)); return Math.max(7.5, Math.min(up ? 10 : 12.5, (w - 8) / (L * (up ? 0.66 : 0.6)))).toFixed(1); }
-short(v) { const S = { 'Одноручный меч': 'Меч', 'Двуручный меч': 'Двуручник', 'Невысокая девочка': 'Девочка', 'Штурмовая винтовка': 'Штурмовая', 'Снайперская винтовка': 'Снайперка', 'Марксманская винтовка': 'Марксманка', 'Пистолет-пулемёт': 'ПП' }; return S[v] || v; }
 cells(it) {
 const a = this.ans, cols = this.set.cols;
 return cols.map(([name, kind], i) => {
 const v = it.v[i], t = a.v[i];
 if (kind === 'num') {
 const ok = v === t, near = !ok && Math.abs(v - t) <= (name === 'Год' ? 1 : Math.max(1, Math.abs(t) * 0.15));
-return { t: String(v), a: ok ? '' : v < t ? '↑' : '↓', k: ok ? 'y' : near ? 'p' : 'n', fs: this.fit(String(v)) };
+return { t: String(v), a: ok ? '' : v < t ? '↑' : '↓', k: ok ? 'y' : near ? 'p' : 'n' };
 }
 if (kind === 'set') {
 const A = [].concat(v), B = [].concat(t), same = A.length === B.length && A.every((x) => B.includes(x)), some = A.some((x) => B.includes(x));
-return { t: A.join(', '), a: '', k: same ? 'y' : some ? 'p' : 'n', fs: this.fit(A.join(' ')) };
+return { t: A.join(', '), a: '', k: same ? 'y' : some ? 'p' : 'n' };
 }
-return { t: this.short(String(v)), a: '', k: v === t ? 'y' : 'n', fs: this.fit(this.short(String(v))) };
+return { t: String(v), a: '', k: v === t ? 'y' : 'n' };
 });
 }
 try(it) {
@@ -204,8 +202,8 @@ return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view === 'play',
 games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…',
-gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => { const t = ({ 'Телосложение': 'Рост', 'Режимы огня': 'Огонь', 'Редкость от': 'Ранг', 'Редкость': 'Ранг', 'Элемент': 'Стихия' })[c[0]] || c[0]; return { t, fs: this.fit(t, true) }; }) : [], firstFs: this.fit(set && set.what === 'персонажа' ? 'Герой' : 'Пушка', true), firstCol: set && set.what === 'персонажа' ? 'Герой' : 'Пушка',
-grid: 'repeat(' + ((set ? set.cols.length : 4) + 1) + ',minmax(0,1fr))',
+gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => ({ 'Телосложение': 'Рост', 'Режимы огня': 'Огонь', 'Редкость от': 'Редкость' })[c[0]] || c[0]) : [], firstCol: set && set.what === 'персонажа' ? 'Герой' : 'Пушка',
+grid: '48px repeat(' + (set ? set.cols.length : 4) + ',minmax(0,1fr))',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + (set.what === 'персонажа' ? 'персонажа' : 'оружие') + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
 rows, pkH: this.pkH, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
