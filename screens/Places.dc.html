@@ -342,6 +342,7 @@ async findSpot() {
 // случайный населённый пункт страны и случайная точка рядом; нет панорамы: берём следующую точку
 const C = UZ.C;
 const pick = async () => {
+if (this.opts.level === 0) { const c = this.opts.scope === 1 ? this.opts.country : ''; return C.geoSpot({ scope: 1, country: c || C.GEO_COUNTRIES[Math.floor(Math.random() * C.GEO_COUNTRIES.length)], city: null, level: 0 }); }
 const country = this.opts.scope === 1 ? this.opts.country : C.GEO_COUNTRIES[Math.floor(Math.random() * C.GEO_COUNTRIES.length)];
 return (await C.geoRandom(country, this.opts.level)) || C.geoSpot({ scope: 1, country, city: null, level: this.opts.level });
 };
@@ -379,6 +380,12 @@ return { ...raw, src: 'e' };
 // первый найденный из пачки, не дожидаясь остальных
 const first = (ps) => new Promise((res) => { let left = ps.length; ps.forEach((p) => p.then((v) => { if (v) res(v); else if (--left === 0) res(null); }, () => { if (--left === 0) res(null); })); });
 let spot = null;
+// лёгкий уровень: чаще всего известное место, иногда просто улица в центре большого города
+if (this.opts.level === 0 && Math.random() < 0.78) {
+const g = await C.geoSight(this.opts.scope === 1 ? this.opts.country : '', { y: this.useY, m: this.useM });
+if (g && g.mid) spot = { ...g, src: 'm' };
+else if (g) { const p = await this.yLocate(g.lat, g.lng, false); if (p) { const q = p.getPosition(); if (C.distKm(g, { lat: q[0], lng: q[1] }) < 0.4) spot = { ...g, lat: q[0], lng: q[1], src: 'y', ypano: p }; } }
+}
 const rounds = this.useM ? 8 : 3;
 for (let i = 0; i < rounds && !spot; i++) {
 // после двух пустых пачек в стране берём места в крупных городах: там снимков больше
@@ -409,7 +416,7 @@ setTimeout(done, 1400);
 } else if (spot.src === 'm') {
 const v = new this.mly.Viewer({ accessToken: UZ.mlyToken, container: el, imageId: spot.mid, component: { cover: false, bearing: false, sequence: false, zoom: false, spatial: false, tag: false, popup: false, marker: false, slider: false, keyboard: true } });
 v.on('bearing', (e) => { job.h = e.bearing; if (this.curJob === job) this.setHeading(e.bearing); });
-v.on('image', () => setTimeout(done, 400));
+v.on('image', (e) => { if (spot.sight && !job.faced) { job.faced = true; const k = e.image && (e.image.computedCompassAngle ?? e.image.compassAngle); if (Number.isFinite(k)) { try { v.setCenter([(((spot.dir - k) / 360 + 0.5) % 1 + 1) % 1, 0.47]); } catch (x) { /* останется как снято */ } } } setTimeout(done, 400); });
 // тап по дороге: переходим к ближайшей круговой панораме у точки, куда нажали
 v.on('mousedown', (e) => { this.mDown = e.pixelPoint; });
 v.on('click', (e) => { const d = this.mDown, oe = e.originalEvent, tg = oe && oe.target; if ((tg && tg.closest && tg.closest('[class*="mapillary-direction"]')) || !e.lngLat || (d && Math.hypot(e.pixelPoint[0] - d[0], e.pixelPoint[1] - d[1]) > 10)) return; this.tapGo(v, e.lngLat); });
@@ -553,7 +560,7 @@ const w = window.Telegram && window.Telegram.WebApp;
 const mobile = w && (w.platform === 'ios' || w.platform === 'android');
 const fmtKm = (km) => km < 1 ? Math.round(km * 1000) + ' м' : (km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km).toLocaleString('ru-RU')) + ' км';
 const addr = s.addr;
-const city = (addr && addr.city) || (s.spot && s.spot.city) || '';
+const city = (s.spot && s.spot.sight) || (addr && addr.city) || (s.spot && s.spot.city) || '';
 const country = (addr && addr.country) || (s.spot && s.spot.country) || '';
 const total = s.results.reduce((a, r) => a + r.pts, 0);
 // компас: стороны света вокруг направления, куда ты смотришь на старте

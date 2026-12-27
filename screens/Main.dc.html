@@ -272,7 +272,7 @@ document.querySelectorAll('[data-tile]').forEach((el) => { el.style.opacity = sh
 shownTiles() { const order = [5, 6, 9, 1, 10, 2, 13, 0, 14, 4, 7, 8, 3, 11, 12, 15]; return new Set(order.slice(0, Math.min((this.step || 0) + 3, 16))); }
 componentWillUnmount() { this.gone = true; clearInterval(this.timer); this.offArt && this.offArt(); this.offH && this.offH(); }
 renderVals() {
-const gSub = (cur, set, ac) => { const p = String(cur || '').split('-'), chip = (name, sel, v) => ({ name, sel: sel ? 'true' : 'false', bg: sel ? ac : '#2C2C2E', c: sel ? '#062B26' : '#FFFFFF', pick: () => { UZ.vibrate(); set(v); } }); const L = { games: [['Вперемешку', ''], ['Угадай место', 'place'], ['Кадр', 'frame'], ['Саундтрек', 'sound']], music: [['Вперемешку', ''], ['Обложка + звук', 'cover'], ['Трек по звуку', 'sound']], memes: [['Вперемешку', ''], ['Картинка', 'image'], ['Картинка + звук', 'sound']] }[p[0]]; return { isG: !!L, isP: p[0] === 'games' && p[1] === 'place', subs: (L || []).map(([n, k]) => chip(n, (p[1] || '') === k, k ? p[0] + '-' + k : p[0])), games: [chip('Все', !p[2], 'games-place'), chip('PUBG', p[2] === 'pubg', 'games-place-pubg'), chip('Genshin', p[2] === 'genshin', 'games-place-genshin'), chip('Fortnite', p[2] === 'fortnite', 'games-place-fortnite')] }; };
+const gSub = (cur, set, ac) => { const p = String(cur || '').split('-'), chip = (name, sel, v) => ({ name, sel: sel ? 'true' : 'false', bg: sel ? ac : '#2C2C2E', c: sel ? '#062B26' : '#FFFFFF', pick: () => { UZ.vibrate(); set(v); } }); const L = { games: [['Вперемешку', ''], ['Угадай место', 'place'], ['Кадр', 'frame'], ['Саундтрек', 'sound']], music: [['Вперемешку', ''], ['Угадай трек', 'cover'], ['Трек по звуку', 'sound']], memes: [['Вперемешку', ''], ['Картинка', 'image'], ['Картинка + звук', 'sound']] }[p[0]]; return { isG: !!L, isP: p[0] === 'games' && p[1] === 'place', subs: (L || []).map(([n, k]) => chip(n, (p[1] || '') === k, k ? p[0] + '-' + k : p[0])), games: [chip('Все', !p[2], 'games-place'), chip('PUBG', p[2] === 'pubg', 'games-place-pubg'), chip('Genshin', p[2] === 'genshin', 'games-place-genshin'), chip('Fortnite', p[2] === 'fortnite', 'games-place-fortnite')] }; };
 const accent = this.props.accent ?? '#2DD4BF';
 const platform = UZ.isIOS() ? 'ios' : 'android';
 const ny = this.props.newYear ?? false;
@@ -308,7 +308,7 @@ bellRing: 'M10.268 21a2 2 0 0 0 3.464 0M22 8c0-2.3-.8-4.3-2-6M3.262 15.326A1 1 0
 const sheets = {
 music: { name: 'Музыка', color: '#BF5AF2', tint: 'rgba(191,90,242,.18)', icon: IC.music, options: [
 ['Трек по звуку', 'От 0,5 до 15 секунд, пишешь название', 'RoundMusic', IC.sound],
-['Обложка + звук', 'Играет трек, выбираешь обложку из 4', 'MemeSound', IC.image],
+['Угадай трек', 'Играет трек, выбираешь обложку из 4', 'MemeSound', IC.image],
 ['Трек по клипу', 'Кусочек клипа, 4 варианта ответа', 'RoundVideo', IC.video]] },
 memes: { name: 'Мемы', color: '#FFD60A', tint: 'rgba(255,214,10,.16)', icon: IC.meme, options: [
 ['Видео', 'Кусочек видео-мема', 'RoundVideo', IC.video],

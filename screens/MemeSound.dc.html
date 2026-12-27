@@ -14,6 +14,20 @@ body{margin:0;background:#000000}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button,input{font-family:inherit}
 input::placeholder{color:#8E8E93}
+.gtv{position:relative;flex:1 1 0;min-height:112px;max-height:210px;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.gtv>span{height:100%;aspect-ratio:1;background:none;overflow:visible;isolation:auto}
+.gtv>span::before{display:none}
+.gtv .vn{inset:0;animation:gtSpin 3.2s linear infinite paused}
+.gtv .vn::after{display:none}
+.gtv.on .vn{animation-play-state:running}
+.gtv>b{position:absolute;font:italic 900 24px 'Exo 2',sans-serif;color:#FFFFFF}
+@keyframes gtSpin{to{transform:rotate(360deg)}}
+.gtr{width:100%;height:66px;padding:0 14px 0 8px;border:2px solid transparent;border-radius:20px;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;transition:opacity .3s,border-color .3s}
+.gtr i{flex:none;width:50px;height:50px;border-radius:12px;background:#2C2C2E center/cover no-repeat}
+.gtr span{min-width:0;flex:1}
+.gtr b,.gtr em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtr b{font-size:16px;font-weight:600;line-height:1.2}
+.gtr em{margin-top:3px;font-size:13px;font-style:normal;color:#98989F}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
@@ -44,6 +58,11 @@ input::placeholder{color:#8E8E93}
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;font-size:14px;text-transform:uppercase;color:{{ptsColor}}">{{ptsLabel}}</div>
 </div>
 <div style="margin-top:8px;height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden"><div style="height:6px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div>
+<sc-if value="{{isRows}}" hint-placeholder-val="{{false}}">
+<div class="gtv {{spin}}" aria-hidden="true"><span class="uz-tl"><span class="vn"></span></span><b>{{disc}}</b></div>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><sc-for list="{{cards}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-label="{{c.name}}" class="gtr" style="border-color:{{c.border}};opacity:{{c.opacity}};animation:{{c.anim}}"><i style="background-image:{{c.cov}}"></i><span><b>{{c.name}}</b><em>{{c.sub}}</em></span></button></sc-for></div>
+</sc-if>
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
 <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
 <button onClick="{{c.pick}}" aria-label="{{c.name}}" style="height:min({{c.h}},var(--uz-card,999px));padding:0;border-radius:22px;background:#1C1C1E;border:2px solid {{c.border}};box-shadow:{{c.glow}};position:relative;overflow:hidden;cursor:pointer;opacity:{{c.opacity}};transition:opacity .3s,border-color .3s;animation:{{c.anim}}">
@@ -52,8 +71,9 @@ input::placeholder{color:#8E8E93}
 </button>
 </sc-for>
 </div>
+</sc-if>
 <sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
-<div style="margin-top:12px;display:flex;gap:8px">
+<div style="margin-top:12px;display:{{inpD}};gap:8px">
 <label for="mguess" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Название мема</label>
 <input id="mguess" value="{{query}}" onChange="{{onInput}}" placeholder="{{placeholder}}" style="flex:1;min-width:0;height:48px;box-sizing:border-box;border-radius:24px;background:#1C1C1E;border:1.5px solid {{inputBorder}};padding:0 18px;color:#FFFFFF;font-size:15px;outline:none">
 <button onClick="{{answer}}" style="height:48px;padding:0 18px;border-radius:24px;border:none;background:{{ansBg}};color:{{ansColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">Ответить</button>
@@ -204,12 +224,12 @@ else if (i === s.picked) border = '#FF453A';
 else opacity = 0.35;
 }
 if (it.snd) return { name, anim, border, glow, opacity, bg: '#1C1C1E', dash: 'transparent', ph: name || (s.loading ? 'загрузка…' : ''), inset: '0', phSize: name.length > 28 ? '14px' : '17px', phW: 600, phColor: '#FFFFFF', label: '', h: '128px', pick: () => this.choose(i) };
-return { name, anim, border, glow, opacity, bg: !it.img ? '#2C2C2E' : s.mode === 'games' ? 'url(' + it.img + ') center/contain no-repeat, linear-gradient(rgba(20,20,22,.72),rgba(20,20,22,.72)), url(' + it.img + ') center/cover no-repeat' : '#2C2C2E url(' + it.img + ') center/cover no-repeat', dash: it.img ? 'transparent' : '#636366', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), inset: '8px 8px 40px', phSize: '11px', phW: 400, phColor: '#8E8E93', label: name, h: s.mode === 'games' ? 'clamp(188px,calc((100vh - 320px)/2),232px)' : '206px', pick: () => this.choose(i) };
+return { name, sub: it.sub, cov: it.img ? 'url(' + it.img + ')' : 'none', anim, border, glow, opacity, bg: !it.img ? '#2C2C2E' : s.mode === 'games' ? 'url(' + it.img + ') center/contain no-repeat, linear-gradient(rgba(20,20,22,.72),rgba(20,20,22,.72)), url(' + it.img + ') center/cover no-repeat' : '#2C2C2E url(' + it.img + ') center/cover no-repeat', dash: it.img ? 'transparent' : '#636366', ph: it.img ? '' : (s.loading ? 'загрузка…' : 'нет картинки'), inset: '8px 8px 40px', phSize: '11px', phW: 400, phColor: '#8E8E93', label: name, h: s.mode === 'games' ? 'clamp(188px,calc((100vh - 320px)/2),232px)' : '206px', pick: () => this.choose(i) };
 });
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;
 return {
-accent, cards, guessing, revealed: !guessing, t: s.t,
+accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: s.playing && guessing ? 'on' : '', disc: guessing ? '?' : '',
 timePct: s.t / 20 * 100, score: s.score,
 ptsLabel: p === 1 ? '+1 очко' : '+' + p + ' очка', ptsColor: p > 0 ? accent : '#8E8E93',
 playing: s.playing && s.mode !== 'memes', paused: !s.playing && s.mode !== 'memes', replay: s.mode === 'memes',
@@ -223,7 +243,7 @@ listen: () => { if (s.listening) { UZ.stop(); this.setState({ listening: false }
 listenAria: s.listening ? 'Остановить' : 'Послушать', listenIcon: s.listening ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M6 4.5v15l13-7.5z',
 isMusic: s.mode === 'music',
 openYandex: () => { const it = s.items[this.right]; UZ.openLink(UZ.C.yandexSearch(it.sub || '', it.name)); },
-modeTitle: s.mode === 'music' ? 'Обложка + звук' : (s.mode === 'games' ? 'Игра по звуку' : 'Мем по звуку'),
+modeTitle: s.mode === 'music' ? 'Угадай трек' : (s.mode === 'games' ? 'Игра по звуку' : 'Мем по звуку'),
 volIcon: s.vol === 0 ? 'M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298zM16.5 14.5l5-5M16.5 9.5l5 5' : (s.vol < 50 ? 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6' : 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728'),
 vol: s.vol, volOpen: s.volOpen, volIc: s.vol > 13 ? '#062B26' : '#FFFFFF', volTc: s.vol > 92 ? '#062B26' : '#FFFFFF', volBtnBg: s.volOpen ? '#3A3A3C' : '#1C1C1E',
 toggleVol: () => this.setState({ volOpen: !s.volOpen }),

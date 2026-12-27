@@ -108,7 +108,7 @@ name: x.c[0], code: x.c[1],
 bg: s.country === x.i ? '#0F2E2A' : '#1C1C1E', border: s.country === x.i ? accent : 'transparent',
 pick: () => this.setState({ country: x.i })
 }));
-const lv = [['Лёгкий', 'Крупные города\n3 минуты'], ['Средний', 'Города и посёлки\n1 минута'], ['Сложный', 'Любое место, даже деревни\n30 секунд']];
+const lv = [['Лёгкий', 'Известные места\n3 минуты'], ['Средний', 'Обычные города\n1 минута'], ['Сложный', 'Глушь и деревни\n30 секунд']];
 const levels = lv.map((l, i) => ({
 name: l[0], sub: l[1],
 bg: s.level === i ? '#0F2E2A' : '#1C1C1E', border: s.level === i ? accent : 'transparent',
