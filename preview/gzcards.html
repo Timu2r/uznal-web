@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
-.w{width:390px;margin:0 auto;padding:16px 20px 30px;box-sizing:border-box}
+.wr{width:390px;margin:0 auto;padding:16px 20px 30px;box-sizing:border-box}
 h1{margin:0;font:italic 900 26px/1 'Exo 2',sans-serif;text-transform:uppercase}
 h1 span{color:#2DD4BF}
 .g{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -38,7 +38,7 @@ h1 span{color:#2DD4BF}
 .v3 .c .a i:nth-child(2),.v3 .p .a i:nth-child(2){right:40px;top:8px}
 .v3 .c .a i:nth-child(3),.v3 .p .a i:nth-child(3){right:10px}
 .v3 .c .a img,.v3 .p .a img{object-fit:cover;object-position:50% 20%;transform:scale(var(--s,1))}
-</style></head><body><div class="w"><h1>Угадай по <span>признакам</span></h1><div class="g" id="g"></div></div>
+</style></head><body><div class="wr"><h1>Угадай по <span>признакам</span></h1><div class="g" id="g"></div></div>
 <script>
 const v = (location.hash.match(/v(\d)/) || [0, '1'])[1]; document.body.className = 'v' + v;
 const BG = { freefire: 'linear-gradient(120deg,#8A3A08,#1F0C03)', standoff2: 'linear-gradient(120deg,#22324A,#0A0F18)', pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', rust: 'linear-gradient(120deg,#5A2412,#1A0B06)', cs2: 'linear-gradient(120deg,#5A3A0C,#1A1004)', valorant: 'linear-gradient(120deg,#5E1420,#1C060A)', dota2: 'linear-gradient(120deg,#541A10,#170705)', gta5: 'linear-gradient(120deg,#1E4A26,#08170B)', f1: 'linear-gradient(120deg,#6A0F0F,#1C0404)' };
