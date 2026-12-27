@@ -24,6 +24,15 @@ input::placeholder{color:#8E8E93}
 .gtb>i::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.16),transparent 22%,transparent 78%,rgba(0,0,0,.35))}
 .gtb>i::after{content:'';position:absolute;right:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.45))}
 .gtb b{position:relative;font:italic 900 min(17vw,74px)/1 'Exo 2',sans-serif;color:#FFFFFF}
+.gtp{margin-top:14px;display:flex;align-items:center;gap:14px;min-height:52px}
+.gtpb{flex:none;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:#2DD4BF;color:#062B26;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gtpt{flex:1;min-width:0}
+.gtpt>div:first-child{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px;font:italic 900 14px/1 'Exo 2',sans-serif;text-transform:uppercase}
+.gtpt b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+.gtpt b small{font-size:13px;color:#D1D1D6}
+.gtpt>div:last-child{height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden}
+.gtpy{flex:1;height:52px;border:0;border-radius:26px;background:#FFDB4D;color:#1A1400;font:italic 900 16px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer;animation:uzUp .3s ease both}
+@media (max-height:700px){.gtr{height:56px;border-radius:18px}.gtr i{width:42px;height:42px}}
 @keyframes gtOut{from{transform:translateX(-44%)}to{transform:none}}
 @keyframes gtSpin{to{transform:rotate(360deg)}}
 .gtr{width:100%;height:66px;padding:0 14px 0 8px;border:2px solid transparent;border-radius:20px;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;transition:opacity .3s,border-color .3s}
@@ -64,6 +73,9 @@ input::placeholder{color:#8E8E93}
 <div style="display:{{topB}};margin-top:8px;height:6px;border-radius:3px;background:#2C2C2E;overflow:hidden"><div style="height:6px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div>
 <sc-if value="{{isRows}}" hint-placeholder-val="{{false}}">
 <div class="gtv {{spin}}" aria-hidden="true"><div class="gtb"><span class="uz-tl"><span class="vn" style="--cv:{{discCv}}"></span></span><i style="background-image:{{sleeve}}"><b>{{disc}}</b></i></div></div>
+<div class="gtp"><button onClick="{{playBtn}}" aria-label="{{playAria}}" class="gtpb"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playPath}}"/></svg></button>
+<sc-if value="{{guessing}}" hint-placeholder-val="{{true}}"><div class="gtpt"><div><b>{{t}} <small>сек</small></b><span style="color:{{ptsColor}}">{{ptsLabel}}</span></div><div><div style="height:8px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div></div></sc-if>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{false}}"><button onClick="{{openYandex}}" class="gtpy">Яндекс Музыка</button></sc-if></div>
 <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><sc-for list="{{cards}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-label="{{c.name}}" class="gtr" style="border-color:{{c.border}};opacity:{{c.opacity}};animation:{{c.anim}}"><i style="background-image:{{c.cov}}"></i><span><b>{{c.name}}</b><em>{{c.sub}}</em></span></button></sc-for></div>
 </sc-if>
 <sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
@@ -83,14 +95,13 @@ input::placeholder{color:#8E8E93}
 <button onClick="{{answer}}" style="height:48px;padding:0 18px;border-radius:24px;border:none;background:{{ansBg}};color:{{ansColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer">Ответить</button>
 </div>
 <div aria-hidden="true" style="flex:0 0 14px;height:14px"></div>
-<div class="uz-next" style="margin-top:auto;display:flex;align-items:center;gap:14px">
+<div class="uz-next" style="margin-top:auto;display:{{topD2}};align-items:center;gap:14px">
 <button onClick="{{togglePlay}}" aria-label="Пауза или воспроизведение" style="width:56px;height:56px;flex:none;border-radius:50%;border:none;background:{{accent}};display:flex;align-items:center;justify-content:center;cursor:pointer">
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z"/></svg></sc-if>
 <sc-if value="{{paused}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#062B26" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></sc-if>
 <sc-if value="{{replay}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#062B26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></sc-if>
 </button>
 <div style="flex:1">
-<sc-if value="{{isRows}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase"><span style="font-size:24px;line-height:1;font-variant-numeric:tabular-nums">{{t}} <span style="font-size:13px;color:#D1D1D6">сек</span></span><span style="font-size:14px;color:{{ptsColor}}">{{ptsLabel}}</span></div><div style="height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden"><div style="height:8px;width:{{timePct}}%;background:{{accent}};transition:width 1s linear"></div></div></sc-if>
 <div style="display:{{topB}};height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden"><div style="height:8px;width:{{audioPct}}%;background:{{accent}};transition:width 1s linear"></div></div>
 <div style="display:{{topB}};margin-top:6px;text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;font-size:12px;color:#D1D1D6;font-variant-numeric:tabular-nums">{{audioLabel}}</div>
 </div>
@@ -99,9 +110,9 @@ input::placeholder{color:#8E8E93}
 <sc-if value="{{revealed}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:12px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase;color:{{verdictColor}}">{{verdict}}</div>
 <div aria-hidden="true" style="flex:0 0 14px;height:14px"></div>
-<div aria-hidden="true" style="flex:1 0 14px"></div>
+<div aria-hidden="true" style="flex:{{spFlex}}"></div>
 <div style="display:contents">
-<div style="background:#1C1C1E;border-radius:22px;padding:10px;display:flex;align-items:center;gap:12px">
+<div style="background:#1C1C1E;border-radius:22px;padding:10px;display:{{topD2}};align-items:center;gap:12px">
 <div style="width:52px;height:52px;flex:none;border-radius:12px;border:1px dashed {{ans.dash}};display:flex;align-items:center;justify-content:center;font-size:11px;color:#8E8E93;background:#2C2C2E {{ans.img}} center/cover no-repeat">{{ans.ph}}</div>
 <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ans.title}}</div><div style="margin-top:2px;font-size:13px;color:#98989F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ans.sub}}</div></div>
 <div style="display:flex;gap:6px;flex:none"><button onClick="{{listen}}" aria-label="{{listenAria}}" style="width:36px;height:36px;border-radius:10px;border:none;background:#2C2C2E;color:{{accent}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{listenIcon}}"/></svg></button><sc-if value="{{isMusic}}" hint-placeholder-val="{{false}}"><button onClick="{{openYandex}}" style="height:36px;border-radius:10px;border:none;background:#FFDB4D;color:#1A1400;padding:0 10px;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px">Яндекс Музыка</button></sc-if></div>
@@ -233,8 +244,8 @@ return { name, sub: it.sub, cov: it.img ? 'url(' + it.img + ')' : 'none', anim, 
 });
 const p = guessing ? this.pts(s.t) : s.gained;
 const q = s.query;
-return {
-accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: s.playing && guessing ? 'on' : '', disc: guessing ? '?' : '', topD: s.mode === 'music' ? 'none' : 'flex', topB: s.mode === 'music' ? 'none' : 'block', sleeve: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : 'linear-gradient(140deg,#7A3FD0,#2A1450 70%)', discCv: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : '#A855F7',
+const v0 = {
+accent, cards, guessing, revealed: !guessing, t: s.t, isRows: s.mode === 'music', isGrid: s.mode !== 'music', inpD: s.mode === 'music' ? 'none' : 'flex', spin: (guessing ? s.playing : s.listening) ? 'on' : '', spFlex: s.mode === 'music' ? '0 0 0px' : '1 0 14px', topD2: s.mode === 'music' ? 'none' : 'flex', playBtn: () => (guessing ? v0.togglePlay() : v0.listen()), playAria: (guessing ? s.playing : s.listening) ? 'Пауза' : 'Проиграть', playPath: (guessing ? s.playing : s.listening) ? 'M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM14 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' : 'M6 4.8a1.8 1.8 0 0 1 2.7-1.56l11.6 7.2a1.8 1.8 0 0 1 0 3.12L8.7 20.76A1.8 1.8 0 0 1 6 19.2z', disc: guessing ? '?' : '', topD: s.mode === 'music' ? 'none' : 'flex', topB: s.mode === 'music' ? 'none' : 'block', sleeve: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : 'linear-gradient(140deg,#7A3FD0,#2A1450 70%)', discCv: !guessing && s.items[this.right].img ? 'url(' + s.items[this.right].img + ')' : '#A855F7',
 timePct: s.t / 20 * 100, score: s.score,
 ptsLabel: p === 1 ? '+1 очко' : '+' + p + ' очка', ptsColor: p > 0 ? accent : '#8E8E93',
 playing: s.playing && s.mode !== 'memes', paused: !s.playing && s.mode !== 'memes', replay: s.mode === 'memes',
@@ -260,6 +271,7 @@ answer: () => { if (!q.trim()) return; const n = UZ.C.norm; const hit = s.items.
 togglePlay: () => { if (s.mode === 'memes') { UZ.play(s.preview, Math.max(1, s.t), () => this.setState({ playing: false }), () => this.setState({ playing: true, loading: false })); return; } if (s.playing) { UZ.stop(); this.setState({ playing: false }); } else { UZ.play(s.preview, Math.max(1, s.t), () => this.setState({ playing: false }), () => this.setState({ playing: true })); } },
 reset: () => this.setState({ t: 20, a: 0, playing: true, phase: 'guess', picked: -1, query: '', gained: 0 })
 };
+return v0;
 }
 }
 </script>

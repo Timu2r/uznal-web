@@ -19,7 +19,6 @@
 <a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;flex:none;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
 <div style="flex:1;min-width:0">
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">Музыка<span style="color:#BF5AF2">?</span></div>
-<div style="margin-top:4px;font-size:13px;color:#98989F">Выбери, из чего угадывать треки</div>
 </div>
 </div>
 
@@ -197,8 +196,8 @@ return {
   playlists: sk(s.playlists && s.playlists.slice(0, 8), 5).map((p) => p ? { title: p.title, sub: p.sub, bg: p.cover ? 'url(' + p.cover + ')' : 'none', sk: '', go: go(p.kind === 'mine' ? { kind: 'mine', title: p.title, key: p.key } : p.kind === 'artist' ? { kind: 'artist', id: p.id, name: p.title } : { kind: 'playlist', id: p.id, title: p.title }) } : { title: '', sub: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   artists: sk(s.artists && s.artists.slice(0, 10), 6).map((a) => a ? { title: a.title, bg: a.cover ? 'url(' + a.cover + ')' : 'none', sk: '', go: go({ kind: 'artist', id: a.id, name: a.title }) } : { title: '', bg: 'none', sk: 'uzh-sk', go: (e) => e.preventDefault() }),
   modes: [
-    { name: 'Угадай трек', sub: 'Играет песня, выбери из четырёх', a: '#4A2478', b: '#160B26', vin: true, film: false, c1: cv(6), c2: cv(7), go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
-    { name: 'Трек по клипу', sub: 'Кусочек клипа, угадай песню', a: '#7A1531', b: '#230710', vin: false, film: true, c1: cv(8), c2: cv(9), c3: cv(10), go: (e) => { e.preventDefault(); UZ.go('RoundVideo', { mode: 'music' }); } }
+    { name: 'Угадай трек', sub: '4 варианта', a: '#4A2478', b: '#160B26', vin: true, film: false, c1: cv(6), c2: cv(7), go: (e) => { e.preventDefault(); UZ.go('MemeSound', { mode: 'music' }); } },
+    { name: 'Трек по клипу', sub: '4 варианта', a: '#7A1531', b: '#230710', vin: false, film: true, c1: cv(8), c2: cv(9), c3: cv(10), go: (e) => { e.preventDefault(); UZ.go('RoundVideo', { mode: 'music' }); } }
   ]
 };
 }

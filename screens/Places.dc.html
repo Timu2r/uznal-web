@@ -501,7 +501,7 @@ this.miniLayer = L.layerGroup().addTo(this.mini);
 } else if (!mi && this.mini) { this.mini.remove(); this.mini = null; this.miniSized = false; }
 if (this.mini) {
 this.miniLayer.clearLayers();
-if (s.pin) { L.circleMarker([s.pin.lat, s.pin.lng], { radius: 5, color: '#000000', weight: 2, fillColor: '#2DD4BF', fillOpacity: 1 }).addTo(this.miniLayer); }
+if (s.pin) { L.circleMarker([s.pin.lat, s.pin.lng], { radius: 5, color: '#000000', weight: 2, fillColor: '#C7C7CC', fillOpacity: 1 }).addTo(this.miniLayer); }
 if (!this.miniSized) { this.miniSized = true; setTimeout(() => this.mini && this.mini.invalidateSize(), 50); }
 }
 const el = root && root.querySelector('#uz-gmap');
@@ -516,16 +516,24 @@ this.layer = L.layerGroup().addTo(m);
 }
 // размер карты пересчитываем только когда она появилась, а не каждую секунду таймера: иначе щипок дёргается
 if (this.gmapView !== s.view) { this.gmapView = s.view; setTimeout(() => this.gmap && this.gmap.invalidateSize(), 60); }
+// метки рисуются заново только когда что-то изменилось, иначе анимация дёргается каждую секунду
+const mkey = JSON.stringify([s.pin, s.view, s.round, s.km]);
+if (this.mkey !== mkey || this.mmap !== this.gmap) {
+this.mkey = mkey; this.mmap = this.gmap;
 this.layer.clearLayers();
-const pinIcon = (color) => L.divIcon({ className: '', iconSize: [26, 34], iconAnchor: [13, 33], html: '<svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33s11-11.5 11-20A11 11 0 002 13c0 8.5 11 20 11 20z" fill="' + color + '" stroke="#000000" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#000000"/></svg>' });
-if (s.pin) L.marker([s.pin.lat, s.pin.lng], { icon: pinIcon('#2DD4BF'), interactive: false }).addTo(this.layer);
+// своя метка серая, после ответа набирает бирюзовый: до 10 км полностью, дальше 4000 км остаётся серой; место жёлтое
+const end = s.view === 'done', q = end ? Math.max(0, Math.min(1, 1 - Math.log(Math.max(1, s.km / 10)) / Math.log(400))) : 0;
+const ink = 'rgb(' + [[142, 45], [142, 212], [147, 191]].map(([a, b]) => Math.round(a + (b - a) * q)).join(',') + ')';
+const dot = (cls, st) => L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="gpk ' + cls + '" style="' + st + '"><i></i></div>' });
+if (s.pin) L.marker([s.pin.lat, s.pin.lng], { icon: dot('gpk-me' + (end ? ' end' : ''), '--k:' + (end ? ink : '#8E8E93')), interactive: false }).addTo(this.layer);
 if (s.view === 'done' && s.spot) {
 const t = [s.spot.lat, s.spot.lng];
-L.marker(t, { icon: pinIcon('#FFD60A'), interactive: false }).addTo(this.layer);
+L.marker(t, { icon: dot('gpk-ok', ''), interactive: false, zIndexOffset: 500 }).addTo(this.layer);
 if (s.pin) {
-L.polyline([[s.pin.lat, s.pin.lng], t], { color: '#FFFFFF', weight: 2, dashArray: '5 5' }).addTo(this.layer);
+L.polyline([[s.pin.lat, s.pin.lng], t], { color: '#FFFFFF', weight: 3, className: 'gpline' }).addTo(this.layer);
 if (!this.fitted) { this.fitted = true; setTimeout(() => this.gmap && this.gmap.fitBounds([[s.pin.lat, s.pin.lng], t], { paddingTopLeft: [40, 40], paddingBottomRight: [60, 40], maxZoom: 15 }), 80); }
 } else if (!this.fitted) { this.fitted = true; this.gmap.setView(t, 12); }
+}
 }
 }
 }

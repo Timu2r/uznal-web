@@ -34,7 +34,10 @@
 .gzwc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
 .gzwide .gzc{min-height:46px;padding:4px 3px;gap:2px;font-size:12.5px}
 .gzwide .gzc small{font:600 10px/1 Inter,system-ui,sans-serif;font-style:normal;color:rgba(255,255,255,.72)}
-.gzwide .gzc i{font-size:12px;margin:0}
+.gzv{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%}
+.gzc .gzar{flex:none;width:13px;height:16px;margin:0;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 32'%3E%3Cpath d='M15.6 1.2a2.6 2.6 0 0 1 3.7.2l6 7.6c1.3 1.7.1 4.1-2 4.1h-3.6l-2.7 15.7a2.6 2.6 0 0 1-2.6 2.2H9.3a2.6 2.6 0 0 1-2.6-3l2.6-14.9H5.2c-2.3 0-3.4-2.7-1.8-4.3z'/%3E%3C/svg%3E");animation:gzUp .9s ease-in-out .7s 2}
+.gzc .gzar.dn{transform:scale(-1);animation-name:gzDn}
+@keyframes gzUp{50%{transform:translateY(-3px)}}@keyframes gzDn{50%{transform:scale(-1) translateY(-3px)}}
 @keyframes gzFlip{0%{transform:perspective(300px) rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
 .gzsug{position:absolute;left:0;right:0;bottom:62px;z-index:20;max-height:300px;overflow-y:auto;background:rgba(28,28,30,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);padding:6px}
 .gzsug button{width:100%;display:flex;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:14px;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
@@ -66,7 +69,6 @@
 <div style="display:contents">
 <div style="display:flex;align-items:center"><a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
 <div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">Угадай по <span style="color:{{accent}}">признакам</span></div>
-<div style="margin-top:8px;font-size:15px;line-height:1.35;color:#98989F">Выбираешь вариант по картинке, и игра показывает, какие признаки совпали. Зелёный: точно, жёлтый: почти, стрелка: больше или меньше.</div>
 <div class="gzts">
 <sc-for list="{{games}}" as="g" hint-placeholder-count="3">
 <button onClick="{{g.pick}}" class="gzt" style="background:{{g.bg}}">
@@ -77,7 +79,7 @@
 </div>
 <sc-if value="{{noData}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;font-size:14px;color:#98989F;text-align:center">{{noText}}</div></sc-if>
 <div style="flex:1"></div>
-<div style="margin-top:12px;font-size:12px;line-height:1.35;color:#8E8E93">Данные и картинки: вики по PUBG, Genshin Impact, Fortnite, Rust и GTA на Fandom (CC BY-SA), CSGO-API, Valorant-API, OpenDota. Формула-1: Jolpica</div>
+<details class="uz-src"><summary>Источники</summary>Вики по PUBG Mobile, Genshin Impact, Fortnite, Rust и GTA на Fandom (CC BY-SA), CSGO-API, Valorant-API, OpenDota, Jolpica</details>
 </div>
 </sc-if>
 <sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
@@ -88,15 +90,8 @@
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;padding:0 10px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;color:{{leftColor}}">{{leftText}}</div>
 </div>
 <div style="margin-top:14px;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;padding-bottom:8px" id="uz-gz-list">
-<sc-if value="{{isRow}}" hint-placeholder-val="{{true}}"><div class="gzhead" style="grid-template-columns:{{grid}}"><span>{{firstCol}}</span><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><span>{{c}}</span></sc-for></div></sc-if>
 <sc-if value="{{empty}}" hint-placeholder-val="{{true}}"><div style="margin-top:40px;text-align:center;font-size:15px;line-height:1.4;color:#98989F">{{emptyText}}</div></sc-if>
-<sc-if value="{{isWide}}" hint-placeholder-val="{{false}}"><sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div class="gzrow gzwide"><div class="gzwi"><img src="{{r.img}}" alt="" referrerpolicy="no-referrer"><b>{{r.n}}</b></div><div class="gzwc"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><div class="gzc {{c.k}}" style="grid-column:span {{c.sp}};animation-delay:{{c.d}}s"><small>{{c.l}}</small><span style="font-size:{{c.fs}}px">{{c.t}} <i>{{c.a}}</i></span></div></sc-for></div></div></sc-for></sc-if>
-<sc-if value="{{isRow}}" hint-placeholder-val="{{true}}"><sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
-<div class="gzrow" style="grid-template-columns:{{grid}}">
-<div class="gzimg" title="{{r.n}}"><img src="{{r.img}}" alt="{{r.n}}" referrerpolicy="no-referrer"></div>
-<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><div class="gzc {{c.k}}" style="font-size:{{c.fs}}px;animation-delay:{{c.d}}s">{{c.t}}<i>{{c.a}}</i></div></sc-for>
-</div>
-</sc-for></sc-if>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div class="gzrow gzwide"><div class="gzwi"><img src="{{r.img}}" alt="" referrerpolicy="no-referrer"><b>{{r.n}}</b></div><div class="gzwc"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><div class="gzc {{c.k}}" style="grid-column:span {{c.sp}};animation-delay:{{c.d}}s"><small>{{c.l}}</small><span class="gzv" style="font-size:{{c.fs}}px">{{c.t}}<sc-if value="{{c.a}}" hint-placeholder-val="{{false}}"><i class="gzar {{c.a}}" aria-label="{{c.al}}"></i></sc-if></span></div></sc-for></div></div></sc-for>
 </div>
 <div class="gzpk" id="uz-gz-pk" style="height:{{pkH}}">
 <div class="gzgrab" id="uz-gz-grab" aria-hidden="true"><i></i></div>
@@ -175,7 +170,7 @@ return cols.map(([name, kind], i) => {
 const v = it.v[i], t = a.v[i];
 if (kind === 'num') {
 const ok = v === t, near = !ok && Math.abs(v - t) <= (name === 'Год' ? 1 : Math.max(1, Math.abs(t) * 0.15));
-return { t: String(v), a: ok ? '' : v < t ? '↑' : '↓', k: ok ? 'y' : near ? 'p' : 'n' };
+return { t: String(v), a: ok ? '' : v < t ? 'up' : 'dn', al: v < t ? 'нужно больше' : 'нужно меньше', k: ok ? 'y' : near ? 'p' : 'n' };
 }
 if (kind === 'set') {
 const A = [].concat(v), B = [].concat(t), same = A.length === B.length && A.every((x) => B.includes(x)), some = A.some((x) => B.includes(x));
@@ -203,24 +198,26 @@ const BG = { pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-g
 const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return n + ' ' + (x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c); };
 const keys = d ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'fortnite', 'rust', 'f1'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
 const games = keys.map((k) => ({ name: d[k].name, sub: pl(d[k].items.length, ...({ персонажа: ['персонаж', 'персонажа', 'персонажей'], героя: ['герой', 'героя', 'героев'], пилота: ['пилот', 'пилота', 'пилотов'] }[d[k].what] || ['ствол', 'ствола', 'стволов'])), bg: BG[k], icons: d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 2).map((x) => this.pic(x.img, 160)), pick: () => UZ.go('Guess', { game: k }) }));
-if (keys.length > 1) games.push({ name: 'Вперемешку', sub: 'Каждый раунд новая игра', bg: BG.all, icons: [], pick: () => UZ.go('Guess', { game: 'all' }) });
+if (keys.length > 1) games.push({ name: 'Вперемешку', sub: 'Все игры', bg: BG.all, icons: [], pick: () => UZ.go('Guess', { game: 'all' }) });
 const q = this.norm(s.query), items = set ? set.items : [];
 const cats = []; items.forEach((x) => { const c = [].concat(x.v[0])[0]; if (c != null && c !== '' && !cats.includes(c)) cats.push(c); });
 const chips = cats.length > 1 && cats.length <= 30 ? [{ t: 'Все', on: s.cat ? '' : 'on', pick: () => this.setState({ cat: '' }) }].concat(cats.map((c) => ({ t: String(c), on: s.cat === c ? 'on' : '', pick: () => this.setState({ cat: s.cat === c ? '' : c }) }))) : [];
 const shown = items.filter((x) => (!s.cat || [].concat(x.v[0])[0] === s.cat) && (!q || this.norm(x.n).includes(q) || (x.en && this.norm(x.en).includes(q))));
 const byN = new Map(items.map((x) => [x.n, x]));
 // размер букв подбирается под самое длинное слово, чтобы слова не рвались
-const vw = Math.min(480, window.innerWidth || 390), fit = (t, i) => { const w = set.cols.length > 6 ? (vw - 40 - 16 - 84) / (i < 3 ? 3 : 4) - 12 : (vw - 88 - 4 * set.cols.length) / set.cols.length - 8; return Math.max(8, Math.min(set.cols.length > 6 ? 13 : 11.5, w / (Math.max(...String(t).split(/[ ,]+/).map((q) => q.length)) * 0.66))).toFixed(1); };
-const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 160), cells: this.cells(it).map((c, i) => ({ ...c, l: set.cols[i][0], sp: set.cols.length > 6 ? (i < 3 ? 4 : 3) : 1, fs: fit(c.t, i), d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
-const left = this.max - s.tried.length, wide = !!set && set.cols.length > 6;
+// клетки в два ряда: 4 = 2+2, 5 = 3+2, 6 = 3+3, 7 = 3+4
+const vw = Math.min(480, window.innerWidth || 390), nc = set ? set.cols.length : 4, top = nc === 4 ? 2 : 3, per = (i) => (i < top ? top : nc - top);
+const fit = (t, i, ar) => { const w = (vw - 40 - 16 - 84 - 5 * (per(i) - 1)) / per(i) - 8 - (ar ? 17 : 0); return Math.max(8, Math.min(14, w / (Math.max(...String(t).split(/[ ,]+/).map((q) => q.length)) * 0.66))).toFixed(1); };
+const LB = { 'Режимы огня': 'Огонь', 'Редкость от': 'Редкость', 'Посл. сезон': 'Последний' };
+const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 160), cells: this.cells(it).map((c, i) => ({ ...c, l: LB[set.cols[i][0]] || set.cols[i][0], sp: 12 / per(i), fs: fit(c.t, i, c.a), d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
+const left = this.max - s.tried.length;
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view === 'play',
 games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…',
-gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '', cols: set ? set.cols.map((c) => ({ 'Телосложение': 'Рост', 'Режимы огня': 'Огонь', 'Редкость от': 'Редкость' })[c[0]] || c[0]) : [], firstCol: set && { персонажа: 'Герой', героя: 'Герой', пилота: 'Пилот' }[set.what] || 'Пушка', isWide: wide, isRow: !wide,
-grid: '48px repeat(' + (set ? set.cols.length : 4) + ',minmax(0,1fr))',
+gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
-empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + set.what + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
+empty: !rows.length, emptyText: set ? 'Выбери ' + set.what + ' снизу' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
 rows, pkH: this.pkH, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
 query: s.query, ph: 'Поиск',
 onInput: (e) => this.setState({ query: e.target.value }),
