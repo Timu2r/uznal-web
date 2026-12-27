@@ -49,13 +49,27 @@
 .gzgrid.f1 .gzti::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.34) 1px,transparent 1.3px) 0 0/4px 4px;-webkit-mask:linear-gradient(90deg,transparent 45%,#000);mask:linear-gradient(90deg,transparent 45%,#000)}
 .gzgrid.f1 .gzti img.p,.gzgrid.f1 .gzti img.h{position:absolute;right:0;bottom:0;width:auto;max-width:56%;height:114px;object-fit:contain;object-position:right bottom}
 .gzgrid.f1 .gzti img.h{height:76px;bottom:16px;right:6px}
+.gzgrid.f1 .gzti img.w{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
+.gzbig[src*="f1w-"]{border-radius:24px}
+.gzc.tp{position:relative;cursor:pointer}
+.gzc .gzmore{position:absolute;top:3px;right:3px;min-width:18px;height:15px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:rgba(0,0,0,.34);font:italic 900 9.5px/15px 'Exo 2',sans-serif;color:#FFFFFF}
+.gzc.tp .gzv{text-decoration:underline dotted rgba(255,255,255,.7);text-underline-offset:3px}
+.gztm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;animation:uzFade .2s ease both}
+.gztmc{width:100%;max-width:340px;max-height:70vh;overflow-y:auto;box-sizing:border-box;padding:18px 16px 14px;border-radius:24px;background:#1C1C1E;box-shadow:0 20px 50px rgba(0,0,0,.6);font-family:'Exo 2',sans-serif;font-style:italic}
+.gztmc h4{margin:0;font-weight:900;font-size:17px;text-transform:uppercase;text-align:center}
+.gztmc p{margin:3px 0 12px;font-weight:700;font-size:12px;color:#98989F;text-align:center}
+.gztmr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;margin-top:6px;border-radius:12px;background:#2A2A2E;font-weight:800;font-size:14px}
+.gztmr.on{background:linear-gradient(160deg,#25B36F,#137148)}
+.gztmr span{font-size:12px;color:rgba(255,255,255,.75)}
+.gztmc button{width:100%;height:42px;margin-top:12px;border:0;border-radius:21px;background:rgba(120,120,128,.24);color:#FFFFFF;font:italic 900 13px 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer}
 .gzgrid.f1 .gzti img.f{position:absolute;left:10px;bottom:9px;width:18px;height:18px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 .gzgrid.f1 .gzti .gzfd{position:absolute;left:10px;top:9px;right:46%;width:auto;margin:0;padding:0;display:block;color:#FFFFFF;font-family:'Exo 2',sans-serif;text-align:left}
 .gzfd i,.gzfd b,.gzfd em,.gzfd u{display:block;text-align:left;overflow:hidden;text-decoration:none}
-.gzfd i{font:500 13px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+.gzfd i{font:italic 700 13px/1.1 'Exo 2',sans-serif;white-space:nowrap;text-overflow:ellipsis}
 .gzgrid.f1 .gzti .gzfd{overflow:visible}
 .gzfd b{margin-top:1px;font-style:italic;font-weight:900;line-height:1.08;white-space:nowrap;overflow:visible}
-.gzfd em{margin-top:3px;font:600 10px/1.15 Inter,system-ui,sans-serif;color:rgba(255,255,255,.86);white-space:nowrap;text-overflow:ellipsis}
+.gzfd em{margin-top:3px;font:italic 700 10.5px/1.15 'Exo 2',sans-serif;color:rgba(255,255,255,.86);white-space:nowrap;text-overflow:ellipsis}
 .gzfd u{margin-top:6px;font:italic 900 23px/1 'Exo 2',sans-serif}
 .gzwi img{object-position:50% 0}
 .gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(167,139,250,.18);color:#D9CCFF;font-size:14px;line-height:1.25;text-align:center}
@@ -108,8 +122,9 @@
 </div>
 <div style="margin-top:14px;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;padding-bottom:8px" id="uz-gz-list">
 <sc-if value="{{empty}}" hint-placeholder-val="{{true}}"><div style="margin-top:40px;text-align:center;font-size:15px;line-height:1.4;color:#98989F">{{emptyText}}</div></sc-if>
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div class="gzrow gzwide"><div class="gzwi"><img src="{{r.img}}" alt="" referrerpolicy="no-referrer"><b>{{r.n}}</b></div><div class="gzwc"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><div class="gzc {{c.k}}" style="grid-column:span {{c.sp}};animation-delay:{{c.d}}s"><small>{{c.l}}</small><span class="gzv" style="font-size:{{c.fs}}px">{{c.t}}<sc-if value="{{c.a}}" hint-placeholder-val="{{false}}"><i class="gzar {{c.a}}" aria-label="{{c.al}}"></i></sc-if></span></div></sc-for></div></div></sc-for>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div class="gzrow gzwide"><div class="gzwi"><img src="{{r.img}}" alt="" referrerpolicy="no-referrer"><b>{{r.n}}</b></div><div class="gzwc"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><div class="gzc {{c.k}} {{c.tc}}" onClick="{{c.tap}}" style="grid-column:span {{c.sp}};animation-delay:{{c.d}}s"><sc-if value="{{c.more}}" hint-placeholder-val="{{false}}"><b class="gzmore">+{{c.more}}</b></sc-if><small>{{c.l}}</small><span class="gzv" style="font-size:{{c.fs}}px">{{c.t}}<sc-if value="{{c.a}}" hint-placeholder-val="{{false}}"><i class="gzar {{c.a}}" aria-label="{{c.al}}"></i></sc-if></span></div></sc-for></div></div></sc-for>
 </div>
+<sc-if value="{{teamsOn}}" hint-placeholder-val="{{false}}"><div class="gztm" onClick="{{closeTeams}}"><div class="gztmc" onClick="{{keepTeams}}"><h4>{{teamsN}}</h4><p>Все команды пилота. Зелёные есть и у загаданного</p><sc-for list="{{teamsL}}" as="t" hint-placeholder-count="3"><div class="gztmr {{t.on}}">{{t.t}}<span>{{t.y}}</span></div></sc-for><button onClick="{{closeTeams}}">Понятно</button></div></div></sc-if>
 <div class="gzpk" id="uz-gz-pk" style="height:{{pkH}}">
 <div class="gzgrab" id="uz-gz-grab" aria-hidden="true"><i></i></div>
 <div style="display:flex;gap:8px;align-items:center">
@@ -191,23 +206,25 @@ if (el && this.scrollTo !== this.state.tried.length) { this.scrollTo = this.stat
 pic(u, w) { if (!u) return ''; if (!/^https?:/.test(u)) return u; return /Special:FilePath/.test(u) ? u + '?width=' + w : u + '/revision/latest/scale-to-width-down/' + w; }
 // карточка пилота: имя, фамилия, команда, номер, цвет команды
 pilot(x) {
-const TC = { Mercedes: '#00A19C', Ferrari: '#C8102E', McLaren: '#E8710A', 'Red Bull': '#1E3A8A', Williams: '#1257C9', 'Aston Martin': '#0B6E5F', 'Alpine F1 Team': '#0A7DB8', Renault: '#B79B00', 'Haas F1 Team': '#7B858C', 'RB F1 Team': '#2F55E0', AlphaTauri: '#2B4562', 'Toro Rosso': '#1F3F8F', Audi: '#B3200A', Sauber: '#1B8A4B', 'Alfa Romeo': '#9B0E2A', 'Cadillac F1 Team': '#5B6169', Lotus: '#8A7420', 'Team Lotus': '#8A7420', 'Lotus F1': '#8A7420', Brabham: '#0E6B58', Benetton: '#1B8FA6', Jordan: '#C9A400', BRM: '#5D4A3A', Cooper: '#1C5A3C', Tyrrell: '#23479B', BAR: '#9A2B3A', 'BMW Sauber': '#2E6FB0', Toyota: '#B0202E', 'Force India': '#D06A1C', 'Racing Point': '#D964A8', Maserati: '#A11E2A', Honda: '#A23A3A', Minardi: '#3B3F46', Jaguar: '#0D5A3C', Marussia: '#A32436', Caterham: '#1E6B3A' };
+const TC = { Mercedes: '#00A19C', Ferrari: '#C8102E', McLaren: '#E8710A', 'Red Bull': '#1E3A8A', Williams: '#1257C9', 'Aston Martin': '#0B6E5F', 'Alpine F1 Team': '#0A7DB8', Renault: '#B79B00', 'Haas F1 Team': '#7B858C', 'RB F1 Team': '#2F55E0', AlphaTauri: '#2B4562', 'Toro Rosso': '#1F3F8F', Audi: '#B3200A', Sauber: '#1B8A4B', 'Alfa Romeo': '#9B0E2A', 'Cadillac F1 Team': '#5B6169', Alpine: '#0A7DB8', Haas: '#7B858C', 'Racing Bulls': '#2F55E0', Cadillac: '#5B6169', Marussia: '#A32436', Brawn: '#C9D400', Lotus: '#8A7420', 'Team Lotus': '#8A7420', 'Lotus F1': '#8A7420', Brabham: '#0E6B58', Benetton: '#1B8FA6', Jordan: '#C9A400', BRM: '#5D4A3A', Cooper: '#1C5A3C', Tyrrell: '#23479B', BAR: '#9A2B3A', 'BMW Sauber': '#2E6FB0', Toyota: '#B0202E', 'Force India': '#D06A1C', 'Racing Point': '#D964A8', Maserati: '#A11E2A', Honda: '#A23A3A', Minardi: '#3B3F46', Jaguar: '#0D5A3C', Marussia: '#A32436', Caterham: '#1E6B3A' };
 const CC = { Великобритания: 'gb', Германия: 'de', Финляндия: 'fi', Бразилия: 'br', Франция: 'fr', Италия: 'it', Австрия: 'at', Австралия: 'au', Аргентина: 'ar', Нидерланды: 'nl', США: 'us', Канада: 'ca', Испания: 'es', Швеция: 'se', 'Новая Зеландия': 'nz', Бельгия: 'be', Швейцария: 'ch', ЮАР: 'za', Колумбия: 'co', Венесуэла: 've', Польша: 'pl', Мексика: 'mx', Монако: 'mc', Таиланд: 'th', Япония: 'jp', Китай: 'cn', Дания: 'dk', Россия: 'ru', Индия: 'in' };
 const w = String(x.n).split(' '), p = w.length > 1 ? w.slice(0, -1).join(' ') : '', t = x.tm || [].concat(x.v[1])[0] || '', k = Object.keys(TC).find((q) => t === q || t.indexOf(q) === 0);
 const ln = w[w.length - 1];
-return { fn: p, ln, lz: ln.length > 11 ? 11 : ln.length > 8 ? 12.5 : ln.length > 7 ? 13.5 : 15, fl: './flags/' + (CC[x.v[0]] || 'xx') + '.svg', tm: t.replace(/ F1 Team$/, ''), no: x.no || '', tc: TC[k] || '#4A4F57', ic: /f1p-/.test(x.img) ? 'p' : 'h' };
+return { fn: p, ln, lz: ln.length > 11 ? 11 : ln.length > 8 ? 12.5 : ln.length > 7 ? 13.5 : 15, fl: './flags/' + (CC[x.v[0]] || 'xx') + '.svg', tm: t.replace(/ F1 Team$/, ''), no: x.no || '', tc: TC[k] || '#4A4F57', ic: /f1p-/.test(x.img) ? 'p' : /\.svg$/.test(x.img) ? 'h' : 'w' };
 }
 norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
 cells(it) {
 const a = this.ans, cols = this.set.cols;
-return cols.map(([name, kind], i) => {
+return cols.map(([name, kind, ta, tp], i) => {
 const v = it.v[i], t = a.v[i];
 if (kind === 'num') {
-const ok = v === t, near = !ok && Math.abs(v - t) <= (name === 'Год' ? 1 : Math.max(1, Math.abs(t) * 0.15));
+const ok = v === t, near = !ok && Math.abs(v - t) <= (ta != null ? Math.max(ta, Math.abs(t) * (tp || 0)) : name === 'Год' ? 1 : Math.max(1, Math.abs(t) * 0.15));
 return { t: String(v), a: ok ? '' : v < t ? 'up' : 'dn', al: v < t ? 'нужно больше' : 'нужно меньше', k: ok ? 'y' : near ? 'p' : 'n' };
 }
 if (kind === 'set') {
 const A = [].concat(v), B = [].concat(t), same = A.length === B.length && A.every((x) => B.includes(x)), some = A.some((x) => B.includes(x));
+// команды пилота: в клетке совпавшая команда, по нажатию весь список
+if (this.g === 'f1' && name === 'Команда') { const m = A.filter((x) => B.includes(x)); return { t: m[0] || A[0] || '', a: '', k: same ? 'y' : some ? 'p' : 'n', more: A.length > 1 ? A.length - 1 : 0, tc: A.length > 1 ? 'tp' : '', tap: () => this.setState({ teams: { n: it.n, l: (it.ty && it.ty.length ? it.ty : A.map((x) => [x])).map(([x, y1, y2]) => ({ t: x, y: y1 ? (y1 === y2 ? String(y1) : y1 + '-' + y2) : '', on: B.includes(x) ? 'on' : '' })) } }) }; }
 return { t: A.join(', '), a: '', k: same ? 'y' : some ? 'p' : 'n' };
 }
 return { t: String(v), a: '', k: v === t ? 'y' : 'n' };
@@ -245,7 +262,7 @@ const byN = new Map(items.map((x) => [x.n, x]));
 const vw = Math.min(480, window.innerWidth || 390), nc = set ? set.cols.length : 4, top = nc === 4 ? 2 : 3, per = (i) => (i < top ? top : nc - top);
 const fit = (t, i, ar) => { const w = (vw - 40 - 16 - 84 - 5 * (per(i) - 1)) / per(i) - 8 - (ar ? 20 : 0); return Math.max(8, Math.min(14, w / (Math.max(...String(t).split(/[ ,]+/).map((q) => q.length)) * 0.66))).toFixed(1); };
 const LB = { 'Режимы огня': 'Огонь', 'Редкость от': 'Редкость', 'Посл. сезон': 'Последний' };
-const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 160), cells: this.cells(it).map((c, i) => ({ ...c, l: LB[set.cols[i][0]] || set.cols[i][0], sp: 12 / per(i), fs: fit(c.t, i, c.a), d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
+const rows = set && this.ans ? s.tried.map((n, ri) => { const it = byN.get(n); return { n, img: this.pic(it.img, 160), cells: this.cells(it).map((c, i) => ({ ...c, tap: c.tap || (() => {}), tc: c.tc || '', more: c.more || 0, l: LB[set.cols[i][0]] || set.cols[i][0], sp: 12 / per(i), fs: fit(c.t, i, c.a || c.more), d: ri === 0 ? (0.08 + i * 0.12).toFixed(2) : '0' })) }; }) : [];
 const left = this.max - s.tried.length;
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
@@ -254,7 +271,7 @@ games, mix, hasMix: keys.length > 1, noData: !d, noText: s.fail ? 'Не загр
 gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + set.what + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
-rows, pkH: this.pkH, chips, isF1: this.g === 'f1', notF1: this.g !== 'f1', gridCls: this.g === 'f1' ? 'f1' : '', grid2: shown.map((x) => ({ ...(this.g === 'f1' ? this.pilot(x) : {}), n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
+rows, pkH: this.pkH, chips, teamsOn: !!s.teams, teamsN: s.teams ? s.teams.n : '', teamsL: s.teams ? s.teams.l : [], closeTeams: () => this.setState({ teams: null }), keepTeams: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, isF1: this.g === 'f1', notF1: this.g !== 'f1', gridCls: this.g === 'f1' ? 'f1' : '', grid2: shown.map((x) => ({ ...(this.g === 'f1' ? this.pilot(x) : {}), n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
 query: s.query, ph: 'Поиск', canGive: !this.coop, ...(() => { const k = this.coop && UZ.K.cur, m = k && k.mate; if (!k || !m || s.over) return { tipOn: false, tipText: '' }; const my = UZ.K.myTurn(); return { tipOn: true, tipText: my ? (m.draft ? m.name + ' советует: ' + m.draft : 'Твой ход') : s.adv && !k.say ? 'Ты советуешь: ' + s.adv : 'Ходит ' + m.name + '. Нажми на вариант, чтобы посоветовать' }; })(),
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },

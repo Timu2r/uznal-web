@@ -35,8 +35,8 @@ let bad = 0, all = 0;
 for (const k of Object.keys(j)) {
   const set = j[k]; if (!set || !Array.isArray(set.items)) continue;
   const q = set.items.filter((x) => /^https/.test(x.img || ''));
-  await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const x = q.shift(); all++; const f = 'gi/' + id((k === 'gta5' ? 'cut2' : k === 'freefire' ? 'trim' : '') + x.img) + '.webp';
-    if (!existsSync(f)) { const b = await load(src(x.img)); if (!b) { bad++; console.log('нет', x.n, x.img); continue; } try { await sharp(k === 'gta5' ? await cut(b) : k === 'standoff2' ? await bare(b) : k === 'freefire' ? await sharp(b).trim({ threshold: 8 }).png().toBuffer() : b).resize({ width: 200, height: 200, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, withoutEnlargement: true }).webp({ quality: 80 }).toFile(f); } catch (e) { bad++; console.log('нет', x.n, e.message); continue; } }
+  await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const x = q.shift(); all++; const f = 'gi/' + (k === 'f1' ? 'f1w-' : '') + id((k === 'gta5' ? 'cut2' : k === 'freefire' ? 'trim' : '') + x.img) + '.webp';
+    if (!existsSync(f)) { const b = await load(src(x.img)); if (!b) { bad++; console.log('нет', x.n, x.img); continue; } try { await (k === 'f1' ? sharp(b).resize({ width: 200, height: 250, fit: 'cover', position: sharp.strategy.attention }) : sharp(k === 'gta5' ? await cut(b) : k === 'standoff2' ? await bare(b) : k === 'freefire' ? await sharp(b).trim({ threshold: 8 }).png().toBuffer() : b).resize({ width: 200, height: 200, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, withoutEnlargement: true })).webp({ quality: 82 }).toFile(f); } catch (e) { bad++; console.log('нет', x.n, e.message); continue; } }
     x.img = f; } }));
 }
 console.log('картинок', all, 'не скачалось', bad);
