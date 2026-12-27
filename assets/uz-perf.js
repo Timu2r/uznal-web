@@ -51,3 +51,6 @@
   };
   setTimeout(() => idle(next), 1200);
 })();
+
+// новые рамки и баннеры лежат отдельным файлом
+import('./uz-deco.js?v=' + (window.UZ_BUILD || '') + '-1').catch(() => {});
