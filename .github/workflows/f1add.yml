@@ -1,0 +1,21 @@
+name: f1add
+on:
+  push:
+    branches: [main]
+    paths: ['.github/f1-add.json']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          mkdir -p /tmp/sharp && (cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1)
+          node .github/f1add.mjs
+          git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"
+          git add -A f1 f1tracks.json; git diff --cached --quiet || { git commit -m "Ф-1: свежие снимки трасс"; for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done; }
