@@ -25,7 +25,7 @@
 </div>
 <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{rows}}" as="a" hint-placeholder-count="6">
-<div style="border-radius:22px;background:{{a.bg}};border:1.5px solid {{a.border}};padding:10px 12px;display:flex;align-items:center;gap:12px">
+<button onClick="{{a.open}}" style="width:100%;box-sizing:border-box;color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;border-radius:22px;background:{{a.bg}};border:1.5px solid {{a.border}};padding:10px 12px;display:flex;align-items:center;gap:12px">
 <img src="{{a.art}}" alt="" width="76" height="76" style="flex:none;width:76px;height:76px;opacity:{{a.op}}">
 <div style="flex:1;min-width:0">
 <div style="font-size:12px;font-weight:600;color:{{a.tierColor}}">{{a.tierLine}}</div>
@@ -36,7 +36,7 @@
 <div style="font-size:12px;font-weight:600;color:#98989F;white-space:nowrap">{{a.status}}</div>
 </div>
 </div>
-</div>
+</button>
 </sc-for>
 </div>
 <div style="height:40px"></div>
@@ -55,7 +55,7 @@ const secret = all.filter((a) => a.secret).length;
 const F = [['Все', () => true], ['Получены', (a) => a.done], ['В процессе', (a) => !a.done && !a.secret], ['Скрытые', (a) => !!a.hidden]];
 const dt = (ms) => new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 const rows = all.filter(F[s.tab][1]).map((a) => ({
-art: a.art, title: a.title, text: a.text, op: a.done ? 1 : 0.7,
+open: () => UZ.achOpen(a), art: a.art, title: a.title, text: a.text, op: a.done ? 1 : 0.7,
 tierLine: a.secret ? 'Скрытое' : TI[a.tier][0] + (a.done && a.when ? ' · ' + dt(a.when) : ''),
 tierColor: a.done ? TI[a.tier][3] : '#8E8E93',
 pct: a.secret ? 0 : a.pct, bar: a.done ? TI[a.tier][3] : accent,

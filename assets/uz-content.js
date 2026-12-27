@@ -106,30 +106,40 @@
     L.forEach(function (g) {
       if (!g || !g.g) return;
       if (done.indexOf(g.g) >= 0) { acks.push(g.g); return; }
-      var add = g.op !== 'take', n = Math.max(0, Math.floor(Number(g.n) || 0));
+      var add = g.op !== 'take', n = Math.max(0, Math.floor(Number(g.n) || 0)), refs = g.refs || (g.ref ? [g.ref] : []), many = refs.length > 1 ? ' (' + refs.length + ')' : '';
+      // сервер уже положил это в профиль, а профиль пришёл с сервера: второй раз не применяем, только показываем
+      S.gdone = Array.isArray(S.gdone) ? S.gdone : [];
+      var was = S.gdone.indexOf(g.g) >= 0;
       try {
         if (g.what === 'frame' || g.what === 'banner') {
           S.owned = Object.assign({}, S.owned);
-          if (add) S.owned[g.ref] = true; else {
-            delete S.owned[g.ref];
-            var list = g.what === 'frame' ? UZ.C.FRAMES : UZ.C.BANNERS, at = list.findIndex(function (x) { return x.id === g.ref; }), pr = S.profile || {};
+          var list = g.what === 'frame' ? UZ.C.FRAMES : UZ.C.BANNERS, pr = S.profile || {};
+          if (!was) refs.forEach(function (ref) {
+            if (add) { S.owned[ref] = true; return; }
+            delete S.owned[ref];
+            var at = list.findIndex(function (x) { return x.id === ref; });
             if (at >= 0 && pr[g.what] === at) pr[g.what] = 0;
-          }
-          msg.push((add ? 'Тебе выдали ' : 'Убрали ') + (g.what === 'frame' ? 'рамку' : 'баннер'));
+          });
+          msg.push((add ? 'Тебе выдали ' : 'Убрали ') + (many ? (g.what === 'frame' ? 'рамки' : 'баннеры') + many : g.what === 'frame' ? 'рамку' : 'баннер'));
         } else if (g.what === 'ach') {
           S.ach = S.ach || { c: {}, got: {} };
-          if (add) S.ach.got[g.ref] = Date.now(); else delete S.ach.got[g.ref];
-          msg.push(add ? 'Новое достижение от админа' : 'Админ убрал достижение');
+          if (!was) {
+            S.ach.got = S.ach.got || {}; S.ach.c = S.ach.c || {};
+            refs.forEach(function (ref) { if (add) S.ach.got[ref] = S.ach.got[ref] || Date.now(); else delete S.ach.got[ref]; });
+            if (!add && g.cap) Object.keys(g.cap).forEach(function (k) { if ((S.ach.c[k] || 0) > g.cap[k]) S.ach.c[k] = g.cap[k]; });
+          }
+          msg.push(many ? (add ? 'Новые достижения от админа' : 'Админ убрал достижения') + many : add ? 'Новое достижение от админа' : 'Админ убрал достижение');
         } else if (g.what === 'points') {
-          if (UZ.addPoints) UZ.addPoints(add ? n : -n, 'Админ', add ? 'начислено' : 'списано');
+          // сначала отмечаем номер, потом меняем очки: счёт уходит на сервер вместе с отметкой
+          if (!was) { S.gdone.push(g.g); was = true; if (UZ.addPoints) UZ.addPoints(add ? n : -n, 'Админ', add ? 'начислено' : 'списано'); }
           msg.push((add ? '+' : '−') + n + ' ' + NAMES.points);
         } else if ((g.what === 'stars' || g.what === 'uzy') && g.srv) {
           // узы и звёзды уже на сервере, просто обновляем кошелёк
           refresh = true;
           msg.push((add ? '+' : '−') + n + ' ' + NAMES[g.what]);
         } else if (g.what === 'stars') {
-          var was = S.stars || 0; S.stars = add ? was + n : Math.max(0, was - n);
-          if (UZ.starsLog) UZ.starsLog(S.stars - was, add ? 'Начислено админом' : 'Списано админом');
+          var st0 = S.stars || 0; S.stars = add ? st0 + n : Math.max(0, st0 - n);
+          if (UZ.starsLog) UZ.starsLog(S.stars - st0, add ? 'Начислено админом' : 'Списано админом');
           msg.push((add ? '+' : '−') + n + ' ' + NAMES.stars);
         } else if (g.what === 'uzy') {
           // узы: если игра уже умеет их считать, через неё, иначе просто баланс
@@ -137,10 +147,12 @@
           else S.uzy = add ? (S.uzy || 0) + n : Math.max(0, (S.uzy || 0) - n);
           msg.push((add ? '+' : '−') + n + ' ' + NAMES.uzy);
         } else if (g.what === 'nick' && g.t) {
-          S.profile = S.profile || {}; S.profile.nick = String(g.t).slice(0, 24);
+          if (!was) { S.profile = S.profile || {}; S.profile.nick = String(g.t).slice(0, 24); }
           msg.push('Админ поменял тебе имя');
         }
       } catch (e) { return; }
+      if (S.gdone.indexOf(g.g) < 0) S.gdone.push(g.g);
+      S.gdone = S.gdone.slice(-200);
       done.push(g.g); acks.push(g.g);
     });
     done = done.slice(-300);
@@ -148,6 +160,17 @@
     if (refresh && UZ.eco && UZ.eco.refresh) try { UZ.eco.refresh(); } catch (e) {}
     if (msg.length) { if (UZ.save) UZ.save(); if (UZ.ping) try { UZ.ping(); } catch (e) {} toast(msg.join(', ')); }
   }
+  // заместитель админа: права приходят с сервера, он же их проверяет при каждом действии
+  var AK = 'uz-adm';
+  function role(p, main) {
+    var UZ = W.UZ; if (!UZ) return;
+    var a = Array.isArray(p) ? { p: p, main: !!main } : null, was = JSON.stringify(UZ.adm || null);
+    UZ.adm = a;
+    try { if (a) localStorage.setItem(AK, JSON.stringify(a)); else localStorage.removeItem(AK); } catch (e) {}
+    if (!UZ._isAdm0) { UZ._isAdm0 = UZ.isAdmin; UZ.isAdmin = function () { return UZ._isAdm0.call(UZ) || !!UZ.adm; }; }
+    if (was !== JSON.stringify(a) && UZ.current === 'Profile' && UZ.go) try { UZ.go('Profile', UZ.params || {}); } catch (e) {}
+  }
+  (function early() { if (W.UZ && W.UZ.isAdmin) { var a = null; try { a = JSON.parse(localStorage.getItem(AK) || 'null'); } catch (e) {} role(a && a.p, a && a.main); } else setTimeout(early, 40); })();
   var busy = false;
   function hb() {
     var UZ = W.UZ;
@@ -158,7 +181,7 @@
       var a = acks.slice();
       return F(u + '/hb', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: UZ.initData(), ack: a }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { acks = acks.filter(function (x) { return a.indexOf(x) < 0; }); if (j && j.banned) banScreen(); else if (j && Array.isArray(j.gifts) && j.gifts.length) { apply(j.gifts); if (acks.length) setTimeout(hb, 800); } });
+        .then(function (j) { if (j && j.ok) role(j.adm, j.main); acks = acks.filter(function (x) { return a.indexOf(x) < 0; }); if (j && j.banned) banScreen(); else if (j && Array.isArray(j.gifts) && j.gifts.length) { apply(j.gifts); if (acks.length) setTimeout(hb, 800); } });
     }).catch(function () {}).then(function () { busy = false; });
   }
   W.UZhb = hb;

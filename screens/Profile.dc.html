@@ -75,7 +75,7 @@ button{font-family:inherit}
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Достижения</div>
 <div style="font-size:13px;font-weight:600;color:#98989F"><span style="color:{{accent}}">{{achGot}}</span> из {{achTotal}}</div>
 </div>
-<div style="margin:10px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:{{f.bg}};border:1.5px solid {{f.border}};padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:{{f.glow}};transition:background .3s,border-color .3s">
+<div onClick="{{f.open}}" role="button" style="cursor:pointer;margin:10px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:{{f.bg}};border:1.5px solid {{f.border}};padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:{{f.glow}};transition:background .3s,border-color .3s">
 <img src="{{f.art}}" alt="" width="96" height="96" style="flex:none;width:96px;height:96px">
 <div style="flex:1;min-width:0">
 <div style="font-size:12px;font-weight:600;color:{{f.color}}">{{f.tier}}</div>
@@ -113,7 +113,7 @@ button{font-family:inherit}
 <sc-if value="{{isAdmin}}" hint-placeholder-val="{{false}}">
 <button onClick="{{openAdmin}}" style="margin:14px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;border:1.5px dashed #3A2E12;background:rgba(255,214,10,.1);color:#FFFFFF;text-align:left;cursor:pointer">
 <span class="uz-ic" style="--c:#FFD60A;width:40px;height:40px;flex:none;border-radius:12px;color:#FFD60A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Админ-панель</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">Видна только тебе</span></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Админ-панель</span><span style="display:block;margin-top:1px;font-size:12px;color:#98989F">Видят только админ и заместители</span></span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </button>
 </sc-if>
@@ -278,7 +278,7 @@ const AL = UZ.C.achList(UZ.s.ach.c, UZ.s.ach.got);
 const TI = UZ.C.ACH_TIERS;
 const dt = (ms) => new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 const view = AL.slice(0, 7).map((x) => ({
-name: x.title, desc: x.text, art: x.art,
+open: () => UZ.achOpen(x), name: x.title, desc: x.text, art: x.art,
 color: x.done ? TI[x.tier][3] : '#8E8E93',
 tier: x.secret ? 'Скрытое' : x.done ? TI[x.tier][0] + (x.when ? ' · получено ' + dt(x.when) : '') : TI[x.tier][0] + ' · не получено',
 pct: x.pct, status: x.done ? 'Готово' : x.have + ' / ' + x.need,
@@ -286,7 +286,7 @@ bg: x.done ? 'linear-gradient(135deg,' + x.hue + '22,#1C1C1E 70%)' : '#1C1C1E', 
 glow: 'none'
 }));
 const f = view[s.sel] || view[0];
-const ach = view.slice(1).map((v, k) => ({ ...v, opacity: v.status === 'Готово' ? 1 : 0.6, border: s.sel === k + 1 ? v.color : 'transparent', pick: () => this.setState({ sel: s.sel === k + 1 ? 0 : k + 1 }) }));
+const ach = view.slice(1).map((v, k) => ({ ...v, opacity: v.status === 'Готово' ? 1 : 0.6, border: s.sel === k + 1 ? v.color : 'transparent', pick: v.open }));
 const navItems = [
 ['Играть', (this.props.newYear ? 'MainNY.dc.html' : 'Main.dc.html'), 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
 ['Рейтинг', (this.props.newYear ? 'NYTop.dc.html' : 'Top.dc.html'), 'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3'],

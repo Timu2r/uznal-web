@@ -25,6 +25,7 @@
     o.history = uniq([...(L.history || []), ...(R.history || [])], (h) => (h.ts || '') + '|' + h.t + '|' + h.v).sort((a, b) => num(b.ts) - num(a.ts)).slice(0, 100);
     const sl = obj(L.streak), sr = obj(R.streak), sn = String(sl.last || '') >= String(sr.last || '') ? sl : sr;
     o.streak = { ...sn, best: Math.max(num(sl.best), num(sr.best), num(sn.count)), freeze: Math.max(num(sl.freeze), num(sr.freeze)) };
+    o.gdone = [...new Set([...(L.gdone || []), ...(R.gdone || [])])].slice(-200);
     o.owned = orMap(L.owned, R.owned);
     o.prizes = uniq([...(L.prizes || []), ...(R.prizes || [])], (x) => JSON.stringify(x));
     const al = obj(L.ach), ar = obj(R.ach);

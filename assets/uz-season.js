@@ -68,6 +68,8 @@
     if (w.season && (s.sn !== w.season.n || (s.srv || 0) !== rv)) {
       const had = num(s.points), was = s.sn === w.season.n ? 0 : s.sn;
       s.sn = w.season.n; s.srv = rv; s.points = num(w.sp); ch = true;
+      // правки админа уже внутри этих очков
+      if (Array.isArray(w.gd) && w.gd.length) s.gdone = [...new Set([...(s.gdone || []), ...w.gd])].slice(-200);
       if (was && w.last && w.last.n === was && w.last.uz) setTimeout(() => toast('Сезон ' + was + ' закончился: ' + w.last.sp + ' очков стали ' + w.last.uz + ' уз' + (w.last.place ? ', ты ' + w.last.place + '-й' : '')), 600);
       else if (!was && had && !w.mig) { /* очки уже были переведены на другом устройстве */ }
     }
@@ -83,7 +85,7 @@
     endDate() { const w = this.w; return w && w.season ? new Date(w.season.end - 1).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : ''; },
     on(f) { this.subs.add(f); return () => this.subs.delete(f); },
     refresh() { return call('/wallet', { pts: num(UZ.s.points) }); },
-    spin() { return call('/spin', { own: Object.keys(UZ.s.owned || {}) }); },
+    spin() { return call('/spin', { own: Object.keys(UZ.s.owned || {}), price: UZ.eco.w ? UZ.eco.w.price : 0 }); },
     buy(id, cur) { return call('/buy', { id, cur: cur || 'uz' }); },
     // окно пополнения: пакеты звёзд, оплата Telegram
     topupSheet(need) {
@@ -135,7 +137,7 @@
       try {
         const i = await this.topBase(), o = this.initData();
         if (!i || !o) return push0();
-        return (await fetch(i + '/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: o, pts: num(this.s.points), sp: num(this.s.points), sn: this.s.sn || 0, srv: this.s.srv || 0, wpts: this.topWeek(), name: (this.s.profile && this.s.profile.nick) || '' }) })).ok;
+        return (await fetch(i + '/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: o, pts: num(this.s.points), sp: num(this.s.points), sn: this.s.sn || 0, srv: this.s.srv || 0, ga: (this.s.gdone || []).slice(-60), wpts: this.topWeek(), name: (this.s.profile && this.s.profile.nick) || '' }) })).ok;
       } catch (e) { return false; }
     };
     first = UZ.eco.refresh().catch(() => {});

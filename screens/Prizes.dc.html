@@ -28,7 +28,8 @@ button{font-family:inherit}
 <div style="margin-top:18px;position:relative;height:164px;overflow:hidden;background:rgba(120,120,128,.24);border-top:1px solid #2C2C2E;border-bottom:1px solid #2C2C2E">
 <div id="uz-reel" style="position:absolute;top:18px;left:0;display:flex;gap:10px;transform:translate3d({{x}}px,0,0);transition:{{transition}};will-change:transform;backface-visibility:hidden">
 <sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
-<div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:22px;background:{{c.bg}};box-shadow:{{c.glow}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
+<div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:22px;background:{{c.bg}};box-shadow:{{c.glow}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;isolation:isolate;overflow:hidden">
+<img src="{{c.pat}}" alt="" style="display:{{c.dPat}};position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover">
 <img src="{{c.full}}" alt="" style="display:{{c.dFull}};position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <div style="display:{{c.dFull}};position:absolute;left:0;right:0;bottom:0;padding:22px 6px 9px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72));font-size:13px;font-weight:600;text-align:center;line-height:1.15">{{c.name}}</div>
 <img src="{{c.img}}" alt="" style="display:{{c.dImg}};width:42px;height:42px">
@@ -44,18 +45,18 @@ button{font-family:inherit}
 <div style="position:absolute;top:0;bottom:0;left:194px;width:2px;background:{{accent}};"></div>
 <svg width="18" height="10" viewBox="0 0 18 10" style="position:absolute;top:0;left:186px" aria-hidden="true"><path d="M0 0h18L9 10z" fill="{{accent}}"/></svg>
 </div>
-<div style="margin:18px 20px 0;font-size:15px;font-weight:600;color:#98989F;">Главные призы</div>
-<div style="margin:8px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<div style="height:100px;box-sizing:border-box;border-radius:22px;background:linear-gradient(150deg,#2A200A,#140F05);isolation:isolate;clip-path:inset(0 round 18px);transform:translateZ(0);border:0;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden">
+<div style="display:{{big.any}};margin:18px 20px 0;font-size:15px;font-weight:600;color:#98989F;">Главные призы</div>
+<div style="margin:8px 20px 0;display:{{big.row}};grid-template-columns:{{big.cols}};gap:8px">
+<div style="height:100px;box-sizing:border-box;border-radius:22px;background:linear-gradient(150deg,#2A200A,#140F05);isolation:isolate;clip-path:inset(0 round 18px);transform:translateZ(0);border:0;padding:12px;display:{{big.star}};flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden">
 <sc-for list="{{starFloat}}" as="f" hint-placeholder-count="6"><img src="{{starImg}}" alt="" style="position:absolute;left:{{f.x}}%;top:{{f.y}}%;width:{{f.s}}px;height:{{f.s}}px;opacity:{{f.o}};animation:uzFloat {{f.d}}s ease-in-out {{f.dl}}s infinite alternate;animation-play-state:{{f.ps}}"></sc-for>
-<div style="position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)">5–50 Stars</div><div style="font-size:12px;color:#E2C77A;text-shadow:0 1px 6px rgba(0,0,0,.7)">Сразу на баланс в игре</div></div>
+<div style="position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)">{{big.starT}}</div><div style="font-size:12px;color:#E2C77A;text-shadow:0 1px 6px rgba(0,0,0,.7)">Сразу на баланс в игре</div></div>
 </div>
-<div style="height:100px;box-sizing:border-box;border-radius:22px;background:linear-gradient(150deg,#211843,#110D22);isolation:isolate;clip-path:inset(0 round 18px);transform:translateZ(0);border:1.5px solid #3F3175;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden">
+<div style="height:100px;box-sizing:border-box;border-radius:22px;background:linear-gradient(150deg,#211843,#110D22);isolation:isolate;clip-path:inset(0 round 18px);transform:translateZ(0);border:1.5px solid #3F3175;padding:12px;display:{{big.prem}};flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden">
 <sc-for list="{{premFloat}}" as="f" hint-placeholder-count="6"><img src="{{premImg}}" alt="" style="position:absolute;left:{{f.x}}%;top:{{f.y}}%;width:{{f.s}}px;height:{{f.s}}px;opacity:{{f.o}};animation:uzFloat {{f.d}}s ease-in-out {{f.dl}}s infinite alternate;animation-play-state:{{f.ps}}"></sc-for>
-<div style="position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)">Premium</div><div style="font-size:12px;color:#DA8FFF;text-shadow:0 1px 6px rgba(0,0,0,.7)">Подарком на 3, 6 или 12 мес</div></div>
+<div style="position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)">Premium</div><div style="font-size:12px;color:#DA8FFF;text-shadow:0 1px 6px rgba(0,0,0,.7)">{{big.premT}}</div></div>
 </div>
 </div>
-<div style="margin:8px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:linear-gradient(150deg,#0E2A2D,#0A1416);isolation:isolate;clip-path:inset(0 round 18px);transform:translateZ(0);border:1.5px solid #1D4A4F;padding:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end">
+<div style="margin:8px 20px 0;height:112px;box-sizing:border-box;border-radius:22px;background:linear-gradient(150deg,#0E2A2D,#0A1416);isolation:isolate;clip-path:inset(0 round 18px);transform:translateZ(0);border:1.5px solid #1D4A4F;padding:14px;position:relative;overflow:hidden;display:{{big.nft}};flex-direction:column;justify-content:flex-end">
 <div id="uz-nft-a" data-uz-keep="1" style="position:absolute;right:86px;top:6px;width:84px;height:84px;opacity:.9"></div>
 <div id="uz-nft-b" data-uz-keep="1" style="position:absolute;right:-6px;top:-4px;width:104px;height:104px"></div>
 <div id="uz-nft-c" data-uz-keep="1" style="position:absolute;right:150px;top:30px;width:64px;height:64px;opacity:.55"></div>
@@ -69,7 +70,7 @@ button{font-family:inherit}
 <div style="text-align:center;font-size:13px;color:#98989F">{{freeText}}</div>
 <div style="position:relative;display:flex;align-items:center;gap:8px">
 <button onClick="{{spin}}" style="flex:1;min-width:0;height:58px;border-radius:29px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;cursor:pointer;">{{btnLabel}}</button>
-<button onClick="{{tipToggle}}" aria-label="Шансы" aria-expanded="{{tipExp}}" style="flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:{{tipBg}};color:{{tipC}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"/></svg></button>
+<button onClick="{{tipToggle}}" aria-label="Шансы" aria-expanded="{{tipExp}}" style="flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:{{tipBg}};color:{{tipC}};display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9.300 9.300a2.800 2.800 0 1 1 4.100 2.500c-.9.5-1.400 1-1.400 2M12 16.800v.01"/></svg></button>
 <sc-if value="{{tipOpen}}" hint-placeholder-val="{{false}}">
 <div onClick="{{tipClose}}" style="position:fixed;inset:0;z-index:29"></div>
 <div role="tooltip" class="uz-tip" style="position:absolute;right:0;bottom:calc(100% + 4px);z-index:30;width:212px;box-sizing:border-box;padding:12px 14px;border-radius:18px;background:#2C2C2E;box-shadow:0 12px 32px rgba(0,0,0,.6)">
@@ -83,7 +84,7 @@ button{font-family:inherit}
 <div onClick="{{close}}" style="position:absolute;inset:0;background:rgba(5,6,7,.95);display:flex;align-items:center;justify-content:center;padding:24px">
 <div style="width:100%;border-radius:26px;background:{{win.panel}};padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
 <div style="font-size:15px;font-weight:600;color:#98989F;">Тебе выпало</div>
-<div style="width:120px;height:120px;border-radius:26px;background:{{win.bg}};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><span style="display:{{win.dRing}};width:84px;height:84px;border-radius:50%;background:{{win.ring}};padding:6px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#0F2E2A"></span></span><span style="display:{{win.dBan}};width:104px;height:52px;border-radius:12px;background:{{win.banBg}}"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
+<div style="width:120px;height:120px;border-radius:26px;background:{{win.bg}};display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden"><img src="{{win.pat}}" alt="" style="display:{{win.dPat}};position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><span style="display:{{win.dRing}};width:84px;height:84px;border-radius:50%;background:{{win.ring}};padding:6px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#0F2E2A"></span></span><span style="display:{{win.dBan}};width:104px;height:52px;border-radius:12px;background:{{win.banBg}}"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{win.name}}</div>
 <div style="font-size:12px;font-weight:600;color:{{win.pillColor}};background:{{win.pillBg}};border-radius:999px;padding:5px 11px">{{win.rarity}}</div>
 <button style="margin-top:8px;width:100%;height:52px;border-radius:26px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{win.cta}}</button>
@@ -134,6 +135,7 @@ this.raf = requestAnimationFrame((n) => this.loop(n));
 }
 // призы: мелкие полезные награды почаще, украшения нужной редкости выбираются случайно из тех, что ещё не открыты
 // рамки и баннеры ровно те, что продаются в магазине, нужной редкости
+decoById(id) { const C = UZ.C, f = C.FRAMES.find((x) => x.id === id), b = f ? null : C.BANNERS.find((x) => x.id === id); return f ? { ...f, kind: 'Рамка' } : b ? { ...b, kind: 'Баннер' } : null; }
 shopDeco(r) {
 const C = UZ.C;
 return [...C.FRAMES.filter((f) => f.r === r && f.price && !f.hidden).map((f) => ({ ...f, kind: 'Рамка' })), ...C.BANNERS.filter((b) => b.r === r && b.price && !b.hidden).map((b) => ({ ...b, kind: 'Баннер' }))];
@@ -153,19 +155,31 @@ const T = (UZ.eco && UZ.eco.w && UZ.eco.w.prizes) || [['hint1', 16, 1], ['uz5', 
 const BULB = 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4';
 const KIND = {
 hint1: { name: 'Подсказка', cta: 'Забрать', hints: 1, icon: BULB },
-uz5: { name: '+5 уз', cta: 'Забрать', uz: 5, icon: 'M12 4v10M12 19h.01' },
+uz5: { name: '+5 уз', cta: 'Забрать', uz: 5, icon: 'M8.500 9a3.500 3.500 0 1 1 5.200 3.100c-1.100.65-1.700 1.300-1.700 2.700M12 18.700v.05' },
 freeze: { name: 'Заморозка серии', cta: 'Забрать', freeze: 1, icon: 'M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4' },
 hint3: { name: '3 подсказки', cta: 'Забрать', hints: 3, icon: BULB },
-uz20: { name: '+20 уз', cta: 'Забрать', uz: 20, icon: 'M12 4v10M12 19h.01' },
+uz20: { name: '+20 уз', cta: 'Забрать', uz: 20, icon: 'M8.500 9a3.500 3.500 0 1 1 5.200 3.100c-1.100.65-1.700 1.300-1.700 2.700M12 18.700v.05' },
 stars: { name: '5–50 Stars', cta: 'Забрать', stars: true, img: C.TG_STAR, icon: '' },
 prem3: { name: 'Premium 3 мес', cta: 'Получить подарок', img: C.TG_PREMIUM, icon: '' },
 prem6: { name: 'Premium 6 мес', cta: 'Получить подарок', img: C.TG_PREMIUM, icon: '' },
 prem12: { name: 'Premium 12 мес', cta: 'Получить подарок', img: C.TG_PREMIUM, icon: '' },
 nft: { name: 'NFT-подарок', cta: 'Забрать подарок', nft: true, icon: '' }
 };
-const list = T.map(([k, w, r]) => {
+// состав рулетки меняется в админке: узы, Stars, подсказки и заморозки в любом количестве, конкретные украшения и свои призы
+const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (y === 1 && x !== 11 ? a : y > 1 && y < 5 && (x < 12 || x > 14) ? b : c); };
+const vary = (k, name) => {
+const m = /^(uz|st|hint|freeze)(\d+)$/.exec(k), n = m ? Number(m[2]) : 0;
+if (k === 'own') return { name: name || 'Приз', cta: 'Забрать подарок', icon: 'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.500 2.500 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.500a2.500 2.500 0 1 0 0-5C13 2 12 7 12 7z' };
+if (!m) return null;
+if (m[1] === 'uz') return { ...KIND.uz5, name: '+' + n + ' уз', uz: n };
+if (m[1] === 'st') return { ...KIND.stars, name: n + ' Stars', fix: true };
+if (m[1] === 'hint') return { ...KIND.hint1, name: n === 1 ? 'Подсказка' : pl(n, 'подсказка', 'подсказки', 'подсказок'), hints: n };
+return { ...KIND.freeze, name: n === 1 ? 'Заморозка серии' : pl(n, 'заморозка', 'заморозки', 'заморозок'), freeze: n };
+};
+const list = T.map(([k, w, r, nm]) => {
+if (k.startsWith('item:')) { const d = this.decoById(k.slice(5)); return d ? { name: d.kind + ' «' + d.name + '»', rarity: R[r], color: COL[r], cta: 'Надеть', deco: d.id, one: true, ring: d.kind === 'Рамка' ? d.ring : '', bannerBg: d.kind === 'Баннер' ? d.bg : '', icon: '', k, w } : { name: 'Украшение', rarity: R[r], color: COL[r], cta: 'Надеть', k, w, icon: 'M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z' }; }
 if (k.startsWith('deco')) { const d = pickDeco(Number(k.slice(4)) || r); return d ? { ...d, k, w } : { name: R[r] + ' украшение', rarity: R[r], color: COL[r], cta: 'Надеть', k, w, icon: 'M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z' }; }
-return { ...(KIND[k] || { name: k, cta: 'Забрать', icon: '' }), rarity: R[r], color: COL[r], k, w };
+return { ...(KIND[k] || vary(k, nm) || { name: k, cta: 'Забрать', icon: '' }), rarity: R[r], color: COL[r], k, w };
 });
 return list;
 }
@@ -202,7 +216,7 @@ this.L = this.prizes();
 clearTimeout(this.t1); clearTimeout(this.t2);
 const list = this.L || (this.L = this.prizes());
 const pick = Math.min(list.length - 1, Math.max(0, j.win.i | 0));
-if (j.win.deco) { const R0 = { 1: 'Обычный', 2: 'Редкий', 3: 'Эпический', 4: 'Легендарный' }, r = Number(String(list[pick].k).slice(4)) || 1, d = this.shopDeco(r).find((x) => x.id === j.win.deco); if (d) list[pick] = { ...list[pick], name: d.kind + ' «' + d.name + '»', deco: d.id, ring: d.kind === 'Рамка' ? d.ring : '', bannerBg: d.kind === 'Баннер' ? d.bg : '', icon: '' }; else list[pick] = { ...list[pick], deco: j.win.deco }; }
+if (j.win.deco) { const R0 = { 1: 'Обычный', 2: 'Редкий', 3: 'Эпический', 4: 'Легендарный' }, r = Number(String(list[pick].k).slice(4)) || 1, d = this.shopDeco(r).find((x) => x.id === j.win.deco) || this.decoById(j.win.deco); if (d) list[pick] = { ...list[pick], name: d.kind + ' «' + d.name + '»', deco: d.id, ring: d.kind === 'Рамка' ? d.ring : '', bannerBg: d.kind === 'Баннер' ? d.bg : '', icon: '' }; else list[pick] = { ...list[pick], deco: j.win.deco }; }
 if (this.mode === 'idleA') { this.pos = this.curX(); if (this.idleA) { this.idleA.cancel(); this.idleA = null; } this.setPos(this.pos); }
 // видимые плитки остаются на месте, но счёт ленты начинается заново: впереди всегда одинаковый путь и одинаковое время
 const sh = Math.floor(this.center()) - 3; this.off = sh; this.pos += sh * 120;
@@ -239,21 +253,21 @@ renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
 const s = this.state;
 const list = this.L || (this.L = this.prizes());
-const seq = [0, 3, 1, 6, 2, 11, 5, 4, 9, 13, 12, 1, 7, 16, 3, 8, 2, 10, 0, 15, 5, 6, 1, 14].map((k) => Math.min(k, list.length - 1));
+const seq = list.length === 17 ? [0, 3, 1, 6, 2, 11, 5, 4, 9, 13, 12, 1, 7, 16, 3, 8, 2, 10, 0, 15, 5, 6, 1, 14] : Array.from({ length: 24 }, (_, i) => { const n = list.length; let q = Math.max(1, Math.round(n * 0.382)); const g = (a, b) => (b ? g(b, a % b) : a); while (g(q, n) !== 1) q++; return (i * q) % n; });
 const G = UZ.C.NFT_GIFTS;
 const rgba = (h, a) => 'rgba(' + [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)).join(',') + ',' + a + ')';
 // плитка: фон своей редкости; Stars и Premium с настоящими значками, NFT во всю плитку
 const deco = (p, gi, big) => {
 const g = p.nft ? G[gi % G.length] : null;
 const plain = (p.rarity || 'Обычный') === 'Обычный';
-return { ...p, name: g ? 'NFT-подарок' : p.name, bg: plain ? '#2C2C2E' : 'linear-gradient(160deg,' + rgba(p.color, 0.42) + ',' + rgba(p.color, 0.12) + ')',
+return { ...p, pat: window.uzPrizePat ? window.uzPrizePat(p) : "", dPat: g || !window.uzPrizePat ? "none" : "block", name: g ? 'NFT-подарок' : p.name, bg: plain ? '#2C2C2E' : 'linear-gradient(160deg,' + rgba(p.color, 0.42) + ',' + rgba(p.color, 0.12) + ')',
 full: g ? UZ.C.nftImg(g[1], big ? 'large' : 'medium') : '', img: p.img || '', dFull: g ? 'block' : 'none', dImg: !g && p.img ? 'block' : 'none', dIcon: !g && !p.img && p.icon ? 'block' : 'none', dName: g ? 'none' : 'block',
 dRing: p.ring ? 'block' : 'none', ring: p.ring || 'transparent', dBan: p.bannerBg ? 'block' : 'none', banBg: p.bannerBg || 'transparent' };
 };
 const reel = Array.from({ length: 92 }, (_, i) => {
 const win = i === s.win, t = this.tape && this.tape[i], j = t ? t.v : i + (this.off || 0);
 let p = win ? list[s.pick] : list[t ? t.k : seq[j % seq.length]];
-if (!win && p.deco) { const R = { 'Обычный': 1, 'Редкий': 2, 'Эпический': 3, 'Легендарный': 4 }[p.rarity] || 1; const pool = this.shopDeco(R); const x = pool[(j * 5 + R) % pool.length]; if (x) p = { ...p, name: x.kind + ' «' + x.name + '»', ring: x.kind === 'Рамка' ? x.ring : '', bannerBg: x.kind === 'Баннер' ? x.bg : '' }; }
+if (!win && p.deco && !p.one) { const R = { 'Обычный': 1, 'Редкий': 2, 'Эпический': 3, 'Легендарный': 4 }[p.rarity] || 1; const pool = this.shopDeco(R); const x = pool[(j * 5 + R) % pool.length]; if (x) p = { ...p, name: x.kind + ' «' + x.name + '»', ring: x.kind === 'Рамка' ? x.ring : '', bannerBg: x.kind === 'Баннер' ? x.bg : '' }; }
 const d = deco(p, win ? (s.nft || 0) : (t ? j : j % seq.length) * 7 + 3, false);
 const lit = s.done && win;
 return { ...d, bg: lit ? ((p.rarity || 'Обычный') === 'Обычный' ? '#2A3338' : 'linear-gradient(160deg,' + rgba(p.color, 0.7) + ',' + rgba(p.color, 0.25) + ')') : d.bg, glow: lit ? '0 0 20px ' + rgba(p.color, 0.55) : 'none' };
@@ -264,13 +278,13 @@ const odds = [['Обычные', 'Обычный', '#94A3B8'], ['Редкие', 
 const price = UZ.eco && UZ.eco.w ? UZ.eco.w.price : 25, rate = UZ.eco && UZ.eco.w ? UZ.eco.w.rate : 10;
 const can = !s.spinning && !s.wait && s.balance >= price;
 return {
-accent, reel, odds, balance: s.balance.toLocaleString('ru-RU'),
+accent, reel, odds, big: (() => { const S1 = list.filter((p) => p.stars).map((p) => p.fix ? parseInt(p.name, 10) : 50), any = list.some((p) => p.k === 'stars'), P1 = list.filter((p) => /^prem/.test(p.k)).map((p) => Number(p.k.slice(4))).sort((a, b) => a - b), N = list.some((p) => p.nft), hi = S1.length ? Math.max(...S1) : 0, lo = any ? 5 : S1.length ? Math.min(...S1) : 0; return { any: hi || P1.length || N ? 'block' : 'none', row: hi || P1.length ? 'grid' : 'none', cols: hi && P1.length ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)', star: hi ? 'flex' : 'none', prem: P1.length ? 'flex' : 'none', nft: N ? 'flex' : 'none', starT: (lo < hi ? Math.min(lo, ...S1) + '–' + hi : hi) + ' Stars', premT: 'Подарком на ' + [...new Set(P1)].join(', ').replace(/, (\d+)$/, ' или $1') + ' мес' }; })(), balance: s.balance.toLocaleString('ru-RU'),
 x: Math.round(this.pos), transition: 'none',
 btnLabel: s.spinning || s.wait ? 'Крутится…' : (s.balance >= price ? 'Крутить за ' + price + ' уз' : 'Нужно ' + price + ' уз'),
 sub: 'Узы дают в конце сезона: ' + rate + ' очков = 1 уз. Купить их нельзя.',
 freeText: s.err ? s.err : (UZ.eco && UZ.eco.w ? 'Сезон закончится через ' + UZ.eco.left() + ', очки станут узами' : (UZ.eco && !UZ.eco.ok ? 'Загружаю баланс…' : 'Рулетка работает в Telegram')),
 btnBg: can ? accent : '#2C2C2E', btnColor: can ? '#062B26' : '#8E8E93',
-showWin: s.done, win: (() => { const p = list[s.pick]; const plain = (p.rarity || 'Обычный') === 'Обычный'; const d = Object.assign(deco(p, s.nft || 0, true), { panel: plain ? '#1C1C1E' : 'radial-gradient(120% 80% at 50% 0%,' + rgba(p.color, 0.38) + ',rgba(18,22,24,0) 70%),#1C1C1E', pillBg: plain ? '#3A3A3C' : p.color, pillColor: plain ? '#D1D1D6' : 'rgba(120,120,128,.24)' }); return p.stars ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
+showWin: s.done, win: (() => { const p = list[s.pick]; const plain = (p.rarity || 'Обычный') === 'Обычный'; const d = Object.assign(deco(p, s.nft || 0, true), { panel: plain ? '#1C1C1E' : 'radial-gradient(120% 80% at 50% 0%,' + rgba(p.color, 0.38) + ',rgba(18,22,24,0) 70%),#1C1C1E', pillBg: plain ? '#3A3A3C' : p.color, pillColor: plain ? '#D1D1D6' : 'rgba(120,120,128,.24)' }); return p.stars && !p.fix ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
 starImg: UZ.C.TG_STAR, premImg: UZ.C.TG_PREMIUM,
 starFloat: [[62, -6, 46, 1, 4.2, 0], [84, 30, 22, .8, 3.6, -1], [44, 8, 16, .55, 5, -2], [74, 62, 14, .45, 4.6, -.5], [92, -8, 12, .4, 3.2, -1.5], [34, 40, 10, .3, 5.4, -2.5]].map(([x, y, s2, o, d, dl]) => ({ x, y, s: s2, o, d, dl, ps: (UZ.weakDevice && UZ.weakDevice()) ? 'paused' : 'running' })),
 premFloat: [[60, -6, 48, 1, 4.4, -.6], [86, 34, 20, .75, 3.8, -1.2], [42, 6, 15, .5, 5.2, -2], [72, 64, 13, .45, 4.4, 0], [93, -6, 11, .4, 3.4, -1.7], [32, 42, 10, .3, 5.6, -2.8]].map(([x, y, s2, o, d, dl]) => ({ x, y, s: s2, o, d, dl, ps: (UZ.weakDevice && UZ.weakDevice()) ? 'paused' : 'running' })),
