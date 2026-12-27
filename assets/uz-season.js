@@ -78,6 +78,14 @@
     for (const f of E.subs) try { f(); } catch (e) {}
   }
 
+  // рейтинг: вместе со списками берём сезон и то, включил ли себя в него главный админ
+  UZ.topLoad = async function () {
+    try {
+      const u = await UZ.topBase(); if (!u) return null;
+      const r = await fetch(u + '/top', { cache: 'no-cache' }); if (!r.ok) return null;
+      const j = await r.json(); return { url: u, all: j.all || [], week: j.week || [], season: j.season || null, show: !!j.show };
+    } catch (e) { return null; }
+  };
   UZ.eco = {
     w: null, uz: 0, st: 0, ok: false, subs: new Set(), ICON,
     // сколько до конца сезона: «13 дн. 4 ч»

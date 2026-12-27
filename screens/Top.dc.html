@@ -134,14 +134,16 @@ const myName = (UZ.s.profile && UZ.s.profile.nick) || 'Ты';
 const V = UZ.view ? UZ.view() : {}, myPhoto = V.photo || '';
 // строки с сервера: «Неделя» очки с понедельника, «Друзья» берём из списка друзей
 const TP = this.top, myId = UZ.tgId();
+// админы вне рейтинга; главный попадает туда, только если включил себя в админ-панели
+const off = !!UZ.adm && !(UZ.adm.main && TP && TP.show), meRow = off ? [] : [{ name: myName, pts: myPts, me: true }];
 let srv = null;
 if (TP) {
 srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.photo ? UZ.face(TP.url + '/ava/' + r.id) : '' }));
-srv.push({ name: myName, pts: myPts, me: true });
+srv.push(...meRow);
 }
-if (this.state.tab === 0) srv = [...UZ.F.data.friends.map((f) => ({ name: f.name, pts: f.pts, photo: f.photo })), { name: myName, pts: myPts, me: true }];
+if (this.state.tab === 0) srv = [...UZ.F.data.friends.filter((f) => !f.out).map((f) => ({ name: f.name, pts: f.pts, photo: f.photo })), ...meRow];
 const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { photoBg: 'url(' + u + ')', photoTxt: '' } : { photoBg: 'none', photoTxt: e ? (e.name || '?')[0].toUpperCase() : '?' }; };
-const list = (srv || [{ name: myName, pts: myPts, me: true }]).slice().sort((a, b) => b.pts - a.pts);
+const list = (srv || meRow).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c; };
 const meta = [
@@ -173,7 +175,7 @@ const mp = ph({ me: true, name: V.name || myName });
 const E = UZ.eco, sw = E && E.w && E.w.season ? E.w : (TP && TP.season ? { season: TP.season, rate: 10 } : null);
 const sLeft = sw ? (() => { const ms = Math.max(0, sw.season.end - Date.now()), d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60; return d ? d + ' дн. ' + h + ' ч' : h ? h + ' ч ' + m + ' мин' : m + ' мин'; })() : '';
 const sEnd = sw ? new Date(sw.season.end - 1).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
-const extra = { hasSeason: !!sw, sTitle: sw ? 'Сезон ' + sw.season.n + ' · осталось ' + sLeft : '', sSub: sw ? 'Сезон идёт до ' + sEnd + '. Потом рейтинг начнётся с нуля, а очки сезона станут узами: ' + (sw.rate || 10) + ' очков = 1 уз' : '', sTipOpen: !!this.state.sTip, sTipExp: this.state.sTip ? 'true' : 'false', sTipToggle: () => { UZ.vibrate && UZ.vibrate('light'); this.setState({ sTip: !this.state.sTip }); }, myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: String(myRank), myPts: fmt(myPts), myGap: gap ? 'До ' + (myRank - 1) + ' места ' + fmt(gap) + ' ' + pl(gap, 'очко', 'очка', 'очков') : 'Первое место', count: list.length > 1 ? fmt(list.length) + ' ' + pl(list.length, 'игрок', 'игрока', 'игроков') : '', hasRows: rows.length > 0, alone: false, aloneT: this.state.tab === 0 ? 'Здесь будут твои друзья' : 'Пока играешь только ты', toFriends: () => UZ.go('Friends') };
+const extra = { hasSeason: !!sw, sTitle: sw ? 'Сезон ' + sw.season.n + ' · осталось ' + sLeft : '', sSub: sw ? 'Сезон идёт до ' + sEnd + '. Потом рейтинг начнётся с нуля, а очки сезона станут узами: ' + (sw.rate || 10) + ' очков = 1 уз' : '', sTipOpen: !!this.state.sTip, sTipExp: this.state.sTip ? 'true' : 'false', sTipToggle: () => { UZ.vibrate && UZ.vibrate('light'); this.setState({ sTip: !this.state.sTip }); }, myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: off ? '' : String(myRank), myPts: fmt(myPts), myGap: off ? 'Админ, вне рейтинга' : gap ? 'До ' + (myRank - 1) + ' места ' + fmt(gap) + ' ' + pl(gap, 'очко', 'очка', 'очков') : 'Первое место', count: list.length > 1 ? fmt(list.length) + ' ' + pl(list.length, 'игрок', 'игрока', 'игроков') : '', hasRows: rows.length > 0, alone: !list.length, aloneT: this.state.tab === 0 ? 'Здесь будут твои друзья' : 'Пока играешь только ты', toFriends: () => UZ.go('Friends') };
 return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 1, navLens: this.navMoved ? 'uzLens .5s ease' : 'none' });
 }
 }
