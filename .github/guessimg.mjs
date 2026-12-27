@@ -7,7 +7,7 @@ const sharp = createRequire('/tmp/sharp/')('sharp');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const load = async (u) => { for (let i = 0; i < 4; i++) { try { const r = await fetch(u, { headers: { 'user-agent': 'uznal-game/1.0 (https://github.com/Timu2r/uznal-web)' } }); if (r.ok && /image/.test(r.headers.get('content-type') || '')) return Buffer.from(await r.arrayBuffer()); } catch (e) {} await sleep(800 * (i + 1)); } return null; };
 const id = (u) => createHash('sha1').update(u).digest('hex').slice(0, 12);
-const src = (u) => !/fandom\.com|wikia\.nocookie/.test(u) ? u : /#ru$/.test(u) ? u.slice(0, -3) + '/revision/latest/scale-to-width-down/512?path-prefix=ru' : /Special:FilePath/.test(u) ? u + '?width=256' : u + '/revision/latest/scale-to-width-down/256';
+const src = (u) => !/fandom\.com|wikia\.nocookie/.test(u) ? u : /#ru$/.test(u) ? u.slice(0, -3) + '/revision/latest/scale-to-width-down/512?path-prefix=ru' : /nocookie\.net\/freefire\//.test(u) ? u + '/revision/latest' : /Special:FilePath/.test(u) ? u + '?width=256' : u + '/revision/latest/scale-to-width-down/256';
 const j = JSON.parse(readFileSync('guess.json', 'utf8'));
 mkdirSync('gi', { recursive: true });
 // однотонный фон снимка убираем заливкой от краёв: цвет берём из углов, мягкий край на границе
@@ -35,8 +35,8 @@ let bad = 0, all = 0;
 for (const k of Object.keys(j)) {
   const set = j[k]; if (!set || !Array.isArray(set.items)) continue;
   const q = set.items.filter((x) => /^https/.test(x.img || ''));
-  await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const x = q.shift(); all++; const f = 'gi/' + id((k === 'gta5' ? 'cut2' : '') + x.img) + '.webp';
-    if (!existsSync(f)) { const b = await load(src(x.img)); if (!b) { bad++; console.log('нет', x.n, x.img); continue; } try { await sharp(k === 'gta5' ? await cut(b) : k === 'standoff2' ? await bare(b) : b).resize({ width: 200, height: 200, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, withoutEnlargement: true }).webp({ quality: 80 }).toFile(f); } catch (e) { bad++; console.log('нет', x.n, e.message); continue; } }
+  await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const x = q.shift(); all++; const f = 'gi/' + id((k === 'gta5' ? 'cut2' : k === 'freefire' ? 'trim' : '') + x.img) + '.webp';
+    if (!existsSync(f)) { const b = await load(src(x.img)); if (!b) { bad++; console.log('нет', x.n, x.img); continue; } try { await sharp(k === 'gta5' ? await cut(b) : k === 'standoff2' ? await bare(b) : k === 'freefire' ? await sharp(b).trim({ threshold: 8 }).png().toBuffer() : b).resize({ width: 200, height: 200, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, withoutEnlargement: true }).webp({ quality: 80 }).toFile(f); } catch (e) { bad++; console.log('нет', x.n, e.message); continue; } }
     x.img = f; } }));
 }
 console.log('картинок', all, 'не скачалось', bad);
