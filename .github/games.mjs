@@ -245,13 +245,13 @@ if (want('guess')) {
     for (let i = 0; i < 4; i++) { const j = await api('rust', 'action=query&list=categorymembers&cmlimit=500&cmnamespace=0&cmtitle=' + encodeURIComponent('Category:Ranged Weapon') + (k ? '&cmcontinue=' + encodeURIComponent(k) : '')); names.push(...(j?.query?.categorymembers || []).map((x) => x.title)); k = j?.continue?.cmcontinue; if (!k) break; await sleep(300); }
     const items = [];
     for (const c of chunk(names, 20)) {
-      const j = await api('rust', 'action=query&prop=revisions|pageimages|images&imlimit=50&piprop=original&rvprop=content&rvslots=main&rvsection=0&titles=' + encodeURIComponent(c.join('|')));
+      const j = await api('rust', 'action=query&prop=revisions|pageimages&piprop=original&rvprop=content&rvslots=main&rvsection=0&titles=' + encodeURIComponent(c.join('|')));
       for (const p of Object.values(j?.query?.pages || {})) {
         const w = p.revisions?.[0]?.slots?.main?.['*'] || p.revisions?.[0]?.['*'] || '', g = (k) => (new RegExp('\\|\\s*' + k + '\\s*=\\s*([^|}\\n]*)', 'i').exec(w) || [])[1]?.trim() || '';
         if (!/Infobox-Item/i.test(w)) continue;
         const am = AM((/\|\s*ammunition\s*=\s*(?:\{\{ItemCount\|)?([^|}\n]+)/i.exec(w) || [])[1] || ''), fm = FM(g('firemode')), cap = Number((/\d+/.exec(g('capacity')) || [])[0]), dm = Number((/\d+/.exec(g('dmgchest')) || [])[0]), rc = RC[g('recoil').toLowerCase()] || '';
         let img = clean(p.original?.source || '');
-        if (!img || /missing/i.test(img)) { const f = (p.images || []).map((x) => x.title.replace(/^File:/, '')).find((t) => /\.(png|jpe?g|webp)$/i.test(t) && !/missing|icon_?blank/i.test(t)); if (f) { const n = f.replace(/ /g, '_'), h = createHash('md5').update(n).digest('hex'); img = `https://static.wikia.nocookie.net/play-rust/images/${h[0]}/${h.slice(0, 2)}/${encodeURIComponent(n)}`; } else img = ''; }
+        if (!img || /missing/i.test(img)) { const ims = (await api('rust', 'action=query&prop=images&imlimit=100&titles=' + encodeURIComponent(p.title)))?.query?.pages || {}; const f = Object.values(ims).flatMap((q) => q.images || []).map((x) => x.title.replace(/^File:/, '')).find((t) => /\.(png|jpe?g|webp)$/i.test(t) && !/missing|icon_?blank/i.test(t)); if (f) { const n = f.replace(/ /g, '_'), h = createHash('md5').update(n).digest('hex'); img = `https://static.wikia.nocookie.net/play-rust/images/${h[0]}/${h.slice(0, 2)}/${encodeURIComponent(n)}`; } else img = ''; }
         if (!am || !fm || !cap || !dm || !img) { console.log('пропуск Rust', p.title); continue; }
         items.push({ n: p.title, v: [am, fm, rc || '—', cap, dm], img });
       }
