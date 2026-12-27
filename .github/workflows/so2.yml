@@ -1,0 +1,29 @@
+name: so2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/so2.mjs', '.github/workflows/so2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: games
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"
+          push() { for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done; }
+          mkdir -p /tmp/sharp && (cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1)
+          node .github/so2.mjs guess && node .github/guessimg.mjs && git add -A gi guess.json
+          git diff --cached --quiet || { git commit -m "Угадай по признакам: Standoff 2 и Free Fire"; push; }
+          node .github/so2.mjs places && node .github/gimg.mjs
+          git add -A gp gplaces.json
+          git diff --cached --quiet || { git commit -m "Угадай место: карты Standoff 2"; REV=$(git rev-parse HEAD); push; REV=$(git rev-parse HEAD) node -e 'const f=require("fs"),j=JSON.parse(f.readFileSync("gplaces.json"));j.rev=process.env.REV;f.writeFileSync("gplaces.json",JSON.stringify(j))'; git add gplaces.json; git commit -m "Угадай место: адрес снимков на CDN"; push; }
