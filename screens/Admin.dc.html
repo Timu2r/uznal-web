@@ -39,8 +39,8 @@
 <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><sc-for list="{{home.self}}" as="x" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:6px;border-radius:16px;background:#1C1C1E;padding:6px 6px 6px 14px"><span style="flex:1;font-size:15px;font-weight:600">{{x.l}}</span><button onClick="{{x.b100}}" style="height:38px;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer">+100</button><button onClick="{{x.b1000}}" style="height:38px;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer">+1000</button><button onClick="{{x.b10000}}" style="height:38px;border-radius:12px;border:none;background:#2C2C2E;color:#FFFFFF;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer">+10 000</button></div></sc-for></div>
 <div style="margin-top:6px;font-size:12px;color:#8E8E93">Каждое начисление сервер проверяет и пишет в журнал</div>
 <div style="margin-top:20px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase">Мой профиль на этом телефоне</div>
-<div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-<sc-for list="{{stats}}" as="x" hint-placeholder-count="3"><div style="border-radius:14px;background:#1C1C1E;padding:9px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.1;color:{{x.c}}">{{x.v}}</div><div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F">{{x.l}}</div></div></sc-for>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<sc-for list="{{stats}}" as="x" hint-placeholder-count="4"><div style="border-radius:14px;background:#1C1C1E;padding:9px 6px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;line-height:1.1;color:{{x.c}}">{{x.v}}</div><div style="margin-top:3px;font-size:12px;font-weight:600;color:#98989F">{{x.l}}</div></div></sc-for>
 </div>
 
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
@@ -812,9 +812,6 @@ const btn = (label, sub, run, kind) => ({ label, sub, run, bg: kind === 'danger'
 const stars = (n) => () => this.selfGift('stars', n);
 const pts = (n) => () => this.selfGift('points', n);
 const groups = [
-{ title: 'Валюта', items: [
-btn('Обнулить Stars', 'баланс станет 0', this.act(() => { UZ.starsLog(-S.stars, 'Админ: обнуление'); S.stars = 0; }, 'Stars обнулены'), 'danger')
-] },
 { title: 'Открыть всё', items: [
 btn('Все достижения', C.ACH.length + ' штук', this.act(() => { for (const d of C.ACH) if (!S.ach.got[d.id]) S.ach.got[d.id] = Date.now(); }, 'Все достижения открыты')),
 btn('Все рамки и баннеры', 'включая скрытые', this.act(() => { const o = Object.assign({}, S.owned); for (const f of C.FRAMES) o[f.id] = true; for (const b of C.BANNERS) o[b.id] = true; S.owned = o; }, 'Всё украшение открыто')),
@@ -878,7 +875,7 @@ q: st.q, onQ: (e) => this.onQ(e.target.value), lnk: st.lnk, onLnk: (e) => this.s
 pickedLabel: st.tab === 7 ? 'В плейлисте: ' + picked.length + (picked.length < 5 ? ' из 5 минимум' : '') : 'Выбрано: ' + picked.length,
 addSongsLabel: nSongs ? 'Добавить ' + nSongs + ' ' + (nSongs % 10 === 1 && nSongs % 100 !== 11 ? 'песню' : nSongs % 10 >= 2 && nSongs % 10 <= 4 && (nSongs % 100 < 10 || nSongs % 100 >= 20) ? 'песни' : 'песен') : 'Добавить песни',
 decoEmpty: decoList.length ? 'none' : 'block',
-stats: [{ v: S.stars, l: 'Stars', c: '#FFD60A' }, { v: S.points, l: 'Очки', c: accent }, { v: Object.keys(S.ach.got).length + '/' + C.ACH.length, l: 'Достижения', c: '#FFFFFF' }],
+stats: [{ v: UZ.eco && UZ.eco.ok ? UZ.eco.st : S.stars, l: 'Stars', c: '#FFD60A' }, { v: UZ.eco && UZ.eco.ok ? UZ.eco.uz : (S.uzy || 0), l: 'Узы', c: '#2DD4BF' }, { v: S.points, l: 'Очки', c: accent }, { v: Object.keys(S.ach.got).length + '/' + C.ACH.length, l: 'Достижения', c: '#FFFFFF' }],
 groups,
 info: [
 { k: 'Telegram ID', v: String(u.id || 'нет (не в Telegram)') },

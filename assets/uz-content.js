@@ -102,7 +102,7 @@
   var NAMES = { points: 'очков', stars: 'Stars', uzy: 'узов' };
   function apply(L) {
     var UZ = W.UZ; if (!UZ || !UZ.s) return;
-    var S = UZ.s, msg = [];
+    var S = UZ.s, msg = [], refresh = false;
     L.forEach(function (g) {
       if (!g || !g.g) return;
       if (done.indexOf(g.g) >= 0) { acks.push(g.g); return; }
@@ -123,6 +123,10 @@
         } else if (g.what === 'points') {
           if (UZ.addPoints) UZ.addPoints(add ? n : -n, 'Админ', add ? 'начислено' : 'списано');
           msg.push((add ? '+' : '−') + n + ' ' + NAMES.points);
+        } else if ((g.what === 'stars' || g.what === 'uzy') && g.srv) {
+          // узы и звёзды уже на сервере, просто обновляем кошелёк
+          refresh = true;
+          msg.push((add ? '+' : '−') + n + ' ' + NAMES[g.what]);
         } else if (g.what === 'stars') {
           var was = S.stars || 0; S.stars = add ? was + n : Math.max(0, was - n);
           if (UZ.starsLog) UZ.starsLog(S.stars - was, add ? 'Начислено админом' : 'Списано админом');
@@ -141,6 +145,7 @@
     });
     done = done.slice(-300);
     try { localStorage.setItem(DK, JSON.stringify(done)); } catch (e) {}
+    if (refresh && UZ.eco && UZ.eco.refresh) try { UZ.eco.refresh(); } catch (e) {}
     if (msg.length) { if (UZ.save) UZ.save(); if (UZ.ping) try { UZ.ping(); } catch (e) {} toast(msg.join(', ')); }
   }
   var busy = false;

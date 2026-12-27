@@ -201,7 +201,7 @@ admAsk(text, yes, run, danger) { UZ.vibrate && UZ.vibrate(); this.setState({ aCo
 admVals(L) {
 const P = this.admP, C = UZ.C, s = this.state, accent = this.props.accent ?? '#2DD4BF';
 if (!P) return { ready: false };
-const pr = P.prof || {}, own = new Set(pr.owned || []), gotA = new Set(pr.ach || []), pend = P.gifts || [];
+const pr = P.prof || {}, wl = P.wallet || {}, own = new Set([...(pr.owned || []), ...(wl.own || [])]), gotA = new Set(pr.ach || []), pend = P.gifts || [];
 const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c); };
 const date = (t) => (t ? new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : 'нет');
 const when = (t) => (t ? new Date(t).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'нет');
@@ -230,7 +230,7 @@ rename: () => { const t = s.aName.trim(); if (!t) { this.admSay('Напиши н
 info: [
 { k: 'Telegram ID', v: P.id }, { k: 'Юзернейм', v: P.un ? '@' + P.un : 'нет' },
 { k: 'Очки в профиле', v: pr.points }, { k: 'Очки в рейтинге', v: P.pts + (P.wpts ? ', за неделю ' + P.wpts : '') },
-{ k: 'Stars', v: pr.stars }, { k: 'Узы', v: pr.uzy }, { k: 'Уровень', v: pr.level },
+{ k: 'Stars', v: wl.st ?? pr.stars }, { k: 'Узы', v: (wl.uz ?? pr.uzy) + (wl.ub ? ', купленных ' + wl.ub : '') }, { k: 'Уровень', v: pr.level },
 { k: 'В игре с', v: pr.since ? date(pr.since) + ', ' + pl(days, 'день', 'дня', 'дней') : 'нет данных' },
 { k: 'Дней подряд', v: pr.streak + ', лучшая серия ' + pr.best },
 { k: 'Угадано', v: pr.won + ' из ' + pr.played + (pr.played ? ', ' + Math.round(pr.won / pr.played * 100) + '%' : '') },
