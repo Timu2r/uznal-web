@@ -120,7 +120,6 @@
 <sc-if value="{{introOn}}" hint-placeholder-val="{{false}}">
 <div class="gpi {{introCls}}" aria-hidden="true">
 <sc-if value="{{picOn}}" hint-placeholder-val="{{false}}"><img class="gpib" src="{{pic}}" alt="" referrerpolicy="no-referrer"><img class="gpii" src="{{pic}}" alt="" referrerpolicy="no-referrer"></sc-if>
-<div class="gpil"><span>{{roundLabel}}</span><small>{{roundSub}}</small></div>
 <div class="gpibar"><i></i></div>
 </div>
 </sc-if>
@@ -278,7 +277,7 @@ im.src = src;
 // начало раунда: «Раунд N», снимок на весь экран, потом он уезжает в окошко над картой
 intro() {
 const t = (ms, f) => { (this.it = this.it || []).push(setTimeout(() => { if (!this.gone) f(); }, ms)); };
-const w = Math.max(0, 850 - (Date.now() - this.born));
+const w = UZ.introLeft ? UZ.introLeft() : 0;
 this.setState({ intro: 'l', mini: 'hid' });
 t(w, () => { this.setState({ intro: 'p' }); UZ.vibrate && UZ.vibrate('light'); });
 t(w + 2600, () => this.setState({ intro: 'f', mini: 'pop' }));

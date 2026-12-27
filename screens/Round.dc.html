@@ -120,7 +120,7 @@ meme(0);
 }
 this.iv = setInterval(() => {
 const s = this.state;
-if (s.phase !== 'guess' || s.loading) return;
+if (s.phase !== 'guess' || s.loading || UZ.introOn()) return;
 if (s.left > 1) return this.setState({ left: s.left - 1 });
 if (s.step < 5) this.setState({ step: s.step + 1, left: this.sp });
 }, 1000);

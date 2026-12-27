@@ -163,6 +163,8 @@ componentWillUnmount() {
 this.gone = true; window.removeEventListener('pointerdown', this.volAway, true); clearInterval(this.iv); UZ.stop(); }
 // таймер раунда стартует только когда звук реально пошёл
 begin(preview) {
+if (this.gone) return;
+if (UZ.introOn()) { setTimeout(() => this.begin(preview), 120); return; }
 if (!preview) { this.setState({ loading: false, playing: true }); return; }
 UZ.play(preview, 20, () => this.setState({ playing: false }), () => this.setState({ loading: false, playing: true }), () => this.setState({ loading: false, playing: false }));
 }

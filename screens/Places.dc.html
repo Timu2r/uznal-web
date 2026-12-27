@@ -205,7 +205,7 @@ const warm = document.getElementById('uz-warm');
 if (warm) setTimeout(() => warm.remove(), 3000);
 this.iv = setInterval(() => {
 const s = this.state;
-if (s.view === 'done' || s.view === 'final' || s.loading) return;
+if (s.view === 'done' || s.view === 'final' || s.loading || UZ.introOn()) return;
 if (s.t <= 1) { this.finish(); return; }
 this.setState({ t: s.t - 1 });
 }, 1000);
