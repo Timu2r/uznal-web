@@ -7,7 +7,7 @@ const sharp = createRequire('/tmp/sharp/')('sharp');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const load = async (u) => { for (let i = 0; i < 4; i++) { try { const r = await fetch(u, { headers: { 'user-agent': 'uznal-game/1.0 (https://github.com/Timu2r/uznal-web)' } }); if (r.ok && /image/.test(r.headers.get('content-type') || '')) return Buffer.from(await r.arrayBuffer()); } catch (e) {} await sleep(800 * (i + 1)); } return null; };
 const id = (u) => createHash('sha1').update(u).digest('hex').slice(0, 12);
-const src = (u) => /Special:FilePath/.test(u) ? u + '?width=256' : u + '/revision/latest/scale-to-width-down/256';
+const src = (u) => !/fandom\.com|wikia\.nocookie/.test(u) ? u : /Special:FilePath/.test(u) ? u + '?width=256' : u + '/revision/latest/scale-to-width-down/256';
 const j = JSON.parse(readFileSync('guess.json', 'utf8'));
 mkdirSync('gi', { recursive: true });
 let bad = 0, all = 0;

@@ -57,7 +57,7 @@ const q = urls.slice();
 await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await one(q.shift()); }));
 if (bad > urls.length * 0.1) throw new Error('не скачалось слишком много: ' + bad);
 // место без снимка в игру не попадает
-j.places = j.places.map((p) => [p[0], p[1], p[2], p[3], p[4].map((u) => (/^https/.test(u) ? seen.get(u) : u)).filter(Boolean)]).filter((p) => p[4].length);
+j.places = j.places.map((p) => [p[0], p[1], p[2], p[3], p[4].map((u) => (/^https/.test(u) ? seen.get(u) : u)).filter(Boolean), ...p.slice(5)]).filter((p) => p[4].length);
 for (const p of j.places) for (const u of p[4]) used.add(u.slice(3));
 for (const f of readdirSync('gp')) if (!used.has(f)) { rmSync('gp/' + f, { recursive: true }); delete src[f]; }
 writeFileSync('gp/sources.json', JSON.stringify(src, null, 1));
