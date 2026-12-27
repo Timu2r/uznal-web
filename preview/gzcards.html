@@ -16,7 +16,7 @@ h1 span{color:#2DD4BF}
 .a i{position:absolute;display:block}
 .a img{display:block;width:100%;height:100%;object-fit:contain}
 /* 1: один крупный, уходит за край */
-.v1 .a i:first-child{width:150px;height:150px;right:-34px;top:-26px;transform:rotate(-14deg)}
+.v1 .a i:first-child{width:150px;height:150px;right:-34px;top:-26px;transform:rotate(var(--r,-14deg))}
 .v1 .a i:not(:first-child){display:none}
 .v1 .a img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 .v1 .c .a i:first-child{width:112px;height:132px;right:-6px;top:0;transform:none;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
@@ -47,7 +47,7 @@ const L = { dota2: 'c', genshin: 'c', f1: 'p' };
 fetch('../guess.json').then((r) => r.json()).then((d) => {
   document.getElementById('g').innerHTML = ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'freefire', 'standoff2', 'fortnite', 'rust', 'f1'].map((k) => {
     const it = d[k].items, im = H[k].map((n) => it.find((x) => x.en === n || x.n === n)).filter(Boolean).map((x) => x.img);
-    return `<div class="t ${L[k] || 'w'}" style="background:${BG[k]}"><span class="a">${im.map((s) => `<i style="--s:${k === 'dota2' ? 1.8 : 1}"><img src="../${s}" alt=""></i>`).join('')}</span><span class="n"><b>${d[k].name}</b><s>${it.length}</s></span></div>`;
+    return `<div class="t ${L[k] || 'w'}" style="background:${BG[k]}"><span class="a">${im.map((s) => `<i style="--s:${k === 'dota2' ? 1.8 : 1};--r:${k === 'rust' || k === 'fortnite' ? '40deg' : '-14deg'}"><img src="../${s}" alt=""></i>`).join('')}</span><span class="n"><b>${d[k].name}</b><s>${it.length} ${{ персонажа: 'персонажей', героя: 'героев', пилота: 'пилотов' }[d[k].what] || 'стволов'}</s></span></div>`;
   }).join('');
 });
 </script></body></html>
