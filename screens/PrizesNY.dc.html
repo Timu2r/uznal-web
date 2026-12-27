@@ -30,6 +30,7 @@ button{font-family:inherit}
 <sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
 <div style="flex:none;width:110px;height:128px;box-sizing:border-box;border-radius:22px;background:{{c.bg}};box-shadow:{{c.glow}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;isolation:isolate;overflow:hidden">
 <img src="{{c.pat}}" alt="" style="display:{{c.dPat}};position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover">
+<div style="display:{{c.dCap}};position:absolute;left:5px;right:5px;bottom:0;height:46px;align-items:center;justify-content:center;font-size:13px;font-weight:600;text-align:center;line-height:1.15">{{c.name}}</div>
 <img src="{{c.full}}" alt="" style="display:{{c.dFull}};position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <div style="display:{{c.dFull}};position:absolute;left:0;right:0;bottom:0;padding:22px 6px 9px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72));font-size:13px;font-weight:600;text-align:center;line-height:1.15">{{c.name}}</div>
 <img src="{{c.img}}" alt="" style="display:{{c.dImg}};width:42px;height:42px">
@@ -84,7 +85,7 @@ button{font-family:inherit}
 <div onClick="{{close}}" style="position:absolute;inset:0;background:rgba(5,6,7,.95);display:flex;align-items:center;justify-content:center;padding:24px">
 <div style="width:100%;border-radius:26px;background:{{win.panel}};padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
 <div style="font-size:15px;font-weight:600;color:#98989F;">Тебе выпало</div>
-<div style="width:120px;height:120px;border-radius:26px;background:{{win.bg}};display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden"><img src="{{win.pat}}" alt="" style="display:{{win.dPat}};position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><span style="display:{{win.dRing}};width:84px;height:84px;border-radius:50%;background:{{win.ring}};padding:6px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#0F2E2A"></span></span><span style="display:{{win.dBan}};width:104px;height:52px;border-radius:12px;background:{{win.banBg}}"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
+<div style="width:120px;height:120px;border-radius:26px;background:{{win.bg}};display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden"><img src="{{win.pat}}" alt="" style="display:{{win.dPat}};position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:top"><img src="{{win.full}}" alt="" style="display:{{win.dFull}};width:100%;height:100%;object-fit:cover"><img src="{{win.img}}" alt="" style="display:{{win.dImg}};width:64px;height:64px"><span style="display:{{win.dRing}};width:84px;height:84px;border-radius:50%;background:{{win.ring}};padding:6px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#0F2E2A"></span></span><span style="display:{{win.dBan}};width:104px;height:52px;border-radius:12px;background:{{win.banBg}}"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{win.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{win.dIcon}}"><path d="{{win.icon}}"/></svg></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{win.name}}</div>
 <div style="font-size:12px;font-weight:600;color:{{win.pillColor}};background:{{win.pillBg}};border-radius:999px;padding:5px 11px">{{win.rarity}}</div>
 <button style="margin-top:8px;width:100%;height:52px;border-radius:26px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{win.cta}}</button>
@@ -184,6 +185,7 @@ return { ...(KIND[k] || vary(k, nm) || { name: k, cta: 'Забрать', icon: '
 return list;
 }
 componentDidMount() {
+for (const k of ['uz1', 'uz3', 'hint1', 'hint3', 'ice1', 'star', 'prem']) { const i = new Image(); i.src = './pz/' + k + '.webp'; }
 this.v0 = 0.05; this.last = 0;
 if (UZ.eco) { this.unsub = UZ.eco.on(() => { if (!this.state.spinning && !this.state.done && !this.state.wait) { this.L = this.prizes(); this.setState({ balance: UZ.eco.uz }); } }); UZ.eco.refresh(); }
 if (!this.startIdle()) this.raf = requestAnimationFrame((n) => this.loop(n));
@@ -258,10 +260,10 @@ const G = UZ.C.NFT_GIFTS;
 const rgba = (h, a) => 'rgba(' + [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)).join(',') + ',' + a + ')';
 // плитка: фон своей редкости; Stars и Premium с настоящими значками, NFT во всю плитку
 const deco = (p, gi, big) => {
-const g = p.nft ? G[gi % G.length] : null;
+const g = p.nft ? G[gi % G.length] : null, art = window.uzPrizeArt ? window.uzPrizeArt(p) : "";
 const plain = (p.rarity || 'Обычный') === 'Обычный';
-return { ...p, pat: window.uzPrizePat ? window.uzPrizePat(p) : "", dPat: g || !window.uzPrizePat ? "none" : "block", name: g ? 'NFT-подарок' : p.name, bg: plain ? '#2C2C2E' : 'linear-gradient(160deg,' + rgba(p.color, 0.42) + ',' + rgba(p.color, 0.12) + ')',
-full: g ? UZ.C.nftImg(g[1], big ? 'large' : 'medium') : '', img: p.img || '', dFull: g ? 'block' : 'none', dImg: !g && p.img ? 'block' : 'none', dIcon: !g && !p.img && p.icon ? 'block' : 'none', dName: g ? 'none' : 'block',
+return { ...p, pat: art, dPat: art ? "block" : "none", dCap: art ? "flex" : "none", name: g ? 'NFT-подарок' : p.name, bg: plain ? '#2C2C2E' : 'linear-gradient(160deg,' + rgba(p.color, 0.42) + ',' + rgba(p.color, 0.12) + ')',
+full: g ? UZ.C.nftImg(g[1], big ? 'large' : 'medium') : '', img: p.img || '', dFull: g ? 'block' : 'none', dImg: !g && !art && p.img ? 'block' : 'none', dIcon: !g && !art && !p.img && p.icon ? 'block' : 'none', dName: g || art ? 'none' : 'block',
 dRing: p.ring ? 'block' : 'none', ring: p.ring || 'transparent', dBan: p.bannerBg ? 'block' : 'none', banBg: p.bannerBg || 'transparent' };
 };
 const reel = Array.from({ length: 92 }, (_, i) => {
@@ -284,7 +286,7 @@ btnLabel: s.spinning || s.wait ? 'Крутится…' : (s.balance >= price ? '
 sub: 'Узы дают в конце сезона: ' + rate + ' очков = 1 уз. Купить их нельзя.',
 freeText: s.err ? s.err : (UZ.eco && UZ.eco.w ? 'Сезон закончится через ' + UZ.eco.left() + ', очки станут узами' : (UZ.eco && !UZ.eco.ok ? 'Загружаю баланс…' : 'Рулетка работает в Telegram')),
 btnBg: can ? accent : '#2C2C2E', btnColor: can ? '#062B26' : '#8E8E93',
-showWin: s.done, win: (() => { const p = list[s.pick]; const plain = (p.rarity || 'Обычный') === 'Обычный'; const d = Object.assign(deco(p, s.nft || 0, true), { panel: plain ? '#1C1C1E' : 'radial-gradient(120% 80% at 50% 0%,' + rgba(p.color, 0.38) + ',rgba(18,22,24,0) 70%),#1C1C1E', pillBg: plain ? '#3A3A3C' : p.color, pillColor: plain ? '#D1D1D6' : 'rgba(120,120,128,.24)' }); return p.stars && !p.fix ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
+showWin: s.done, win: (() => { const p = list[s.pick]; const plain = (p.rarity || 'Обычный') === 'Обычный'; const d = Object.assign(deco(p, s.nft || 0, true), { panel: plain ? '#1C1C1E' : 'radial-gradient(120% 80% at 50% 0%,' + rgba(p.color, 0.38) + ',rgba(18,22,24,0) 70%),#1C1C1E', pillBg: plain ? '#3A3A3C' : p.color, pillColor: plain ? '#D1D1D6' : p.rarity === 'Легендарный' ? '#1C1600' : '#FFFFFF' }); return p.stars && !p.fix ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
 starImg: UZ.C.TG_STAR, premImg: UZ.C.TG_PREMIUM,
 starFloat: [[62, -6, 46, 1, 4.2, 0], [84, 30, 22, .8, 3.6, -1], [44, 8, 16, .55, 5, -2], [74, 62, 14, .45, 4.6, -.5], [92, -8, 12, .4, 3.2, -1.5], [34, 40, 10, .3, 5.4, -2.5]].map(([x, y, s2, o, d, dl]) => ({ x, y, s: s2, o, d, dl, ps: (UZ.weakDevice && UZ.weakDevice()) ? 'paused' : 'running' })),
 premFloat: [[60, -6, 48, 1, 4.4, -.6], [86, 34, 20, .75, 3.8, -1.2], [42, 6, 15, .5, 5.2, -2], [72, 64, 13, .45, 4.4, 0], [93, -6, 11, .4, 3.4, -1.7], [32, 42, 10, .3, 5.6, -2.8]].map(([x, y, s2, o, d, dl]) => ({ x, y, s: s2, o, d, dl, ps: (UZ.weakDevice && UZ.weakDevice()) ? 'paused' : 'running' })),
