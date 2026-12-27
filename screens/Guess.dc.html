@@ -30,10 +30,10 @@
 .gzsug button{width:100%;display:flex;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:14px;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .gzsug button:active{background:rgba(255,255,255,.08)}
 .gzsug img{width:38px;height:38px;object-fit:contain;flex:none}
-.gzpk{flex:none;height:46%;min-height:180px;max-height:calc(100% - 150px);display:flex;flex-direction:column;margin:0 -20px -20px;padding:4px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.gzpk{flex:none;height:46%;min-height:154px;box-sizing:border-box;max-height:calc(100% - 110px);display:flex;flex-direction:column;margin:0 -20px -20px;padding:4px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
 .gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
 .gzchips::-webkit-scrollbar{display:none}
-.gzgrab{flex:none;height:22px;margin:0 -14px 4px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
+.gzgrab{position:relative;z-index:2;flex:none;height:38px;margin:-16px -14px 4px;padding-top:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
 .gzgrab i{width:40px;height:5px;border-radius:3px;background:#48484A}
 .gzchip{flex:none;height:30px;padding:0 12px;border-radius:15px;border:0;background:#2C2C2E;color:#D1D1D6;font-family:'Exo 2',sans-serif;font-style:italic;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
 .gzchip.on{background:#2DD4BF;color:#062B26}
@@ -140,14 +140,16 @@ this.setState({ data: d });
 });
 }
 componentWillUnmount() { this.gone = true; }
-get pkH() { if (this._pkH) return this._pkH; let h = 0; try { h = Number(localStorage.getItem('uz_gz_h')) || 0; } catch (x) {} return (this._pkH = h >= 180 ? h + 'px' : '46%'); }
+get pkH() { if (this._pkH) return this._pkH; let h = 0; try { h = Number(localStorage.getItem('uz_gz_h')) || 0; } catch (x) {} return (this._pkH = h >= 154 ? h + 'px' : '46%'); }
 set pkH(v) { this._pkH = v; }
 componentDidRender(root) {
 const pk = root && root.querySelector('#uz-gz-pk'), gb = root && root.querySelector('#uz-gz-grab');
 if (gb && !gb._uzD) { gb._uzD = 1; let y0 = 0, h0 = 0, on = false;
-const box = () => pk.parentElement.getBoundingClientRect().height;
-gb.addEventListener('pointerdown', (e) => { on = true; y0 = e.clientY; h0 = pk.getBoundingClientRect().height; try { gb.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
-gb.addEventListener('pointermove', (e) => { if (!on) return; const h = Math.max(180, Math.min(box() - 150, h0 + (y0 - e.clientY))); pk.style.height = h + 'px'; });
+// вверх панель идёт до первого ряда ответов: он остаётся виден целиком; вниз остаются поиск и фильтры
+const LO = 154, top = () => { const l = root.querySelector('#uz-gz-list'), hd = l.querySelector('.gzhead'), rw = l.querySelector('.gzrow'); return root.getBoundingClientRect().bottom - (l.getBoundingClientRect().top + hd.offsetHeight + 6 + (rw ? rw.offsetHeight : 48) + 8); };
+let hi = 0;
+gb.addEventListener('pointerdown', (e) => { on = true; y0 = e.clientY; h0 = pk.getBoundingClientRect().height; hi = Math.max(LO, top()); try { gb.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+gb.addEventListener('pointermove', (e) => { if (!on) return; const h = Math.max(LO, Math.min(hi, h0 + (y0 - e.clientY))); pk.style.height = h + 'px'; });
 const up = () => { if (!on) return; on = false; const h = Math.round(pk.getBoundingClientRect().height); this.pkH = h + 'px'; try { localStorage.setItem('uz_gz_h', String(h)); } catch (x) {} };
 gb.addEventListener('pointerup', up); gb.addEventListener('pointercancel', up); }
 if (root) root.querySelectorAll('img').forEach((i) => { if (!i._uzE) { i._uzE = 1; i.addEventListener('error', () => { i.style.visibility = 'hidden'; }); } });
@@ -212,7 +214,7 @@ onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
 over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 160) } : { n: '', img: '' },
 verdict: s.won ? 'Угадал за ' + pl(s.tried.length, 'попытку', 'попытки', 'попыток') : 'Правильный ответ', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
-exit: () => UZ.go(UZ.session ? 'Main' : 'Guess', {}),
+exit: () => UZ.back(),
 next: () => UZ.next('Guess', { game: this.mix ? 'all' : this.g })
 };
 }

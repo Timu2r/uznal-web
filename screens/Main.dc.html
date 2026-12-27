@@ -256,7 +256,7 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.navPos = UZ.navFrom(0); if (this.navPos !== 0) setTimeout(() => { this.navPos = 0; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { ma: UZ.C.mainArtNow(), step: 0, sheet: null, panel: null, remind: UZ.s.remindBattle }; if ((UZ.params || {}).wordle) { const lg = UZ.s.wordleLang || 'ru'; Object.assign(this.state, { wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } if ((UZ.params || {}).battle) { this.state.battle = { m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 }; setTimeout(() => { this.offArt = UZ.C.onArt((x) => this.setState({ art: x })); }, 0); } }
+constructor(props) { super(props); this.navPos = UZ.navFrom(0); if (this.navPos !== 0) setTimeout(() => { this.navPos = 0; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { ma: UZ.C.mainArtNow(), step: 0, sheet: null, panel: null, remind: UZ.s.remindBattle }; if ((UZ.params || {}).sheet) this.state.sheet = UZ.params.sheet; if ((UZ.params || {}).wordle) { const lg = UZ.s.wordleLang || 'ru'; Object.assign(this.state, { wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } if ((UZ.params || {}).battle) { this.state.battle = { m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 }; setTimeout(() => { this.offArt = UZ.C.onArt((x) => this.setState({ art: x })); }, 0); } }
 componentDidMount() {
 UZ.C.mainArt().then((m) => { if (m && !this.gone && !this.state.ma) this.setState({ ma: m }); });
 this.offH = UZ.B.onHist(() => { const k = UZ.B.waiting().map((r) => r.k + UZ.B.shownOp(r).length).join(); if (k !== this.hk) { this.hk = k; this.forceUpdate(); } });
@@ -348,7 +348,7 @@ G('places', 'Где ты?', 'Место по панораме', 'PlacesSetup'),
 G('wordle', 'Вордли', 'Слово из 5 букв', 'Wordle', { open: (e) => { if (e && e.preventDefault) e.preventDefault(); const lg = UZ.s.wordleLang || 'ru'; this.setState({ wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } })
 ];
 const sh = s.sheet ? sheets[s.sheet] : sheets.music;
-const sheet = { vin: false, ...TL[s.sheet || 'games'], ...sh, options: sh.options.map((o, oi) => ({ line: oi ? 'rgba(84,84,88,.6)' : 'transparent', name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ.go(o[2], { mode: s.sheet }); } })) };
+const sheet = { vin: false, ...TL[s.sheet || 'games'], ...sh, options: sh.options.map((o, oi) => ({ line: oi ? 'rgba(84,84,88,.6)' : 'transparent', name: o[0], sub: o[1], href: P(o[2]), icon: o[3], color: sh.color, go: (e) => { e.preventDefault(); UZ.session = null; UZ._sheet = s.sheet; UZ.go(o[2], { mode: s.sheet }); } })) };
 const items = [['Играть', ny ? 'MainNY.dc.html' : 'Main.dc.html', IC.home], ['Рейтинг', P('Top'), IC.trophy], ['Магазин', P('Shop'), IC.bag], ['Профиль', P('Profile'), IC.user]];
 const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], color: i === 0 ? accent : '#B9C2C4', iosBg: i === 0 ? 'rgba(255,255,255,.12)' : 'transparent', mdBg: i === 0 ? '#0F2E2A' : 'transparent' }));
 const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];

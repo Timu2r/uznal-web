@@ -315,7 +315,7 @@ btnLabel: s.pin ? 'Ответить' : 'Поставь метку на карт�
 guess: () => { if (s.pin) this.finish(); },
 placeName: sp ? sp.name : '', distText: s.pin ? 'Мимо на ' + far : 'Метки не было', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.gmap.zoomOut(),
-exit: () => { if (UZ.session || this.fix) UZ.go('Main'); else UZ.go('GamePlaces', {}); },
+exit: () => UZ.back(),
 next: () => UZ.next('GamePlaces', { game: this.game || 'all' }),
 introOn: !!s.intro, introCls: s.intro || '', miniCls: s.intro ? 'hid' : (s.mini === 'pop' ? 'pop' : ''), roundLabel: this.round ? 'Раунд ' + this.round : 'Поехали', roundSub: m ? m.n : '',
 big: s.big, bigSrc: sp ? sp.img : '', bigH: (window.innerWidth || 390) > (window.innerHeight || 800) ? '100%' : '62%',
