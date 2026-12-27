@@ -21,7 +21,7 @@ for (const m of j.maps) {
     const s = () => sharp(b, { limitInputPixels: false });
     const meta = await s().metadata();
     console.log('карта', m.n, meta.width + 'x' + meta.height);
-    if (meta.width < 1500) throw new Error('вместо карты заглушка: ' + m.n);
+    if (meta.width < (['cs2', 'valorant'].includes(m.g) ? 900 : 1500)) throw new Error('вместо карты заглушка: ' + m.n);
     await s().resize({ width: 2048, withoutEnlargement: true }).webp({ quality: 80 }).toFile('gp/' + f);
     if (big) {
       // крупный план плитками: уровень 1 в полном размере, 2 и 3 вдвое и вчетверо мельче

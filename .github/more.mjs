@@ -67,9 +67,10 @@ if (what === 'guess') {
     const S0 = (await get(`${F}drivers/${id}/seasons.json?limit=100`))?.MRData?.SeasonTable?.Seasons?.map((x) => Number(x.season)) || []; await sleep(1100);
     const c = CN[r.d.nationality]; if (!S0.length || !c) { console.log('пропуск F1', id, r.d.nationality, S0.length); continue; }
     const last = Math.max(...S0), tt = [...r.t].sort((p, q) => q[1] - p[1]).slice(0, 2).map((x) => x[0]);
-    const code = r.d.familyName.normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(), [dir, cols] = [c[1][0], c[1].slice(1).split(',')], k = 200 / cols.length;
-    const f = 'gi/f1-' + id.replace(/[^a-z0-9_]/gi, '') + '.svg';
-    writeFileSync(f, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><clipPath id="c"><rect x="8" y="8" width="184" height="184" rx="30"/></clipPath></defs><g clip-path="url(#c)">${cols.map((x, i) => `<rect ${dir === 'h' ? `x="0" y="${(i * k).toFixed(1)}" width="200" height="${(k + 1).toFixed(1)}"` : `y="0" x="${(i * k).toFixed(1)}" height="200" width="${(k + 1).toFixed(1)}"`} fill="${x}"/>`).join('')}<path d="M0 104L200 88V150L0 166Z" fill="#0B0D0E"/></g><text x="100" y="146" transform="rotate(-4.5 100 127)" font-family="Exo 2,Arial Black,Arial,sans-serif" font-style="italic" font-weight="900" font-size="52" text-anchor="middle" fill="#FFFFFF">${code}</text></svg>`);
+    const [dir, cols] = [c[1][0], c[1].slice(1).split(',')], f = 'gi/f1h-' + id.replace(/[^a-z0-9_]/gi, '') + '.svg', num = r.d.permanentNumber || '', hh = [...id].reduce((q, z) => (q * 31 + z.charCodeAt(0)) >>> 0, 7), sw = hh % 3;
+    // свой рисунок: шлем в цветах флага, узор и номер у каждого свои
+    const band = cols.map((x, i) => (sw === 0 ? `<path d="M${20 + i * 22} 200 L${70 + i * 22} 0 h24 L${44 + i * 22} 200z" fill="${x}"/>` : sw === 1 ? `<path d="M0 ${22 + i * 15} Q100 ${-8 + i * 15} 200 ${40 + i * 15} v17 Q100 ${9 + i * 15} 0 ${39 + i * 15}z" fill="${x}"/>` : `<path d="M${100 - i * 16} 0 L${128 - i * 16} 0 L${70 - i * 16} 200 L${42 - i * 16} 200z M0 ${146 + i * 12} h200 v12 h-200z" fill="${x}"/>`)).join('');
+    writeFileSync(f, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><clipPath id="c"><path d="M22 116C18 62 52 24 104 24c50 0 80 34 82 78 1 14-2 24-6 32l-4 26c-1 8-7 13-15 13H62c-10 0-17-5-21-14z"/></clipPath><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B7C8A"/><stop offset=".45" stop-color="#16232A"/><stop offset="1" stop-color="#05090B"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><g clip-path="url(#c)"><rect width="200" height="200" fill="${sw === 1 ? cols[cols.length - 1] === '#FFFFFF' ? '#1E2A38' : '#F2F2F4' : '#1B1D22'}"/>${band}<rect width="200" height="200" fill="url(#s)"/></g><path d="M96 74h84c5 8 7 18 6 28l-3 22c-26 6-58 5-84-3-9-3-14-9-14-18V86c0-7 4-12 11-12z" fill="#0A0D10"/><path d="M99 80h77c3 7 5 15 4 23l-2 16c-24 5-52 4-75-3-7-2-10-6-10-12V87c0-4 2-7 6-7z" fill="url(#v)"/><path d="M104 86h34l-10 22-26-4z" fill="#fff" opacity=".22"/><path d="M128 142h44l-3 16h-38z" fill="#0A0D10" opacity=".75"/>${num ? `<text x="60" y="118" text-anchor="middle" font-family="'Exo 2',Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#fff" stroke="#0A0D10" stroke-width="7" paint-order="stroke">${num}</text>` : ''}</svg>`);
     items.push({ n: RU[id] || `${r.d.givenName} ${r.d.familyName}`, en: `${r.d.givenName} ${r.d.familyName}`, v: [c[0], tt, champ.filter((x) => x.id === id && x.y < year).length, r.w, Math.min(...S0), last >= year ? year : last], img: f });
   }
   const top = (x) => x.v[2] * 100 + x.v[3] + (x.v[5] >= year ? 500 : 0); items.sort((p, q) => top(q) - top(p));
@@ -79,33 +80,36 @@ if (what === 'guess') {
 }
 
 if (what === 'places') {
-  const sharp = createRequire('/tmp/sharp/')('sharp');
   const j = JSON.parse(readFileSync('gplaces.json', 'utf8'));
-  const PH = JSON.parse(readFileSync('.github/f1-photos.json', 'utf8')); // снимки отобраны вручную
-  const cm = (q) => get('https://commons.wikimedia.org/w/api.php?format=json&' + q);
-  const T = [['Монако', 43.7347, 7.4206, 'Circuit de Monaco Grand Prix'], ['Монца, Италия', 45.6156, 9.2811, 'Autodromo Nazionale Monza Formula One'], ['Сильверстоун, Великобритания', 52.0786, -1.0169, 'Silverstone Circuit Formula One'], ['Спа-Франкоршам, Бельгия', 50.4372, 5.9714, 'Circuit de Spa-Francorchamps Eau Rouge'], ['Сузука, Япония', 34.8431, 136.541, 'Suzuka Circuit Formula One'], ['Интерлагос, Бразилия', -23.7036, -46.6997, 'Autódromo José Carlos Pace Interlagos'], ['Альберт-Парк, Австралия', -37.8497, 144.968, 'Albert Park Circuit Australian Grand Prix'], ['Марина-Бэй, Сингапур', 1.2914, 103.864, 'Marina Bay Street Circuit Singapore Grand Prix'], ['Яс Марина, Абу-Даби', 24.4672, 54.6031, 'Yas Marina Circuit'], ['Сахир, Бахрейн', 26.0325, 50.5106, 'Bahrain International Circuit'], ['Джидда, Саудовская Аравия', 21.6319, 39.1044, 'Jeddah Corniche Circuit'], ['Баку, Азербайджан', 40.3725, 49.8533, 'Baku City Circuit Azerbaijan Grand Prix'], ['Хунгароринг, Венгрия', 47.5789, 19.2486, 'Hungaroring Formula One'], ['Ред Булл Ринг, Австрия', 47.2197, 14.7647, 'Red Bull Ring Spielberg'], ['Зандворт, Нидерланды', 52.3888, 4.5409, 'Circuit Zandvoort Dutch Grand Prix'], ['Барселона, Испания', 41.57, 2.2611, 'Circuit de Barcelona-Catalunya Formula One'], ['Остин, США', 30.1328, -97.6411, 'Circuit of the Americas'], ['Майами, США', 25.9581, -80.2389, 'Miami International Autodrome Grand Prix'], ['Лас-Вегас, США', 36.1147, -115.173, 'Las Vegas Grand Prix Strip Circuit'], ['Монреаль, Канада', 45.5, -73.5228, 'Circuit Gilles Villeneuve'], ['Мехико, Мексика', 19.4042, -99.0907, 'Autódromo Hermanos Rodríguez Grand Prix'], ['Шанхай, Китай', 31.3389, 121.22, 'Shanghai International Circuit'], ['Имола, Италия', 44.3439, 11.7167, 'Autodromo Enzo e Dino Ferrari Imola'], ['Лусаил, Катар', 25.49, 51.4542, 'Lusail International Circuit'], ['Нюрбургринг, Германия', 50.3356, 6.9475, 'Nürburgring Grand Prix track'], ['Хоккенхаймринг, Германия', 49.3278, 8.5658, 'Hockenheimring'], ['Сочи, Россия', 43.4057, 39.9578, 'Sochi Autodrom'], ['Сепанг, Малайзия', 2.7608, 101.738, 'Sepang International Circuit'], ['Истанбул-Парк, Турция', 40.9517, 29.405, 'Istanbul Park Circuit'], ['Портимао, Португалия', 37.227, -8.6267, 'Algarve International Circuit Portimão'], ['Индианаполис, США', 39.795, -86.2347, 'Indianapolis Motor Speedway'], ['Кьялами, ЮАР', -25.9894, 28.0767, 'Kyalami circuit'], ['Поль-Рикар, Франция', 43.2506, 5.7917, 'Circuit Paul Ricard']];
-  mkdirSync('gp', { recursive: true });
-  const id = (u) => createHash('sha1').update(u).digest('hex').slice(0, 12);
-  const load = async (u) => { for (let i = 0; i < 5; i++) { try { const r = await fetch(u, UA); if (r.ok && /image/.test(r.headers.get('content-type') || '')) return Buffer.from(await r.arrayBuffer()); if (r.status === 404) return null; } catch {} await sleep(2500 * (i + 1)); } return null; };
-  // карта мира: снимок NASA (общественное достояние), равнопромежуточная проекция
-  const W = 'gp/m-f1-world.webp';
-  if (!existsSync(W)) for (const f of ['Land shallow topo 2048.jpg', 'Whole world - land and oceans.jpg', 'Blue Marble Next Generation + topography + bathymetry.jpg', 'Land ocean ice 2048.jpg', 'Equirectangular projection SW.jpg']) {
-    const p = Object.values((await cm('action=query&prop=imageinfo&iiprop=url|size&iiurlwidth=2048&titles=' + encodeURIComponent('File:' + f)))?.query?.pages || {})[0]?.imageinfo?.[0]; if (!p || Math.abs(p.width / p.height - 2) > 0.02) { console.log('карта мира: нет', f, p?.width, p?.height); continue; }
-    const b = await load(p.thumburl || p.url); if (!b) continue; await sharp(b).resize({ width: 2048, height: 1024, fit: 'fill' }).modulate({ brightness: 1.15 }).webp({ quality: 82 }).toFile(W); console.log('карта мира', f); break;
+  const drop = new Set(j.maps.map((m, i) => (['f1', 'cs2', 'valorant', 'gta5'].includes(m.g) ? i : -1)).filter((i) => i >= 0));
+  if (drop.size) { const old = j.maps, keep = old.filter((m, i) => !drop.has(i)); j.places = j.places.filter((x) => !drop.has(x[0])).map((x) => [keep.indexOf(old[x[0]]), ...x.slice(1)]); j.maps = keep; }
+  // ---------- PUBG Mobile: крупные места Мирамара, которых не было; координаты сняты с карты, где они подписаны
+  const mm = j.maps.findIndex((m) => m.g === 'pubg' && m.n === 'Мирамар');
+  if (mm >= 0) {
+    const X = [['Лос-Леонес', 0.585, 0.67, 'Miramar-3.jpg'], ['Чумасера', 0.325, 0.65, 'Miramar-5.jpg'], ['Пуэрто-Параисо', 0.76, 0.775, 'Miramar-4.jpg'], ['Тюрьма', 0.15, 0.865, 'Miramar-2.jpg']];
+    const r = await api('pubg', 'action=query&prop=imageinfo&iiprop=url&titles=' + encodeURIComponent(X.map((x) => 'File:' + x[3]).join('|'))), U = new Map(Object.values(r?.query?.pages || {}).map((p) => [p.title.slice(5), clean(p.imageinfo?.[0]?.url)]));
+    for (const [n, x, y, f] of X) if (U.get(f) && !j.places.some((q) => q[0] === mm && q[1] === n)) j.places.push([mm, n, x, y, [U.get(f)]]);
   }
-  if (!existsSync(W)) throw new Error('нет карты мира');
-  j.maps = j.maps.filter((m) => m.g !== 'f1'); const mi = j.maps.push({ g: 'f1', n: 'Весь мир', img: W, w: 2048, h: 1024, km: 0, s: 1, geo: 1 }) - 1;
-  let all = 0;
-  for (const [n, la, lo, q] of T) {
-    const want = PH[n.split(',')[0]]; if (!want) { console.log('нет списка F1', n); continue; }
-    const p = await cm('action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&titles=' + encodeURIComponent(want.map((x) => 'File:' + x).join('|')));
-    const L = Object.values(p?.query?.pages || {}).filter((x) => x.imageinfo?.[0] && /CC|public domain|PD/i.test(x.imageinfo[0].extmetadata?.LicenseShortName?.value || ''));
-    if (L.length < want.length) console.log('не нашлось', n, want.length - L.length);
-    const im = [], cr = [];
-    for (const x of L) { if (im.length >= 5) break; const i = x.imageinfo[0], f = 'gp/f1-' + id(x.title) + '.webp'; if (!existsSync(f)) { const b = await load(i.thumburl || i.url); await sleep(500); if (!b) continue; try { await sharp(b).resize({ width: 1280, height: 1280, fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(f); } catch { continue; } } im.push(f); cr.push(((i.extmetadata?.Artist?.value || 'Викисклад').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Викисклад') + ', ' + i.extmetadata.LicenseShortName.value); console.log(n, '|', f, '|', x.title); }
-    if (im.length) { j.places.push([mi, n, Math.round((lo + 180) / 360 * 1e4) / 1e4, Math.round((90 - la) / 180 * 1e4) / 1e4, im, cr]); all += im.length; } else console.log('нет снимков F1', n);
-    await sleep(600);
+  // ---------- CS2, Valorant, GTA V: интерактивные карты вики на Fandom (CC BY-SA), у точек есть снимки
+  const no = new Set(existsSync('.github/places-skip.txt') ? readFileSync('.github/places-skip.txt', 'utf8').split('\n').map((x) => x.trim()).filter(Boolean) : []);
+  const SRC = [
+    ['cs2', 'counterstrike', { 'Dust 2': 'Dust II', Mirage: 'Mirage', Inferno: 'Inferno', Ancient: 'Ancient', Anubis: 'Anubis', Overpass: 'Overpass', Cache: 'Cache', 'Vertigo Upper': 'Vertigo, верх', 'Vertigo Lower': 'Vertigo, низ' }],
+    ['valorant', 'valorant', { Ascent: 'Ascent', Bind: 'Bind', Haven: 'Haven', Split: 'Split', Icebox: 'Icebox', Breeze: 'Breeze', Fracture: 'Fracture', Pearl: 'Pearl', Lotus: 'Lotus', Sunset: 'Sunset', Abyss: 'Abyss', Corrode: 'Corrode' }],
+    ['gta5', 'gta', { 'GTA V Places of Interest': 'Лос-Сантос и Блэйн' }]
+  ];
+  const JUNK = /orb|dossier|email|radio|loudspeaker|announc|message|laptop|switch|panel|glass|tablet/i;
+  for (const [g, w, L] of SRC) for (const [t, n] of Object.entries(L)) {
+    const r = await api(w, 'action=query&prop=revisions&rvprop=content&rvslots=main&titles=' + encodeURIComponent('Map:' + t)), v = Object.values(r?.query?.pages || {})[0]?.revisions?.[0], c = v?.slots?.main?.['*'] || v?.['*'];
+    if (!c) { console.log('нет карты', w, t); continue; }
+    const f = JSON.parse(c), [[x0, y0], [x1, y1]] = f.mapBounds, seen = new Set();
+    const K = f.markers.filter((k) => { const u = k.popup?.image; if (!u || no.has(u) || seen.has(u) || JUNK.test(k.popup.title || '') || JUNK.test(u)) return false; seen.add(u); return true; });
+    const T = [...new Set(['File:' + f.mapImage.replace(/^File:/, ''), ...K.map((k) => k.popup.image)])], I = new Map();
+    for (const c of chunk(T, 40)) { const q = await api(w, 'action=query&prop=imageinfo&iiprop=url|size&titles=' + encodeURIComponent(c.join('|'))); const nb = new Map((q?.query?.normalized || []).map((z) => [z.to, z.from])); for (const p of Object.values(q?.query?.pages || {})) { const i = p.imageinfo?.[0]; if (i) { I.set(p.title, i); if (nb.has(p.title)) I.set(nb.get(p.title), i); } } await sleep(300); }
+    const mi = I.get(T[0]); if (!mi) { console.log('нет картинки карты', w, t, T[0]); continue; }
+    const m = j.maps.push({ g, n, img: clean(mi.url), w: 2048, h: 2048, km: g === 'gta5' ? 9.6 : 0, s: 1 }) - 1; let k2 = 0;
+    for (const k of K) { const i = I.get(k.popup.image); if (!i || i.width < 900 || i.width < i.height * 1.15) continue; k2++; j.places.push([m, k.popup.title, Math.round((k.position[0] - x0) / (x1 - x0) * 1e4) / 1e4, Math.round((1 - (k.position[1] - y0) / (y1 - y0)) * 1e4) / 1e4, [clean(i.url)]]); }
+    if (k2 < 4) { j.maps.pop(); j.places = j.places.filter((x) => x[0] !== m); }
+    console.log(g, n, 'мест', k2, 'карта', mi.width);
   }
-  const live = new Set(j.places.flatMap((x) => x[4])); for (const f of readdirSync('gp')) if (f.startsWith('f1-') && !live.has('gp/' + f)) rmSync('gp/' + f);
-  writeFileSync('gplaces.json', JSON.stringify(j)); console.log('трасс', j.places.filter((x) => x[0] === mi).length, 'снимков', all);
+  writeFileSync('gplaces.json', JSON.stringify(j));
 }
