@@ -13,18 +13,21 @@
 .gzt:active{transform:scale(.97)}
 .gzt:nth-child(2){animation-delay:.06s}.gzt:nth-child(3){animation-delay:.12s}
 .gzic{position:absolute;left:0;right:0;top:0;height:92px;pointer-events:none}
-.gzic img{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
-.gzic.w img{width:112px;height:56px;right:2px;top:20px}
-.gzic.w img:nth-child(1){transform:rotate(-26deg);z-index:1}
-.gzic.w img:nth-child(2){transform:scaleX(-1) rotate(-26deg)}
-.gzic.c img{width:56px;height:56px;top:16px;border-radius:16px;object-fit:cover;background:rgba(0,0,0,.25);box-shadow:0 0 0 2px rgba(255,255,255,.22);filter:none}
-.gzic.c img:nth-child(1){right:74px;transform:rotate(-9deg) scale(.88)}
-.gzic.c img:nth-child(2){right:40px;top:8px;z-index:1;width:60px;height:60px}
-.gzic.c img:nth-child(3){right:8px;transform:rotate(9deg) scale(.88)}
-.gzic.p img{bottom:0;height:86px;width:auto;max-width:84px;object-position:center bottom}
-.gzic.p img:nth-child(1){right:64px;height:74px}
-.gzic.p img:nth-child(2){right:30px;z-index:1}
-.gzic.p img:nth-child(3){right:-2px;height:74px}
+.gzic .gzi{position:absolute;display:block}
+.gzic .gzi img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+.gzic.w .gzi{width:124px;height:124px;right:0;top:-16px}
+.gzic.w .gzi:nth-child(1){transform:rotate(-30deg);z-index:1}
+.gzic.w .gzi:nth-child(2){transform:scaleX(-1) rotate(-30deg)}
+.gzic.c .gzi{width:58px;height:58px;top:16px;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.3);box-shadow:0 0 0 2px rgba(255,255,255,.22),0 8px 16px rgba(0,0,0,.45)}
+.gzic.c .gzi img{object-fit:cover;transform:scale(var(--s,1));filter:none}
+.gzic.c .gzi:nth-child(1){right:76px;transform:rotate(-9deg) scale(.88)}
+.gzic.c .gzi:nth-child(2){right:40px;top:8px;z-index:1;width:62px;height:62px}
+.gzic.c .gzi:nth-child(3){right:6px;transform:rotate(9deg) scale(.88)}
+.gzic.p .gzi{bottom:-6px;height:92px;width:80px}
+.gzic.p .gzi img{object-position:center bottom}
+.gzic.p .gzi:nth-child(1){right:66px;height:78px}
+.gzic.p .gzi:nth-child(2){right:32px;z-index:1}
+.gzic.p .gzi:nth-child(3){right:-2px;height:78px}
 .gzt::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent)}
 @keyframes gzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .gzhead{flex:none;display:grid;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-size:10px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
@@ -113,7 +116,7 @@ img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
 <sc-if value="{{hasMix}}" hint-placeholder-val="{{true}}"><button onClick="{{mix.pick}}" class="uz-tl uz-mix" style="--a:#0E5A50;--b:#06201D"><span class="ar" aria-hidden="true"><sc-for list="{{mix.sl}}" as="x" hint-placeholder-count="4"><span class="sl it" style="left:{{x.l}};width:{{x.w}};background:{{x.bg}}"><i style="background-image:{{x.i}}"></i></span></sc-for></span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14l4 4-4 4M18 2l4 4-4 4M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg><b>Вперемешку<small>Каждый раунд новая игра</small></b></button></sc-if>
 <sc-for list="{{games}}" as="g" hint-placeholder-count="3">
 <button onClick="{{g.pick}}" class="gzt" style="background:{{g.bg}}">
-<span class="gzic {{g.lay}}" aria-hidden="true"><sc-for list="{{g.icons}}" as="i" hint-placeholder-count="3"><img src="{{i}}" alt="" referrerpolicy="no-referrer" loading="lazy"></sc-for></span>
+<span class="gzic {{g.lay}}" aria-hidden="true"><sc-for list="{{g.icons}}" as="i" hint-placeholder-count="3"><span class="gzi" style="--s:{{g.sc}}"><img src="{{i}}" alt="" referrerpolicy="no-referrer" loading="lazy"></span></sc-for></span>
 <span style="position:absolute;z-index:1;left:14px;right:10px;bottom:12px;display:block"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase">{{g.name}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#E5E5EA">{{g.sub}}</span></span>
 </button>
 </sc-for>
@@ -261,7 +264,7 @@ const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return n + ' ' + (x 
 // у каждой игры свои узнаваемые картинки на карточке: два ствола крест-накрест или три героя
 const HERO = { cs2: ['AK-47', 'AWP'], valorant: ['Vandal', 'Operator'], dota2: ['Pudge', 'Juggernaut', 'Invoker'], gta5: ['Assault Rifle', 'RPG'], genshin: ['Hu Tao', 'Raiden Shogun', 'Zhongli'], pubg: ['M416', 'AWM'], freefire: ['AK', 'AWM'], standoff2: ['AKR', 'AWM'], fortnite: ['Assault Rifle', 'Auto Shotgun'], rust: ['Assault Rifle', 'Bolt Action Rifle'], f1: ['Lewis Hamilton', 'Max Verstappen', 'Charles Leclerc'] };
 const keys = d ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'freefire', 'standoff2', 'fortnite', 'rust', 'f1'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
-const games = keys.map((k) => ({ name: d[k].name, sub: pl(d[k].items.length, ...({ персонажа: ['персонаж', 'персонажа', 'персонажей'], героя: ['герой', 'героя', 'героев'], пилота: ['пилот', 'пилота', 'пилотов'] }[d[k].what] || ['ствол', 'ствола', 'стволов'])), bg: BG[k], lay: { dota2: 'c', genshin: 'c', f1: 'p' }[k] || 'w', icons: ((l) => (l.length ? l : d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 2)).map((x) => this.pic(x.img, 160)))((HERO[k] || []).map((n) => d[k].items.find((x) => x.en === n || x.n === n)).filter(Boolean)), pick: () => UZ.go('Guess', { game: k }) }));
+const games = keys.map((k) => ({ name: d[k].name, sub: pl(d[k].items.length, ...({ персонажа: ['персонаж', 'персонажа', 'персонажей'], героя: ['герой', 'героя', 'героев'], пилота: ['пилот', 'пилота', 'пилотов'] }[d[k].what] || ['ствол', 'ствола', 'стволов'])), bg: BG[k], lay: { dota2: 'c', genshin: 'c', f1: 'p' }[k] || 'w', sc: k === 'dota2' ? 1.8 : 1, icons: ((l) => (l.length ? l : d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 2)).map((x) => this.pic(x.img, 160)))((HERO[k] || []).map((n) => d[k].items.find((x) => x.en === n || x.n === n)).filter(Boolean)), pick: () => UZ.go('Guess', { game: k }) }));
 const one = (k, n) => { const l = d && d[k] ? d[k].items : null; return l ? "url('" + this.pic((l.find((x) => x.en === n || x.n === n) || l[0]).img, 160) + "')" : 'none'; };
 const mix = { pick: () => UZ.go('Guess', { game: 'all' }), sl: ((l) => l.map(([i, bg], k) => { const w = 46 / l.length; return { l: 54 + k * w + '%', w: 'calc(' + (w + (k === l.length - 1 ? 12 : 0)) + '% - 2.5px)', i, bg }; }))([[one('cs2', 'AK-47'), 'linear-gradient(160deg,#B4741A,#3A2208)'], [one('genshin', 'Amber'), 'linear-gradient(160deg,#2A7C9C,#0D2B38)'], [one('dota2', 'Juggernaut'), 'linear-gradient(160deg,#A03A26,#34100A)'], [one('f1', 'Max Verstappen'), 'linear-gradient(160deg,#2B4FB8,#0E1A3E)']]) };
 const q = this.norm(s.query), items = set ? set.items : [];
