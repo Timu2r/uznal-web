@@ -63,9 +63,11 @@
     }
     s.buysDone = done.slice(0, 80);
     // новый сезон: очки сезона с нуля (с сервера, если уже играл в нём на другом устройстве)
-    if (w.season && s.sn !== w.season.n) {
-      const had = num(s.points), was = s.sn;
-      s.sn = w.season.n; s.points = num(w.sp); ch = true;
+    // rv: сервер обнулил очки сезона (например, исправление), телефон тоже берёт очки с сервера
+    const rv = (w.season && w.season.rv) || 0;
+    if (w.season && (s.sn !== w.season.n || (s.srv || 0) !== rv)) {
+      const had = num(s.points), was = s.sn === w.season.n ? 0 : s.sn;
+      s.sn = w.season.n; s.srv = rv; s.points = num(w.sp); ch = true;
       if (was && w.last && w.last.n === was && w.last.uz) setTimeout(() => toast('Сезон ' + was + ' закончился: ' + w.last.sp + ' очков стали ' + w.last.uz + ' уз' + (w.last.place ? ', ты ' + w.last.place + '-й' : '')), 600);
       else if (!was && had && !w.mig) { /* очки уже были переведены на другом устройстве */ }
     }
