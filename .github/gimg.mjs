@@ -6,6 +6,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 const sharp = createRequire('/tmp/sharp/')('sharp');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const load = async (u) => { for (let i = 0; i < 5; i++) { try { const r = await fetch(u, { headers: { 'user-agent': 'uznal-game/1.0 (https://github.com/Timu2r/uznal-web)' } }); if (r.ok && /image/.test(r.headers.get('content-type') || '')) return Buffer.from(await r.arrayBuffer()); if (r.status === 404) return null; } catch {} await sleep(2500 * (i + 1)); } return null; };
+// картинки русской вики: адрес с пометкой #ru
+const at = (u, q) => { const [b, l] = u.split('#'), x = b + '/revision/latest' + q; return l ? x + (q.includes('?') ? '&' : '?') + 'path-prefix=' + l : x; };
 const id = (u) => createHash('sha1').update(u).digest('hex').slice(0, 12);
 const j = JSON.parse(readFileSync('gplaces.json', 'utf8'));
 const src = existsSync('gp/sources.json') ? JSON.parse(readFileSync('gp/sources.json', 'utf8')) : {};
@@ -16,13 +18,13 @@ for (const m of j.maps) {
   if (!/^https/.test(m.img)) { used.add(m.img.slice(3)); if (m.t) used.add(m.t.slice(3)); continue; }
   const u = m.img, f = 'm-' + id(u) + '.webp', dir = 't-' + id(u), big = m.g === 'genshin';
   if (!existsSync('gp/' + f) || (big && !existsSync('gp/' + dir))) {
-    const b = await load(u + '/revision/latest?format=original');
+    const b = await load(at(u, '?format=original'));
     if (!b) throw new Error('карта не скачалась: ' + m.n);
     const s = () => sharp(b, { limitInputPixels: false });
     const meta = await s().metadata();
     console.log('карта', m.n, meta.width + 'x' + meta.height);
-    if (meta.width < (['cs2', 'valorant'].includes(m.g) ? 900 : 1500)) throw new Error('вместо карты заглушка: ' + m.n);
-    await s().resize({ width: 2048, withoutEnlargement: true }).webp({ quality: 80 }).toFile('gp/' + f);
+    if (meta.width < (m.g === 'standoff2' ? 500 : ['cs2', 'valorant'].includes(m.g) ? 900 : 1500)) throw new Error('вместо карты заглушка: ' + m.n);
+    await s().resize(m.g === 'standoff2' ? { width: 1024, kernel: 'lanczos3' } : { width: 2048, withoutEnlargement: true }).webp({ quality: 80 }).toFile('gp/' + f);
     if (big) {
       // крупный план плитками: уровень 1 в полном размере, 2 и 3 вдвое и вчетверо мельче
       if (meta.width !== m.w || meta.height !== m.h) throw new Error('размер карты не сошёлся');
@@ -43,7 +45,7 @@ let bad = 0, n = 0;
 const one = async (u) => {
   const f = id(u) + '.webp';
   if (!existsSync('gp/' + f)) {
-    const b = await load(u + '/revision/latest/scale-to-width-down/1600');
+    const b = await load(at(u, '/scale-to-width-down/1600'));
     if (!b) { bad++; console.log('нет', u); return; }
     try {
       const meta = await sharp(b).metadata();
