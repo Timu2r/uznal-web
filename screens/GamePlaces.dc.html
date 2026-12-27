@@ -142,7 +142,7 @@ C.loadGPlaces().then((g) => {
 if (!g || this.gone) return;
 const n = {};
 const put = (k, l) => { if (l.length) C.loadPic(C.pick(l).imgs[0]).then((u) => { if (!this.gone) this.setState({ art: { ...this.state.art, [k]: u } }); }).catch(() => {}); };
-C.loadF1().then((l) => { if (this.gone || !l.length) return; this.setState({ n: { ...this.state.n, f1: l.length }, art: { ...this.state.art, f1: './' + (l.find((t) => t.n === 'Монако') || l[0]).ph[0][0] } }); });
+C.loadF1().then((l) => { if (this.gone || !l.length) return; this.setState({ n: { ...this.state.n, f1: l.length, f1p: l.reduce((a, t) => a + t.ph.length, 0) }, art: { ...this.state.art, f1: './' + (l.find((t) => t.n === 'Монако') || l[0]).ph[0][0] } }); });
 for (const k of ['pubg', 'fortnite', 'genshin', 'cs2', 'valorant', 'gta5']) { const l = g.places.filter((x) => x.map.g === k); n[k] = l.length; put(k, l); }
 put('all', g.places);
 this.setState({ n: { ...this.state.n, ...n } });
@@ -302,7 +302,7 @@ const pick = (k) => () => UZ.go('GamePlaces', { game: k });
 const url = (u) => u ? "url('" + u + "')" : 'none';
 const n = (k) => { const x = s.n[k], a = x % 10, b = x % 100; return x ? x + (a === 1 && b !== 11 ? ' место' : a > 1 && a < 5 && (b < 12 || b > 14) ? ' места' : ' мест') : ''; };
 const km = m && m.km, dist = km ? s.d * km * 1000 : 0;
-const far = m && m.geo ? (s.real < 10 ? 'пару км' : Math.round(s.real).toLocaleString('ru-RU') + ' км') : km ? (dist >= 1000 ? (dist / 1000).toFixed(1).replace('.', ',') + ' км' : Math.round(dist / 10) * 10 + ' м') : (s.d * 100 < 1 ? 'меньше 1%' : Math.round(s.d * 100) + '%') + ' ширины карты';
+const far = m && m.geo ? (s.real < 10 ? 'пару км' : Math.round(s.real).toLocaleString('ru-RU') + ' км') : km ? (dist >= 1000 ? (dist / 1000).toFixed(1).replace('.', ',') + ' км' : (km < 1 ? Math.max(1, Math.round(dist)) : Math.round(dist / 10) * 10) + ' м') : (s.d * 100 < 1 ? 'меньше 1%' : Math.round(s.d * 100) + '%') + ' ширины карты';
 return {
 accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
 picking: s.view === 'pick', playing: s.view !== 'pick', guessing: s.view === 'play', done: s.view === 'done',
@@ -313,7 +313,7 @@ choices: [
 { name: 'CS2', sub: ['9 карт', n('cs2')].filter(Boolean).join(' · '), k: 'cs2', base: '#5A3A0C', img: url(s.art.cs2), pick: pick('cs2') },
 { name: 'Valorant', sub: ['12 карт', n('valorant')].filter(Boolean).join(' · '), k: 'valorant', base: '#5E1420', img: url(s.art.valorant), pick: pick('valorant') },
 { name: 'GTA 5', sub: ['Вся карта', n('gta5')].filter(Boolean).join(' · '), k: 'gta5', base: '#1E4A26', img: url(s.art.gta5), pick: pick('gta5') },
-{ name: 'Формула-1', sub: s.n.f1 ? s.n.f1 + ' трассы' : 'Трассы', base: '#5A0E0E', img: url(s.art.f1), pick: () => UZ.go('F1Track', { game: 1 }) },
+{ name: 'Формула-1', sub: s.n.f1 ? s.n.f1 + ' трассы · ' + s.n.f1p + ' снимков' : 'Трассы', base: '#5A0E0E', img: url(s.art.f1), pick: () => UZ.go('F1Track', { game: 1 }) },
 { name: 'Вперемешку', sub: 'Каждый раунд новая игра', base: '#0F2E2A', img: url(s.art.all), pick: pick('all') }].filter((c) => !c.k || s.n[c.k]).map((c, i, a) => ({ ...c, span: i === a.length - 1 && a.length % 2 ? '1/-1' : 'auto' })),
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: Math.floor(s.t / 60) + ':' + String(s.t % 60).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',

@@ -30,12 +30,12 @@
 .gzwide{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px;border-radius:18px;background:#151517}
 .gzwi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0}
 .gzwi img{width:62px;height:62px;border-radius:14px;background:#1F1F22;object-fit:contain}
-.gzwi b{width:100%;font-size:12px;font-weight:600;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gzwi b{width:100%;font:italic 800 12.5px/1.12 'Exo 2',sans-serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .gzwc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
 .gzwide .gzc{min-height:46px;padding:4px 3px;gap:2px;font-size:12.5px}
-.gzwide .gzc small{font:600 10px/1 Inter,system-ui,sans-serif;font-style:normal;color:rgba(255,255,255,.72)}
+.gzwide .gzc small{font:italic 800 10px/1 'Exo 2',sans-serif;color:rgba(255,255,255,.74)}
 .gzv{display:flex;align-items:center;justify-content:center;gap:5px;max-width:100%}
-.gzc .gzar{flex:none;width:12px;height:9px;margin:0;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2.5 15 13.6 4 21 15' fill='none' stroke='%23000' stroke-width='4' stroke-linejoin='miter'/%3E%3C/svg%3E");animation:gzUp .9s ease-in-out .7s 2}
+.gzc .gzar{flex:none;width:12px;height:9px;margin:0;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2.5 15 13.6 4 21 15' fill='none' stroke='%23000' stroke-width='5.6' stroke-linejoin='miter'/%3E%3C/svg%3E");animation:gzUp .9s ease-in-out .7s 2}
 .gzc .gzar.dn{transform:scale(-1);animation-name:gzDn}
 @keyframes gzUp{50%{transform:translateY(-3px)}}@keyframes gzDn{50%{transform:scale(-1) translateY(-3px)}}
 @keyframes gzFlip{0%{transform:perspective(300px) rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
@@ -44,6 +44,20 @@
 .gzsug button:active{background:rgba(255,255,255,.08)}
 .gzsug img{width:38px;height:38px;object-fit:contain;flex:none}
 .gzpk{flex:none;height:46%;min-height:154px;box-sizing:border-box;max-height:calc(100% - 110px);display:flex;flex-direction:column;margin:0 -20px -20px;padding:4px 14px 14px;background:#111113;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.gzgrid.f1{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gzgrid.f1 .gzti{position:relative;display:block;height:124px;padding:0;overflow:hidden;border:0;border-radius:14px;box-shadow:none;background:linear-gradient(100deg,rgba(0,0,0,.42) 10%,rgba(0,0,0,.18) 55%,rgba(255,255,255,.1)),var(--tc);text-align:left}
+.gzgrid.f1 .gzti::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.34) 1px,transparent 1.3px) 0 0/4px 4px;-webkit-mask:linear-gradient(90deg,transparent 45%,#000);mask:linear-gradient(90deg,transparent 45%,#000)}
+.gzgrid.f1 .gzti img.p,.gzgrid.f1 .gzti img.h{position:absolute;right:0;bottom:0;width:auto;max-width:56%;height:114px;object-fit:contain;object-position:right bottom}
+.gzgrid.f1 .gzti img.h{height:76px;bottom:16px;right:6px}
+.gzgrid.f1 .gzti img.f{position:absolute;left:10px;bottom:9px;width:18px;height:18px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.gzgrid.f1 .gzti .gzfd{position:absolute;left:10px;top:9px;right:46%;width:auto;margin:0;padding:0;display:block;color:#FFFFFF;font-family:'Exo 2',sans-serif;text-align:left}
+.gzfd i,.gzfd b,.gzfd em,.gzfd u{display:block;text-align:left;overflow:hidden;text-decoration:none}
+.gzfd i{font:500 13px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+.gzgrid.f1 .gzti .gzfd{overflow:visible}
+.gzfd b{margin-top:1px;font-style:italic;font-weight:900;line-height:1.08;white-space:nowrap;overflow:visible}
+.gzfd em{margin-top:3px;font:600 10px/1.15 Inter,system-ui,sans-serif;color:rgba(255,255,255,.86);white-space:nowrap;text-overflow:ellipsis}
+.gzfd u{margin-top:6px;font:italic 900 23px/1 'Exo 2',sans-serif}
+.gzwi img{object-position:50% 0}
 .gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(167,139,250,.18);color:#D9CCFF;font-size:14px;line-height:1.25;text-align:center}
 .gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
 .gzchips::-webkit-scrollbar{display:none}
@@ -103,7 +117,7 @@
 </div>
 <div class="gzchips"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="gzchip {{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
 <sc-if value="{{tipOn}}" hint-placeholder-val="{{false}}"><div class="gzadv">{{tipText}}</div></sc-if>
-<div class="gzgrid" id="uz-gz-grid"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>{{o.n}}</span></button></sc-for>
+<div class="gzgrid {{gridCls}}" id="uz-gz-grid"><sc-if value="{{isF1}}" hint-placeholder-val="{{false}}"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}" style="--tc:{{o.tc}}"><img class="{{o.ic}}" src="{{o.img}}" alt="" loading="lazy"><span class="gzfd"><i>{{o.fn}}</i><b style="font-size:{{o.lz}}px">{{o.ln}}</b><em>{{o.tm}}</em><u>{{o.no}}</u></span><img class="f" src="{{o.fl}}" alt=""></button></sc-for></sc-if><sc-if value="{{notF1}}" hint-placeholder-val="{{true}}"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>{{o.n}}</span></button></sc-for></sc-if>
 <sc-if value="{{gridEmpty}}" hint-placeholder-val="{{false}}"><div style="grid-column:1/-1;padding:20px 0;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if></div>
 </div>
 </div>
@@ -174,6 +188,14 @@ const el = root && root.querySelector('#uz-gz-list');
 if (el && this.scrollTo !== this.state.tried.length) { this.scrollTo = this.state.tried.length; el.scrollTop = 0; }
 }
 pic(u, w) { if (!u) return ''; if (!/^https?:/.test(u)) return u; return /Special:FilePath/.test(u) ? u + '?width=' + w : u + '/revision/latest/scale-to-width-down/' + w; }
+// карточка пилота: имя, фамилия, команда, номер, цвет команды
+pilot(x) {
+const TC = { Mercedes: '#00A19C', Ferrari: '#C8102E', McLaren: '#E8710A', 'Red Bull': '#1E3A8A', Williams: '#1257C9', 'Aston Martin': '#0B6E5F', 'Alpine F1 Team': '#0A7DB8', Renault: '#B79B00', 'Haas F1 Team': '#7B858C', 'RB F1 Team': '#2F55E0', AlphaTauri: '#2B4562', 'Toro Rosso': '#1F3F8F', Audi: '#B3200A', Sauber: '#1B8A4B', 'Alfa Romeo': '#9B0E2A', 'Cadillac F1 Team': '#5B6169', Lotus: '#8A7420', 'Team Lotus': '#8A7420', 'Lotus F1': '#8A7420', Brabham: '#0E6B58', Benetton: '#1B8FA6', Jordan: '#C9A400', BRM: '#5D4A3A', Cooper: '#1C5A3C', Tyrrell: '#23479B', BAR: '#9A2B3A', 'BMW Sauber': '#2E6FB0', Toyota: '#B0202E', 'Force India': '#D06A1C', 'Racing Point': '#D964A8', Maserati: '#A11E2A', Honda: '#A23A3A', Minardi: '#3B3F46', Jaguar: '#0D5A3C', Marussia: '#A32436', Caterham: '#1E6B3A' };
+const CC = { Великобритания: 'gb', Германия: 'de', Финляндия: 'fi', Бразилия: 'br', Франция: 'fr', Италия: 'it', Австрия: 'at', Австралия: 'au', Аргентина: 'ar', Нидерланды: 'nl', США: 'us', Канада: 'ca', Испания: 'es', Швеция: 'se', 'Новая Зеландия': 'nz', Бельгия: 'be', Швейцария: 'ch', ЮАР: 'za', Колумбия: 'co', Венесуэла: 've', Польша: 'pl', Мексика: 'mx', Монако: 'mc', Таиланд: 'th', Япония: 'jp', Китай: 'cn', Дания: 'dk', Россия: 'ru', Индия: 'in' };
+const w = String(x.n).split(' '), p = w.length > 1 ? w.slice(0, -1).join(' ') : '', t = x.tm || [].concat(x.v[1])[0] || '', k = Object.keys(TC).find((q) => t === q || t.indexOf(q) === 0);
+const ln = w[w.length - 1];
+return { fn: p, ln, lz: ln.length > 11 ? 11 : ln.length > 8 ? 12.5 : ln.length > 7 ? 13.5 : 15, fl: './flags/' + (CC[x.v[0]] || 'xx') + '.svg', tm: t.replace(/ F1 Team$/, ''), no: x.no || '', tc: TC[k] || '#4A4F57', ic: /f1p-/.test(x.img) ? 'p' : 'h' };
+}
 norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
 cells(it) {
 const a = this.ans, cols = this.set.cols;
@@ -230,7 +252,7 @@ games, noData: !d, noText: s.fail ? 'Не загрузилось. Проверь
 gameName: set ? set.name : 'Угадай по признакам', what: set ? set.what : '',
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + set.what + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
-rows, pkH: this.pkH, chips, grid2: shown.map((x) => ({ n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
+rows, pkH: this.pkH, chips, isF1: this.g === 'f1', notF1: this.g !== 'f1', gridCls: this.g === 'f1' ? 'f1' : '', grid2: shown.map((x) => ({ ...(this.g === 'f1' ? this.pilot(x) : {}), n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
 query: s.query, ph: 'Поиск', canGive: !this.coop, ...(() => { const k = this.coop && UZ.K.cur, m = k && k.mate; if (!k || !m || s.over) return { tipOn: false, tipText: '' }; const my = UZ.K.myTurn(); return { tipOn: true, tipText: my ? (m.draft ? m.name + ' советует: ' + m.draft : 'Твой ход') : s.adv && !k.say ? 'Ты советуешь: ' + s.adv : 'Ходит ' + m.name + '. Нажми на вариант, чтобы посоветовать' }; })(),
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },

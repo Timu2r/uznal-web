@@ -146,7 +146,7 @@ this.fF = () => { if (!this.gone) this.forceUpdate(); };
 UZ.F.onChange = this.fF;
 this.offArt = UZ.C.onArt((a) => { if (!this.gone) this.setState({ art: a }); });
 UZ.F.load(UZ.F.state === 'sleep');
-UZ.C.loadGuess().then((d) => { const x = d && (d.cs2 || d.valorant || d.pubg); if (x && !this.gone) this.setState({ gun: (x.items.find((i) => i.n === 'AK-47') || x.items[0]).img }); });
+UZ.C.loadGuess().then((d) => { if (!d || this.gone) return; const im = (g, n) => { const q = d[g] && d[g].items; return q ? (q.find((i) => n.includes(i.n) || n.includes(i.en)) || q[0]).img : ''; }; this.setState({ gun: [im('f1', ['Max Verstappen']), im('genshin', ['Amber', 'Эмбер']), im('cs2', ['AK-47'])].filter(Boolean).map((u) => "url('" + u + "')").join(',') }); });
 this.iv = setInterval(() => { if (!document.hidden && UZ.F.state === 'ok') UZ.F.load(); }, 7000);
 }
 async look(id) { if (this.looks && this.looks[id] && Date.now() - this.looks[id].t < 60000) return; const n = await UZ.F.send('look', { id }); if (this.gone || typeof n !== 'string' || n.indexOf('look:') !== 0) return; try { (this.looks = this.looks || {})[id] = { ...JSON.parse(n.slice(5)), t: Date.now() }; this.forceUpdate(); } catch (e) {} }
@@ -193,7 +193,7 @@ isB: s.kind === 'b', isT: s.kind !== 'b', playLbl: s.kind === 'b' ? 'Позва�
 ...(() => {
 const seg2 = (on) => ({ bg: on ? accent : 'transparent', c: on ? '#062B26' : '#FFFFFF', sel: on ? 'true' : 'false' }), q = String(s.tog).split('-'), T = q[0] === 'games' ? 'games-' + q[1] : q[0];
 const BT = UZ.C.battleTiles(s.art), im = (k) => BT.find((t) => t.k === k) || {}, g = im('games');
-const L = [['wordle', 'Вордли', im('wordle')], ['places', 'Где ты?', im('places')], ['games-place', 'Угадай место', { ...g, base: '#5A3A0C' }], ['games-signs', 'По признакам', { base: 'linear-gradient(120deg,#5E1420,#1C060A)', img: s.gun ? "url('" + s.gun + "')" : 'none', bs: 'auto 78%', bp: '50% 24%' }]];
+const L = [['wordle', 'Вордли', im('wordle')], ['places', 'Где ты?', im('places')], ['games-place', 'Угадай место', { ...g, base: '#5A3A0C' }], ['games-signs', 'По признакам', { base: 'linear-gradient(120deg,#5E1420,#1C060A)', img: s.gun || 'none', bs: 'auto 92%,auto 78%,auto 70%', bp: '100% 100%,0% 40%,48% 10%' }]];
 const GL = q[1] === 'signs' ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'fortnite', 'rust', 'f1'] : ['pubg', 'cs2', 'valorant', 'gta5', 'genshin', 'fortnite'];
 return { kinds: [['b', 'Батл 1 на 1'], ['t', 'Вместе']].map(([k, name]) => ({ name, ...seg2((s.kind === 'b') === (k === 'b')), pick: () => { UZ.vibrate(); this.setState({ kind: k }); } })),
 togs: L.map(([k, name, t]) => ({ name, base: t.base || '#2C2C2E', img: t.img || 'none', bs: t.bs || 'cover', bp: t.bp || 'center', sel: T === k ? 'true' : 'false', ring: T === k ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { UZ.vibrate(); this.setState({ tog: T === k ? s.tog : k }); } })),

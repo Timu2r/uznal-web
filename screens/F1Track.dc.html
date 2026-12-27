@@ -13,7 +13,12 @@
 body{margin:0;background:#000000}
 .f1p{position:relative;flex:none;width:100%;border-radius:22px;overflow:hidden;background:#1C1C1E;border:0;padding:0;cursor:zoom-in;transition:height .35s cubic-bezier(.2,.8,.2,1)}
 .f1p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:uzFade .4s ease both}
-.f1h{position:absolute;right:10px;bottom:10px;height:36px;padding:0 14px;border:0;border-radius:18px;background:rgba(10,10,12,.72);color:#FFFFFF;font:italic 900 13px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer}
+.f1q{position:relative;flex:none;margin-top:12px}
+.f1q input{width:100%;height:44px;box-sizing:border-box;padding:0 16px 0 40px;border:0;border-radius:22px;background:#1C1C1E;color:#FFFFFF;font-size:16px;outline:none}
+.f1q input::placeholder{color:#8E8E93}
+.f1q svg{position:absolute;left:14px;top:14px}
+.f1b{flex:none;display:flex;gap:8px;margin-top:8px}
+.f1b button{height:56px;border:0;border-radius:28px;font:italic 900 16px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer}
 .f1l{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;margin:12px -20px 0;padding:0 20px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
 .f1l::-webkit-scrollbar{display:none}
 .f1t{height:64px;min-width:0;padding:0 10px 0 8px;border:2px solid transparent;border-radius:18px;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;transition:opacity .25s,border-color .25s}
@@ -40,9 +45,12 @@ body{margin:0;background:#000000}
 <div style="flex:1;min-width:0;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase">{{title}}</div><div style="margin-top:2px;font-size:13px;color:#98989F">{{sub}}</div></div>
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;padding:0 10px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;color:{{clockColor}}">{{clock}}</div>
 </div>
-<div class="f1p" onClick="{{zoom}}" role="button" aria-label="Открыть снимок на весь экран" style="margin-top:14px;height:{{picH}}"><sc-if value="{{pic}}" hint-placeholder-val="{{false}}"><img src="{{pic}}" alt="Снимок трассы"></sc-if><sc-if value="{{wait}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#98989F">{{waitText}}</div></sc-if><sc-if value="{{canCut}}" hint-placeholder-val="{{false}}"><button onClick="{{cut}}" class="f1h">Оставить 6 трасс</button></sc-if></div>
+<div class="f1p" onClick="{{zoom}}" role="button" aria-label="Открыть снимок на весь экран" style="margin-top:14px;height:{{picH}}"><sc-if value="{{pic}}" hint-placeholder-val="{{false}}"><img src="{{pic}}" alt="Снимок трассы"></sc-if><sc-if value="{{wait}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#98989F">{{waitText}}</div></sc-if></div>
 <sc-if value="{{listOn}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}"><div class="f1q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="uz-f1-q" value="{{q}}" onChange="{{onQ}}" placeholder="Найти трассу или страну" autocomplete="off" autocorrect="off" spellcheck="false"></div></sc-if>
 <div class="f1l"><sc-for list="{{tracks}}" as="t" hint-placeholder-count="8"><button onClick="{{t.pick}}" class="f1t" style="border-color:{{t.border}};opacity:{{t.op}}" id="{{t.id}}"><svg viewBox="{{t.vb}}" aria-hidden="true"><path d="{{t.d}}"/></svg><span><b>{{t.n}}</b><em>{{t.c}}</em></span></button></sc-for></div>
+<sc-if value="{{nothing}}" hint-placeholder-val="{{false}}"><div style="margin-bottom:auto;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if>
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}"><div class="f1b"><button onClick="{{dunno}}" style="flex:1;background:#1C1C1E;color:#FFFFFF">Не знаю</button><button onClick="{{cut}}" aria-label="{{cutAria}}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#3A2E05;color:#FFD60A;opacity:{{cutOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>{{cutLbl}}</button></div></sc-if>
 </sc-if>
 <sc-if value="{{mapOn}}" hint-placeholder-val="{{false}}">
 <div class="f1m {{onCls}}" id="uz-f1-map"><svg viewBox="{{vb}}" aria-label="Схема трассы"><path class="a" d="{{path}}"/><path class="b" d="{{path}}"/><path class="s" d="{{start}}"/><path class="w" d="{{miss}}"/><g transform="{{meT}}"><circle r="{{r1}}" fill="none" stroke="{{meC}}" stroke-width="{{r3}}"/><circle r="{{r2}}" fill="{{meC}}"/></g><g transform="{{okT}}"><circle r="{{r1}}" fill="none" stroke="#FFD60A" stroke-width="{{r3}}"/><circle r="{{r2}}" fill="#FFD60A"/></g></svg>
@@ -81,8 +89,8 @@ this.forceUpdate();
 }
 run() { clearInterval(this.iv); this.iv = setInterval(() => { if (this.gone || document.hidden) return; const t = this.state.t - 1; if (t <= 0) { this.state.view === 'pick' ? this.finish('', 0) : this.answer(); } else this.setState({ t }); }, 1000); }
 componentWillUnmount() { this.gone = true; clearInterval(this.iv); clearTimeout(this.to); }
-// подсказка оставляет шесть трасс, верная стоит на очко меньше
-top() { return this.six ? 2 : 3; }
+// подсказка оставляет 6, потом 4, потом 2 трассы; каждая снимает очко
+top() { return Math.max(1, 3 - (this.cuts || 0)); }
 choose(t) {
 if (this.state.view !== 'pick' || this.state.sel || !this.state.ready) return;
 const ok = t.n === this.tr.n; UZ.vibrate(ok ? 'success' : 'error');
@@ -124,18 +132,22 @@ let miss = 'M0 0', start = 'M0 0';
 if (map && T) { const a = this.at(-0.004), b = this.at(0.004), c = this.at(0), k = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / k * 34, ny2 = (b[0] - a[0]) / k * 34; start = 'M' + (c[0] - nx) + ' ' + (c[1] - ny2) + 'L' + (c[0] + nx) + ' ' + (c[1] + ny2);
 if (done && s.pin != null) { let d = ok - s.pin; if (d > 0.5) d -= 1; if (d < -0.5) d += 1; miss = P(Array.from({ length: 41 }, (_, i) => this.at(s.pin + d * i / 40).map((x) => x.toFixed(1)))); } }
 const m = T && this.off != null ? Math.round(this.off * T.len / 10) * 10 : 0;
+const nq = (x) => String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, ''), qq = nq(s.q), found = l.filter((t) => (!this.six || this.six.has(t.n)) && (s.view !== 'pick' || !qq || nq(t.n).includes(qq) || nq(t.c).includes(qq)));
 return {
-accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html', exit: () => UZ.back(), next: () => UZ.next('F1Track', { game: 1 }),
+nothing: s.view === 'pick' && !!l.length && !found.length, accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html', exit: () => UZ.back(), next: () => UZ.next('F1Track', { game: 1 }),
 title: 'Формула-1', sub: mark ? 'Где на трассе это снято?' : done ? '' : 'Что это за трасса?',
 clock: '0:' + String(s.t).padStart(2, '0'), clockColor: !done && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
 pic: s.ready ? './' + this.ph[0] : '', wait: !s.ready, waitText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', picH: map ? 'min(24vh,170px)' : 'min(30vh,230px)',
 zoom: () => { if (s.ready) this.setState({ big: true }); }, unzoom: () => this.setState({ big: false }), big: s.big,
-canCut: s.view === 'pick' && s.ready && !s.sel && !this.six, cut: (e) => { e.stopPropagation(); UZ.vibrate(); const o = UZ.C.shuffle(l.filter((t) => t.n !== T.n)).slice(0, 5).concat(T).map((t) => t.n); this.six = new Set(o); this.forceUpdate(); },
-listOn: !map, tracks: l.filter((t) => !this.six || this.six.has(t.n)).map((t) => { const b = box(t.p, 30), z = Math.max(b[2], b[3]), right = T && t.n === T.n, shown = s.sel || done; return { n: t.n, c: t.c, id: right && done ? 'f1-ok' : '', d: P(t.p), vb: [b[0] - (z - b[2]) / 2, b[1] - (z - b[3]) / 2, z, z].join(' '), border: shown && right ? accent : shown && t.n === s.sel ? '#FF453A' : 'transparent', op: shown && !right && t.n !== s.sel ? 0.35 : 1, pick: () => this.choose(t) }; }),
+asking: s.view === 'pick', q: s.q || '', onQ: (e) => this.setState({ q: e.target.value }),
+dunno: () => { if (s.view !== 'pick' || s.sel || !s.ready) return; this.gave = true; this.finish('', 0); },
+cutLbl: (this.cuts || 0) < 3 ? 'Оставить ' + [6, 4, 2][this.cuts || 0] : 'Подсказок нет', cutAria: 'Подсказка', cutOp: (this.cuts || 0) < 3 ? 1 : 0.4,
+cut: () => { const c = this.cuts || 0; if (c > 2 || s.sel || !s.ready) { UZ.vibrate('error'); return; } UZ.vibrate(); const from = this.six ? [...this.six] : l.map((t) => t.n); this.six = new Set(UZ.C.shuffle(from.filter((n) => n !== T.n)).slice(0, [5, 3, 1][c]).concat(T.n)); this.cuts = c + 1; this.setState({ q: '' }); },
+listOn: !map, tracks: found.map((t) => { const b = box(t.p, 30), z = Math.max(b[2], b[3]), right = T && t.n === T.n, shown = s.sel || done; return { n: t.n, c: t.c, id: right && done ? 'f1-ok' : '', d: P(t.p), vb: [b[0] - (z - b[2]) / 2, b[1] - (z - b[3]) / 2, z, z].join(' '), border: shown && right ? accent : shown && t.n === s.sel ? '#FF453A' : 'transparent', op: shown && !right && t.n !== s.sel ? 0.35 : 1, pick: () => this.choose(t) }; }),
 mapOn: !!(map && T), vb: B.join(' '), path: T ? P(T.p) : 'M0 0', start, miss, r1: (13 * u).toFixed(1), r2: (8 * u).toFixed(1), r3: (2.4 * u).toFixed(1),
 meT: s.pin != null && map ? tr(s.pin) : far, meC: done ? ink : '#8E8E93', okT: done && map ? tr(ok) : far, onCls: mark ? 'on' : '', askPin: mark && s.pin == null, canGo: mark && s.pin != null, go: () => this.answer(),
 done, name: T ? [T.n, T.c].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', ') : '', by: this.ph ? 'Фото: ' + this.ph[1] : '', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
-res: !s.gained ? (s.sel ? 'Ты выбрал: ' + s.sel : 'Время вышло') : s.was === 'mark' ? (this.off != null ? (m < 60 ? 'Точно в место' : 'Мимо на ' + (m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' км' : m + ' м')) : 'Трасса верная, метки не было') : 'Трасса верная'
+res: !s.gained ? (s.sel ? 'Ты выбрал: ' + s.sel : s.t > 0 && s.t < 60 && this.gave ? 'Пропуск' : 'Время вышло') : s.was === 'mark' ? (this.off != null ? (m < 60 ? 'Точно в место' : 'Мимо на ' + (m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' км' : m + ' м')) : 'Трасса верная, метки не было') : 'Трасса верная'
 };
 }
 }
