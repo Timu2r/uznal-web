@@ -51,7 +51,7 @@ button{font-family:inherit}
 </div>
 <div style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
-<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.15;color:{{o.color}};text-decoration:none;opacity:{{o.op}};transition:opacity .25s,background .25s,border-color .25s;animation:{{o.anim}}">{{o.t}}</a>
+<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.15;color:{{o.color}};text-decoration:none;opacity:{{o.op}};transition:opacity .25s,background .25s,border-color .25s;pointer-events:{{o.vis}};animation:{{o.anim}}">{{o.t}}</a>
 </sc-for>
 </div>
 <div aria-hidden="true" style="flex:1 0 16px"></div>
@@ -125,7 +125,7 @@ if (s.left > 1) return this.setState({ left: s.left - 1 });
 if (s.step < 5) this.setState({ step: s.step + 1, left: this.sp });
 }, 1000);
 }
-componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
+componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); clearTimeout(this.hm); }
 // подпись на картинке, которая выдаёт ответ, срезается: доли указаны в базе мемов
 cut(u, W, H) {
 const m = /#c=([\d.,]+)$/.exec(u || ''); if (!m || !W || !H) return null;
@@ -169,12 +169,12 @@ const steps = [6, 5, 4, 3, 2, 1].map((n, i) => ({ label: '+' + n, bar: i >= st.s
 const done = st.phase !== 'guess';
 const options = st.opts.map((o, i) => {
 const right = o === this.item.name, mine = i === st.picked, gone = st.removed.includes(i);
-return { t: o, anim: done ? (right ? 'uzPulse .5s ease .1s both' : (mine ? 'uzShake .42s ease both' : 'none')) : 'uzUp .36s cubic-bezier(.2,.8,.2,1) ' + (0.15 + i * 0.06) + 's both', op: gone ? 0.3 : 1, color: '#FFFFFF', bg: done && right ? '#0F2E2A' : (done && mine ? 'rgba(255,69,58,.18)' : '#1C1C1E'), border: done && right ? accent : (done && mine ? '#FF453A' : 'transparent'), pick: (e) => { e.preventDefault(); if (!done && !gone) this.answer(i); } };
+return { t: o, vis: gone && !done ? 'none' : 'auto', anim: gone && !done ? 'uzGone .28s ease both' : done ? (right ? 'uzPulse .5s ease .1s both' : (mine ? 'uzShake .42s ease both' : 'none')) : 'uzUp .36s cubic-bezier(.2,.8,.2,1) ' + (0.15 + i * 0.06) + 's both', op: 1, color: '#FFFFFF', bg: done && right ? '#0F2E2A' : (done && mine ? 'rgba(255,69,58,.18)' : '#1C1C1E'), border: done && right ? accent : (done && mine ? '#FF453A' : 'transparent'), pick: (e) => { e.preventDefault(); if (!done && !gone) this.answer(i); } };
 });
 return { accent, steps, options, frame: done ? (st.phase === 'win' ? accent : '#FF453A') : 'transparent', imgBg: this.item.img ? 'url(' + this.item.img + ')' : 'none', plainImg: !this.item.cut && this.mode !== 'games', zoomImg: this.mode === 'games' && !!this.item.img, ...this.zoom(done), cutImg: !!this.item.cut, cut: this.item.cut || { v: '0 0 1 1', i: '0 0 1 1', w: 1, h: 1, W: 1, H: 1, u: '' }, potential: 6 - st.step,
-openText: done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Минимум очков: +1' : 'Через ' + st.left + ' с останется +' + (5 - st.step)),
+openText: st.hintMsg && !done ? 'Бесплатные подсказки на сегодня кончились, нужно ' + UZ.HINT_PRICE + ' звёзд' : done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Минимум очков: +1' : 'Через ' + st.left + ' с останется +' + (5 - st.step)),
 ...(() => { const hi = UZ.hintInfo(); const used = st.removed.length > 0 || st.phase !== 'guess'; return { hintBadge: hi.free > 0 ? String(hi.free) : String(hi.price), hintStar: hi.free <= 0, hintBadgeBg: hi.free > 0 ? '#FFD60A' : 'rgba(255,214,10,.16)', hintBadgeC: hi.free > 0 ? '#2A1600' : '#FFD60A', hintAria: hi.free > 0 ? 'Подсказка, бесплатно ' + hi.free : 'Подсказка за ' + hi.price + ' звёзд', hintOp: used ? 0.4 : 1 }; })(),
-hint: () => { if (done || st.removed.length) return; if (!UZ.takeHint()) { UZ.vibrate('error'); return; } const wrong = st.opts.map((o, k) => k).filter((k) => st.opts[k] !== this.item.name); this.setState({ removed: [wrong[Math.floor(Math.random() * wrong.length)]] }); },
+hint: () => { if (done || st.removed.length) return; if (st.loading) return; if (!UZ.takeHint()) { UZ.vibrate('error'); this.setState({ hintMsg: 1 }); clearTimeout(this.hm); this.hm = setTimeout(() => this.setState({ hintMsg: 0 }), 3000); return; } UZ.vibrate(); const wrong = st.opts.map((o, k) => k).filter((k) => st.opts[k] !== this.item.name); this.setState({ removed: [wrong[Math.floor(Math.random() * wrong.length)]] }); },
 giveUp: () => { if (!done) this.answer(-1); } };
 }
 }

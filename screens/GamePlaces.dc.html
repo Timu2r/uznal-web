@@ -23,8 +23,9 @@
 .gpmini.pop{animation:gpMini .5s cubic-bezier(.2,.9,.25,1.2) backwards}
 .gpmini:active{transform:scale(.96)}
 @keyframes gpMini{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
-.gphint{transform:translateX(-50%);animation:gpHint 2.4s ease-in-out infinite}
-@keyframes gpHint{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.gpgo{position:absolute;left:50%;bottom:16px;z-index:500;width:180px;margin-left:-90px;height:52px;border:0;border-radius:26px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;animation:uzUp .25s ease both}
+.gptip{position:absolute;left:50%;top:calc(100% + 10px);width:min(300px,calc(100vw - 48px));transform:translateX(-50%);z-index:620;box-sizing:border-box;padding:14px 16px;border-radius:18px;background:#2C2C2E;box-shadow:0 14px 40px rgba(0,0,0,.65);font-size:14px;line-height:1.4;color:#E5E5EA;text-align:left;white-space:normal;animation:uzFade .16s ease both}
+.gptip::before{content:'';position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:3px;background:#2C2C2E;transform:rotate(45deg)}
 .gpi{position:absolute;inset:0;z-index:560;background:#000000;overflow:hidden;transform-origin:30px 120px;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s ease,border-radius .6s}
 .gpi .gpib{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.2);opacity:0;transition:opacity .7s ease}
 .gpi .gpii{position:absolute;left:12px;right:12px;top:50%;width:calc(100% - 24px);height:auto;max-height:calc(100% - 140px);object-fit:contain;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);opacity:0;transform:translateY(-50%) scale(.92);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -41,13 +42,16 @@
 .gpi.p .gpibar{opacity:1}.gpi.p .gpibar i{width:100%;transition:width 2.4s linear}
 .gpi.f{transform:scale(.36);opacity:0;border-radius:60px;pointer-events:none}
 .gpk{position:relative;width:30px;height:30px}
-.gpk-me i{position:absolute;inset:7px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 0 3px #062B26,0 0 0 5px #2DD4BF,0 0 18px rgba(45,212,191,.8);animation:gpDrop .35s cubic-bezier(.2,.9,.25,1.3) both}
-.gpk-me::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #2DD4BF;animation:gpPulse 1.6s ease-out infinite}
-.gpk-ok svg{position:absolute;left:3px;bottom:13px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(255,214,10,.7));animation:gpFlag .7s .5s cubic-bezier(.2,.9,.25,1.3) both;transform-origin:50% 100%}
-.gpk-ok b{position:absolute;left:9px;bottom:9px;width:12px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);animation:uzFade .4s .6s both}
+.gpk{--k:#8E8E93}
+.gpk i{position:absolute;inset:7px;border-radius:50%;background:var(--k);box-shadow:0 0 0 3px #0B0D0E,0 0 0 5px var(--k),0 3px 12px rgba(0,0,0,.6);animation:gpDrop .35s cubic-bezier(.2,.9,.25,1.3) both}
+.gpk::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--k);animation:gpPulse 1.6s ease-out infinite}
+.gpk-me.end i{animation:gpInk 1.1s .3s ease both}
+.gpk-me.end::after{display:none}
+@keyframes gpInk{from{background:#8E8E93;box-shadow:0 0 0 3px #0B0D0E,0 0 0 5px #8E8E93,0 3px 12px rgba(0,0,0,.6)}}
+.gpk-ok{--k:#FFD60A}
+.gpk-ok i{animation-delay:.5s}
 @keyframes gpDrop{0%{transform:translateY(-26px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
 @keyframes gpPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-@keyframes gpFlag{0%{transform:translateY(-40px) scale(.3);opacity:0}70%{transform:translateY(2px) scale(1.08);opacity:1}100%{transform:none}}
 .gpline{stroke-dasharray:2 9;stroke-linecap:round;animation:gpDash .9s linear infinite,uzFade .5s .4s both}
 @keyframes gpDash{to{stroke-dashoffset:-22}}
 .gppts{display:inline-block;animation:gpPts .6s .9s cubic-bezier(.2,.9,.25,1.4) both}
@@ -78,7 +82,8 @@
 <div style="display:contents">
 <div style="display:flex;align-items:center;gap:10px">
 <button onClick="{{exit}}" aria-label="Выйти" style="width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-<div style="flex:1;min-width:0;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gameName}}</div><div style="margin-top:2px;font-size:13px;color:#98989F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{mapName}}</div></div>
+<div style="flex:1;min-width:0;text-align:center;position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gameName}}</div><button onClick="{{tipToggle}}" aria-label="Как играть" aria-expanded="{{tipExp}}" style="max-width:100%;margin:0 auto;padding:3px 8px;border:0;background:transparent;color:#98989F;font-family:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{mapName}}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 8v4M12 16h.01"/></svg></button>
+<sc-if value="{{tip}}" hint-placeholder-val="{{false}}"><div onClick="{{tipToggle}}" style="position:fixed;inset:0;z-index:610"></div><div role="tooltip" class="gptip">Посмотри на снимок и нажми на карте туда, где он сделан. Потом «Ответить». Чем ближе метка, тем больше очков. Снимок открывается на весь экран по нажатию.</div></sc-if></div>
 <div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;color:{{timerColor}}">{{clock}}</div>
 </div>
 <div class="gpw">
@@ -94,7 +99,7 @@
 <button onClick="{{zoomOut}}" aria-label="Отдалить карту" class="gpg" style="width:40px;height:40px;border-radius:12px;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
 </div>
 <sc-if value="{{mapWait}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:400;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#98989F">Загружаю карту…</div></sc-if>
-<sc-if value="{{mapHint}}" hint-placeholder-val="{{false}}"><div class="gpg gphint" style="position:absolute;left:50%;bottom:12px;z-index:500;pointer-events:none;border-radius:999px;padding:8px 14px;font-size:13px;color:#FFFFFF;white-space:nowrap">Нажми туда, где это снято</div></sc-if>
+<sc-if value="{{canGo}}" hint-placeholder-val="{{false}}"><button onClick="{{guess}}" class="gpgo">Ответить</button></sc-if>
 </div>
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
@@ -104,11 +109,6 @@
 </div>
 </sc-if>
 <div style="flex:none;height:12px" aria-hidden="true"></div>
-<sc-if value="{{guessing}}" hint-placeholder-val="{{true}}">
-<div class="uz-next gpn" style="display:flex;gap:8px">
-<button onClick="{{guess}}" style="flex:1;height:56px;border-radius:34px;border:none;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">{{btnLabel}}</button>
-</div>
-</sc-if>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
 <div class="uz-next gpn" style="display:flex;gap:8px">
 <a href="{{homeHref}}" aria-label="В главное меню" style="height:56px;padding:0 14px;flex:1;min-width:0;justify-content:center;box-sizing:border-box;border-radius:34px;background:#1C1C1E;border:0;display:flex;align-items:center;gap:8px;color:#FFFFFF;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Меню</a>
@@ -224,8 +224,11 @@ if (this.drawn === key && this.drawnM === m) return;
 this.drawn = key; this.drawnM = m;
 this.layer.clearLayers();
 const at = (p) => [-p[1] * m.h, p[0] * m.w];
-const me = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="gpk gpk-me"><i></i></div>' });
-const ok = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 24], html: '<div class="gpk gpk-ok"><b></b><svg width="24" height="34" viewBox="0 0 24 34"><path d="M4 33V3" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3h15l-4 6 4 6H5z" fill="#FFD60A" stroke="#1A1400" stroke-width="1.4" stroke-linejoin="round"/></svg></div>' });
+// своя метка серая, а после ответа набирает цвет: рядом с местом бирюзовая, далеко остаётся серой; само место жёлтое
+const end = s.view === 'done', q = end ? Math.pow(Math.max(0, 1 - s.d / (0.45 * m.s)), 0.8) : 0;
+const ink = 'rgb(' + [[142, 45], [142, 212], [147, 191]].map(([a, b]) => Math.round(a + (b - a) * q)).join(',') + ')';
+const dot = (cls, st) => L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="gpk ' + cls + '" style="' + st + '"><i></i></div>' });
+const me = dot('gpk-me' + (end ? ' end' : ''), '--k:' + (end ? ink : '#8E8E93')), ok = dot('gpk-ok', '');
 if (s.pin) L.marker(at(s.pin), { icon: me, interactive: false }).addTo(this.layer);
 if (s.view === 'done') {
 const t = at([s.spot.x, s.spot.y]);
@@ -310,8 +313,7 @@ choices: [
 gameName: m ? NAMES[m.g] : 'Угадай место', mapName: m ? m.n : '',
 clock: '0:' + String(s.t).padStart(2, '0'), timerColor: s.view === 'play' && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
 pic: s.ready && sp ? sp.img : '', picOn: !!(s.ready && sp), panHint: s.view === 'play' && !!s.wide && !s.panned, loading: !s.ready, loadText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', mapWait: s.loading && !s.mapOk,
-mapHint: s.view === 'play' && !s.loading && !s.pin,
-btnLabel: s.pin ? 'Ответить' : 'Поставь метку на карте', btnBg: s.pin ? accent : '#1C1C1E', btnColor: s.pin ? '#062B26' : '#8E8E93',
+canGo: s.view === 'play' && !!s.pin && !s.intro, tip: !!s.tip, tipExp: s.tip ? 'true' : 'false', tipToggle: () => this.setState({ tip: !s.tip }),
 guess: () => { if (s.pin) this.finish(); },
 placeName: sp ? sp.name : '', distText: s.pin ? 'Мимо на ' + far : 'Метки не было', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 zoomIn: () => this.gmap && this.gmap.zoomIn(), zoomOut: () => this.gmap && this.gmap.zoomOut(),
