@@ -29,6 +29,31 @@
   // с кем сейчас играем: батл, угадайка вдвоём или Вордли вдвоём
   const live = () => UZ.B.cur || (UZ.K && UZ.K.cur) || (UZ.D && UZ.D.cur) || null, mateOf = (b) => b && (b.opp || b.mate);
 
+  // ---------- сила соперника: он играет примерно как ты сам, поэтому сильному попадается сильный, слабому слабый
+  // обычные показатели раунда: шанс угадать, очки за попадание, секунды, потолок очков, самое быстрое время
+  const BASE = { Round: [.62, 4.2, 10, 6, 2], MemeSound: [.6, 2.3, 11, 3, 3], RoundMusic: [.55, 3.4, 26, 6, 5], Wordle: [.6, 4, 75, 7, 22], Guess: [.6, 3, 70, 6, 15], GamePlaces: [.62, 3.4, 22, 6, 6], Places: [.62, 3.2, 38, 6, 9] };
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / .5;
+  function skill(s, level) {
+    const B = BASE[s] || BASE.Round, a = { n: 0, h: 0, p: 0, t: 0 }; let all = 0, hit = 0;
+    for (const r of UZ.B.recs().slice(0, 40)) r.my.forEach((x, i) => { all++; hit += x.ok ? 1 : 0; if (r.s[i] !== s) return; const w = r.level === level ? 1 : .5; a.n += w; a.h += x.ok ? w : 0; a.p += x.ok ? x.p * w : 0; a.t += x.t * w; });
+    // пока раундов такого вида мало, судим по остальным батлам и по общей точности
+    const V = UZ.view(), g = all >= 5 ? hit / all : V.played >= 8 ? Math.min(.9, (+V.acc || 60) / 100 * .85) : B[0], k = a.n / (a.n + 3), pr = B[0] * .4 + g * .6;
+    return { h: pr * (1 - k) + (a.n ? a.h / a.n : 0) * k, p: a.h ? B[1] * (1 - k) + a.p / a.h * k : B[1] * (.7 + g * .45), t: B[2] * (1 - k) + (a.n ? a.t / a.n : 0) * k };
+  }
+  // форма на этот батл: чуть лучше или хуже игрока; после серии побед соперник попадается сильнее, после поражений слабее
+  function form() {
+    let d = 0; UZ.B.recs().filter((r) => r.out === 'win' || r.out === 'lose').slice(0, 5).forEach((r, i) => { if (r.my.length >= r.n) d += (r.out === 'win' ? 1 : -1) * (i < 3 ? .055 : .025); });
+    return Math.max(.6, Math.min(1.5, .96 + d + gauss() * .13));
+  }
+  BX.res = (b, s) => {
+    const B = BASE[s] || BASE.Round, f = b.bm || (b.bm = form()), k = skill(s, b.level), ok = Math.random() < Math.max(.12, Math.min(.97, 1 - (1 - k.h) / Math.pow(f, 1.6)));
+    const top = s === 'MemeSound' ? 3 : B[3], p = ok ? Math.max(1, Math.min(top, Math.round(k.p * Math.pow(f, .6) + gauss() * .8))) : 0;
+    let t = Math.max(B[4], k.t / Math.pow(f, .5) * rnd(.72, 1.35));
+    if (s === 'Round') t = ok ? (6 - p) * [5, 4, 3][b.level || 0] + rnd(1.6, 4.5) : rnd(6, 20); // очки за картинку тают со временем
+    if (s === 'Places') t = Math.min(t, [150, 55, 28][b.level || 0]);
+    return { p, ok: ok ? 1 : 0, t: Math.round(t) };
+  };
+
   // ---------- смайлики
   // номер смайлика в этом списке уходит сопернику, поэтому новые дописывать только в конец
   const EM = '1f602 1f60e 1f44d 1f525 1f62d 1f621 1f921 1f480 1f92f 1f634 1f92c 1f624 1f92e 1f62b 1f971 1f911 1f973 1f4aa 1f60f 1f929 1f92a 1f643 1f925 1f974 1f4a9 1f98a 1f40d 1f438 1f984 1f996 1f648 1f649 1f64a 1f412 1f40c 26c4 1f381 1f389 1f37e 2744 2764 1f970 1f618 1f60d 1f494 1f47b 1f47d 1f916 1f608 1f383 1f44f 1f64f 1f44a 1f91d 1f44e 1f3c6 1f451 1f48e 26a1 1f680 1f914 1f9d0 1f913 1f978 1f607 1f97a 1f622 1f633 1f976 1f637 u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30'.split(' ');
