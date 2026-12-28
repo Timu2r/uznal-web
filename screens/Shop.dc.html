@@ -258,7 +258,7 @@ const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], colo
 const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
 return {
 accent, ny, groups, tabs, nav, sel, balance: s.balance,
-...(() => { const F = UZ.short || String, u = E ? E.uz + (E.w ? E.w.ub || 0 : 0) : 0, st = E ? E.st : 0, a = F(u), b = F(st), n = a.length + b.length; return { uzBal: a, stBal: b, uzFull: 'Узы: ' + u.toLocaleString('ru-RU'), headFs: n > 7 ? '22px' : n > 5 ? '25px' : '32px', headPx: n > 5 ? '10px' : '12px' }; })(),
+...(() => { const F = UZ.short || String, u = E ? E.uz + (E.w ? E.w.ub || 0 : 0) : 0, st = E ? E.st : 0, a = F(u), b = F(st), n = a.length + b.length; return { uzBal: a, stBal: b, uzFull: 'Узы: ' + u.toLocaleString('ru-RU'), headFs: n > 7 ? '22px' : n > 3 ? '25px' : '30px', headPx: n > 5 ? '10px' : '12px' }; })(),
 topOpen: () => { UZ.vibrate('light'); if (E) E.topupSheet(); },
 stT: s.busy ? 'Покупаю…' : 'Купить за',
 showMore: !!s.more, moreT: s.more ? s.more.t : '', more: () => { const m = s.more; if (!m) return; this.setState({ more: null }); if (m.ub) this.doBuy(m.ub, 'st', true); else if (E) E.topupSheet(m.need); },
