@@ -13,21 +13,16 @@
 .gzt:active{transform:scale(.97)}
 .gzt:nth-child(2){animation-delay:.06s}.gzt:nth-child(3){animation-delay:.12s}
 .gzic{position:absolute;left:0;right:0;top:0;height:92px;pointer-events:none}
-.gzic .gzi{position:absolute;display:block}
-.gzic .gzi img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
-.gzic.w .gzi{width:118px;height:118px;right:8px;top:-14px}
-.gzic.w .gzi:nth-child(1){transform:rotate(var(--r,-30deg));z-index:1}
-.gzic.w .gzi:nth-child(2){transform:scaleX(-1) rotate(var(--r,-30deg))}
-.gzic.c .gzi{width:58px;height:58px;top:16px;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.3);box-shadow:0 0 0 2px rgba(255,255,255,.22),0 8px 16px rgba(0,0,0,.45)}
-.gzic.c .gzi img{object-fit:cover;transform:scale(var(--s,1));filter:none}
-.gzic.c .gzi:nth-child(1){right:76px;transform:rotate(-9deg) scale(.88)}
-.gzic.c .gzi:nth-child(2){right:40px;top:8px;z-index:1;width:62px;height:62px}
-.gzic.c .gzi:nth-child(3){right:6px;transform:rotate(9deg) scale(.88)}
-.gzic.p .gzi{bottom:-6px;height:92px;width:80px}
-.gzic.p .gzi img{object-position:center bottom}
-.gzic.p .gzi:nth-child(1){right:66px;height:78px}
-.gzic.p .gzi:nth-child(2){right:32px;z-index:1}
-.gzic.p .gzi:nth-child(3){right:-2px;height:78px}
+.gzic .gzi{position:absolute;display:block;width:84px;height:84px;top:6px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.gzic .gzi img{display:block;width:100%;height:100%;object-fit:contain}
+.gzic .gzi:nth-child(1){right:64px;transform:rotate(-16deg)}
+.gzic .gzi:nth-child(2){right:34px;top:-2px;z-index:1;transform:rotate(-2deg)}
+.gzic .gzi:nth-child(3){right:4px;transform:rotate(14deg)}
+.gzic.c .gzi,.gzic.p .gzi{width:56px;height:70px;top:14px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.85);filter:none;background:#222}
+.gzic.c .gzi:nth-child(1),.gzic.p .gzi:nth-child(1){right:70px}
+.gzic.c .gzi:nth-child(2),.gzic.p .gzi:nth-child(2){right:40px;top:8px}
+.gzic.c .gzi:nth-child(3),.gzic.p .gzi:nth-child(3){right:10px}
+.gzic.c .gzi img,.gzic.p .gzi img{object-fit:cover;object-position:50% 20%;transform:scale(var(--s,1))}
 .gzt::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent)}
 @keyframes gzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .gzhead{flex:none;display:grid;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-size:10px;font-weight:800;color:#8E8E93;text-transform:uppercase;text-align:center}
@@ -261,8 +256,8 @@ renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', s = this.state, d = s.data, set = this.set, ny = this.props.newYear ?? false;
 const BG = { freefire: 'linear-gradient(120deg,#8A3A08,#1F0C03)', standoff2: 'linear-gradient(120deg,#22324A,#0A0F18)', pubg: 'linear-gradient(120deg,#3A2E14,#1A1408)', genshin: 'linear-gradient(120deg,#143A4A,#0A1A22)', fortnite: 'linear-gradient(120deg,#2A1E4A,#120A24)', rust: 'linear-gradient(120deg,#5A2412,#1A0B06)', cs2: 'linear-gradient(120deg,#5A3A0C,#1A1004)', valorant: 'linear-gradient(120deg,#5E1420,#1C060A)', dota2: 'linear-gradient(120deg,#541A10,#170705)', gta5: 'linear-gradient(120deg,#1E4A26,#08170B)', f1: 'linear-gradient(120deg,#6A0F0F,#1C0404)', all: 'linear-gradient(120deg,#0F2E2A,#061412)' };
 const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return n + ' ' + (x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c); };
-// у каждой игры свои узнаваемые картинки на карточке: два ствола крест-накрест или три героя
-const HERO = { cs2: ['AK-47', 'AWP'], valorant: ['Vandal', 'Operator'], dota2: ['Pudge', 'Juggernaut', 'Invoker'], gta5: ['Assault Rifle', 'RPG'], genshin: ['Hu Tao', 'Raiden Shogun', 'Zhongli'], pubg: ['M416', 'AWM'], freefire: ['AK', 'AWM'], standoff2: ['AKR', 'AWM'], fortnite: ['Assault Rifle', 'Auto Shotgun'], rust: ['Assault Rifle', 'Bolt Action Rifle'], f1: ['Lewis Hamilton', 'Max Verstappen', 'Charles Leclerc'] };
+// у каждой игры три узнаваемые картинки на карточке веером
+const HERO = { cs2: ['AK-47', 'AWP', 'Desert Eagle'], valorant: ['Vandal', 'Operator', 'Phantom'], dota2: ['Pudge', 'Juggernaut', 'Invoker'], gta5: ['Assault Rifle', 'RPG', 'Pistol .50'], genshin: ['Raiden Shogun', 'Hu Tao', 'Zhongli'], pubg: ['M416', 'AWM', 'AKM'], freefire: ['AK', 'AWM', 'GROZA'], standoff2: ['AKR', 'AWM', 'Desert Eagle'], fortnite: ['Assault Rifle', 'Auto Shotgun', 'Burst Assault Rifle'], rust: ['Assault Rifle', 'Bolt Action Rifle', 'Python Revolver'], f1: ['Max Verstappen', 'Lewis Hamilton', 'Charles Leclerc'] };
 const keys = d ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'freefire', 'standoff2', 'fortnite', 'rust', 'f1'].filter((k) => d[k] && d[k].items && d[k].items.length) : [];
 const games = keys.map((k) => ({ name: d[k].name, sub: pl(d[k].items.length, ...({ персонажа: ['персонаж', 'персонажа', 'персонажей'], героя: ['герой', 'героя', 'героев'], пилота: ['пилот', 'пилота', 'пилотов'] }[d[k].what] || ['ствол', 'ствола', 'стволов'])), bg: BG[k], lay: { dota2: 'c', genshin: 'c', f1: 'p' }[k] || 'w', sc: k === 'dota2' ? 1.8 : 1, rt: k === 'rust' || k === 'fortnite' ? '12deg' : '-30deg', icons: ((l) => (l.length ? l : d[k].items.slice(0, 40).filter((x, i) => i % 13 === 3).slice(0, 2)).map((x) => this.pic(x.img, 160)))((HERO[k] || []).map((n) => d[k].items.find((x) => x.en === n || x.n === n)).filter(Boolean)), pick: () => UZ.go('Guess', { game: k }) }));
 const one = (k, n) => { const l = d && d[k] ? d[k].items : null; return l ? "url('" + this.pic((l.find((x) => x.en === n || x.n === n) || l[0]).img, 160) + "')" : 'none'; };
