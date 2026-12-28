@@ -35,28 +35,22 @@ button{font-family:inherit}
 </sc-for>
 </div>
 <sc-if value="{{hasSeason}}" hint-placeholder-val="{{true}}"><div style="position:relative;margin:8px 20px 0;display:flex;justify-content:center"><button onClick="{{sTipToggle}}" aria-expanded="{{sTipExp}}" aria-label="{{sTitle}}. Подробнее" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 4px;border:0;border-radius:13px;background:transparent;color:#98989F;font-size:13px;font-weight:600;cursor:pointer"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;line-height:1;flex:none">?</span>{{sTitle}}</button><sc-if value="{{sTipOpen}}" hint-placeholder-val="{{false}}"><div onClick="{{sTipToggle}}" style="position:fixed;inset:0;z-index:29"></div><div role="tooltip" style="position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:30;width:260px;box-sizing:border-box;padding:12px 14px;border-radius:16px;background:#2C2C2E;box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:13px;line-height:1.4;color:#D1D1D6;text-align:center">{{sSub}}</div></sc-if></div></sc-if>
-<div style="margin:14px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end">
+<div style="margin:18px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end">
 <sc-for list="{{podium}}" as="p" hint-placeholder-count="3">
 <div style="display:flex;flex-direction:column;align-items:center;min-width:0">
-<div style="position:relative;margin-top:{{p.up}}">
-<sc-if value="{{p.first}}" hint-placeholder-val="{{false}}"><svg width="38" height="28" viewBox="0 0 38 28" aria-hidden="true" style="position:absolute;left:50%;top:-23px;margin-left:-19px"><defs><linearGradient id="uzcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#E09A12"/></linearGradient></defs><path d="M4 8l8 7 7-12 7 12 8-7-3.4 17H7.4z" fill="url(#uzcr)" stroke="url(#uzcr)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="4" cy="7" r="2.6" fill="#FFE27A"/><circle cx="19" cy="3.2" r="2.6" fill="#FFF0A8"/><circle cx="34" cy="7" r="2.6" fill="#FFE27A"/></svg></sc-if>
-<div style="width:{{p.size}}px;height:{{p.size}}px;box-sizing:border-box;border-radius:50%;padding:3px;background:{{p.metal}}"><div style="width:100%;height:100%;border-radius:50%;border:2px solid #000000;box-sizing:border-box;background:#2C2C2E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div></div>
-</div>
-<div data-mq style="margin-top:7px;max-width:100%;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</div>
-<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;line-height:1.2;color:{{p.ring}}">{{p.points}}</div>
-<div aria-hidden="true" style="margin-top:8px;width:100%;height:12px;background:{{p.lid}};clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)"></div>
-<div style="width:100%;height:{{p.h}}px;background:{{p.front}};display:flex;justify-content:center;padding-top:6px;box-sizing:border-box;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:{{p.fs}};line-height:1;color:{{p.num}};transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden">{{p.rank}}</div>
+<div style="width:{{p.size}}px;height:{{p.size}}px;box-sizing:border-box;border-radius:50%;border:3px solid {{p.ring}};background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div>
+<div data-mq style="margin-top:8px;max-width:100%;font-size:14px;line-height:1.25;font-weight:600">{{p.name}}</div>
+<div style="margin-top:9px;width:100%;height:{{p.h}}px;border-radius:18px 18px 8px 8px;background:{{p.front}};display:flex;flex-direction:column;align-items:center;padding-top:12px;box-sizing:border-box;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;line-height:1;transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden"><span style="font-size:{{p.fs}};color:{{p.ring}}">{{p.rank}}</span><span style="margin-top:7px;font-size:15px;color:#FFFFFF">{{p.points}}</span></div>
 </div>
 </sc-for>
 </div>
-<div style="margin:0 20px;border-radius:0 0 22px 22px;height:1px;background:#2C2C2E"></div>
 <sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
-<div style="margin:14px 20px 0;border-radius:22px;background:#1C1C1E;overflow:hidden">
+<div style="margin:12px 20px 0;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
-<div class="uz-cell uz-c0" style="--l:{{r.line}};display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 16px 0 14px;background:{{r.bg}}">
+<div style="display:flex;align-items:center;gap:12px;height:54px;flex:none;box-sizing:border-box;padding:0 16px 0 10px;border-radius:18px;background:{{r.bg}}">
 <div style="width:26px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{r.rc}}">{{r.rank}}</div>
 <div style="width:36px;height:36px;flex:none;border-radius:50%;background:#3A3A3C;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#D1D1D6;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
-<div data-mq style="flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div>
+<div data-mq style="flex:1;min-width:0;font-size:16px;font-weight:600">{{r.name}}</div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px">{{r.points}}</div>
 </div>
 </sc-for>
@@ -147,15 +141,15 @@ const list = (srv || meRow).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c; };
 const meta = [
-{ rank: '2', pos: 1, size: 68, h: 74, ring: '#D5DCE4', metal: 'linear-gradient(145deg,#FFFFFF,#8C9AAA 48%,#DDE4EB 72%,#66758A)', lid: '#8894A2', front: 'linear-gradient(180deg,#5B6673,#23282E)', num: '#EEF2F6', fs: '34px', up: '0px' },
-{ rank: '1', pos: 0, size: 86, h: 112, ring: '#FFD60A', metal: 'linear-gradient(145deg,#FFF3B0,#E0A018 48%,#FFE27A 72%,#A86A0B)', lid: '#D9A21C', front: 'linear-gradient(180deg,#A8720C,#3A2705)', num: '#FFEFB0', fs: '46px', up: '30px', first: true },
-{ rank: '3', pos: 2, size: 68, h: 54, ring: '#F0A270', metal: 'linear-gradient(145deg,#FFD9BA,#B5683A 48%,#EFAE80 72%,#7A3E1A)', lid: '#B06A40', front: 'linear-gradient(180deg,#7E4726,#2C180C)', num: '#FFE0CB', fs: '30px', up: '0px' }
+{ rank: '2', pos: 1, size: 66, h: 88, ring: '#C9D2DD', front: '#23262B', fs: '30px' },
+{ rank: '1', pos: 0, size: 82, h: 116, ring: '#FFD60A', front: '#2E2708', fs: '40px' },
+{ rank: '3', pos: 2, size: 66, h: 72, ring: '#F0A270', front: '#2E1D12', fs: '26px' }
 ];
 const podium = meta.map((m) => {
 const e = list[m.pos];
-return { ...m, first: !!m.first, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', points: e ? fmt(e.pts) : '0', h: g ? m.h : 10, ...ph(e) };
+return { ...m, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', points: e ? fmt(e.pts) : '0', h: g ? m.h : 10, ...ph(e) };
 });
-const rows = list.slice(3, 60).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, points: fmt(e.pts), line: k ? 'rgba(84,84,88,.6)' : 'transparent', bg: e.me ? 'rgba(45,212,191,.14)' : 'transparent', rc: e.me ? '#5EEAD4' : '#98989F', ...ph(e) }));
+const rows = list.slice(3, 100).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, points: fmt(e.pts), line: k ? 'rgba(84,84,88,.6)' : 'transparent', bg: e.me ? '#0F3B35' : '#1C1C1E', rc: e.me ? '#5EEAD4' : '#98989F', ...ph(e) }));
 const myIdx = list.findIndex((e) => e.me);
 const myRank = myIdx + 1;
 const gap = myIdx > 0 ? list[myIdx - 1].pts - myPts + 1 : 0;

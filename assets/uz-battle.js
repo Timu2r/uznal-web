@@ -3,14 +3,18 @@
   const UZ = window.UZ; if (!UZ || !UZ.B) return;
   const rnd = (a, b) => a + Math.random() * (b - a), any = (a) => a[Math.floor(Math.random() * a.length)];
   const $ = (q, r) => (r || document).querySelector(q);
-  const POOL = [['dead inside', 1], ['Лёха 557', 2], ['1000-7', 3], ['кот без вайфая', 4], ['енот_полоскун', 5], ['Саня Moto', 6], ['капибарыч', 7], ['D1ma_msk', 8], ['куда я жмал', 9], ['shiba228', 10], ['ночной дожор', 11], ['Кирюха', 12], ['ГУСЬ', 13], ['aurora', 14], ['pug life', 15], ['vitek_r6', 16], ['жаба с нижнего', 17], ['не беспокоить', 18], ['xX_Mrak_Xx', 19], ['Хома 2007', 20], ['Белый', 21], ['не такса', 22], ['Rusya 30', 23], ['алё гараж', 24], ['мурчалка', 25], ['Pandos', 26], ['гроссмейстер 3го разряда', 27], ['сын маминой подруги', 28], ['туман', 29], ['Sasha strings', 30], ['ДимасАкула', 31], ['колючий', 32], ['Арсен 95', 33], ['zxc гуль', 34], ['роза ветров', 35], ['space bar', 36], ['Лев 13', 37], ['ZeuS', 38], ['Настюша'], ['Ильдар'], ['полина не в сети'], ['tapok'], ['Миша К'], ['спать хочу']];
+  const POOL = [['dead inside', 1], ['Лёха 557', 2], ['1000-7', 3], ['кот без вайфая', 4], ['енот_полоскун', 5], ['Саня Moto', 6], ['капибарыч', 7], ['D1ma_msk', 8], ['куда я жмал', 9], ['shiba228', 10], ['ночной дожор', 11], ['Кирюха', 12], ['ГУСЬ', 13], ['aurora', 14], ['pug life', 15], ['vitek_r6', 16], ['жаба с нижнего', 17], ['не беспокоить', 18], ['xX_Mrak_Xx', 19], ['Хома 2007', 20], ['Белый', 21], ['не такса', 22], ['Rusya 30', 23], ['алё гараж', 24], ['мурчалка', 25], ['Pandos', 26], ['гроссмейстер 3го разряда', 27], ['сын маминой подруги', 28], ['туман', 29], ['Sasha strings', 30], ['ДимасАкула', 31], ['колючий', 32], ['Арсен 95', 33], ['zxc гуль', 34], ['роза ветров', 35], ['space bar', 36], ['Лев 13', 37], ['ZeuS', 38], ['Настюша'], ['Ильдар'], ['полина не в сети'], ['tapok'], ['Миша К'], ['спать хочу'], ['попугай кеша', 39], ['snezhok', 40], ['коала в запое', 41], ['чёрная овечка', 42], ['Грей', 44], ['volk_odinochka', 45], ['nochka', 46], ['Рекс 98', 47], ['ротвейлер саня', 48], ['бублик', 49], ['булкин', 50], ['Stepan', 51], ['лысый кот', 52], ['мамин сфинкс', 53], ['сиамский шпион', 54], ['kotleta', 55], ['пуговка', 56], ['Ктулху', 57], ['medyza', 58], ['тортик', 59], ['не змея', 60], ['бабочка на ставке', 61], ['скорпион по жизни', 62], ['Марат AMG', 63], ['e190 forever', 64], ['R8 в кредит', 65], ['Тимоха quattro', 66], ['911_turbo', 67], ['supra bro', 68], ['Нива Паша', 69], ['дальнобой 77', 70], ['to the moon', 71], ['ночной велик', 72], ['сломал доску', 73], ['волна', 74], ['майами', 75], ['песок в кедах', 76], ['aquafina', 77], ['берёзка', 78], ['закат 05', 79], ['неон', 80], ['tag_king', 81], ['гори оно всё', 82], ['свечка', 83], ['шторм', 84], ['левый хук', 85], ['теннисист', 86], ['страйк', 87], ['Бильярд Иваныч', 88], ['покерфейс', 89], ['мышка на столе', 90], ['игровой автомат', 91], ['сисадмин Витя', 92], ['наушники сели', 93], ['фотограф от бога', 94], ['пицца 4 сыра', 95], ['бигмак', 96], ['кофе без сахара', 97], ['пончик', 98], ['клубничка', 99], ['подсолнух', 100], ['кактус Гена', 101], ['надпись', 102], ['самурай без меча', 103], ['обезьяна с гранатой', 43], ['Артём'], ['Дианка'], ['fsociety'], ['Рус'], ['Кристина 🦋'], ['Mr. Nobody'], ['Элина'], ['жека'], ['Ф'], ['q1w2e3'], ['Самира'], ['Алихан'], ['даня ушёл спать'], ['Полина'], ['К'], ['Марк'], ['vanya_pro100'], ['Амина'], ['no name'], ['Ярик'], ['Глеб'], ['лена из соседнего подъезда'], ['Тоха'], ['ВиталяTV'], ['ку'], ['Рома'], ['Саида'], ['ЯЖЕМАТЬ'], ['MakSim'], ['Islam'], ['оля оля'], ['timon'], ['просто Дима']];
+  UZ.short = (n) => {
+    n = Math.floor(Number(n) || 0); const cut = (d) => { const v = n / d; return (v >= 100 ? Math.floor(v) : Math.floor(v * 10) / 10).toString().replace('.', ','); };
+    return n < 1e4 ? n.toLocaleString('ru-RU') : n < 1e6 ? cut(1e3) + 'К' : n < 1e9 ? cut(1e6) + 'М' : cut(1e9) + 'Млрд';
+  };
   const BX = UZ.BX = {
     // сколько ищем живого соперника: каждый раз по-разному
     wait() { const k = Math.random(); return Math.round(k < .35 ? rnd(3000, 6000) : k < .8 ? rnd(6000, 11000) : rnd(11000, 17000)); },
     pick() {
       const last = BX.last || (BX.last = []); let p;
       do p = any(POOL); while (last.includes(p[0]));
-      last.push(p[0]); if (last.length > 12) last.shift();
+      last.push(p[0]); if (last.length > 40) last.shift();
       return { name: p[0], photo: p[1] ? new URL('./av/' + String(p[1]).padStart(2, '0') + '.jpg', document.baseURI).href : '' };
     },
     rematch(b) {
@@ -21,6 +25,9 @@
       }, quick ? 500 : rnd(1400, 5200));
     }
   };
+
+  // с кем сейчас играем: батл, угадайка вдвоём или Вордли вдвоём
+  const live = () => UZ.B.cur || (UZ.K && UZ.K.cur) || (UZ.D && UZ.D.cur) || null, mateOf = (b) => b && (b.opp || b.mate);
 
   // ---------- смайлики
   // номер смайлика в этом списке уходит сопернику, поэтому новые дописывать только в конец
@@ -41,7 +48,7 @@
 @keyframes uzEmo{to{background-position:104.7619% 0}}@keyframes uzEmo2{to{background-position:103.2258% 0}}
 @keyframes uzEmoIn{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
 @keyframes uzEmoOut{to{transform:scale(.4);opacity:0}}
-#uz-battle [data-me]{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#uz-battle [data-me],#uz-duo [data-me]{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #uz-battle .uz-b-in,#uz-duo .uz-b-in{min-width:0;overflow:hidden}#uz-battle .uz-b-n,#uz-duo .uz-b-n{display:block;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;padding-right:3px;box-sizing:border-box}
 #uz-emb{position:absolute;left:27px;bottom:-9px;width:28px;height:28px;padding:0;border:2.5px solid #000;border-radius:50%;background:#2dd4bf;color:#062b26;display:flex;align-items:center;justify-content:center;z-index:2;box-sizing:content-box;margin:-2.5px}
 #uz-emb svg{width:18px;height:18px}
@@ -101,7 +108,7 @@
     document.body.append(w); draw(); window.__uzLock && window.__uzLock();
   };
   const box = (me) => {
-    const a = $('#uz-battle [data-' + (me ? 'me' : 'op') + '] .uz-b-ava') || [...document.querySelectorAll('[data-uzav]')].find((e) => e.dataset.uzav === (me ? 'me' : 'op'));
+    const a = $('#uz-battle [data-' + (me ? 'me' : 'op') + '] .uz-b-ava,#uz-duo [data-' + (me ? 'me' : 'op') + '] .uz-b-ava') || [...document.querySelectorAll('[data-uzav]')].find((e) => e.dataset.uzav === (me ? 'me' : 'op'));
     const w = innerWidth; if (!a) return { l: me ? 16 : w - 108, t: 110 };
     const r = a.getBoundingClientRect(); return { l: Math.max(10, Math.min(w - 102, r.left + r.width / 2 - 46)), t: r.bottom + 10 };
   };
@@ -115,17 +122,17 @@
   }
   let lastMe = 0, lastBot = 0;
   function send(k) {
-    const b = UZ.B.cur; if (!b || !b.opp || Date.now() - lastMe < 1200) return;
+    const b = live(); if (!b || !mateOf(b) || Date.now() - lastMe < 1200) return;
     lastMe = Date.now(); show(k, true); UZ.vibrate && UZ.vibrate('light');
     b.em = { k, n: ((b.em && b.em.n) || 0) + 1 };
-    if (b.opp.bot) { if (Math.random() < .5) botSay(any([[0, 0, 7], [6, 5], [2, 0], [2, 3], [0, 2, 1], [0, 5, 6], [6, 5, 0], [0, 7], [0, 8], [0, 9]][k] || [0, 1, 2, 6, 8]), rnd(900, 3200), 1); }
-    else if (UZ.B.pushNow) UZ.B.pushNow();
+    if (mateOf(b).bot) { if (Math.random() < .5) botSay(any([[0, 0, 7], [6, 5], [2, 0], [2, 3], [0, 2, 1], [0, 5, 6], [6, 5, 0], [0, 7], [0, 8], [0, 9]][k] || [0, 1, 2, 6, 8]), rnd(900, 3200), 1); }
+    else if (b === UZ.B.cur && UZ.B.pushNow) UZ.B.pushNow();
   }
   BX.showMe = (k) => show(k, true);
   // смайлик соперника пришёл с сервера
   BX.got = (e, b) => { if (!e || !(e.n > (b.emS || 0))) return; b.emS = e.n; if (!UZ.s.emOff) show(e.k | 0, false); };
   function botSay(k, ms, force) {
-    const b = UZ.B.cur; setTimeout(() => { const c = UZ.B.cur; if (!c || !b || c.key !== b.key || !c.opp || c.opp.left || UZ.s.emOff || document.hidden || (Date.now() - lastBot < (force ? 1500 : 7000))) return; lastBot = Date.now(); show(Math.random() < .2 ? 10 + Math.floor(Math.random() * (EM.length - 10)) : k, false); }, ms);
+    const b = live(); setTimeout(() => { const c = live(); if (!c || c !== b || !mateOf(c) || mateOf(c).left || UZ.s.emOff || document.hidden || (Date.now() - lastBot < (force ? 1500 : 7000))) return; lastBot = Date.now(); show(Math.random() < .2 ? 10 + Math.floor(Math.random() * (EM.length - 10)) : k, false); }, ms);
   }
   function close() { ['uz-emp', 'uz-embg'].forEach((i) => { const e = document.getElementById(i); if (e) e.remove(); }); }
   function open(anchor) {
@@ -142,7 +149,7 @@
   // кнопка у своей аватарки в полосе батла, а после батла в углу экрана итогов
   let seen = {}, finKey = '';
   function tick() {
-    const b = UZ.B.cur, hud = $('#uz-battle');
+    const b = UZ.B.cur, hud = $('#uz-battle') || $('#uz-duo');
     if (hud && !$('#uz-emb')) {
       const me = $('[data-me]', hud), x = document.createElement('button'); x.id = 'uz-emb'; x.setAttribute('aria-label', 'Смайлики'); x.innerHTML = FACE; me.append(x);
       me.onclick = () => open(me); warm();
@@ -151,7 +158,7 @@
     if (fin && !f) { f = document.createElement('button'); f.id = 'uz-emf'; f.setAttribute('aria-label', 'Смайлики'); f.innerHTML = FACE2; f.onclick = () => open(f); document.body.append(f); }
     if (fin && f) { const h = $('#root'), r = h.getBoundingClientRect(), t = parseFloat(getComputedStyle(h).paddingTop) || 0; f.style.right = Math.max(16, innerWidth - r.right + 16) + 'px'; f.style.top = Math.max(16, r.top + t + 16) + 'px'; }
     if (!fin && f) { f.remove(); if (!hud) close(); }
-    if (!b) close();
+    if (!live()) close();
     // соперник без живого человека тоже реагирует, но не каждый раз
     if (b && b.opp && b.opp.bot && b.key) {
       if (seen.k !== b.key) { seen = { k: b.key, n: b.opp.res.length }; if (Math.random() < .3) botSay(any([2, 1, 0]), rnd(1200, 4500)); }
@@ -183,10 +190,11 @@
 
   // ---------- выходы из батла с незнакомыми: 3 предупреждения, потом пауза
   const DAY = 864e5, PAUSE = [15, 60, 360];
+  const boss = () => !!UZ.adm || !!(UZ.isAdmin && UZ.isAdmin());
   const bt = () => {
     let t = UZ.s.bt;
     if (!t) { const L = UZ.B.recs(); t = UZ.s.bt = { f: L.filter((r) => r.my.length >= r.n).length, l: 0, w: [], row: 0, till: 0, lv: 0, lvAt: 0, done: [] }; }
-    t.w = t.w.filter((x) => Date.now() - x < DAY); return t;
+    t.w = t.w.filter((x) => Date.now() - x < DAY); if (boss()) { t.w = []; t.till = 0; t.lv = 0; } return t;
   };
   const min = (ms) => { const m = Math.max(1, Math.ceil(ms / 6e4)), h = Math.floor(m / 60), w = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c); return h ? h + ' ' + w(h, 'час', 'часа', 'часов') + (m % 60 ? ' ' + (m % 60) + ' мин' : '') : m + ' ' + w(m, 'минуту', 'минуты', 'минут'); };
   function sheet(title, text, dots, btn, alt) {
@@ -198,8 +206,13 @@
     $('[data-x]', w).onclick = bye; $('[data-ok]', w).onclick = bye; if (alt) { $('[data-alt]', w).textContent = alt[0]; $('[data-alt]', w).onclick = () => { bye(); alt[1](); }; }
     document.body.append(w); window.__uzLock && window.__uzLock();
   }
+  BX.ask = (what, from, img, yes) => {
+    sheet('Ответить «' + what + '»?', from + ' советует этот вариант. Попытка потратится, даже если он ошибся.', -1, 'Да, отвечаю', ['Нет, подумаю', () => {}]);
+    const w = $('#uz-warn'), ok = $('[data-ok]', w), was = ok.onclick; ok.onclick = () => { was(); yes(); };
+    if (img) { const i = new Image(); i.alt = ''; i.style.cssText = 'display:block;height:84px;max-width:70%;object-fit:contain;margin:0 auto 14px;border-radius:14px'; i.src = img; i.onerror = () => i.remove(); $('.uz-lv', w).prepend(i); }
+  };
   BX.left = (key) => {
-    const t = bt(); if (!key || t.done.includes(key)) return; t.done = [key, ...t.done].slice(0, 20);
+    const t = bt(); if (boss() || !key || t.done.includes(key)) return; t.done = [key, ...t.done].slice(0, 20);
     t.l++; t.row = 0; t.w.push(Date.now());
     const n = t.w.length; let a;
     if (n >= 3) {
@@ -218,7 +231,7 @@
   };
   const ask = UZ.B.askLeave;
   UZ.B.askLeave = function () {
-    ask.call(UZ.B); const b = UZ.B.cur, p = $('#uz-leave p'); if (!p || !b || b.how !== 'find' || b.out) return;
+    ask.call(UZ.B); const b = UZ.B.cur, p = $('#uz-leave p'); if (!p || !b || b.how !== 'find' || b.out || boss()) return;
     const n = bt().w.length + 1; p.textContent = 'Победа достанется сопернику, а тебе ' + (n >= 3 ? 'закроют батлы с незнакомыми на время: это третий выход.' : 'прилетит предупреждение ' + n + ' из 3.');
   };
   BX.info = (i) => {
