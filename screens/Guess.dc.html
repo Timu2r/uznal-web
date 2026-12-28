@@ -85,7 +85,7 @@ img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
 .gzfd em{margin-top:3px;font:italic 700 10.5px/1.15 'Exo 2',sans-serif;color:rgba(255,255,255,.86);white-space:nowrap;text-overflow:ellipsis}
 .gzfd u{margin-top:6px;font:italic 900 23px/1 'Exo 2',sans-serif}
 .gzwi img{object-position:50% 0}
-.gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(56,189,248,.16);color:#A5E1FF;font:italic 800 15px/1.2 'Exo 2',sans-serif;text-align:center}
+.gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:#0F2E2A;color:#7DEBDB;font:italic 800 15px/1.2 'Exo 2',sans-serif;text-align:center}
 .gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
 .gzchips::-webkit-scrollbar{display:none}
 .gzgrab{position:relative;z-index:2;flex:none;height:38px;margin:-16px -14px 4px;padding-top:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
@@ -145,7 +145,7 @@ img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
 <sc-if value="{{canGive}}" hint-placeholder-val="{{true}}"><button onClick="{{giveUp}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;cursor:pointer">Сдаюсь</button></sc-if>
 </div>
 <div class="gzchips"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="gzchip {{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
-<sc-if value="{{tipOn}}" hint-placeholder-val="{{false}}"><div class="gzadv" style="{{tipSt}}" onClick="{{tipGo}}" role="{{tipRole}}">{{tipText}}<sc-if value="{{tipCan}}" hint-placeholder-val="{{false}}"><b style="margin-left:8px;padding:5px 11px;border-radius:11px;background:#38BDF8;color:#04202E;font-size:14px;font-weight:900;white-space:nowrap">Ответить</b></sc-if></div></sc-if>
+<sc-if value="{{tipOn}}" hint-placeholder-val="{{false}}"><div class="gzadv" style="{{tipSt}}" onClick="{{tipGo}}" role="{{tipRole}}">{{tipText}}<sc-if value="{{tipCan}}" hint-placeholder-val="{{false}}"><b style="margin-left:8px;padding:5px 11px;border-radius:11px;background:#2DD4BF;color:#062B26;font-size:14px;font-weight:900;white-space:nowrap">Ответить</b></sc-if></div></sc-if>
 <div class="gzgrid {{gridCls}}" id="uz-gz-grid"><sc-if value="{{isF1}}" hint-placeholder-val="{{false}}"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}" style="--tc:{{o.tc}}"><img class="{{o.ic}}" src="{{o.img}}" alt="" loading="lazy"><span class="gzfd"><i>{{o.fn}}</i><b style="font-size:{{o.lz}}px">{{o.ln}}</b><em>{{o.tm}}</em><u>{{o.no}}</u></span><img class="f" src="{{o.fl}}" alt=""></button></sc-for></sc-if><sc-if value="{{notF1}}" hint-placeholder-val="{{true}}"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>{{o.n}}</span></button></sc-for></sc-if>
 <sc-if value="{{gridEmpty}}" hint-placeholder-val="{{false}}"><div style="grid-column:1/-1;padding:20px 0;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if></div>
 </div>
