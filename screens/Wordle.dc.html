@@ -52,7 +52,7 @@ button{font-family:inherit}
 </div>
 </sc-if>
 <sc-if value="{{noTip}}" hint-placeholder-val="{{true}}"><div style="margin-top:14px;min-height:{{msgH}}px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;color:{{msgColor}}">{{msg}}</div></sc-if>
-<sc-if value="{{tip}}" hint-placeholder-val="{{false}}"><button onClick="{{takeTip}}" style="margin:8px auto 0;height:36px;border-radius:18px;border:0;background:#251D3D;color:#CFC2FF;padding:0 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;animation:uzpop .25s ease both">{{tipWho}}<span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:1px;color:#FFFFFF">{{tip}}</span></button></sc-if>
+<sc-if value="{{tip}}" hint-placeholder-val="{{false}}"><button onClick="{{takeTip}}" style="margin:8px auto 0;height:36px;border-radius:18px;border:0;background:#0F2C3D;color:#A5E1FF;padding:0 16px;font:italic 800 14px/1 'Exo 2',sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;animation:uzpop .25s ease both">{{tipWho}}<span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:1px;color:#FFFFFF">{{tip}}</span></button></sc-if>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#8C9698">
 <span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;letter-spacing:2px;color:#F0F3F3;text-transform:uppercase">{{word}}</span>

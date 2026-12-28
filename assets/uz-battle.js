@@ -95,6 +95,7 @@
   const src = (k) => './em/' + EM[k] + '.webp';
   const css = document.createElement('style');
   css.textContent = `
+#uz-duo .uz-b-r .uz-b-ava,.uz-call i{background:#0F2C3D;color:#38BDF8}#uz-duo.op [data-op]{box-shadow:inset 0 0 0 1.5px rgba(56,189,248,.85)}#uz-duo.op [data-op] .uz-b-s{color:#38BDF8}.uz-ph #uz-duo.op [data-op] .uz-b-ava{outline-color:#38BDF8}.gpk-mate{--k:#38BDF8}
 #uz-full{position:fixed;z-index:70;padding:9px 13px;border-radius:14px;background:#f2f2f7;color:#000;font:italic 900 16px/1 'Exo 2',sans-serif;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.5);animation:uzEmoIn .2s ease both;pointer-events:none}#uz-full:before{content:'';position:absolute;left:var(--x);top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:3px;background:inherit;transform:rotate(45deg)}
 .uz-sm{font-size:20px!important}
 [data-mq]{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
@@ -265,6 +266,13 @@
     const w = $('#uz-warn'), ok = $('[data-ok]', w), was = ok.onclick; ok.onclick = () => { was(); yes(); };
     if (img) { const i = new Image(); i.alt = ''; i.style.cssText = 'display:block;height:84px;max-width:70%;object-fit:contain;margin:0 auto 14px;border-radius:14px'; i.src = img; i.onerror = () => i.remove(); $('.uz-lv', w).prepend(i); }
   };
+  // совет живёт один ход: сменился ход или номер раунда, и старый совет стирается у обоих
+  const once = (O, key, wipe) => {
+    if (!O || !O.ping) return; const ping = O.ping;
+    O.ping = function () { const c = O.cur; if (c && c.phase === 'play') { const k = key(c); if (k && c._tk !== k) { if (c._tk) wipe(c); c._tk = k; } } return ping.apply(this, arguments); };
+  };
+  once(UZ.K, (c) => (/^games-signs/.test(c.mode) ? [c.r, c.ev.length, c.turn].join() : ''), (c) => { c.draft = ''; });
+  once(UZ.D, (c) => [c.r, c.rows.length, c.turn].join(), (c) => { c.adv = ''; });
   BX.left = (key) => {
     const t = bt(); if (boss() || !key || t.done.includes(key)) return; t.done = [key, ...t.done].slice(0, 20);
     t.l++; t.row = 0; t.w.push(Date.now());

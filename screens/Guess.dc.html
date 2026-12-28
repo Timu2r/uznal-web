@@ -85,7 +85,7 @@ img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
 .gzfd em{margin-top:3px;font:italic 700 10.5px/1.15 'Exo 2',sans-serif;color:rgba(255,255,255,.86);white-space:nowrap;text-overflow:ellipsis}
 .gzfd u{margin-top:6px;font:italic 900 23px/1 'Exo 2',sans-serif}
 .gzwi img{object-position:50% 0}
-.gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(167,139,250,.18);color:#D9CCFF;font-size:14px;line-height:1.25;text-align:center}
+.gzadv{flex:none;margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(56,189,248,.16);color:#A5E1FF;font:italic 800 15px/1.2 'Exo 2',sans-serif;text-align:center}
 .gzchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px;flex:none}
 .gzchips::-webkit-scrollbar{display:none}
 .gzgrab{position:relative;z-index:2;flex:none;height:38px;margin:-16px -14px 4px;padding-top:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
@@ -145,7 +145,7 @@ img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
 <sc-if value="{{canGive}}" hint-placeholder-val="{{true}}"><button onClick="{{giveUp}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(120,120,128,.2);color:#C7C7CC;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:12px;cursor:pointer">Сдаюсь</button></sc-if>
 </div>
 <div class="gzchips"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="gzchip {{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
-<sc-if value="{{tipOn}}" hint-placeholder-val="{{false}}"><div class="gzadv" style="{{tipSt}}" onClick="{{tipGo}}" role="{{tipRole}}">{{tipText}}<sc-if value="{{tipCan}}" hint-placeholder-val="{{false}}"><b style="margin-left:8px;padding:5px 11px;border-radius:11px;background:#A78BFA;color:#1B1030;font-size:13px;white-space:nowrap">Ответить</b></sc-if></div></sc-if>
+<sc-if value="{{tipOn}}" hint-placeholder-val="{{false}}"><div class="gzadv" style="{{tipSt}}" onClick="{{tipGo}}" role="{{tipRole}}">{{tipText}}<sc-if value="{{tipCan}}" hint-placeholder-val="{{false}}"><b style="margin-left:8px;padding:5px 11px;border-radius:11px;background:#38BDF8;color:#04202E;font-size:14px;font-weight:900;white-space:nowrap">Ответить</b></sc-if></div></sc-if>
 <div class="gzgrid {{gridCls}}" id="uz-gz-grid"><sc-if value="{{isF1}}" hint-placeholder-val="{{false}}"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}" style="--tc:{{o.tc}}"><img class="{{o.ic}}" src="{{o.img}}" alt="" loading="lazy"><span class="gzfd"><i>{{o.fn}}</i><b style="font-size:{{o.lz}}px">{{o.ln}}</b><em>{{o.tm}}</em><u>{{o.no}}</u></span><img class="f" src="{{o.fl}}" alt=""></button></sc-for></sc-if><sc-if value="{{notF1}}" hint-placeholder-val="{{true}}"><sc-for list="{{grid2}}" as="o" hint-placeholder-count="8"><button class="gzti {{o.used}}" onClick="{{o.pick}}" aria-label="{{o.n}}"><img src="{{o.img}}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>{{o.n}}</span></button></sc-for></sc-if>
 <sc-if value="{{gridEmpty}}" hint-placeholder-val="{{false}}"><div style="grid-column:1/-1;padding:20px 0;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if></div>
 </div>
@@ -246,7 +246,7 @@ return { t: String(v), a: '', k: v === t ? 'y' : 'n' };
 try(it) {
 const s = this.state;
 if (s.over || !this.ans || s.tried.includes(it.n)) return;
-if (this.coop) { if (UZ.K.myTurn()) UZ.K.say(it.n, it.n === this.ans.n); else { UZ.K.setDraft(it.n); this.setState({ adv: it.n }); UZ.vibrate(); } return; }
+if (this.coop) { if (UZ.K.myTurn()) UZ.K.say(it.n, it.n === this.ans.n); else { UZ.K.setDraft(it.n); this.setState({}); UZ.vibrate(); } return; }
 const tried = [it.n].concat(s.tried), win = it.n === this.ans.n;
 UZ.vibrate(win ? 'success' : 'light');
 if (win || tried.length >= this.max) this.end(win, tried); else this.setState({ tried, query: '' });
@@ -287,7 +287,7 @@ gameName: set ? set.name : 'Угадай по признакам', what: set ? s
 leftText: s.over ? (s.won ? 'Есть!' : 'Мимо') : left + ' из ' + this.max, leftColor: left <= 2 && !s.over ? '#FF8A84' : '#FFFFFF',
 empty: !rows.length, emptyText: set ? 'Листай снизу и нажми на ' + set.what + '. Каждая попытка показывает, что совпало.' : (s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю…'),
 rows, pkH: this.pkH, chips, teamsOn: !!s.teams, teamsN: s.teams ? s.teams.n : '', teamsL: s.teams ? s.teams.l : [], closeTeams: () => this.setState({ teams: null }), keepTeams: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, isF1: this.g === 'f1', notF1: this.g !== 'f1', gridCls: this.g === 'f1' ? 'f1' : '', grid2: shown.map((x) => ({ ...(this.g === 'f1' ? this.pilot(x) : {}), n: x.n, img: this.pic(x.img, 160), used: s.tried.includes(x.n) ? 'used' : '', pick: () => this.try(x) })), gridEmpty: !shown.length,
-query: s.query, ph: 'Поиск', canGive: !this.coop, ...(() => { const k = this.coop && UZ.K.cur, m = k && k.mate; if (!k || !m || s.over) return { tipOn: false, tipText: '', tipCan: false, tipSt: '', tipRole: 'note', tipGo: () => {} }; const my = UZ.K.myTurn(); const o = my && m.draft && !k.say && !s.tried.includes(m.draft) && set && set.items.find((x) => x.n === m.draft); return { tipOn: true, tipCan: !!o, tipRole: o ? 'button' : 'note', tipSt: o ? 'cursor:pointer;display:flex;align-items:center;justify-content:center;padding:7px 8px 7px 12px' : '', tipGo: () => { if (!o || !UZ.BX) return; UZ.vibrate('light'); UZ.BX.ask(o.n, m.name, this.pic(o.img, 160), () => this.try(o)); }, tipText: my ? (m.draft ? m.name + ' советует: ' + m.draft : 'Твой ход') : s.adv && !k.say ? 'Ты советуешь: ' + s.adv : 'Ходит ' + m.name + '. Нажми на вариант, чтобы посоветовать' }; })(),
+query: s.query, ph: 'Поиск', canGive: !this.coop, ...(() => { const k = this.coop && UZ.K.cur, m = k && k.mate; if (!k || !m || s.over) return { tipOn: false, tipText: '', tipCan: false, tipSt: '', tipRole: 'note', tipGo: () => {} }; const my = UZ.K.myTurn(); const o = my && m.draft && !k.say && !s.tried.includes(m.draft) && set && set.items.find((x) => x.n === m.draft); return { tipOn: true, tipCan: !!o, tipRole: o ? 'button' : 'note', tipSt: o ? 'cursor:pointer;display:flex;align-items:center;justify-content:center;padding:7px 8px 7px 12px' : '', tipGo: () => { if (!o || !UZ.BX) return; UZ.vibrate('light'); UZ.BX.ask(o.n, m.name, this.pic(o.img, 160), () => this.try(o)); }, tipText: my ? (m.draft ? m.name + ' советует: ' + m.draft : 'Твой ход') : k.draft && !k.say ? 'Ты советуешь: ' + k.draft : 'Ходит ' + m.name + '. Нажми на вариант, чтобы посоветовать' }; })(),
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
 over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 160) } : { n: '', img: '' },
