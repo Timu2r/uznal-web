@@ -328,7 +328,7 @@ return {
 accent, tabs, items, stats, bstats, openEmo: () => { if (UZ.BX) UZ.BX.emoEdit(() => { if (!this.gone) this.forceUpdate(); }); }, emoL: UZ.BX ? UZ.BX.emoMine().map((k) => ({ s: UZ.BX.emoPic(k) })) : [], emoSub: UZ.BX ? UZ.BX.emoMine().length + ' из ' + UZ.BX.emoMax : '', badges, nav, bannerTiles, f, ach, achGot: AL.filter((x) => x.done).length, achTotal: AL.length,
 invite: () => { if (UZ.F.share()) return; const u = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || {}; const link = 'https://t.me/uznal_game?start=ref_' + (u.id || 0); const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Го угадывать треки и мемы по кусочкам в «Узнал?»'); const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); },
 photoBg: V.photo ? 'url(' + V.photo + ')' : 'none', photoTxt: V.photo ? '' : V.initial,
-subline: (V.username ? V.username + ' · ' : '') + 'в игре с ' + new Date(UZ.s.since || Date.now()).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''),
+subline: (V.username ? V.username + ' · ' : '') + 'в игре с ' + new Date(UZ.s.since || Date.now()).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^\d+\s/, '').replace(' г.', ''),
 banner: b, frame: UZ.C.frameView(UZ.C.FRAMES[s.frame] || UZ.C.FRAMES[0]), nickColor: nicks[s.nick].c,
 ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 3, navLens: this.navMoved ? 'uzLens .5s ease' : 'none'
 };

@@ -13,6 +13,8 @@
 body{margin:0;background:#000000}
 a{color:#2DD4BF}a:hover{color:#5EEAD4}
 button{font-family:inherit}
+@keyframes uzSpin{to{transform:rotate(360deg)}}
+.uz-tr{content-visibility:auto;contain-intrinsic-size:auto 56px}.uz-tr:active{filter:brightness(1.25)}
 @keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
 @keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
@@ -37,8 +39,8 @@ button{font-family:inherit}
 <sc-if value="{{hasSeason}}" hint-placeholder-val="{{true}}"><div style="position:relative;margin:8px 20px 0;display:flex;justify-content:center"><button onClick="{{sTipToggle}}" aria-expanded="{{sTipExp}}" aria-label="{{sTitle}}. Подробнее" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 4px;border:0;border-radius:13px;background:transparent;color:#98989F;font-size:13px;font-weight:600;cursor:pointer"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;line-height:1;flex:none">?</span>{{sTitle}}</button><sc-if value="{{sTipOpen}}" hint-placeholder-val="{{false}}"><div onClick="{{sTipToggle}}" style="position:fixed;inset:0;z-index:29"></div><div role="tooltip" style="position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:30;width:260px;box-sizing:border-box;padding:12px 14px;border-radius:16px;background:#2C2C2E;box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:13px;line-height:1.4;color:#D1D1D6;text-align:center">{{sSub}}</div></sc-if></div></sc-if>
 <div style="margin:18px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end">
 <sc-for list="{{podium}}" as="p" hint-placeholder-count="3">
-<div style="display:flex;flex-direction:column;align-items:center;min-width:0">
-<div style="width:{{p.size}}px;height:{{p.size}}px;box-sizing:border-box;border-radius:50%;border:3px solid {{p.ring}};background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div>
+<div onClick="{{p.open}}" role="button" aria-label="Профиль: {{p.name}}" style="display:flex;flex-direction:column;align-items:center;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent">
+<div style="position:relative;width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;box-shadow:{{p.fr.glow}}"><div style="position:absolute;inset:0;border-radius:50%;background:{{p.fr.ring}};animation:{{p.fr.anim}}"></div><div style="position:absolute;inset:{{p.fr.w}};border-radius:50%;background:#000000;padding:{{p.fr.gap}};box-sizing:border-box"><div style="width:100%;height:100%;border-radius:50%;background-color:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;color:{{p.ring}};background-size:cover;background-position:center;background-image:{{p.photoBg}}">{{p.photoTxt}}</div></div></div>
 <div data-mq style="margin-top:8px;max-width:100%;font-size:14px;line-height:1.25;font-weight:600">{{p.name}}</div>
 <div style="margin-top:9px;width:100%;height:{{p.h}}px;border-radius:18px 18px 8px 8px;background:{{p.front}};display:flex;flex-direction:column;align-items:center;padding-top:12px;box-sizing:border-box;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;line-height:1;transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden"><span style="font-size:{{p.fs}};color:{{p.ring}}">{{p.rank}}</span><span style="margin-top:7px;font-size:15px;color:#FFFFFF">{{p.points}}</span></div>
 </div>
@@ -47,9 +49,9 @@ button{font-family:inherit}
 <sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
 <div style="margin:12px 20px 0;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
-<div style="display:flex;align-items:center;gap:12px;height:54px;flex:none;box-sizing:border-box;padding:0 16px 0 10px;border-radius:18px;background:{{r.bg}}">
+<div onClick="{{r.open}}" role="button" aria-label="Профиль: {{r.name}}" class="uz-tr" style="display:flex;align-items:center;gap:11px;height:56px;flex:none;box-sizing:border-box;padding:0 16px 0 10px;border-radius:18px;background:{{r.bg}};cursor:pointer;-webkit-tap-highlight-color:transparent">
 <div style="width:26px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;color:{{r.rc}}">{{r.rank}}</div>
-<div style="width:36px;height:36px;flex:none;border-radius:50%;background:#3A3A3C;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#D1D1D6;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div>
+<div style="position:relative;width:42px;height:42px;flex:none;border-radius:50%"><div style="position:absolute;inset:0;border-radius:50%;background:{{r.fr.ring}};animation:{{r.fr.anim}}"></div><div style="position:absolute;inset:{{r.fr.w}};border-radius:50%;background:#000000;padding:{{r.fr.gap}};box-sizing:border-box"><div style="width:100%;height:100%;border-radius:50%;background-color:#3A3A3C;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#D1D1D6;background-size:cover;background-position:center;background-image:{{r.photoBg}}">{{r.photoTxt}}</div></div></div>
 <div data-mq style="flex:1;min-width:0;font-size:16px;font-weight:600">{{r.name}}</div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px">{{r.points}}</div>
 </div>
@@ -59,9 +61,9 @@ button{font-family:inherit}
 <sc-if value="{{alone}}" hint-placeholder-val="{{false}}">
 <div style="margin:14px 20px 0;border-radius:22px;background:#1C1C1E;padding:18px;text-align:center"><div style="font-size:16px;font-weight:600">{{aloneT}}</div><button onClick="{{toFriends}}" style="margin-top:12px;height:44px;padding:0 22px;border:0;border-radius:22px;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;cursor:pointer">Позвать друзей</button></div>
 </sc-if>
-<div style="position:sticky;bottom:96px;z-index:5;margin:12px 20px 110px;display:flex;align-items:center;gap:12px;height:60px;flex:none;box-sizing:border-box;padding:0 16px 0 14px;border-radius:22px;background:#0F3B35;box-shadow:0 10px 26px rgba(0,0,0,.55)">
+<div onClick="{{myOpen}}" role="button" aria-label="Мой профиль" style="cursor:pointer;-webkit-tap-highlight-color:transparent;position:sticky;bottom:96px;z-index:5;margin:12px 20px 110px;display:flex;align-items:center;gap:12px;height:60px;flex:none;box-sizing:border-box;padding:0 16px 0 14px;border-radius:22px;background:#0F3B35;box-shadow:0 10px 26px rgba(0,0,0,.55)">
 <div style="width:26px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;color:#5EEAD4">{{myRank}}</div>
-<div style="width:36px;height:36px;flex:none;border-radius:50%;background:#062B26;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div>
+<div style="position:relative;width:42px;height:42px;flex:none;border-radius:50%"><div style="position:absolute;inset:0;border-radius:50%;background:{{myFr.ring}};animation:{{myFr.anim}}"></div><div style="position:absolute;inset:{{myFr.w}};border-radius:50%;background:#000000;padding:{{myFr.gap}};box-sizing:border-box"><div style="width:100%;height:100%;border-radius:50%;background-color:#062B26;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#5EEAD4;background-size:cover;background-position:center;background-image:{{myPhotoBg}}">{{myPhotoTxt}}</div></div></div>
 <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Ты</div><div style="font-size:13px;color:#9FE3D7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{myGap}}</div></div>
 <div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px">{{myPts}}</div>
 </div>
@@ -132,11 +134,15 @@ const TP = this.top, myId = UZ.tgId();
 const off = !!UZ.adm && !(UZ.adm.main && TP && TP.show), meRow = off ? [] : [{ name: myName, pts: myPts, me: true }];
 let srv = null;
 if (TP) {
-srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.av ? './av/' + String(r.av).padStart(2, '0') + '.jpg' : r.photo ? UZ.face(TP.url + '/ava/' + r.id) : '' }));
+srv = (this.state.tab === 2 ? TP.week : TP.all).filter((r) => String(r.id) !== myId).map((r) => ({ name: r.name || 'Игрок', pts: r.pts || 0, photo: r.av ? './av/' + String(r.av).padStart(2, '0') + '.jpg' : r.photo ? UZ.face(TP.url + '/ava/' + r.id) : '', id: r.id, fr: r.fr }));
 srv.push(...meRow);
 }
-if (this.state.tab === 0) srv = [...UZ.F.data.friends.filter((f) => !f.out).map((f) => ({ name: f.name, pts: f.pts, photo: f.photo })), ...meRow];
+if (this.state.tab === 0) srv = [...UZ.F.data.friends.filter((f) => !f.out).map((f) => ({ name: f.name, pts: f.pts, photo: f.photo, id: f.id, fr: f.fr })), ...meRow];
 const ph = (e) => { const u = e && (e.me ? myPhoto : e.photo); return u ? { photoBg: 'url(' + u + ')', photoTxt: '' } : { photoBg: 'none', photoTxt: e ? (e.name || '?')[0].toUpperCase() : '?' }; };
+// рамка вокруг аватарки: своя из профиля, у остальных та, что надета у них
+const FRS = UZ.C.FRAMES, myF = (UZ.s.profile && UZ.s.profile.frame) || 0;
+const frOf = (e, base, k) => { const v = e ? (e.me ? myF : e.fr) : 0, f = typeof v === 'string' ? FRS.find((x) => x.id === v) : FRS[v | 0], on = f && f.id !== 'f0' && f !== FRS[0]; if (!on) return { ring: base || 'transparent', w: base ? '3px' : '0px', gap: base ? '2px' : '2px', glow: 'none', anim: 'none' }; const w = UZ.C.frameView(f); return { ring: w.ring, w: Math.max(2.5, (f.w || 3) * k) + 'px', gap: k < 1 ? '1.5px' : '2px', glow: k < 1 ? 'none' : w.glow, anim: w.anim }; };
+const openP = (e) => () => { if (!e) return; UZ.vibrate && UZ.vibrate('light'); if (e.me) UZ.go('Profile'); else if (e.id) UZ.go('Friend', { id: e.id, pub: { id: e.id, name: e.name, pts: e.pts, photo: e.photo } }); };
 const list = (srv || meRow).slice().sort((a, b) => b.pts - a.pts);
 const g = this.state.grown;
 const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return y === 1 && x !== 11 ? a : y >= 2 && y <= 4 && (x < 12 || x > 14) ? b : c; };
@@ -147,9 +153,9 @@ const meta = [
 ];
 const podium = meta.map((m) => {
 const e = list[m.pos];
-return { ...m, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', points: e ? fmt(e.pts) : '0', h: g ? m.h : 10, ...ph(e) };
+return { ...m, name: e ? (e.me ? myName + ' (ты)' : e.name) : 'Свободно', points: e ? fmt(e.pts) : '0', h: g ? m.h : 10, fr: frOf(e, m.ring, 1), open: openP(e), ...ph(e) };
 });
-const rows = list.slice(3, 100).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, points: fmt(e.pts), line: k ? 'rgba(84,84,88,.6)' : 'transparent', bg: e.me ? '#0F3B35' : '#1C1C1E', rc: e.me ? '#5EEAD4' : '#98989F', ...ph(e) }));
+const rows = list.slice(3, 100).map((e, k) => ({ rank: String(k + 4), name: e.me ? myName + ' (ты)' : e.name, points: fmt(e.pts), line: k ? 'rgba(84,84,88,.6)' : 'transparent', bg: e.me ? '#0F3B35' : '#1C1C1E', rc: e.me ? '#5EEAD4' : '#98989F', fr: frOf(e, '', 0.72), open: openP(e), ...ph(e) }));
 const myIdx = list.findIndex((e) => e.me);
 const myRank = myIdx + 1;
 const gap = myIdx > 0 ? list[myIdx - 1].pts - myPts + 1 : 0;
@@ -169,7 +175,7 @@ const mp = ph({ me: true, name: V.name || myName });
 const E = UZ.eco, sw = E && E.w && E.w.season ? E.w : (TP && TP.season ? { season: TP.season, rate: 10 } : null);
 const sLeft = sw ? (() => { const ms = Math.max(0, sw.season.end - Date.now()), d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60; return d ? d + ' дн. ' + h + ' ч' : h ? h + ' ч ' + m + ' мин' : m + ' мин'; })() : '';
 const sEnd = sw ? new Date(sw.season.end - 1).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
-const extra = { hasSeason: !!sw, sTitle: sw ? 'Сезон ' + sw.season.n + ' · осталось ' + sLeft : '', sSub: sw ? 'Сезон идёт до ' + sEnd + '. Потом рейтинг начнётся с нуля, а очки сезона станут узами: ' + (sw.rate || 10) + ' очков = 1 уз' : '', sTipOpen: !!this.state.sTip, sTipExp: this.state.sTip ? 'true' : 'false', sTipToggle: () => { UZ.vibrate && UZ.vibrate('light'); this.setState({ sTip: !this.state.sTip }); }, myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: off ? '' : String(myRank), myPts: fmt(myPts), myGap: off ? 'Админ, вне рейтинга' : gap ? 'До ' + (myRank - 1) + ' места ' + fmt(gap) + ' ' + pl(gap, 'очко', 'очка', 'очков') : 'Первое место', count: list.length > 1 ? fmt(list.length) + ' ' + pl(list.length, 'игрок', 'игрока', 'игроков') : '', hasRows: rows.length > 0, alone: !list.length, aloneT: this.state.tab === 0 ? 'Здесь будут твои друзья' : 'Пока играешь только ты', toFriends: () => UZ.go('Friends') };
+const extra = { hasSeason: !!sw, sTitle: sw ? 'Сезон ' + sw.season.n + ' · осталось ' + sLeft : '', sSub: sw ? 'Сезон идёт до ' + sEnd + '. Потом рейтинг начнётся с нуля, а очки сезона станут узами: ' + (sw.rate || 10) + ' очков = 1 уз' : '', sTipOpen: !!this.state.sTip, sTipExp: this.state.sTip ? 'true' : 'false', sTipToggle: () => { UZ.vibrate && UZ.vibrate('light'); this.setState({ sTip: !this.state.sTip }); }, myFr: frOf({ me: true }, '', 0.72), myOpen: openP({ me: true }), myPhotoBg: mp.photoBg, myPhotoTxt: mp.photoBg !== 'none' ? '' : (mp.photoTxt || V.initial || 'Т'), myRank: off ? '' : String(myRank), myPts: fmt(myPts), myGap: off ? 'Админ, вне рейтинга' : gap ? 'До ' + (myRank - 1) + ' места ' + fmt(gap) + ' ' + pl(gap, 'очко', 'очка', 'очков') : 'Первое место', count: list.length > 1 ? fmt(list.length) + ' ' + pl(list.length, 'игрок', 'игрока', 'игроков') : '', hasRows: rows.length > 0, alone: !list.length, aloneT: this.state.tab === 0 ? 'Здесь будут твои друзья' : 'Пока играешь только ты', toFriends: () => UZ.go('Friends') };
 return Object.assign(extra, { accent, tabs, podium, rows, nav, ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 1, navLens: this.navMoved ? 'uzLens .5s ease' : 'none' });
 }
 }
