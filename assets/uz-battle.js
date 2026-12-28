@@ -8,6 +8,33 @@
     n = Math.floor(Number(n) || 0); const cut = (d) => { const v = n / d; return (v >= 100 ? Math.floor(v) : Math.floor(v * 10) / 10).toString().replace('.', ','); };
     return n < 1e4 ? n.toLocaleString('ru-RU') : n < 1e6 ? cut(1e3) + 'К' : n < 1e9 ? cut(1e6) + 'М' : cut(1e9) + 'Млрд';
   };
+  // сокращённое число (10К) показываем целиком: мышкой по наведению, на телефоне по нажатию
+  let fullEl = null, fullT = 0;
+  function fullHide() {
+    clearTimeout(fullT); const e = fullEl; fullEl = null; const tip = $('#uz-full'); if (tip) tip.remove(); if (!e) return;
+    const n = $('[data-num]', e); if (n && n.firstChild && e._was && n.firstChild.nodeValue === e.dataset.full) n.firstChild.nodeValue = e._was;
+    const h = e.parentElement && $('[data-ttl]', e.parentElement); if (h) h.classList.remove('uz-sm');
+  }
+  function fullShow(e, ms) {
+    if (fullEl === e) return; fullHide(); const n = $('[data-num]', e); if (!n || !n.firstChild) return;
+    fullEl = e; e._was = n.firstChild.nodeValue;
+    // до 99 999 хватает места прямо в кнопке, дальше подсказка снизу
+    if (e.dataset.full.length <= 6) { n.firstChild.nodeValue = e.dataset.full; const h = $('[data-ttl]', e.parentElement); if (h) h.classList.add('uz-sm'); }
+    else {
+      const d = document.createElement('div'), r = e.getBoundingClientRect(); d.id = 'uz-full'; d.setAttribute('role', 'tooltip'); d.textContent = e.dataset.full + ' ' + (e.dataset.unit || '');
+      document.body.append(d); const w = d.offsetWidth, l = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+      d.style.left = l + 'px'; d.style.top = r.bottom + 9 + 'px'; d.style.setProperty('--x', r.left + r.width / 2 - l + 'px');
+    }
+    if (ms) fullT = setTimeout(fullHide, ms);
+  }
+  const cutEl = (t) => { const e = t && t.closest && t.closest('[data-full]'), n = e && $('[data-num]', e); return e && (e === fullEl || (n && /[КМд]$/.test(n.textContent))) ? e : null; };
+  let touch = false;
+  document.addEventListener('pointerdown', (ev) => { touch = ev.pointerType !== 'mouse'; if (fullEl && !fullEl.contains(ev.target)) fullHide(); }, true);
+  document.addEventListener('pointerover', (ev) => { if (ev.pointerType !== 'mouse') return; const e = cutEl(ev.target); if (e) fullShow(e); else if (fullEl) fullHide(); }, true);
+  document.addEventListener('click', (ev) => {
+    if (!touch) return; const e = cutEl(ev.target); if (!e || ev.target.closest('[data-plus]') || e === fullEl) { fullHide(); return; }
+    ev.preventDefault(); ev.stopPropagation(); fullShow(e, 3000); UZ.vibrate && UZ.vibrate('light');
+  }, true);
   const BX = UZ.BX = {
     // сколько ищем живого соперника: каждый раз по-разному
     wait() { const k = Math.random(); return Math.round(k < .35 ? rnd(3000, 6000) : k < .8 ? rnd(6000, 11000) : rnd(11000, 17000)); },
@@ -68,6 +95,8 @@
   const src = (k) => './em/' + EM[k] + '.webp';
   const css = document.createElement('style');
   css.textContent = `
+#uz-full{position:fixed;z-index:70;padding:9px 13px;border-radius:14px;background:#f2f2f7;color:#000;font:italic 900 16px/1 'Exo 2',sans-serif;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.5);animation:uzEmoIn .2s ease both;pointer-events:none}#uz-full:before{content:'';position:absolute;left:var(--x);top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:3px;background:inherit;transform:rotate(45deg)}
+.uz-sm{font-size:20px!important}
 [data-mq]{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
 .uz-em-i{display:block;background-size:2200% 100%;animation:uzEmo 1.5s steps(22) infinite}
 @keyframes uzEmo{to{background-position:104.7619% 0}}@keyframes uzEmo2{to{background-position:103.2258% 0}}
