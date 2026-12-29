@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Узнал? Формула-1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#000000}
+.f1p{position:relative;flex:none;width:100%;border-radius:22px;overflow:hidden;background:#1C1C1E;border:0;padding:0;cursor:zoom-in;transition:height .35s cubic-bezier(.2,.8,.2,1)}
+.f1p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:uzFade .4s ease both}
+.f1q{position:relative;flex:none;margin-top:12px}
+.f1q input{width:100%;height:44px;box-sizing:border-box;padding:0 16px 0 40px;border:0;border-radius:22px;background:#1C1C1E;color:#FFFFFF;font-size:16px;outline:none}
+.f1q input::placeholder{color:#8E8E93}
+.f1q svg{position:absolute;left:14px;top:14px}
+.f1b{flex:none;display:flex;gap:8px;margin-top:8px}
+.f1b button{height:56px;border:0;border-radius:28px;font:italic 900 16px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer}
+.f1l{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;margin:12px -20px 0;padding:0 20px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.f1l::-webkit-scrollbar{display:none}
+.f1t{height:64px;min-width:0;padding:0 10px 0 8px;border:2px solid transparent;border-radius:18px;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;transition:opacity .25s,border-color .25s}
+.f1t svg{flex:none;width:42px;height:42px;overflow:visible}
+.f1t path{fill:none;stroke:#E5E5EA;stroke-width:52;stroke-linejoin:round}
+.f1t span{min-width:0;flex:1}
+.f1t b,.f1t em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f1t b{font-size:14px;font-weight:600;line-height:1.2}
+.f1t em{margin-top:2px;font-size:12px;font-style:normal;color:#98989F}
+.f1m{position:relative;flex:1 1 0;min-height:0;margin-top:12px;border-radius:24px;background:#121214;overflow:hidden;touch-action:none;cursor:pointer;animation:uzUp .35s ease both}
+.f1m svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.f1m.on svg{height:calc(100% - 72px)}
+.f1m .a{fill:none;stroke:#3A3A3C;stroke-width:46;stroke-linejoin:round}
+.f1m .b{fill:none;stroke:#F2F2F7;stroke-width:20;stroke-linejoin:round}
+.f1m .s{stroke:#FFFFFF;stroke-width:14}
+.f1m .w{fill:none;stroke:#FFD60A;stroke-width:20;stroke-linejoin:round;stroke-linecap:round;animation:uzFade .5s .3s both}
+.f1go{position:absolute;left:50%;bottom:14px;width:180px;margin-left:-90px;height:52px;border:0;border-radius:26px;background:#2DD4BF;color:#062B26;font:italic 900 16px/1 'Exo 2',sans-serif;text-transform:uppercase;cursor:pointer;animation:uzUp .25s ease both}
+.f1n{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:14px;color:#98989F;pointer-events:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px">
+<button onClick="{{exit}}" aria-label="Выйти" style="width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div style="flex:1;min-width:0;text-align:center;position:relative"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase">{{title}}</div><div style="margin-top:2px;font-size:13px;color:#98989F">{{sub}}</div><sc-if value="{{done}}" hint-placeholder-val="{{false}}"><button onClick="{{flag}}" class="uz-fl" aria-label="Сообщить об ошибке в месте"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></button></sc-if></div>
+<div style="min-width:58px;height:40px;flex:none;box-sizing:border-box;padding:0 10px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;color:{{clockColor}}">{{clock}}</div>
+</div>
+<div class="f1p" onClick="{{zoom}}" role="button" aria-label="Открыть снимок на весь экран" style="margin-top:14px;height:{{picH}}"><sc-if value="{{pic}}" hint-placeholder-val="{{false}}"><img src="{{pic}}" alt="Снимок трассы"></sc-if><sc-if value="{{wait}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#98989F">{{waitText}}</div></sc-if></div>
+<sc-if value="{{listOn}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}"><div class="f1q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="uz-f1-q" value="{{q}}" onChange="{{onQ}}" placeholder="Найти трассу или страну" autocomplete="off" autocorrect="off" spellcheck="false"></div></sc-if>
+<div class="f1l"><sc-for list="{{tracks}}" as="t" hint-placeholder-count="8"><button onClick="{{t.pick}}" class="f1t" style="border-color:{{t.border}};opacity:{{t.op}}" id="{{t.id}}"><svg viewBox="{{t.vb}}" aria-hidden="true"><path d="{{t.d}}"/></svg><span><b>{{t.n}}</b><em>{{t.c}}</em></span></button></sc-for></div>
+<sc-if value="{{nothing}}" hint-placeholder-val="{{false}}"><div style="margin-bottom:auto;text-align:center;font-size:14px;color:#8E8E93">Ничего не нашлось</div></sc-if>
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}"><div class="f1b"><button onClick="{{dunno}}" style="flex:1;background:#1C1C1E;color:#FFFFFF">Не знаю</button><button onClick="{{cut}}" aria-label="{{cutAria}}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#3A2E05;color:#FFD60A;opacity:{{cutOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>{{cutLbl}}</button></div></sc-if>
+</sc-if>
+<sc-if value="{{mapOn}}" hint-placeholder-val="{{false}}">
+<div class="f1m {{onCls}}" id="uz-f1-map"><svg viewBox="{{vb}}" aria-label="Схема трассы"><path class="a" d="{{path}}"/><path class="b" d="{{path}}"/><path class="s" d="{{start}}"/><path class="w" d="{{miss}}"/><g transform="{{meT}}"><circle r="{{r1}}" fill="none" stroke="{{meC}}" stroke-width="{{r3}}"/><circle r="{{r2}}" fill="{{meC}}"/></g><g transform="{{okT}}"><circle r="{{r1}}" fill="none" stroke="#FFD60A" stroke-width="{{r3}}"/><circle r="{{r2}}" fill="#FFD60A"/></g></svg>
+<sc-if value="{{askPin}}" hint-placeholder-val="{{false}}"><div class="f1n">Нажми на трассу там, где сделан снимок</div></sc-if>
+<sc-if value="{{canGo}}" hint-placeholder-val="{{false}}"><button onClick="{{go}}" class="f1go">Ответить</button></sc-if></div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="flex:none;margin-top:10px;background:#1C1C1E;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px;animation:uzUp .35s ease both">
+<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;line-height:1.2">{{name}}</div><div style="margin-top:3px;font-size:13px;color:#98989F">{{res}}</div><div style="margin-top:3px;font-size:11px;color:#8E8E93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{by}}</div></div>
+<div style="flex:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:{{ptsColor}}">+{{gained}}</div>
+</div>
+<div class="uz-next" style="margin-top:12px;display:flex;gap:8px">
+<a href="{{homeHref}}" style="height:56px;flex:1;box-sizing:border-box;border-radius:34px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Меню</a>
+<button onClick="{{next}}" style="flex:1;height:56px;border-radius:34px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Дальше</button>
+</div>
+</sc-if>
+<sc-if value="{{big}}" hint-placeholder-val="{{false}}"><div onClick="{{unzoom}}" role="dialog" aria-label="Снимок" style="position:absolute;inset:0;z-index:600;background:#000000;display:flex;align-items:center;justify-content:center;cursor:zoom-out"><img src="{{pic}}" alt="Снимок трассы" style="max-width:100%;max-height:100%"></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { view: 'pick', t: 60, ready: false, fail: false, sel: '', pin: null, first: 0, gained: 0, big: false }; }
+componentDidMount() {
+UZ.C.loadF1().then((l) => {
+if (this.gone) return;
+if (!l.length) { this.setState({ fail: true }); return; }
+this.list = l;
+const seen = UZ._f1seen || (UZ._f1seen = []), all = l.flatMap((t) => t.ph.map((p) => [t, p])).filter((x) => !seen.includes(x[1][0]));
+// сначала случайная трасса, потом снимок: у всех трасс шанс одинаковый; снимки с известным местом чаще
+const tr = UZ.C.pick([...new Set(all.map((x) => x[0]))]), ph = all.filter((x) => x[0] === tr).map((x) => x[1]), pos = ph.filter((p) => p.length > 2);
+this.tr = tr; this.ph = UZ.C.pick(pos.length && Math.random() < 0.75 ? pos : ph);
+seen.push(this.ph[0]); if (seen.length > 90) seen.splice(0, 40);
+const im = new Image(); im.onload = () => { if (!this.gone) { this.setState({ ready: true }); this.run(); } }; im.onerror = () => { if (!this.gone) this.setState({ fail: true }); }; im.src = './' + this.ph[0];
+this.forceUpdate();
+});
+}
+run() { clearInterval(this.iv); this.iv = setInterval(() => { if (this.gone || document.hidden) return; const t = this.state.t - 1; if (t <= 0) { this.state.view === 'pick' ? this.finish('', 0) : this.answer(); } else this.setState({ t }); }, 1000); }
+componentWillUnmount() { this.gone = true; clearInterval(this.iv); clearTimeout(this.to); }
+// подсказка оставляет 6, потом 4, потом 2 трассы; каждая снимает очко
+top() { return Math.max(1, 3 - (this.cuts || 0)); }
+choose(t) {
+if (this.state.view !== 'pick' || this.state.sel || !this.state.ready) return;
+const ok = t.n === this.tr.n; UZ.vibrate(ok ? 'success' : 'error');
+this.setState({ sel: t.n, first: ok ? this.top() : 0 }); clearInterval(this.iv);
+this.to = setTimeout(() => { if (this.gone) return; if (ok && this.ph.length > 2) { this.setState({ view: 'mark', t: 40 }); this.run(); } else this.finish(t.n, ok ? this.top() : 0); }, 900);
+}
+// длина круга по схеме и точка на нём
+geo() { if (this._g) return this._g; const p = this.tr.p, c = [0]; for (let i = 1; i < p.length; i++) c.push(c[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return (this._g = { p, c, L: c[c.length - 1] }); }
+at(f) { const { p, c, L } = this.geo(), d = (((f % 1) + 1) % 1) * L; let i = 1; while (i < p.length - 1 && c[i] < d) i++; const k = (d - c[i - 1]) / (c[i] - c[i - 1] || 1); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k]; }
+near(q) { const { p, c, L } = this.geo(); let b = [1e9, 0]; for (let i = 1; i < p.length; i++) { const a = p[i - 1], e = p[i], l = Math.hypot(e[0] - a[0], e[1] - a[1]) || 1, t = Math.max(0, Math.min(1, ((q[0] - a[0]) * (e[0] - a[0]) + (q[1] - a[1]) * (e[1] - a[1])) / l / l)), d = Math.hypot(a[0] + (e[0] - a[0]) * t - q[0], a[1] + (e[1] - a[1]) * t - q[1]); if (d < b[0]) b = [d, (c[i - 1] + l * t) / L]; } return b[1]; }
+answer() {
+const s = this.state; if (s.view !== 'mark') return;
+if (s.pin == null) { this.off = null; this.finish(this.tr.n, this.top()); return; }
+const d = Math.abs(s.pin - this.ph[2]), off = Math.min(d, 1 - d); this.off = off;
+this.finish(this.tr.n, this.top() + (off < 0.04 ? 3 : off < 0.1 ? 2 : off < 0.2 ? 1 : 0));
+}
+finish(sel, pts) {
+clearInterval(this.iv); if (this.state.view === 'done') return;
+this.setState({ view: 'done', sel, gained: pts, was: this.state.view });
+UZ.roundDone({ ok: pts > 0, pts, answer: this.tr.n, img: './' + this.ph[0], mode: 'Угадай место', game: 'Формула-1' });
+UZ.last.next = ['F1Track', { game: 1 }];
+}
+componentDidRender(root) {
+const m = root && root.querySelector('#uz-f1-map');
+if (m && !m._uz) { m._uz = 1; let on = false; const put = (e) => { const g = m.querySelector('svg'), c = g.getScreenCTM(); if (!c || this.state.view !== 'mark') return; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(c.inverse()); this.setState({ pin: this.near([q.x, q.y]) }); };
+m.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; on = true; try { m.setPointerCapture(e.pointerId); } catch (x) {} put(e); });
+m.addEventListener('pointermove', (e) => { if (on) put(e); }); const up = () => { if (on) UZ.vibrate('light'); on = false; }; m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up); }
+if (this.state.view === 'done' && !this.shown) { const e = root && root.querySelector('#f1-ok'); if (e) { this.shown = 1; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+}
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF', s = this.state, ny = this.props.newYear ?? false, T = this.tr, l = this.list || [];
+const box = (p, g) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; p.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }); return [a - g, b - g, c - a + 2 * g, d - b + 2 * g]; };
+const P = (p) => 'M' + p.map((q) => q.join(' ')).join('L');
+const mark = s.view === 'mark', done = s.view === 'done', map = mark || (done && s.was === 'mark'), B = T ? box(T.p, 90) : [0, 0, 10, 10];
+const W = Math.min(480, window.innerWidth || 390) - 40, u = Math.max(B[2] / W, B[3] / 300);
+const ok = T && this.ph.length > 2 ? this.ph[2] : 0, far = 'translate(-9999 -9999)', tr = (f) => 'translate(' + this.at(f).map((x) => x.toFixed(1)).join(' ') + ')';
+const q = done && this.off != null ? Math.max(0, 1 - this.off / 0.25) : 0, ink = 'rgb(' + [[142, 45], [142, 212], [147, 191]].map(([a, b]) => Math.round(a + (b - a) * q)).join(',') + ')';
+let miss = 'M0 0', start = 'M0 0';
+if (map && T) { const a = this.at(-0.004), b = this.at(0.004), c = this.at(0), k = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / k * 34, ny2 = (b[0] - a[0]) / k * 34; start = 'M' + (c[0] - nx) + ' ' + (c[1] - ny2) + 'L' + (c[0] + nx) + ' ' + (c[1] + ny2);
+if (done && s.pin != null) { let d = ok - s.pin; if (d > 0.5) d -= 1; if (d < -0.5) d += 1; miss = P(Array.from({ length: 41 }, (_, i) => this.at(s.pin + d * i / 40).map((x) => x.toFixed(1)))); } }
+const m = T && this.off != null ? Math.round(this.off * T.len / 10) * 10 : 0;
+const nq = (x) => String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, ''), qq = nq(s.q), found = l.filter((t) => (!this.six || this.six.has(t.n)) && (s.view !== 'pick' || !qq || nq(t.n).includes(qq) || nq(t.c).includes(qq)));
+return {
+nothing: s.view === 'pick' && !!l.length && !found.length, accent, homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html', exit: () => UZ.back(), flag: (e) => { if (T) UZ.flag(e.currentTarget || e.target, { game: 'f1', map: T.n, name: T.n, img: this.ph[0] }); }, next: () => UZ.next('F1Track', { game: 1 }),
+title: 'Формула-1', sub: mark ? 'Где на трассе это снято?' : done ? '' : 'Что это за трасса?',
+clock: '0:' + String(s.t).padStart(2, '0'), clockColor: !done && s.t <= 10 ? '#FF8A84' : '#FFFFFF',
+pic: s.ready ? './' + this.ph[0] : '', wait: !s.ready, waitText: s.fail ? 'Не загрузилось. Проверь интернет' : 'Загружаю снимок…', picH: map ? 'min(24vh,170px)' : 'min(30vh,230px)',
+zoom: () => { if (s.ready) this.setState({ big: true }); }, unzoom: () => this.setState({ big: false }), big: s.big,
+asking: s.view === 'pick', q: s.q || '', onQ: (e) => this.setState({ q: e.target.value }),
+dunno: () => { if (s.view !== 'pick' || s.sel || !s.ready) return; this.gave = true; this.finish('', 0); },
+cutLbl: (this.cuts || 0) < 3 ? 'Оставить ' + [6, 4, 2][this.cuts || 0] : 'Подсказок нет', cutAria: 'Подсказка', cutOp: (this.cuts || 0) < 3 ? 1 : 0.4,
+cut: () => { const c = this.cuts || 0; if (c > 2 || s.sel || !s.ready) { UZ.vibrate('error'); return; } UZ.vibrate(); const from = this.six ? [...this.six] : l.map((t) => t.n); this.six = new Set(UZ.C.shuffle(from.filter((n) => n !== T.n)).slice(0, [5, 3, 1][c]).concat(T.n)); this.cuts = c + 1; this.setState({ q: '' }); },
+listOn: !map, tracks: found.map((t) => { const b = box(t.p, 30), z = Math.max(b[2], b[3]), right = T && t.n === T.n, shown = s.sel || done; return { n: t.n, c: t.c, id: right && done ? 'f1-ok' : '', d: P(t.p), vb: [b[0] - (z - b[2]) / 2, b[1] - (z - b[3]) / 2, z, z].join(' '), border: shown && right ? accent : shown && t.n === s.sel ? '#FF453A' : 'transparent', op: shown && !right && t.n !== s.sel ? 0.35 : 1, pick: () => this.choose(t) }; }),
+mapOn: !!(map && T), vb: B.join(' '), path: T ? P(T.p) : 'M0 0', start, miss, r1: (13 * u).toFixed(1), r2: (8 * u).toFixed(1), r3: (2.4 * u).toFixed(1),
+meT: s.pin != null && map ? tr(s.pin) : far, meC: done ? ink : '#8E8E93', okT: done && map ? tr(ok) : far, onCls: mark ? 'on' : '', askPin: mark && s.pin == null, canGo: mark && s.pin != null, go: () => this.answer(),
+done, name: T ? [T.n, T.c].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', ') : '', by: this.ph ? 'Фото: ' + this.ph[1] : '', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
+res: !s.gained ? (s.sel ? 'Ты выбрал: ' + s.sel : s.t > 0 && s.t < 60 && this.gave ? 'Пропуск' : 'Время вышло') : s.was === 'mark' ? (this.off != null ? (m < 60 ? 'Точно в место' : 'Мимо на ' + (m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' км' : m + ' м')) : 'Трасса верная, метки не было') : 'Трасса верная'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Магазин</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#2DD4BF}
+button{font-family:inherit}
+.scr::-webkit-scrollbar{display:none}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+
+<div style="display:flex;align-items:center;gap:8px;padding:{{headPad}};flex:none">
+<div style="flex:1;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:{{headFs}};line-height:1;white-space:nowrap;min-width:0;transition:font-size .2s" data-ttl="1">Магазин</div>
+<div style="display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;background:rgba(45,212,191,.13);border-radius:999px;padding:0 {{headPx}};flex:none;white-space:nowrap" aria-label="{{uzFull}}" data-full="{{uzF}}" data-unit="уз"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:5px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:12px;line-height:1;flex:none">?</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px" data-num="1">{{uzBal}}</span></div><button onClick="{{topOpen}}" aria-label="{{stFull}}" data-full="{{stF}}" data-unit="Stars" style="border:0;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;background:rgba(255,214,10,.13);border-radius:999px;padding:0 {{headPx}};flex:none;white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px" data-num="1">{{stBal}}</span><span data-plus="1" style="font-size:15px;font-weight:700;color:#FFD60A;padding:9px 13px 9px 6px;margin:0 -13px 0 -6px">+</span></button>
+<button onClick="{{toggleFind}}" aria-label="{{findLbl}}" style="width:38px;height:38px;flex:none;padding:0;border:0;border-radius:50%;background:rgba(120,120,128,.24);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{findIc}}"/></svg></button>
+</div>
+<sc-if value="{{finding}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;padding:0 20px;flex:none"><input id="uz-find" value="{{q}}" onInput="{{onFind}}" placeholder="Название рамки, баннера или пака" aria-label="Поиск в магазине" autocomplete="off" style="width:100%;height:40px;box-sizing:border-box;border-radius:20px;border:0;outline:none;background:rgba(120,120,128,.24);color:#FFFFFF;font:400 16px -apple-system,Inter,system-ui,sans-serif;padding:0 16px"></div></sc-if>
+<sc-if value="{{notFinding}}" hint-placeholder-val="{{true}}"><div class="scr" style="margin-top:8px;padding:0 20px;flex:none;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" style="height:36px;flex:none;border-radius:18px;border:0;background:{{t.bg}};color:{{t.color}};padding:0 13px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s">{{t.t}}</button></sc-for>
+</div></sc-if>
+<sc-if value="{{trying}}" hint-placeholder-val="{{false}}">
+<div style="margin:12px 20px 0;flex:none;border-radius:24px;overflow:hidden;background:#1C1C1E;position:relative">
+<sc-if value="{{tr.isBanner}}" hint-placeholder-val="{{false}}"><span style="height:76px;background:{{tr.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-3px;top:-3px;display:grid;grid-template-columns:repeat(13,16px);gap:3px"><sc-for list="{{tr.tiles}}" as="tt" hint-placeholder-count="21"><span style="width:16px;height:16px;border-radius:3px;background:{{tr.tile}};opacity:{{tt}}"></span></sc-for></span></span></sc-if>
+<div style="position:relative;display:flex;align-items:center;gap:14px;padding:{{tr.pad}}">
+<sc-if value="{{tr.isFrame}}" hint-placeholder-val="{{true}}"><span style="width:78px;height:78px;flex:none;box-sizing:border-box;border-radius:50%;padding:{{tr.fw}};box-shadow:{{tr.glow}};background:{{tr.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:3px;box-sizing:border-box;background:#000000"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;background-image:{{avaBg}};background-size:cover;background-position:center;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;color:#5EEAD4">{{avaTxt}}</span></span></span></sc-if>
+<div style="flex:1;min-width:0"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{tr.name}}</div><div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:13px;line-height:1.25;font-weight:600;color:{{tr.rc}}">{{tr.rn}}</span><button onClick="{{tr.act}}" style="height:40px;flex:none;border-radius:20px;border:0;background:{{tr.actBg}};color:{{tr.actC}};padding:0 15px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">{{tr.actT}}<sc-if value="{{tr.buyable}}" hint-placeholder-val="{{true}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="#000000" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>{{tr.price}}</sc-if></button></div></div>
+</div>
+</div>
+<div class="scr" style="margin-top:10px;padding:0 20px;flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+<button onClick="{{sortNext}}" aria-label="Порядок: {{sortT}}" style="height:32px;flex:none;border-radius:16px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16l-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/></svg>{{sortT}}</button>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height:32px;flex:none;border-radius:16px;border:0;background:{{c.bg}};color:{{c.c}};padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:{{c.dot}};display:{{c.dotD}}"></span>{{c.t}}</button></sc-for>
+</div>
+</sc-if>
+
+<div class="scr" id="uz-shop-list" style="flex:1;overflow-y:auto;padding:14px 20px 110px;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px);mask-image:linear-gradient(180deg,transparent 0,#000 14px)">
+<sc-if value="{{showHero}}" hint-placeholder-val="{{true}}">
+<button onClick="{{openPack}}" style="width:100%;text-align:left;border-radius:22px;border:0;background:rgba(255,214,10,.1);padding:0;overflow:hidden;cursor:pointer;color:#FFFFFF;position:relative">
+<div style="height:72px;background:linear-gradient(120deg,#3B2A0A,rgba(255,214,10,.1) 70%);position:relative;overflow:hidden">
+<div style="position:absolute;right:-6px;top:-6px;display:grid;grid-template-columns:repeat(9,18px);gap:4px">
+<sc-for list="{{heroTiles}}" as="h" hint-placeholder-count="27"><div style="width:18px;height:18px;border-radius:4px;background:#FFD60A;opacity:{{h}}"></div></sc-for>
+</div>
+<span style="position:absolute;left:14px;top:12px;font-size:12px;font-weight:600;color:#000000;background:#FFD60A;border-radius:999px;padding:4px 9px">−45%</span>
+</div>
+<div style="padding:12px 14px 14px;display:flex;align-items:center;gap:12px">
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase">Набор новичка</span><span style="display:block;margin-top:3px;font-size:13px;color:#D1D1D6">Золотая рамка, баннер «Золото» и 5 подсказок</span></span>
+<span style="text-align:right"><span style="display:block;font-size:13px;color:#8E8E93;text-decoration:line-through">90</span><span style="display:flex;align-items:center;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:#FFD60A"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>49</span></span>
+</div>
+</button>
+</sc-if>
+
+<sc-for list="{{groups}}" as="gr" hint-placeholder-count="3">
+<sc-if value="{{gr.head}}" hint-placeholder-val="{{true}}"><button onClick="{{gr.all}}" style="margin-top:20px;width:100%;border:0;padding:0;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;cursor:pointer"><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px">{{gr.title}}</span><span style="font-size:14px;font-weight:600;color:{{accent}};display:flex;align-items:center;gap:3px">{{gr.note}}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button></sc-if>
+<div class="scr" data-uz-gesture="1" style="{{gr.box}}">
+<sc-for list="{{gr.items}}" as="it" hint-placeholder-count="6">
+<button onClick="{{it.open}}" aria-label="{{it.aria}}" aria-pressed="{{it.on}}" style="{{it.css}}">
+<sc-if value="{{it.isFrame}}" hint-placeholder-val="{{true}}"><span style="width:58px;height:58px;flex:none;box-sizing:border-box;border-radius:50%;padding:{{it.fw}};box-shadow:{{it.glow}};background:{{it.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:2px;box-sizing:border-box;background:#000000"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;background-image:{{avaBg}};background-size:cover;background-position:center;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;color:#5EEAD4">{{avaTxt}}</span></span></span></sc-if>
+<sc-if value="{{it.isBanner}}" hint-placeholder-val="{{false}}"><span style="width:100%;height:68px;border-radius:14px;background:{{it.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-3px;top:-3px;display:grid;grid-template-columns:repeat(9,12px);gap:3px"><sc-for list="{{it.tiles}}" as="tt" hint-placeholder-count="21"><span style="width:12px;height:12px;border-radius:3px;background:{{it.tile}};opacity:{{tt}}"></span></sc-for></span></span></sc-if>
+<sc-if value="{{it.isEmo}}" hint-placeholder-val="{{false}}"><span class="uz-ec" style="width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px"><sc-for list="{{it.emo}}" as="e" hint-placeholder-count="5"><i class="uz-em-i" style="width:44px;height:44px;{{e.s}}"></i></sc-for></span></sc-if>
+<sc-if value="{{it.isBonus}}" hint-placeholder-val="{{false}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{it.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{it.icon}}"/></svg></sc-if>
+<span style="{{it.txt}}"><span style="{{it.nm}}">{{it.name}}</span><sc-if value="{{it.isBonus}}" hint-placeholder-val="{{false}}"><span style="display:block;margin-top:2px;font-size:13px;line-height:1.3;color:#98989F">{{it.desc}}</span></sc-if></span>
+<span style="display:flex;align-items:center;justify-content:center;gap:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:{{it.priceColor}}"><sc-if value="{{it.showSt}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFD60A" stroke="#FFD60A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if><sc-if value="{{it.showUz}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:4px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:10px;line-height:1;flex:none">?</span></sc-if>{{it.priceLabel}}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="padding:36px 10px;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:18px">Ничего не нашлось</div><div style="margin-top:6px;font-size:14px;color:#98989F">{{emptyT}}</div></div></sc-if>
+<div style="margin-top:18px;border-radius:16px;background:#1C1C1E;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 16v-4M12 8h.01"/></svg>
+<span style="font-size:13px;line-height:1.45;color:#98989F">Легендарные украшения продаются за Telegram Stars, остальные за узы или очки сезона. Узы, купленные за звёзды, тратятся только в магазине.</span>
+</div>
+</div>
+
+<sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
+<nav style="position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;background:rgba(30,34,37,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.45);display:flex;align-items:center;padding:5px;box-sizing:border-box;z-index:20">
+<div aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:calc(5px + (100% - 10px) / 4 * {{navPos}});width:calc((100% - 10px) / 4);border-radius:26px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1);transition:left .45s cubic-bezier(.3,1.3,.5,1);animation:{{navLens}}"></div>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" aria-label="{{n.label}}" style="position:relative;z-index:1;flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{n.color}};text-decoration:none;-webkit-tap-highlight-color:transparent"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{false}}">
+<nav style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#1C1C1E;border-top:.5px solid rgba(84,84,88,.6);display:flex;align-items:center;padding:0 8px 4px;box-sizing:border-box;z-index:20">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<a href="{{n.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:{{n.color}};text-decoration:none"><span style="width:64px;height:32px;border-radius:16px;background:{{n.mdBg}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>{{n.label}}</a>
+</sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{buyOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeBuy}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#1C1C1E;border-radius:34px 34px 0 0;border-top:.5px solid rgba(84,84,88,.6);padding:10px 20px 26px;">
+<div style="width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.3);margin:0 auto"></div>
+<div style="margin-top:18px;display:flex;justify-content:center">
+<sc-if value="{{sel.isFrame}}" hint-placeholder-val="{{true}}">
+<span style="width:96px;height:96px;flex:none;box-sizing:border-box;border-radius:50%;padding:{{sel.fw}};box-shadow:{{sel.glow}};background:{{sel.ring}};display:block"><span style="display:block;width:100%;height:100%;border-radius:50%;padding:3px;box-sizing:border-box;background:#000000"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#0F2E2A;background-image:{{avaBg}};background-size:cover;background-position:center;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:32px;color:#5EEAD4">{{avaTxt}}</span></span></span>
+</sc-if>
+<sc-if value="{{sel.isBanner}}" hint-placeholder-val="{{false}}">
+<span style="width:100%;height:96px;border-radius:22px;background:{{sel.bg}};position:relative;overflow:hidden;display:block"><span style="position:absolute;right:-4px;top:-4px;display:grid;grid-template-columns:repeat(12,20px);gap:5px"><sc-for list="{{sel.bigTiles}}" as="tt" hint-placeholder-count="48"><span style="width:20px;height:20px;border-radius:5px;background:{{sel.tile}};opacity:{{tt}}"></span></sc-for></span></span>
+</sc-if>
+<sc-if value="{{sel.isEmo}}" hint-placeholder-val="{{false}}"><span style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;max-width:270px"><sc-for list="{{sel.emo}}" as="e" hint-placeholder-count="5"><i class="uz-em-i" style="width:76px;height:76px;{{e.s}}"></i></sc-for></span></sc-if>
+<sc-if value="{{sel.isBonus}}" hint-placeholder-val="{{false}}">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="{{sel.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.icon}}"/></svg>
+</sc-if>
+</div>
+<div style="margin-top:14px;text-align:center;font-size:12px;font-weight:600;color:#98989F">{{sel.kind}}</div>
+<div style="margin-top:4px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase">{{sel.name}}</div>
+<div style="margin-top:6px;text-align:center;font-size:15px;line-height:1.45;color:#D1D1D6">{{sel.desc}}</div>
+<sc-if value="{{notBought}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{sel.isSt}}" hint-placeholder-val="{{false}}"><button onClick="{{buySt}}" style="margin-top:18px;width:100%;height:56px;border-radius:34px;border:none;background:#FFD60A;color:#000000;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:17px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">{{stT}}<svg width="18" height="18" viewBox="0 0 24 24" fill="#000000" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>{{sel.price}}</button></sc-if><sc-if value="{{sel.isUz}}" hint-placeholder-val="{{true}}"><div style="margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button onClick="{{buyUz}}" style="height:56px;border-radius:34px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:7px;background:#062B26;color:#2DD4BF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;line-height:1;flex:none">?</span>{{sel.price}} уз</button><button onClick="{{buyPts}}" style="height:56px;border-radius:34px;border:none;background:#2C2C2E;color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">{{sel.ptsPrice}}<span style="font-family:-apple-system,Inter,sans-serif;font-style:normal;font-weight:600;font-size:13px;text-transform:none;color:#98989F">очков</span></button></div></sc-if><sc-if value="{{showMore}}" hint-placeholder-val="{{false}}"><button onClick="{{more}}" style="margin-top:8px;width:100%;height:48px;border-radius:24px;border:1.5px solid #FFD60A;background:transparent;color:#FFD60A;font-size:15px;font-weight:700;cursor:pointer">{{moreT}}</button></sc-if><div style="margin-top:10px;text-align:center;font-size:13px;line-height:1.4;color:{{noteC}}">{{buyNote}}</div>
+</sc-if>
+<sc-if value="{{bought}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:16px;border-radius:16px;background:#0F2E2A;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#5EEAD4;font-size:15px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M16 9l-5.5 5.5L8 12"/></svg>{{sel.done}}</div>
+<div style="margin-top:12px;display:flex;gap:8px">
+<button onClick="{{closeBuy}}" style="flex:1;height:54px;border-radius:27px;border:0;background:#1C1C1E;color:#FFFFFF;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">Закрыть</button>
+<a href="{{editHref}}" onClick="{{wearSel}}" style="flex:1;height:54px;border-radius:27px;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:15px;text-transform:uppercase;text-decoration:none">{{sel.cta}}</a>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.navPos = UZ.navFrom(2); if (this.navPos !== 2) setTimeout(() => { this.navPos = 2; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { tab: 0, q: null, sort: 0, rar: -1, pick: {}, sel: UZ.params.sel || null, bought: Object.assign({}, UZ.s.owned), balance: 0, busy: false, msg: '', msgBad: false }; }
+componentDidMount() { if (UZ.eco) { this.unsub = UZ.eco.on(() => { if (!this.gone) this.setState({ bought: Object.assign({}, UZ.s.owned, this.state.bought.pack ? { pack: true } : {}) }); }); UZ.eco.refresh(); } }
+componentWillUnmount() { this.gone = true; if (this.unsub) this.unsub(); }
+// покупка только через сервер: он списывает узы, очки или звёзды и записывает украшение
+async doBuy(id, cur, isUb) {
+const E = UZ.eco;
+if (!E || this.state.busy) return;
+let t = E.price(id);
+// цены могли измениться, пока магазин открыт: спрашиваем сервер ещё раз
+if (!t) { this.setState({ busy: true, msg: '' }); try { await E.refresh(); } catch (e) { /* нет связи */ } if (this.gone) return; this.setState({ busy: false }); t = E.price(id); }
+if (!t) { this.setState({ msg: E.ok ? 'Сервер обновляется, попробуй через минуту' : 'Магазин работает в Telegram, когда сервер на связи', msgBad: true }); UZ.vibrate('error'); return; }
+this.setState({ busy: true, msg: '', more: null });
+const j = await E.buy(id, cur);
+if (this.gone) return;
+if (!j.ok) {
+UZ.vibrate('error');
+const w = E.w || {}, ub = w.ub || 0;
+let more = null;
+if (j.need === 'st') { const need = t.p - E.st; more = { t: 'Пополнить звёзды', need }; }
+else if (j.need === 'uz' || j.need === 'pts') { const need = t.p - E.uz - ub, pk = [['ub20', 20, 10], ['ub60', 60, 30], ['ub150', 150, 75]].find((x) => x[1] >= need) || ['ub150', 150, 75]; more = { t: 'Докупить ' + pk[1] + ' уз за ' + pk[2] + ' ⭐', ub: pk[0] }; }
+this.setState({ busy: false, msg: j.error || 'Не получилось', msgBad: true, more });
+if (j.need === 'st' && isUb) E.topupSheet(t.p - E.st);
+return;
+}
+if (cur === 'pts') UZ.addPoints(-t.p * ((E.w && E.w.rate) || 10), 'Магазин');
+if (/^e-/.test(id) && UZ.BX) { UZ.s.owned = Object.assign({}, UZ.s.owned, { [id]: true }); UZ.BX.emoAdd(id); }
+UZ.achMax('owned', Object.keys(UZ.s.owned || {}).length); UZ.save(); UZ.vibrate('success');
+const bought = Object.assign({}, UZ.s.owned, this.state.bought.pack || id === 'pack' ? { pack: true } : {}, isUb ? {} : { [id]: true });
+this.setState({ busy: false, bought, msg: isUb ? 'Узы добавлены, теперь можно купить' : '', msgBad: false });
+}
+renderVals() {
+const s = this.state;
+const accent = this.props.accent ?? '#2DD4BF';
+const platform = UZ.isIOS() ? 'ios' : 'android';
+const ny = this.props.newYear ?? false;
+const P = (f) => (ny ? 'NY' + f : f) + '.dc.html';
+const IC = {
+bulb: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4',
+snow: 'M10 20l-1.25-2.5L6 18M10 4 8.75 6.5 6 6M14 20l1.25-2.5L18 18M14 4l1.25 2.5L18 6M17 21l-3-6h-4M17 3l-3 6 1.5 3M2 12h6.5L10 9M20 10l-1.5 2 1.5 2M22 12h-6.5L14 15M4 10l1.5 2L4 14M7 21l3-6-1.5-3M7 3l3 6h4',
+ban: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M4.929 4.929 19.07 19.071',
+gift: 'M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z',
+home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+trophy: 'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3',
+bag: 'M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z',
+user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'
+};
+const pat = (n, seed) => Array.from({ length: n }, (_, i) => [0.9, 0.25, 0.6, 0.12, 0.45, 0.75, 0.2][(i * 3 + seed) % 7]);
+const ITEMS = [
+...UZ.C.FRAMES.map((f, n) => ({ ...f, n })).filter((f) => !f.hidden || s.bought[f.id]).sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)).map((f) => ({ n: f.n, r: f.r, spin: !!f.spin, free: !!f.free || !f.price, id: f.id, g: 'frames', kind: 'Рамка', name: f.name, price: f.price, ring: f.ring, fw: (f.w || 3) + 'px', glow: f.glow || 'none', desc: 'Рамка вокруг аватарки: ' + UZ.C.RARITY[f.r][0].toLowerCase() + (f.spin ? ', медленно вращается.' : '.') + ' Видно в профиле и в рейтинге.' })),
+...UZ.C.BANNERS.map((b, n) => ({ ...b, n })).filter((b) => !b.hidden || s.bought[b.id]).sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)).map((b) => ({ n: b.n, r: b.r, spin: false, free: !!b.free || !b.price, id: b.id, g: 'banners', kind: 'Баннер', name: b.name, price: b.price, bg: b.bg, tile: b.tile || 'transparent', desc: 'Шапка профиля: ' + UZ.C.RARITY[b.r][0].toLowerCase() + '.' })),
+...(UZ.BX ? UZ.BX.packs : []).map((p) => ({ id: p.id, g: 'emo', kind: 'Смайлики для батла', name: p.name, price: 30, emo: p.l.map((k) => ({ s: UZ.BX.emoPic(k) })), desc: 'Пять анимированных смайликов, таких больше нигде нет. Кидай их сопернику прямо в батле.', done: 'Пак твой. Выбери, какие взять в батл', cta: 'Выбрать' })),
+{ id: 'h1', g: 'bonus', kind: 'Бонус', name: '5 подсказок', price: 15, icon: IC.bulb, color: '#FFD60A', tint: 'rgba(255,214,10,.16)', desc: 'Подсказка убирает лишний вариант или открывает букву.', done: 'Подсказки добавлены: теперь их 5', cta: 'Играть' },
+{ id: 'h2', g: 'bonus', kind: 'Бонус', name: 'Заморозка серии', price: 10, icon: IC.snow, color: '#64D2FF', tint: 'rgba(10,132,255,.2)', desc: 'Пропустишь день, а серия не сгорит.', done: 'Заморозка добавлена', cta: 'Играть' },
+{ id: 'h3', g: 'bonus', kind: 'Бонус', name: 'Без рекламы', price: 99, icon: IC.ban, color: '#FF453A', tint: 'rgba(255,69,58,.18)', desc: '30 дней без рекламы между раундами.', done: 'Реклама отключена на 30 дней', cta: 'Играть' }
+];
+const E = UZ.eco, RT = (E && E.w && E.w.rate) || 10;
+// цена и валюта с сервера: легендарные за звёзды, остальное за узы или очки
+const priced = (it) => { const t = E && E.price(it.id); return t ? { ...it, price: t.p, cur: t.c } : { ...it, price: it.price || it.stars, cur: it.r === 4 || it.stars ? 'st' : 'uz' }; };
+for (let k = 0; k < ITEMS.length; k++) ITEMS[k] = priced(ITEMS[k]);
+const owned = Object.assign({}, s.bought);
+const has = (it) => it.g !== 'bonus' && (it.free || !!owned[it.id]);
+const wornN = (g) => (g === 'frames' ? UZ.s.profile.frame : UZ.s.profile.banner) || 0;
+const worn = (it) => it.g !== 'bonus' && it.g !== 'emo' && wornN(it.g) === it.n;
+const wear = (it) => { UZ.s.profile[it.g === 'frames' ? 'frame' : 'banner'] = it.n; UZ.save(); UZ.vibrate('success'); this.forceUpdate(); };
+const RAR = UZ.C.RARITY;
+const V = UZ.view();
+const TABS = [['Всё', null], ['Рамки', 'frames'], ['Баннеры', 'banners'], ['Смайлики', 'emo'], ['Бонусы', 'bonus'], ['Мои', 'mine']];
+const cur = TABS[s.tab][1], finding = s.q !== null, isTry = !finding && (cur === 'frames' || cur === 'banners');
+const openTab = (g, id) => { const i = TABS.findIndex((t) => t[1] === g); this.setState({ tab: i, q: null, rar: -1, pick: id ? { ...s.pick, [g]: id } : s.pick }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; };
+const pickIt = (it) => { UZ.vibrate('light'); if (it.g === 'bonus' || it.g === 'emo') this.setState({ sel: it.id }); else if (isTry) this.setState({ pick: { ...s.pick, [it.g]: it.id } }); else openTab(it.g, it.id); };
+// что сейчас примеряем: выбранное, иначе надетое
+const tryIt = isTry ? (ITEMS.find((i) => i.id === s.pick[cur]) || ITEMS.find((i) => worn(i) && i.g === cur) || ITEMS.find((i) => i.g === cur)) : null;
+const base = 'border:0;color:#FFFFFF;cursor:pointer;min-width:0;';
+const deco = (it, wide) => {
+const own = has(it), on = !!tryIt && tryIt.id === it.id;
+const col = 'display:flex;flex-direction:column;align-items:center;gap:8px;background:#1C1C1E;';
+return Object.assign({}, it, {
+isFrame: it.g === 'frames', isBanner: it.g === 'banners', isBonus: it.g === 'bonus', isEmo: it.g === 'emo', emo: it.emo || [],
+tiles: pat(27, it.id.length + (it.price || 0)), bigTiles: pat(48, it.price || 3),
+notOwned: !own, priceLabel: own ? (worn(it) ? 'Надето' : 'Есть') : String(it.price), priceColor: own ? '#5EEAD4' : (it.cur === 'st' ? '#FFD60A' : '#5EEAD4'), showSt: !own && it.cur === 'st', showUz: !own && it.cur !== 'st', isSt: it.cur === 'st', isUz: it.cur !== 'st', ptsPrice: (it.price * RT).toLocaleString('ru-RU'),
+done: it.done || 'Готово! Уже в «Мои»', cta: it.cta || 'Надеть', on: on ? 'true' : 'false',
+aria: it.kind + ' «' + it.name + '», ' + (own ? 'есть' : it.price + (it.cur === 'st' ? ' Stars' : ' уз')),
+css: it.g === 'bonus' ? base + 'width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#1C1C1E;border-radius:20px;padding:14px 16px'
+: it.g === 'emo' ? base + col + 'border-radius:20px;padding:12px 6px 11px' : base + col + (it.g === 'frames' ? (wide ? 'width:104px;flex:none;border-radius:20px;padding:14px 8px 11px;scroll-snap-align:start' : 'border-radius:18px;padding:12px 4px 9px;box-shadow:inset 0 0 0 2px ' + (on ? '#FFFFFF' : 'transparent'))
+: (wide ? 'width:172px;flex:none;' : '') + 'border-radius:20px;padding:6px 6px 10px;scroll-snap-align:start;box-shadow:inset 0 0 0 2px ' + (on ? '#FFFFFF' : 'transparent')),
+txt: it.g === 'bonus' ? 'flex:1;min-width:0' : it.g === 'frames' && !wide && isTry ? 'display:none' : 'display:block;width:100%;min-width:0',
+nm: it.g === 'bonus' ? 'display:block;font-size:16px;font-weight:600' : 'display:block;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px',
+open: () => pickIt(it)
+});
+};
+const GRID = (n, top) => 'margin-top:' + (top || 0) + 'px;display:grid;grid-template-columns:repeat(' + n + ',minmax(0,1fr));gap:8px';
+const G = [['frames', 'Рамки'], ['banners', 'Баннеры'], ['emo', 'Смайлики'], ['bonus', 'Бонусы']];
+const of = (g) => ITEMS.filter((i) => i.g === g);
+const sorts = [['Новые', null], ['Дешевле', (a, b) => (a.price || 0) - (b.price || 0)], ['Дороже', (a, b) => (b.price || 0) - (a.price || 0)]];
+let groups = [];
+if (finding) {
+const nz = (x) => x.toLowerCase().replace(/ё/g, 'е'), q = nz(s.q.trim());
+groups = G.map(([g, t]) => ({ g, t, l: of(g).filter((i) => !q || nz(i.name + ' ' + i.kind + ' ' + (i.r === undefined ? '' : RAR[i.r][0]) + (i.spin ? ' вращается крутится' : '')).includes(q)) })).filter((x) => x.l.length).map((x) => ({ head: true, title: x.t, note: String(x.l.length), all: () => openTab(x.g), box: x.g === 'bonus' ? GRID(1, 10) : GRID(x.g === 'frames' ? 3 : 2, 10), items: x.l.map((i) => deco(i, false)) }));
+} else if (isTry) {
+let l = of(cur).filter((i) => s.rar < 0 || (s.rar === 9 ? i.spin : i.r === s.rar));
+if (sorts[s.sort][1]) l = l.slice().sort(sorts[s.sort][1]);
+if (l.length) groups = [{ head: false, box: GRID(cur === 'frames' ? 4 : 2), items: l.map((i) => deco(i, false)) }];
+} else if (cur === 'bonus') groups = [{ head: false, box: GRID(1), items: of('bonus').map((i) => deco(i, false)) }];
+else if (cur === 'emo') groups = [{ head: false, box: GRID(2), items: of('emo').map((i) => deco(i, false)) }];
+else if (cur === 'mine') groups = G.slice(0, 3).map(([g, t]) => { const l = of(g).filter(has); return { head: true, title: t, note: String(l.length), all: () => openTab(g), box: GRID(g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
+// «Всё»: по 6 рамок и баннеров, сначала те, которых ещё нет; если куплено всё, показываем купленные
+else groups = G.map(([g, t]) => { const all = of(g).filter((i) => i.r !== 0), l = g === 'bonus' ? of(g) : [...all.filter((i) => !has(i)), ...all.filter(has)].slice(0, g === 'emo' ? 4 : 6); return { head: true, title: t, note: g === 'bonus' ? '' + l.length : 'Все ' + of(g).length, all: () => openTab(g), box: GRID(g === 'bonus' ? 1 : g === 'frames' ? 3 : 2, 10), items: l.map((i) => deco(i, false)) }; });
+const tabs = TABS.map((t, i) => ({ t: t[0], pick: () => { this.setState({ tab: i, rar: -1 }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; }, bg: s.tab === i ? '#FFFFFF' : 'rgba(120,120,128,.24)', color: s.tab === i ? '#000000' : '#D1D1D6' }));
+const chips = isTry ? [[-1, 'Все'], ...(cur === 'frames' ? [[9, 'Крутятся']] : []), ...[4, 3, 2, 1].map((r) => [r, RAR[r][0]])].filter(([r]) => r < 0 || of(cur).some((i) => (r === 9 ? i.spin : i.r === r))).map(([r, t]) => ({ t, sel: s.rar === r ? 'true' : 'false', bg: s.rar === r ? '#FFFFFF' : 'rgba(120,120,128,.24)', c: s.rar === r ? '#000000' : '#D1D1D6', dot: r > 0 && r < 9 ? RAR[r][1] : 'transparent', dotD: r > 0 && r < 9 ? 'block' : 'none', pick: () => { this.setState({ rar: r }); const l = document.getElementById('uz-shop-list'); if (l) l.scrollTop = 0; } })) : [];
+const tr = tryIt ? (() => { const own = has(tryIt), w = worn(tryIt); return { ...deco(tryIt, false), rn: RAR[tryIt.r][0] + (tryIt.spin ? ', вращается' : ''), rc: RAR[tryIt.r][1], pad: tryIt.g === 'frames' ? '12px 14px' : '10px 14px 12px', buyable: !own, actT: own ? (w ? 'Надето' : 'Надеть') : 'Купить', actBg: own ? (w ? '#2C2C2E' : accent) : '#FFD60A', actC: own ? (w ? '#98989F' : '#062B26') : '#000000', act: () => { if (!own) this.setState({ sel: tryIt.id }); else if (!w) wear(tryIt); } }; })() : { tiles: [] };
+const pack = priced({ id: 'pack', g: 'bonus', kind: 'Набор', name: 'Набор новичка', price: 49, icon: IC.gift, color: '#FFD60A', tint: 'rgba(255,214,10,.16)', desc: 'Золотая рамка, баннер «Золото» и 5 подсказок. Отдельно стоит 90 Stars.', done: 'Набор твой! Рамка и баннер уже в профиле', cta: 'Надеть' });
+const selRaw = s.sel === 'pack' ? pack : (ITEMS.find((i) => i.id === s.sel) || ITEMS[0]);
+const sel = deco(selRaw, false);
+const isBought = !!s.bought[selRaw.id] || (selRaw.id !== 'pack' && has(selRaw));
+const items = [['Играть', ny ? 'MainNY.dc.html' : 'Main.dc.html', IC.home], ['Рейтинг', P('Top'), IC.trophy], ['Магазин', P('Shop'), IC.bag], ['Профиль', P('Profile'), IC.user]];
+const nav = items.map((it, i) => ({ label: it[0], href: it[1], icon: it[2], color: i === 2 ? accent : '#D1D1D6', iosBg: i === 2 ? 'rgba(255,255,255,.12)' : 'transparent', mdBg: i === 2 ? '#0F2E2A' : 'transparent' }));
+const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
+return {
+accent, ny, groups, tabs, nav, sel, balance: s.balance,
+...(() => { const F = UZ.short || String, u = E ? E.uz + (E.w ? E.w.ub || 0 : 0) : 0, st = E ? E.st : 0, a = F(u), b = F(st), n = a.length + b.length; return { uzBal: a, stBal: b, uzFull: 'Узы: ' + u.toLocaleString('ru-RU'), stFull: 'Звёзды: ' + st.toLocaleString('ru-RU') + '. Пополнить', uzF: u.toLocaleString('ru-RU'), stF: st.toLocaleString('ru-RU'), headFs: n > 7 ? '22px' : n > 3 ? '25px' : '30px', headPx: n > 5 ? '10px' : '12px' }; })(),
+topOpen: () => { UZ.vibrate('light'); if (E) E.topupSheet(); },
+stT: s.busy ? 'Покупаю…' : 'Купить за',
+showMore: !!s.more, moreT: s.more ? s.more.t : '', more: () => { const m = s.more; if (!m) return; this.setState({ more: null }); if (m.ub) this.doBuy(m.ub, 'st', true); else if (E) E.topupSheet(m.need); },
+buyNote: s.msg || (selRaw.cur === 'st' ? 'Звёзды на балансе: ' + (E ? E.st : 0) + '. Пополнить можно кнопкой со звездой сверху' : 'Узы: ' + (E ? E.uz + (E.w ? E.w.ub || 0 : 0) : 0) + ', очки сезона: ' + (UZ.s.points || 0).toLocaleString('ru-RU') + '. Очки тратятся из рейтинга сезона'), noteC: s.msgBad ? '#FF9F0A' : '#8E8E93',
+buySt: () => this.doBuy(selRaw.id, 'st'), buyUz: () => this.doBuy(selRaw.id, 'uz'), buyPts: () => this.doBuy(selRaw.id, 'pts'),
+showHero: !cur && !finding && !(s.bought.pack || (s.bought['f-gold'] && s.bought['b-gold'])), finding, notFinding: !finding, q: s.q || '', trying: isTry, tr, chips, sortT: sorts[s.sort][0], sortNext: () => { UZ.vibrate('light'); this.setState({ sort: (s.sort + 1) % 3 }); },
+toggleFind: () => { this.setState({ q: finding ? null : '' }); if (!finding) setTimeout(() => { const i = document.getElementById('uz-find'); if (i) i.focus(); }, 60); }, onFind: (e) => this.setState({ q: e.target.value }), findLbl: finding ? 'Закрыть поиск' : 'Искать', findIc: finding ? 'M18 6 6 18M6 6l12 12' : 'M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 21l-4.3-4.3',
+empty: !groups.length, emptyT: finding ? 'Попробуй другое слово, например «огонь» или «эпик»' : 'Таких пока нет, выбери другой фильтр',
+avaBg: V.photo ? 'url(' + V.photo + ')' : 'none', avaTxt: V.photo ? '' : V.initial,
+wearSel: (e) => { if (selRaw.g === 'emo') { e.preventDefault(); this.setState({ sel: null }); UZ.BX.emoEdit(); return; } if (selRaw.g === 'bonus' && selRaw.id !== 'pack') return; e.preventDefault(); if (selRaw.id === 'pack') { UZ.s.profile.frame = UZ.C.FRAMES.findIndex((f) => f.id === 'f-gold'); UZ.s.profile.banner = UZ.C.BANNERS.findIndex((b) => b.id === 'b-gold'); UZ.save(); UZ.vibrate('success'); } else wear(selRaw); this.setState({ sel: null }); },
+heroTiles: pat(27, 2),
+buyOpen: !!s.sel, bought: isBought, notBought: !isBought,
+openPack: () => this.setState({ sel: 'pack' }),
+closeBuy: () => this.setState({ sel: null }),
+buy: () => this.doBuy(selRaw.id, selRaw.cur === 'st' ? 'st' : 'uz'),
+editHref: selRaw.g === 'bonus' && selRaw.id !== 'pack' ? (ny ? 'MainNY.dc.html' : 'Main.dc.html') : P('ProfileEdit'),
+bg: ny ? '#000000' : '#000000',
+headPad: ny ? '30px 20px 6px' : '18px 20px 6px',
+flakes: Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) })),
+bulbs: Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; }),
+ios: platform === 'ios', android: platform === 'android', navPos: this.navPos ?? 2, navLens: this.navMoved ? 'uzLens .5s ease' : 'none'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Раунд</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#2DD4BF}a:hover{color:#5EEAD4}
+button{font-family:inherit}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:20px;position:relative;overflow:hidden">
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}px;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+<svg width="390" height="24" viewBox="0 0 390 24" style="position:absolute;top:0;left:0"><path d="M-5 3 Q 48 15 97 5 T 195 5 T 293 5 T 395 4" fill="none" stroke="#2A3A33" stroke-width="2"/></svg>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="14"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:7px;height:10px;border-radius:3px 3px 5px 5px;background:{{b.c}};box-shadow:0 0 9px {{b.c}};animation:nyblink 1.6s ease-in-out {{b.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div class="uz-hd uz-hd-pts" style="display:flex;align-items:center;justify-content:space-between">
+<a href="{{homeHref}}" aria-label="Выйти из игры" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;border:none;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+<div style="width:48px"></div>
+<div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Узнал?</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:#98989F;cursor:pointer">{{modeTitle}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
+<div style="width:88px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;color:{{accent}}">+{{potential}}</div><div style="font-size:12px;color:#98989F">можно взять</div></div>
+</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="height:6px;border-radius:3px;background:{{s.bar}}"></div>
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;font-size:13px;color:{{s.text}}">{{s.label}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:14px;flex:1 1 auto;min-height:200px;max-height:380px;animation:uzZoom .45s ease both;box-sizing:border-box;border-radius:24px;background:#1C1C1E;border:1px solid {{frame}};overflow:hidden;position:relative">
+<div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.2)"></div>
+<sc-if value="{{plainImg}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:contain;background-repeat:no-repeat;background-position:center"></div></sc-if>
+<sc-if value="{{zoomImg}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="width:100%;aspect-ratio:16/9;flex:none;overflow:hidden;position:relative"><div style="position:absolute;inset:0;background-image:{{imgBg}};background-size:cover;background-position:center;transform-origin:{{zo}};transform:scale({{zs}});transition:transform {{zt}} cubic-bezier(.3,.7,.2,1)"></div></div></div></sc-if>
+<sc-if value="{{cutImg}}" hint-placeholder-val="{{false}}"><svg viewBox="{{cut.v}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><svg x="0" y="0" width="{{cut.w}}" height="{{cut.h}}" viewBox="{{cut.i}}" overflow="hidden"><image href="{{cut.u}}" x="0" y="0" width="{{cut.W}}" height="{{cut.H}}"></image></svg></svg></sc-if>
+</div>
+<div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#98989F">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2L14 2M12 14L15 11M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg>
+{{openText}}
+</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<a href="#" onClick="{{o.pick}}" style="min-height:60px;box-sizing:border-box;border-radius:16px;background:{{o.bg}};border:1px solid {{o.border}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.15;color:{{o.color}};text-decoration:none;opacity:{{o.op}};transition:opacity .25s,background .25s,border-color .25s;pointer-events:{{o.vis}};animation:{{o.anim}}">{{o.t}}</a>
+</sc-for>
+</div>
+<div aria-hidden="true" style="flex:1 0 16px"></div>
+<div class="uz-next" style="display:flex;align-items:center;gap:12px">
+<button onClick="{{hint}}" aria-label="{{hintAria}}" style="position:relative;width:48px;height:48px;flex:none;padding:0;border-radius:50%;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{hintOp}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg><span style="position:absolute;top:-6px;right:-6px;height:20px;min-width:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:{{hintBadgeBg}};color:{{hintBadgeC}};border:2px solid #000000;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center;gap:2px">{{hintBadge}}<sc-if value="{{hintStar}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFD60A" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></sc-if></span></button>
+<button onClick="{{giveUp}}" style="flex:1;height:48px;border-radius:24px;border:0;background:rgba(120,120,128,.24);color:#98989F;cursor:pointer;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">Не знаю</button>
+</div>
+<sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#1C1C1E;border-radius:34px 34px 0 0;border-top:.5px solid rgba(84,84,88,.6);padding:10px 20px 24px;">
+<div style="width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.3);margin:0 auto"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+<span class="uz-ic" style="--c:#2DD4BF;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+<div><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Как играть</div><div style="margin-top:3px;font-size:13px;color:#98989F">{{help.title}}</div></div>
+</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{help.steps}}" as="h" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="width:28px;height:28px;flex:none;border-radius:50%;background:#2C2C2E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:#2DD4BF">{{h.n}}</span>
+<span style="font-size:15px;line-height:1.45;color:#E5E5EA;padding-top:4px">{{h.t}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{help.hasNote}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;border-radius:14px;background:#2C2C2E;padding:10px 12px;font-size:13px;color:#98989F">{{help.note}}</div></sc-if>
+<button onClick="{{closeHelp}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Понятно</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#22D3EE","#A3E635","#BF5AF2"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const mode = UZ.params.mode || props.mode || 'memes';
+const C = UZ.C;
+this.mode = mode;
+// батл: раунд готов заранее и одинаков у обоих игроков
+this.fix = UZ.params.fix || null;
+this.sp = this.fix ? Math.max(2, Math.min(4, this.fix.sp || 3)) : 3;
+// кадр геймплея из Steam или мем из базы, грузится асинхронно
+this.item = { name: '', img: '' };
+this.state = { step: 0, left: this.sp, phase: 'guess', picked: -1, removed: [], opts: ['', '', '', ''], loading: true };
+}
+componentDidMount() {
+const C = UZ.C;
+// картинка показывается только когда уже скачана, таймер ждёт
+const show = (name, img, opts, retry) => {
+let done = false;
+const go = () => { if (done) return; done = true; this.item = { name, img, cut: this.cut(img, pre.naturalWidth, pre.naturalHeight) }; this.setState({ loading: false, opts }); };
+const pre = new Image();
+pre.onload = go; pre.onerror = () => { if (done) return; if (retry) { done = true; retry(); } else go(); }; pre.src = img;
+setTimeout(go, 7000);
+};
+// если картинка мема не открылась, берём другой мем (до трёх попыток)
+const meme = (n) => C.pickMeme('i').then((r) => { if (r) show(r.item.name, r.item.url, r.opts, n < 2 ? () => meme(n + 1) : null); });
+if (this.fix) {
+const f = this.fix;
+show(f.n, f.u, f.o);
+} else if (this.mode === 'games') {
+Promise.all([C.pickGame(false), C.loadGames()]).then(([g, all]) => {
+if (!g) return;
+show(g.name, g.shots[Math.floor(Math.random() * g.shots.length)], C.options4(all.map((x) => x.name), g.name));
+});
+} else {
+meme(0);
+}
+this.iv = setInterval(() => {
+const s = this.state;
+if (s.phase !== 'guess' || s.loading || UZ.introOn()) return;
+if (s.left > 1) return this.setState({ left: s.left - 1 });
+if (s.step < 5) this.setState({ step: s.step + 1, left: this.sp });
+}, 1000);
+}
+componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); clearTimeout(this.hm); }
+// подпись на картинке, которая выдаёт ответ, срезается: доли указаны в базе мемов
+cut(u, W, H) {
+const m = /#c=([\d.,]+)$/.exec(u || ''); if (!m || !W || !H) return null;
+const [z, t, r, b, l] = m[1].split(',').map(Number), p = z * W, iw = W - 2 * p, ih = H - 2 * p;
+const x = Math.round(p + iw * (l || 0)), y = Math.round(p + ih * (t || 0)), w = Math.round(iw * (1 - (l || 0) - (r || 0))), h = Math.round(ih * (1 - (t || 0) - (b || 0)));
+return { v: '0 0 ' + w + ' ' + h, i: x + ' ' + y + ' ' + w + ' ' + h, w, h, W, H, u: u.replace(/#.*$/, '') };
+}
+// кадр из игры открывается с маленького куска и отъезжает, пока тают очки; место куска зависит от картинки, поэтому в батле у обоих одно и то же
+zoom(done) {
+let h = 7; for (const c of this.item.img || '') h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const x = 18 + h % 65, y = 24 + (h >>> 9) % 50;
+return { zo: x + '% ' + y + '%', zs: done ? 1 : [4.2, 3.1, 2.3, 1.7, 1.3, 1][this.state.step], zt: done ? '.7s' : '.9s' };
+}
+answer(i) {
+const ok = i >= 0 && this.state.opts[i] === this.item.name;
+const pts = ok ? 6 - this.state.step : 0;
+this.setState({ phase: ok ? 'win' : 'lose', picked: i });
+UZ.roundDone({ ok, pts, answer: this.item.name, img: this.item.img, mode: 'По картинке', game: this.mode === 'games' ? 'Игры' : 'Мемы' });
+UZ.last.next = ['Round', { mode: this.mode }];
+this.to = setTimeout(() => UZ.go('Result', { keepSession: true }), 1300);
+}
+renderVals() {
+const v = this._rv();
+const ny = this.props.newYear ?? false;
+v.ny = ny;
+v.modeTitle = this.mode === 'games' ? 'Игра по картинке' : 'Мем по картинке';
+v.help = {"title": "Угадай по картинке", "steps": [{"n": "1", "t": this.mode === 'games' ? "Сначала виден маленький кусок кадра, потом камера отъезжает." : "Смотри на картинку и узнавай, что это."}, {"n": "2", "t": "Выбери ответ из четырёх вариантов."}, {"n": "3", "t": "Чем быстрее ответишь, тем больше очков: от +6 до +1. Каждые 3 секунды минус одно очко."}, {"n": "4", "t": "Подсказка убирает один неверный вариант."}], "hasNote": false, "note": ""};
+v.helpOpen = !!(this.state && this.state.helpOpen);
+v.openHelp = () => this.setState({ helpOpen: true });
+v.closeHelp = () => this.setState({ helpOpen: false });
+v.homeHref = ny ? 'MainNY.dc.html' : 'Main.dc.html';
+v.flakes = Array.from({ length: 26 }, (_, i) => ({ x: (i * 53) % 390, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }));
+const bc = ['#FF453A', '#FFD60A', '#2DD4BF', '#30D158'];
+v.bulbs = Array.from({ length: 14 }, (_, i) => { const x = 8 + i * 28; return { x, y: 3 + Math.round(6 * Math.abs(Math.sin((x + 5) / 98 * Math.PI))), c: bc[i % 4], dl: (i % 4) * 0.4 }; });
+return v;
+}
+_rv() {
+const accent = this.props.accent ?? '#2DD4BF';
+const st = this.state;
+const steps = [6, 5, 4, 3, 2, 1].map((n, i) => ({ label: '+' + n, bar: i >= st.step ? (i === st.step ? accent : '#1E3A36') : '#2C2C2E', text: i === st.step ? accent : '#8E8E93' }));
+const done = st.phase !== 'guess';
+const options = st.opts.map((o, i) => {
+const right = o === this.item.name, mine = i === st.picked, gone = st.removed.includes(i);
+return { t: o, vis: gone && !done ? 'none' : 'auto', anim: gone && !done ? 'uzGone .28s ease both' : done ? (right ? 'uzPulse .5s ease .1s both' : (mine ? 'uzShake .42s ease both' : 'none')) : 'uzUp .36s cubic-bezier(.2,.8,.2,1) ' + (0.15 + i * 0.06) + 's both', op: 1, color: '#FFFFFF', bg: done && right ? '#0F2E2A' : (done && mine ? 'rgba(255,69,58,.18)' : '#1C1C1E'), border: done && right ? accent : (done && mine ? '#FF453A' : 'transparent'), pick: (e) => { e.preventDefault(); if (!done && !gone) this.answer(i); } };
+});
+return { accent, steps, options, frame: done ? (st.phase === 'win' ? accent : '#FF453A') : 'transparent', imgBg: this.item.img ? 'url(' + this.item.img + ')' : 'none', plainImg: !this.item.cut && this.mode !== 'games', zoomImg: this.mode === 'games' && !!this.item.img, ...this.zoom(done), cutImg: !!this.item.cut, cut: this.item.cut || { v: '0 0 1 1', i: '0 0 1 1', w: 1, h: 1, W: 1, H: 1, u: '' }, potential: 6 - st.step,
+openText: st.hintMsg && !done ? 'Бесплатные подсказки на сегодня кончились, нужно ' + UZ.HINT_PRICE + ' звёзд' : done ? (st.phase === 'win' ? 'Узнал! +' + (6 - st.step) : 'Это: ' + this.item.name) : (st.step >= 5 ? 'Минимум очков: +1' : 'Через ' + st.left + ' с останется +' + (5 - st.step)),
+...(() => { const hi = UZ.hintInfo(); const used = st.removed.length > 0 || st.phase !== 'guess'; return { hintBadge: hi.free > 0 ? String(hi.free) : String(hi.price), hintStar: hi.free <= 0, hintBadgeBg: hi.free > 0 ? '#FFD60A' : 'rgba(255,214,10,.16)', hintBadgeC: hi.free > 0 ? '#2A1600' : '#FFD60A', hintAria: hi.free > 0 ? 'Подсказка, бесплатно ' + hi.free : 'Подсказка за ' + hi.price + ' звёзд', hintOp: used ? 0.4 : 1 }; })(),
+hint: () => { if (done || st.removed.length) return; if (st.loading) return; if (!UZ.takeHint()) { UZ.vibrate('error'); this.setState({ hintMsg: 1 }); clearTimeout(this.hm); this.hm = setTimeout(() => this.setState({ hintMsg: 0 }), 3000); return; } UZ.vibrate(); const wrong = st.opts.map((o, k) => k).filter((k) => st.opts[k] !== this.item.name); this.setState({ removed: [wrong[Math.floor(Math.random() * wrong.length)]] }); },
+giveUp: () => { if (!done) this.answer(-1); } };
+}
+}
+</script>
+</body>
+</html>

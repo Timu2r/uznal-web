@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Рандом</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+@keyframes nyfall{0%{transform:translateY(-20px)}100%{transform:translateY(870px)}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:20px 0;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 46% at 50% 47%,{{glow}},rgba(0,0,0,0));opacity:{{glowOp}};transition:opacity .6s"></div>
+<sc-if value="{{ny}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="26"><div style="position:absolute;top:0;left:{{f.x}}%;width:{{f.s}}px;height:{{f.s}}px;border-radius:50%;background:#FFFFFF;opacity:{{f.o}};animation:nyfall {{f.d}}s linear {{f.dl}}s infinite"></div></sc-for>
+</div>
+</sc-if>
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 20px">
+<a href="{{homeHref}}" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">Рандом</div><button onClick="{{openHelp}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:#98989F;cursor:pointer">{{roundLabel}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
+<div style="width:40px;text-align:right"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1">{{score}}</div><div style="font-size:12px;color:#98989F">{{scoreW}}</div></div>
+</div>
+<div style="position:relative;margin:16px 20px 0;display:flex;gap:4px" aria-hidden="true">
+<sc-for list="{{segs}}" as="g" hint-placeholder-count="10"><i style="flex:1;height:5px;border-radius:3px;background:{{g.bg}}"></i></sc-for>
+</div>
+<div aria-hidden="true" style="flex:1 0 12px"></div>
+<div style="position:relative;text-align:center;padding:0 20px;min-height:62px">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1.1">{{title}}</div>
+<div style="margin-top:6px;font-size:15px;color:#98989F">{{subtitle}}</div>
+</div>
+<div style="position:relative;margin-top:18px;height:{{reelH}}px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)">
+<svg width="22" height="12" viewBox="0 0 22 12" style="position:absolute;top:0;left:50%;margin-left:-11px;z-index:3" aria-hidden="true"><path d="M2 0h18a2 2 0 0 1 1.5 3.3l-9 8a2.2 2.2 0 0 1-3 0l-9-8A2 2 0 0 1 2 0z" fill="{{accent}}"/></svg>
+<svg width="22" height="12" viewBox="0 0 22 12" style="position:absolute;bottom:0;left:50%;margin-left:-11px;z-index:3;transform:rotate(180deg)" aria-hidden="true"><path d="M2 0h18a2 2 0 0 1 1.5 3.3l-9 8a2.2 2.2 0 0 1-3 0l-9-8A2 2 0 0 1 2 0z" fill="{{accent}}"/></svg>
+<div id="uz-reel" style="position:absolute;top:26px;left:0;display:flex;gap:12px;will-change:transform;transform:translate3d({{x}}px,0,0);transition:{{transition}}">
+<sc-for list="{{reel}}" as="c" hint-placeholder-count="12">
+<div class="uz-cat" style="flex:none;width:{{cw}}px;height:{{ch}}px;border-radius:26px;background:{{c.base}};opacity:{{c.op}};transform:scale({{c.sc}});transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s;box-shadow:{{c.ring}}">
+<sc-if value="{{c.pic}}" hint-placeholder-val="{{true}}"><div class="p" style="background-image:{{c.img}}"></div></sc-if>
+<sc-if value="{{c.vin}}" hint-placeholder-val="{{false}}"><div class="d" style="--cv:{{c.img}};left:34%;top:9%;width:78%;aspect-ratio:1;animation:{{c.vAnim}}"></div><div class="s" style="left:9%;top:13%;width:62%;aspect-ratio:1;background-image:{{c.img}}"></div></sc-if>
+<div class="g"></div>
+<div style="position:absolute;left:14px;right:10px;bottom:14px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;line-height:1">{{c.name}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="flex:1.3 0 14px"></div>
+<div style="position:relative;margin:0 20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;line-height:1.4;color:#98989F;text-align:center">{{foot}}</div>
+<a href="#" onClick="{{start}}" style="display:flex;align-items:center;justify-content:center;height:58px;border-radius:29px;background:{{btnBg}};color:{{btnColor}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px;text-decoration:none;transition:background .3s">{{btnLabel}}</a>
+</div>
+<sc-if value="{{helpOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeHelp}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#1C1C1E;border-radius:34px 34px 0 0;padding:10px 20px 24px;">
+<div style="width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.3);margin:0 auto"></div>
+<div style="margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase">Как играть</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{help.steps}}" as="h" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="width:28px;height:28px;flex:none;border-radius:50%;background:#2C2C2E;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;color:#2DD4BF">{{h.n}}</span>
+<span style="font-size:15px;line-height:1.45;color:#E5E5EA;padding-top:4px">{{h.t}}</span>
+</div>
+</sc-for>
+</div>
+<button onClick="{{closeHelp}}" style="margin-top:16px;width:100%;height:54px;border-radius:27px;border:none;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Понятно</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+if (!UZ.session) UZ.session = { kind: 'random', mode: '', round: 0, total: 10, score: 0, results: [] };
+UZ.session.round++;
+this.W = Math.min(480, window.innerWidth || 390);
+const H = window.innerHeight || 800;
+this.ch = Math.round(Math.max(176, Math.min(264, H * 0.31)));
+this.cw = Math.round(this.ch * 0.76);
+this.STEP = this.cw + 12;
+// порядок карточек: соседние всегда разные, выигравшая стоит под номером WIN
+this.WIN = 30;
+this.pick = Math.floor(Math.random() * 5);
+const o = [];
+for (let i = 0; i < 36; i++) { let k; do { k = Math.floor(Math.random() * 5); } while (k === o[i - 1] || (i === this.WIN - 1 && k === this.pick)); o.push(i === this.WIN ? this.pick : k); }
+if (o[this.WIN + 1] === this.pick) o[this.WIN + 1] = (this.pick + 1) % 5;
+this.order = o;
+this.img = [];
+this.used = [];
+const opt = [[['RoundMusic', {}, 'Трек по звуку'], ['MemeSound', { mode: 'music' }, 'Обложка и звук'], ['RoundVideo', { mode: 'music' }, 'Трек по клипу']], [['Round', { mode: 'memes' }, 'Мем по картинке'], ['RoundVideo', { mode: 'memes' }, 'Мем по видео'], ['MemeSound', { mode: 'memes' }, 'Мем по звуку']], [['Round', { mode: 'games' }, 'Игра по кадру'], ['MemeSound', { mode: 'games' }, 'Игра по музыке'], ['GamePlaces', { game: 'all' }, 'Место в игре'], ['RoundVideo', { mode: 'games' }, 'Игра по видео']], [['Places', {}, 'Угадай место на карте']], [['Wordle', { wlang: 'ru', wlevel: 1 }, 'Слово из 5 букв']]][this.pick];
+this.game = UZ.C.pick(opt);
+this.state = { x: this.at(2), anim: false, done: false, art: null };
+}
+// сдвиг, при котором карточка i стоит по центру
+at(i) { return Math.round(this.W / 2 - (i * this.STEP + this.cw / 2)); }
+componentDidMount() {
+// картинки обычно уже загружены; дольше секунды не ждём, докрасятся на ходу
+this.offArt = UZ.C.onArt((a) => { if (!this.gone) this.setState({ art: a }); });
+const art = UZ.C.catArt();
+Promise.race([art, new Promise((r) => setTimeout(r, 1100))]).then(() => { if (!this.gone) this.t1 = setTimeout(() => this.spin(), 120); });
+}
+componentWillUnmount() { this.gone = true; this.offArt && this.offArt(); clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); }
+spin() {
+const jitter = Math.round((Math.random() - 0.5) * this.cw * 0.5);
+this.setState({ x: this.at(this.WIN) + jitter, anim: true });
+// щелчок на каждой карточке, как у настоящего барабана
+let last = -1, lt = 0;
+const tick = (t) => {
+const el = document.getElementById('uz-reel');
+if (this.gone || this.state.done || !el) return;
+const n = Math.round((this.W / 2 - new DOMMatrixReadOnly(getComputedStyle(el).transform).m41 - this.cw / 2) / this.STEP);
+if (n !== last) { if (last >= 0 && t - lt > 55) { UZ.vibrate('light'); lt = t; } last = n; }
+this.raf = requestAnimationFrame(tick);
+};
+this.raf = requestAnimationFrame(tick);
+this.t2 = setTimeout(() => {
+cancelAnimationFrame(this.raf);
+// доводим карточку ровно в центр
+this.setState({ done: true, x: this.at(this.WIN) });
+UZ.vibrate('success');
+}, 4300);
+}
+renderVals() {
+const accent = this.props.accent ?? '#2DD4BF', s = this.state, S = UZ.session || { round: 1, total: 10, score: 0, results: [] };
+const ny = this.props.newYear ?? false;
+const cats = [['Музыка', 'music', '#BF5AF2', 'linear-gradient(160deg,#4A2A5E,#1B1024)'], ['Мемы', 'memes', '#FFD60A', 'linear-gradient(160deg,#6B5A10,#221C05)'], ['Игры', 'games', '#FF375F', 'linear-gradient(160deg,#6B1E31,#22080F)'], ['Места', 'places', '#0A84FF', 'linear-gradient(160deg,#154A80,#071A2E)'], ['Вордли', 'wordle', '#2DD4BF', 'linear-gradient(160deg,#0F4A42,#06140F)']];
+const reel = this.order.map((k, i) => {
+const c = cats[k], L = (s.art && s.art[c[1]]) || [], url = (this.img[i] = this.img[i] || (L.length ? L[(this.used[k] = (this.used[k] || 0) + 1) % L.length] : '')), img = url ? "url('" + url + "')" : 'none', win = i === this.WIN;
+return { name: c[0], base: c[3], img, pic: k !== 0, vin: k === 0, vAnim: k === 0 && s.done && win ? 'uzVinyl 4s linear infinite' : 'none', op: s.done && !win ? 0.32 : 1, sc: s.done ? (win ? 1.07 : 0.94) : 1, ring: s.done && win ? '0 0 0 3px ' + accent : '0 0 0 0 transparent' };
+});
+const won = cats[this.pick], n = Math.abs(S.score) % 100, n1 = n % 10;
+return {
+accent, ny, reel, cw: this.cw, ch: this.ch, reelH: this.ch + 52, x: s.x,
+transition: s.done ? 'transform .45s cubic-bezier(.3,1.3,.5,1)' : (s.anim ? 'transform 4.2s cubic-bezier(.12,.72,.12,1)' : 'none'),
+glow: won[2] + '55', glowOp: s.done ? 1 : 0,
+title: s.done ? won[0] : 'Что выпадет?', subtitle: s.done ? this.game[2] : 'Музыка, мемы, игры, места или Вордли',
+foot: s.done ? 'Чем быстрее узнаешь, тем больше очков' : 'Очки за все раунды складываются',
+btnLabel: s.done ? 'Начать раунд' : 'Крутится…', btnBg: s.done ? accent : '#2C2C2E', btnColor: s.done ? '#062B26' : '#8E8E93',
+roundLabel: 'Раунд ' + S.round + ' из ' + S.total, score: S.score, scoreW: n1 === 1 && n !== 11 ? 'очко' : (n1 >= 2 && n1 <= 4 && (n < 12 || n > 14) ? 'очка' : 'очков'),
+segs: Array.from({ length: S.total }, (_, i) => ({ bg: S.results[i] ? (S.results[i].ok ? accent : '#7A2A27') : (i === S.round - 1 ? '#8E8E93' : '#2C2C2E') })),
+start: (e) => { e.preventDefault(); if (s.done) UZ.go(this.game[0], Object.assign({ keepSession: true }, this.game[1])); },
+help: { steps: [{ n: '1', t: '10 раундов, что играем, каждый раз решает барабан.' }, { n: '2', t: 'Попадётся всё: музыка, мемы, игры, места и Вордли, в любом формате.' }, { n: '3', t: 'Очки за все раунды складываются в один счёт.' }] },
+helpOpen: !!s.helpOpen, openHelp: () => this.setState({ helpOpen: true }), closeHelp: () => this.setState({ helpOpen: false }),
+homeHref: ny ? 'MainNY.dc.html' : 'Main.dc.html',
+flakes: Array.from({ length: 26 }, (_, i) => ({ x: (i * 13.6) % 100, s: 2 + (i % 3), o: 0.2 + (i % 4) * 0.13, d: 7 + (i % 5) * 1.7, dl: -((i * 1.3) % 9) }))
+};
+}
+}
+</script>
+</body>
+</html>
