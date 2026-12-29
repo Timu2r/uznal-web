@@ -6,6 +6,7 @@ async function page() { for (let k = 0; k < 30; k++) { const pid = sh(`shell pid
 const step = async (t, f) => { try { const r = await f(); console.log('ok ', t, r === undefined ? '' : typeof r === 'string' ? r : JSON.stringify(r)); } catch (e) { console.log('НЕТ', t, String(e.message).slice(0, 300)); } };
 const tap = (p, t) => p.evaluate((t) => { const l = [...document.querySelectorAll('button,a,[data-k]')].filter((e) => e.textContent.includes(t)); if (!l.length) throw new Error('нет ' + t); l[l.length - 1].click(); }, t);
 const st = (p) => p.evaluate(() => ({ scr: window.UZ && UZ.current, off: UZapp.offline, on: UzNative.online(), modal: (document.querySelector('.uzap-m h2') || {}).textContent, ver: UZ_BUILD }));
+const T0 = Date.now(), L0 = console.log; console.log = (...a) => L0(String(Math.round((Date.now() - T0) / 1000)).padStart(4), ...a);
 console.log(launch()); await zz(9000); shot('start'); let p;
 await step('страница открылась', async () => { p = await page(); return await st(p); });
 await step('память', () => sh(`shell dumpsys meminfo ${P} | grep -E "TOTAL PSS|TOTAL:"`));
