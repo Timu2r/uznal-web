@@ -23,6 +23,13 @@
     '.uz-sheet{max-height:calc(var(--uzVH) - var(--uzST) - 12px)!important}',
     '.uz-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
     '#root>[data-uz-root]{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}',
+    // название игры стоит между кнопками Telegram, а подсказка и счёт прижаты к краям
+    'html.uz-full.uz-tgb:not(.uz-battle-on) #root .uz-tt{position:fixed;z-index:6;left:50%;top:var(--tg-safe-area-inset-top,0px);height:max(40px,var(--tg-content-safe-area-inset-top,46px));width:max-content;max-width:calc(100vw - 210px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center}',
+    'html.uz-full.uz-tgb:not(.uz-battle-on) #root .uz-tt>button{max-width:100%;white-space:nowrap}',
+    'html.uz-full.uz-tgb:not(.uz-battle-on) #root .uz-tt+*{margin-left:auto}',
+    'html.uz-full.uz-tgb:not(.uz-battle-on) #root :is([aria-label=Выйти],[aria-label="Выйти из игры"]):has(~.uz-tt){display:none!important}',
+    'html.uz-full.uz-tgb:not(.uz-battle-on) #root [aria-label=Громкость]{margin-right:0!important}',
+    'html.uz-full.uz-tgb:not(.uz-battle-on) #root .uz-hd0{height:0;margin:0!important}html.uz-full.uz-tgb:not(.uz-battle-on) #root .uz-hd0>:not(.uz-tt){display:none!important}',
     '#root nav{transform:translateZ(0)}',
     'html.uz-weak #root nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(22,26,28,.97)!important}',
     'html.uz-weak .g{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(12,16,18,.9)!important}',

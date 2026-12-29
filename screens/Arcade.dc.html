@@ -35,16 +35,31 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 </button>
 </sc-for>
 </div>
+<sc-if value="{{lvOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{lvClose}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.6)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="Сапёр" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;overflow-y:auto;background:#1C1C1E;border-radius:34px;padding:18px 16px 16px">
+<div class="uz-tl uz-hd" style="--a:{{mA}};--b:{{mB}}"><span class="ar" aria-hidden="true"><span class="wd" style="background-image:{{mArt}}"></span></span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">Сапёр</span><span style="margin-top:4px;font-size:13px;color:#D1D6D8">Выбери сложность</span></div>
+<div style="margin-top:16px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#2C2C2E">
+<sc-for list="{{lvs}}" as="v" hint-placeholder-count="3"><button onClick="{{v.pick}}" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border:0;background:transparent;color:#FFFFFF;text-align:left;--l:{{v.line}}" class="uz-row uz-cell"><span style="display:flex;gap:3px;flex:none"><span style="width:6px;height:16px;border-radius:2px;background:{{v.b1}}"></span><span style="width:6px;height:16px;border-radius:2px;background:{{v.b2}}"></span><span style="width:6px;height:16px;border-radius:2px;background:{{v.b3}}"></span></span><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">{{v.name}}</span><span style="display:block;margin-top:1px;font-size:13px;color:#98989F">{{v.sub}}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:{{v.on}}"><path d="M20 6 9 17l-5-5"/></svg></button></sc-for>
+</div>
+<button onClick="{{lvPlay}}" style="margin-top:16px;width:100%;height:56px;border-radius:28px;border:0;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Играть</button>
+<sc-if value="{{lvCont}}" hint-placeholder-val="{{false}}"><button onClick="{{lvGoOn}}" style="margin-top:8px;width:100%;height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Продолжить прошлое поле</button></sc-if>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+constructor(props) { super(props); this.state = { lv: null }; }
 componentDidMount() { if (document.fonts && document.fonts.load) document.fonts.load('italic 900 20px "Exo 2"').then(() => { if (!this.gone) this.forceUpdate(); }).catch(() => {}); }
 componentWillUnmount() { this.gone = true; }
 renderVals() {
-const A = window.UZA;
+const A = window.UZA, s = this.state, M = A.GAMES.mines;
 return {
-games: A.ORDER.map((k) => { const g = A.GAMES[k], r = A.rec(k), t = (r.t || []).filter(Boolean); const best = k === 'mines' ? (r.w ? 'Побед: ' + r.w + ', лучшее ' + A.mmss(Math.min(...t)) : '') : r.best ? 'Рекорд ' + A.fmt(r.best) : ''; return { name: g.name, sub: best || g.sub, a: g.a, b: g.b, art: "url('" + A.art(k) + "')", cont: !!A.saved(k), go: () => { UZ.vibrate(); A.audio(); A.open('ArcadeGame', { game: k }); } }; })
+lvOpen: s.lv !== null, lvClose: () => this.setState({ lv: null }), mA: M.a, mB: M.b, mArt: "url('" + A.art('mines') + "')", lvCont: !!A.saved('mines'),
+lvs: [['Лёгкий', 'Маленькое поле, мин немного'], ['Средний', 'Поле побольше'], ['Сложный', 'Большое поле, мин много']].map((l, i) => ({ name: l[0], sub: l[1], line: i ? 'rgba(84,84,88,.6)' : 'transparent', on: s.lv === i ? 1 : 0, b1: '#2DD4BF', b2: i > 0 ? '#2DD4BF' : '#48484A', b3: i > 1 ? '#2DD4BF' : '#48484A', pick: () => { UZ.vibrate('light'); this.setState({ lv: i }); } })),
+lvPlay: () => { UZ.vibrate(); A.audio(); A.level(s.lv); A.forget('mines'); A.open('ArcadeGame', { game: 'mines' }); }, lvGoOn: () => { UZ.vibrate(); A.audio(); A.open('ArcadeGame', { game: 'mines' }); },
+games: A.ORDER.map((k) => { const g = A.GAMES[k], r = A.rec(k), t = (r.t || []).filter(Boolean); const best = k === 'mines' ? (r.w ? 'Побед: ' + r.w + ', лучшее ' + A.mmss(Math.min(...t)) : '') : r.best ? 'Рекорд ' + A.fmt(r.best) : ''; return { name: g.name, sub: best || g.sub, a: g.a, b: g.b, art: "url('" + A.art(k) + "')", cont: !!A.saved(k), go: () => { UZ.vibrate(); A.audio(); if (k === 'mines') { this.setState({ lv: A.level() }); return; } A.open('ArcadeGame', { game: k }); } }; })
 };
 }
 }

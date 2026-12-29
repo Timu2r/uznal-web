@@ -16,9 +16,9 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 </helmet>
 <div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
 <sc-if value="{{solo}}" hint-placeholder-val="{{true}}">
-<div style="flex:none;display:flex;align-items:center;gap:8px;margin-bottom:12px">
+<div class="uz-hd0" style="flex:none;display:flex;align-items:center;gap:8px;margin-bottom:12px">
 <a href="Arcade.dc.html" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
-<div style="flex:1;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1">{{name}}</div>
+<div class="uz-tt" style="flex:1;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;line-height:1;color:{{accent}};text-transform:uppercase">{{name}}</div><button onClick="{{pause}}" style="margin:3px auto 0;display:flex;align-items:center;gap:4px;border:none;background:transparent;padding:0;font-size:12px;font-weight:600;color:#98989F">{{ttSub}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/></svg></button></div>
 <button onClick="{{pause}}" aria-label="Пауза и правила" style="width:40px;height:40px;border:0;padding:0;border-radius:50%;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
 </div>
 </sc-if>
@@ -39,9 +39,9 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 <div style="margin-top:12px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:60px;line-height:1">{{oBig}}</div>
 <div style="margin-top:6px;font-size:15px;color:#98989F">{{oSub}}</div>
 <sc-if value="{{oPts}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;display:inline-block;background:#0F2E2A;color:#5EEAD4;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600">{{oPts}}</div></sc-if>
-<button onClick="{{again}}" style="margin-top:20px;width:100%;height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Ещё раз</button>
+<button onClick="{{again}}" style="margin-top:20px;width:100%;height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Начать заново</button>
 <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<button onClick="{{menu}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Все аркады</button>
+<button onClick="{{menu}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Выйти</button>
 <button onClick="{{share}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Похвастаться</button>
 </div>
 </div>
@@ -80,17 +80,17 @@ const R = {
 tetris: !A.finger() ? [['Стрелки влево и вправо', 'двигают фигуру'], ['Стрелка вверх', 'поворачивает, Z в другую сторону'], ['Стрелка вниз', 'ускоряет, пробел бросает сразу'], ['C или Shift', 'кладёт фигуру в запас']] : [['Веди пальцем', 'вбок, чтобы двигать фигуру'], ['Нажми на поле,', 'и она повернётся'], ['Смахни вниз,', 'и она упадёт сразу'], ['Смахни вверх', 'и фигура уйдёт в запас'], ['Тумблер «Кнопки»', 'справа от поля убирает кнопки']],
 blocks: [['Перетащи фигуру', 'снизу на поле'], ['Заполни ряд или столбец,', 'и он исчезнет'], ['Несколько сразу и подряд', 'дают больше очков'], ['Игра кончится,', 'когда ни одна фигура не влезет']],
 g2048: [['Смахивай', 'в любую сторону, все плитки поедут туда'], ['Две одинаковые', 'сложатся в одну'], ['Собери 2048', 'и иди дальше'], ['Ход можно отменить', 'три раза за игру']],
-mines: [['Цифра', 'показывает, сколько мин рядом'], ['Нажми на клетку,', 'чтобы открыть, подержи, чтобы поставить флажок'], ['Нажми на цифру,', 'когда все мины рядом отмечены: откроются остальные'], ['Первый ход', 'всегда безопасный']]
+mines: [['Цифра', 'показывает, сколько мин рядом'], ['Нажми на клетку,', 'и выбери: копать или флажок'], ['Подержи клетку,', 'и флажок встанет сразу'], ['Нажми на цифру,', 'когда все мины рядом отмечены: откроются остальные'], ['Первый ход', 'всегда безопасный']]
 }[this.id];
 return {
-accent: this.props.accent ?? '#2DD4BF', solo: !this.fix, name: G.name, paused: s.paused, over: !!r, rules: R.map((x) => ({ k: x[0], v: x[1] })),
+accent: this.props.accent ?? '#2DD4BF', solo: !this.fix, name: G.name, ttSub: M ? ['Лёгкий', 'Средний', 'Сложный'][A.level()] + ', пауза' : 'Правила и пауза', paused: s.paused, over: !!r, rules: R.map((x) => ({ k: x[0], v: x[1] })),
 pause: () => { UZ.vibrate(); this.setP(true); }, resume: () => { UZ.vibrate('light'); this.setP(false); },
 again: () => { UZ.vibrate(); A.audio(); this.setState({ paused: false, over: null }); if (M && this.g) { this.g.paused = false; A.forget('mines'); this.g.reset(); return; } if (this.g) this.g.over = true; A.forget(this.id); this.run(); },
 menu: () => { UZ.vibrate(); UZ._dir = 'pop'; A.open('Arcade'); },
 share: () => { const t = M ? (r && r.win ? 'Разминировал поле за ' + A.mmss(r.time) + ' в «Узнал?». Быстрее сможешь?' : 'Подорвался в сапёре в «Узнал?». Попробуй ты') : 'Набрал ' + A.fmt(r ? r.score : 0) + ' в игре «' + G.name + '» в «Узнал?». Побьёшь?', u = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/uznal_game?startapp=Arcade') + '&text=' + encodeURIComponent(t), W = window.Telegram && window.Telegram.WebApp; if (W && W.openTelegramLink) W.openTelegramLink(u); else window.open(u, '_blank'); },
-oTitle: !r ? '' : r.rec ? 'Новый рекорд!' : M ? (r.win ? 'Поле чистое!' : 'Бабах!') : 'Игра окончена', oColor: r && (r.rec || r.win) ? '#FFD60A' : '#FFFFFF',
+oTitle: !r ? '' : r.rec ? 'Новый рекорд!' : M ? (r.win ? 'Поле чистое!' : 'Бабах!') : 'Ты проиграл', oColor: r && (r.rec || r.win) ? '#FFD60A' : '#FFFFFF',
 oBig: !r ? '' : M ? A.mmss(r.time) : A.fmt(r.score),
-oSub: !r ? '' : M ? (r.win ? ['Лёгкий', 'Средний', 'Сложный'][r.lv] + ' уровень' + (r.was ? ', прошлый рекорд ' + A.mmss(r.was) : '') : 'Мина рванула на этой секунде') : r.rec ? 'Прошлый рекорд: ' + A.fmt(r.was) : (this.id === 'tetris' ? A.word(r.lines, 'ряд', 'ряда', 'рядов') + ', ' : this.id === 'g2048' ? 'Лучшая плитка ' + r.max + ', ' : '') + 'рекорд ' + A.fmt(r.best),
+oSub: !r ? '' : M ? (r.win ? ['Лёгкий', 'Средний', 'Сложный'][r.lv] + ' уровень' + (r.was ? ', прошлый рекорд ' + A.mmss(r.was) : '') : 'Мина рванула на этой секунде') : r.rec ? 'Прошлый рекорд: ' + A.fmt(r.was) : (this.id === 'blocks' ? 'Места для фигур больше нет, ' : this.id === 'tetris' ? A.word(r.lines, 'ряд', 'ряда', 'рядов') + ', ' : this.id === 'g2048' ? 'Лучшая плитка ' + r.max + ', ' : '') + 'рекорд ' + A.fmt(r.best),
 oPts: !r ? '' : r.pts ? '+' + A.word(r.pts, 'очко', 'очка', 'очков') + ' в рейтинг' : r.full ? 'Очки за аркады на сегодня собраны' : ''
 };
 }
