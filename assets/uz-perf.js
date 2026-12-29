@@ -61,3 +61,12 @@
 
 // новые рамки и баннеры лежат отдельным файлом
 import('./uz-deco.js?v=' + (window.UZ_BUILD || '') + '-1').catch(() => {});
+
+// вибрация во всей игре: незнакомый вид не должен ронять действие, после которого она вызвана
+(() => {
+  const go = () => {
+    const U = window.UZ; if (!U || !U.vibrate) return void setTimeout(go, 60); if (U._vb) return; U._vb = 1; const v = U.vibrate;
+    U.vibrate = function (k) { try { if (['medium', 'heavy', 'soft', 'rigid'].includes(k)) { const H = window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback; if (H && U.s.settings.vibro) H.impactOccurred(k); return; } return v.call(U, k); } catch { /* старый Telegram */ } };
+  };
+  go();
+})();

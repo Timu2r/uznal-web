@@ -31,9 +31,10 @@
   function snd(k, rate, vol) {
     var Z = U(); if (!AC || !BUF[k] || !Z.s || Z.s.settings.sound === false) return;
     var v = (Z.volume ? Z.volume() : 70) / 100 * .6 * (VOL[k] || 1) * (vol || 1); if (v <= 0) return;
-    var s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[k]; s.playbackRate.value = rate || 1; g.gain.value = v; s.connect(g); g.connect(AC.destination); s.start();
+    try { var s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[k]; s.playbackRate.value = rate || 1; g.gain.value = v; s.connect(g); g.connect(AC.destination); s.start(); } catch (e) { /* звук не должен ломать игру */ }
   }
-  var buzz = function (k) { var Z = U(); if (Z.vibrate) Z.vibrate(k); };
+  // Telegram бросает ошибку на незнакомый вид вибрации. Раньше из-за этого ход обрывался на середине и новые фигуры не выдавались
+  var buzz = function (k) { try { var Z = U(), H = W.Telegram && W.Telegram.WebApp && W.Telegram.WebApp.HapticFeedback; if (k === 'medium') { if (H && Z.s && Z.s.settings.vibro) H.impactOccurred('medium'); } else if (Z.vibrate) Z.vibrate(k); } catch (e) { /* вибрация не должна ломать игру */ } };
 
   // ---------- кубик: плоская плитка с косым бликом, как полосы на карточках игры
   function hex(c) { return [1, 3, 5].map(function (i) { return parseInt(c.slice(i, i + 2), 16); }); }
@@ -282,6 +283,8 @@
     },
     step: function (dt) {
       var me = this; this.an = this.an.filter(function (a) { return me.t - a.t < 260; });
+      // слоты пустые, а новой тройки нет: выдаём её в любом случае
+      if (!this.over && this.tray.every(function (q) { return !q; })) { this.deal(); this.keep(); }
       // ходов нет: сначала показываем, какие фигуры выпали, и только потом решаем, что дальше
       if (this.over || this.any()) { this.stuck = 0; return; } this.stuck = (this.stuck || 0) + dt; if (this.stuck < 1100) return; this.g = null;
       if (this.battle) { this.stuck = 0; this.jam(); return; }
