@@ -25,7 +25,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
           npm i --no-save puppeteer-core@23 >/dev/null 2>&1
       - name: emulator
-        run: timeout 1200 bash emu/run.sh ${{ matrix.api }} > /tmp/emu.log 2>&1 < /dev/null || echo "код $?" >> /tmp/emu.log; tail -50 /tmp/emu.log
+        run: timeout 1000 bash emu/run.sh ${{ matrix.api }} > /tmp/emu.log 2>&1 < /dev/null || echo "код $?" >> /tmp/emu.log; tail -50 /tmp/emu.log
       - run: |
           mkdir -p /tmp/res && cp /tmp/emu.log /tmp/res/ ; cp /tmp/shots/* /tmp/res/ 2>/dev/null || true
           git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"
