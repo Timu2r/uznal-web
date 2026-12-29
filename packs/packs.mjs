@@ -1,6 +1,6 @@
 // Остальные наборы: снимки «Угадай место» по играм, трассы Ф-1 и списки ссылок (мемы, кадры игр), которые телефон качает сам
 import fs from 'fs'; import { execSync } from 'child_process';
-const M = process.env.MAIN, TAG = process.env.TAG, U = `https://github.com/Timu2r/uznal-web/releases/download/${TAG}/`;
+const M = process.env.MAIN, U = 'https://raw.githubusercontent.com/Timu2r/uznal-web/packs/';
 const sh = (c, cwd) => execSync(c, { cwd, stdio: 'pipe', maxBuffer: 1e9 }), out = [], Z = '/tmp/zip'; fs.mkdirSync(Z, { recursive: true });
 const zip = (id, dir) => { sh(`rm -f ${Z}/${id}.zip && zip -q -0 -r ${Z}/${id}.zip .`, dir); return fs.statSync(`${Z}/${id}.zip`).size; };
 const G = JSON.parse(fs.readFileSync(M + '/gplaces.json')), NAME = { pubg: 'PUBG Mobile', genshin: 'Genshin Impact', fortnite: 'Fortnite', cs2: 'CS2', valorant: 'Valorant', gta5: 'GTA V', standoff2: 'Standoff 2' };

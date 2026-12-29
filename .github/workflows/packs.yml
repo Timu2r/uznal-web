@@ -3,6 +3,9 @@ on:
   push:
     branches: [app]
     paths: ['packs/**', '.github/workflows/packs.yml']
+concurrency:
+  group: packs
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -16,17 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: packs-1
           MAIN: ${{ github.workspace }}/main
         run: |
           export MLY="$(cat packs/mly.txt)"
           mkdir -p /tmp/sharp && (cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.33 >/dev/null 2>&1)
           node packs/panos.mjs 2>&1 | tee /tmp/log.txt
           node packs/packs.mjs 2>&1 | tee -a /tmp/log.txt
-          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --latest=false --title "Наборы для игры без интернета" --notes "Файлы скачивает приложение «Узнал?». Снимки улиц: Mapillary, CC BY-SA 4.0, авторы указаны в игре."
-          gh release upload $TAG /tmp/zip/* --clobber
-          cp /tmp/log.txt packs-log.txt; cp /tmp/zip/packs.json packs-out.json
-          mkdir -p sample; ls /tmp/panos/*.webp | shuf -n 6 | while read f; do cp "$f" sample/; done
           git config user.name "uznal-charts"; git config user.email "actions@users.noreply.github.com"
-          git add packs-log.txt packs-out.json sample && git commit -qm "Наборы: отчёт [skip ci]" && git push -q
+          # наборы лежат в своей ветке packs одним коммитом, без истории
+          rm -rf main; git checkout -q --orphan packs; git rm -rfq --cached .; mkdir /tmp/out; mv /tmp/zip/* /tmp/out/; cp /tmp/log.txt /tmp/out/log.txt
+          mkdir /tmp/out/sample; ls /tmp/panos/*.webp | shuf -n 6 | while read f; do cp "$f" /tmp/out/sample/; done
+          git clean -fdxq; cp -r /tmp/out/. .; git add -A
+          git commit -qm "Наборы для игры без интернета"; git push -qf origin packs
