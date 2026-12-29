@@ -93,9 +93,12 @@
       var i, p, k; for (i = this.fx.length - 1; i >= 0; i--) { p = this.fx[i]; p.t += dt; if (p.t > p.m) { this.fx.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .00065 * dt * this.dpr; k = 1 - p.t / p.m; c.save(); c.globalAlpha = Math.min(1, k * 1.6); c.translate(p.x, p.y); c.rotate(p.a + p.t * .006); c.fillStyle = p.c; c.fillRect(-p.r / 2, -p.r / 2, p.r, p.r); c.restore(); }
       for (i = this.fl.length - 1; i >= 0; i--) { p = this.fl[i]; p.t += dt; var m = p.big ? 1300 : 850; if (p.t > m) { this.fl.splice(i, 1); continue; } k = p.t / m; c.save(); c.globalAlpha = k > .7 ? (1 - k) / .3 : 1; var z = (p.big ? 40 : 21) * this.dpr, q = back(p.t / 200); c.translate(clamp(p.x, z * 1.4, this.w - z * 1.4), p.y - k * 34 * this.dpr); c.scale(.6 + .4 * q, .6 + .4 * q); c.font = 'italic 900 ' + z + 'px "Exo 2",sans-serif'; var tw = c.measureText(p.s).width; if (tw > this.w * .92) z *= this.w * .92 / tw; c.lineWidth = z * .24; c.lineJoin = 'round'; c.strokeStyle = 'rgba(0,0,0,.75)'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'italic 900 ' + z + 'px "Exo 2",sans-serif'; c.strokeText(p.s, 0, 0); text(c, p.s, 0, 0, z, p.c); c.restore(); }
     },
-    end: function (x) { if (this.over) return; this.over = true; forget(this.id); var me = this, r; try { r = finish(this.id, this.score, x || {}); } catch (e) { r = Object.assign({ id: this.id, score: this.score, best: this.score, was: 0, rec: false, pts: 0 }, x); } setTimeout(function () { if (!me.dead) { me.ui(); snd(r.rec ? 'record' : 'over'); buzz(r.rec ? 'success' : 'error'); me.o.over && me.o.over(r); } }, x && x.wait || 700); },
-    keep: function () { if (this.over || this.battle) return; var d = this.dump && this.dump(); try { if (d) localStorage.setItem('uz-arc-' + this.id, JSON.stringify(Object.assign({ sc: this.score, sec: Math.round(this.sec), rs: this.rnd.s }, d))); } catch (e) { /* память телефона полна */ } },
-    load: function () { var d = saved(this.id); if (!d || this.battle) return false; try { this.score = this.shown = d.sc | 0; this.sec = d.sec || 0; this.rnd.s = d.rs; this.restore(d); return true; } catch (e) { forget(this.id); return false; } },
+    end: function (x) { if (this.over) return; this.over = true; forget(this.id); if (!this.rev) this.was0 = rec(this.id).best; x = Object.assign({ help: this.rev || 0, paid: this.paid || 0, was0: this.was0 }, x); var me = this, r; try { r = finish(this.id, this.score, x); this.paid = (this.paid || 0) + r.pts; } catch (e) { r = Object.assign({ id: this.id, score: this.score, best: this.score, was: 0, rec: false, pts: 0 }, x); } setTimeout(function () { if (!me.dead) { me.ui(); snd(r.rec ? 'record' : 'over'); buzz(r.rec ? 'success' : 'error'); me.o.over && me.o.over(r); } }, x && x.wait || 700); },
+    // второй шанс за подсказку: счёт остаётся, а поле каждая игра расчищает по-своему
+    canRev: function () { return !this.battle && this.over && !this.won && (this.rev || 0) < 3; },
+    revive: function () { if (!this.canRev()) return false; this.rev = (this.rev || 0) + 1; this.over = false; this.gone = 0; this.paused = false; this.fx = []; this.fl = []; this.shake = 8; this.again(); this.say('Второй шанс!', PAL.y); snd('big'); buzz('success'); this.ui(); this.keep(); return true; },
+    keep: function () { if (this.over || this.battle) return; var d = this.dump && this.dump(); try { if (d) localStorage.setItem('uz-arc-' + this.id, JSON.stringify(Object.assign({ sc: this.score, sec: Math.round(this.sec), rs: this.rnd.s, rv: this.rev | 0, pd: this.paid | 0, w0: this.was0 | 0 }, d))); } catch (e) { /* память телефона полна */ } },
+    load: function () { var d = saved(this.id); if (!d || this.battle) return false; try { this.score = this.shown = d.sc | 0; this.sec = d.sec || 0; this.rnd.s = d.rs; this.rev = d.rv | 0; this.paid = d.pd | 0; this.was0 = d.w0 | 0; this.restore(d); return true; } catch (e) { forget(this.id); return false; } },
     ui: function () { this.set('score', fmt(this.score)); }
   };
   var saved = function (id) { try { return JSON.parse(localStorage.getItem('uz-arc-' + id) || 'null'); } catch (e) { return null; } }, forget = function (id) { try { localStorage.removeItem('uz-arc-' + id); } catch (e) { /* нет доступа */ } };
@@ -106,13 +109,13 @@
   var DAY_MAX = 60;
   function rec(id) { var a = store(); return a[id] || (a[id] = { best: 0, n: 0 }); }
   function finish(id, score, x) {
-    var Z = U(), r = rec(id), isRec = false, was = r.best; r.n++;
-    if (id === 'mines') { r.t = r.t || [0, 0, 0]; if (x.win) { r.w = (r.w || 0) + 1; was = r.t[x.lv]; if (!was || x.time < was) { isRec = true; r.t[x.lv] = x.time; } } }
-    else if (score > r.best) { isRec = score > 0 && r.best > 0; r.best = score; }
+    var Z = U(), r = rec(id), isRec = false, was = x.help ? x.was0 : r.best, paid = x.paid || 0; if (!x.help) r.n++;
+    if (id === 'mines') { r.t = r.t || [0, 0, 0]; if (x.win) { r.w = (r.w || 0) + 1; was = r.t[x.lv]; if (!x.help && (!was || x.time < was)) { isRec = true; r.t[x.lv] = x.time; } } }
+    else if (score > r.best) { isRec = score > 0 && was > 0 && score > was; r.best = score; }
     var a = store(), d = new Date().toISOString().slice(0, 10); if (a.day !== d) { a.day = d; a.got = 0; }
-    var want = id === 'tetris' ? score / 400 : id === 'blocks' ? score / 1200 : id === 'g2048' ? score / 500 : x.win ? [4, 8, 14][x.lv] : 0, p = Math.max(0, Math.min(20, Math.floor(want), DAY_MAX - (a.got || 0)));
+    var want = id === 'tetris' ? score / 400 : id === 'blocks' ? score / 1200 : id === 'g2048' ? score / 500 : x.win ? [4, 8, 14][x.lv] : 0, p = Math.max(0, Math.min(20 - paid, Math.floor(want) - paid, DAY_MAX - (a.got || 0)));
     a.got = (a.got || 0) + p; if (score > 0 || x.win) Z.touchStreak && Z.touchStreak(); if (p) Z.addPoints(p, 'Аркады', GAMES[id].name); else Z.save && Z.save();
-    return Object.assign({ id: id, score: score, best: r.best, was: was, rec: isRec, pts: p, full: !p && Math.floor(want) > 0 }, x);
+    return Object.assign({ id: id, score: score, best: r.best, was: was, rec: isRec, pts: p, full: !p && Math.floor(want) > paid && a.got >= DAY_MAX }, x);
   }
 
   // ---------- 1. Тетро
@@ -148,6 +151,7 @@
       this.p = null; if (this.battle) { var me = this; this.fall = []; this.f.forEach(function (r, y) { r.forEach(function (c, x) { if (c) me.burst(me.bx + (x + .5) * me.s, me.by + (y - HID + .5) * me.s, me.s, PAL[c], 2); }); }); this.f = this.empty(); this.combo = -1; this.shake = 14; this.add(-Math.min(200, this.score), this.bx + this.s * 5, this.h * .4, 'Завал! −200', '#FF6B81'); snd('boom'); buzz('error'); this.next(); return; }
       this.gone = this.t; this.shake = 12; snd('boom'); this.end({ lines: this.lines, wait: 1250 });
     },
+    again: function () { var me = this; this.f.forEach(function (r, y) { r.forEach(function (c, x) { if (c) me.burst(me.bx + (x + .5) * me.s, me.by + (y - HID + .5) * me.s, me.s, PAL[c], 2); }); }); this.f = this.empty(); this.fall = []; this.wipe = null; this.combo = -1; this.fast = false; this.next(); },
     swap: function () { if (this.held || !this.p) return; var k = this.p.k, h = this.hold; this.hold = k; snd('flag'); this.next(h || undefined); this.held = true; },
     ok: function (x, y, r, k) { var m = ROT[k || this.p.k][r], i, j; for (j = 0; j < m.length; j++) for (i = 0; i < m.length; i++) if (m[j][i]) { var X = x + i, Y = y + j; if (X < 0 || X >= CW || Y >= CH + HID || (Y >= 0 && this.f[Y][X])) return false; } return true; },
     shift: function (dx, dy) { var p = this.p; if (!p || this.wipe || !this.ok(p.x + dx, p.y + dy, p.r)) return false; p.x += dx; p.y += dy; if (dx) { p.ax = -dx; p.at = this.t; } this.touch(); return true; },
@@ -285,6 +289,7 @@
       if (this.sv < 2 && this.score < Math.max(PR0, rec('blocks').best)) { var L = this.smart(0); if (L) { this.sv++; this.stuck = 0; this.tray = L; this.dealt = this.t; this.dn++; this.say('Новые фигуры!', PAL.t); snd('big'); buzz('success'); this.keep(); return; } }
       if (this.stuck > 1700) this.lose();
     },
+    again: function () { var me = this; this.f.forEach(function (r, y) { r.forEach(function (c, x) { if (c) me.burst(me.bx + (x + .5) * me.s, me.by + (y + .5) * me.s, me.s, PAL[c], 3); }); }); this.f = this.zero(); this.combo = 0; this.idle = 0; this.stuck = 0; this.g = null; this.deal(); },
     lose: function () { if (this.over) return; this.gone = this.t; this.shake = 10; snd('boom'); this.end({ wait: 1300 }); },
     draw: function (c) {
       var s = this.s, x0 = this.bx, y0 = this.by, d = this.dpr, me = this, x, y; rr(c, x0 - 4 * d, y0 - 4 * d, s * BN + 8 * d, s * BN + 8 * d, 16 * d); c.fillStyle = '#141416'; c.fill(); c.fillStyle = '#1F1F23'; for (y = 0; y < BN; y++) for (x = 0; x < BN; x++) hole(c, x0 + x * s, y0 + y * s, s);
@@ -324,6 +329,8 @@
       this.spawn(); if (this.max() > big && this.max() >= 128) { var m = this.max(); this.say(m + '!', TC[Math.min(4096, m)][0]); if (m >= 512) { snd('big'); buzz('success'); } } this.ui();
       if (!this.can()) { if (this.battle) { this.T = []; this.mt = 0; this.shake = 14; this.add(-Math.min(200, this.score), this.w / 2, this.h * .4, 'Застрял! −200', '#FF6B81'); snd('boom'); buzz('error'); this.spawn(); this.spawn(); } else { this.gone = this.t; snd('boom'); this.end({ max: this.max(), wait: 1200 }); } } else this.keep();
     },
+    // остаются четыре самые большие плитки, мелочь убираем
+    again: function () { this.T = this.T.filter(function (t) { return !t.die; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 4); this.hist = null; },
     max: function () { return this.T.reduce(function (a, t) { return Math.max(a, t.v); }, 0); },
     can: function () { for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) { var t = this.at(x, y); if (!t) return true; var a = this.at(x + 1, y), b = this.at(x, y + 1); if ((a && a.v === t.v) || (b && b.v === t.v)) return true; } return false; },
     key: function (c) { var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[c]; if (k) { this.go(k[0], k[1]); return true; } },
@@ -356,7 +363,7 @@
       var hit = function (q, f) { e.querySelector(q).addEventListener('pointerdown', function (v) { v.preventDefault(); v.stopPropagation(); if (!me.live()) return; me.unpick(); f(); }); }; hit('[data-f]', function () { me.mark(i); }); hit('[data-d]', function () { me.dig(i); }); this.box.appendChild(e); this.pe = e;
     },
     unpick: function () { if (this.pe) this.pe.remove(); this.pe = null; this.pk = -1; },
-    reset: function () { this.unpick(); this.over = false; this.gone = 0; this.won = 0; this.sec = 0; this.score = this.shown = 0; this.fresh(); this.lay(); this.ui(); this.o.reset && this.o.reset(); },
+    reset: function () { this.unpick(); this.rev = 0; this.paid = 0; this.over = false; this.gone = 0; this.won = 0; this.sec = 0; this.score = this.shown = 0; this.fresh(); this.lay(); this.ui(); this.o.reset && this.o.reset(); },
     fresh: function () { var l = this.battle ? [9, 11, 16] : LV[this.lv]; this.cw = l[0]; this.ch = l[1]; this.mn = l[2]; this.f = []; for (var i = 0; i < this.cw * this.ch; i++) this.f.push({ m: 0, n: 0, o: 0, g: 0, at: 0 }); this.laid = false; this.born = this.t; if (this.battle) this.dig(Math.floor(this.cw / 2) + Math.floor(this.ch / 2) * this.cw, true); },
     nb: function (i) { var x = i % this.cw, y = Math.floor(i / this.cw), r = [], a, b; for (b = -1; b < 2; b++) for (a = -1; a < 2; a++) if ((a || b) && x + a >= 0 && y + b >= 0 && x + a < this.cw && y + b < this.ch) r.push(i + a + b * this.cw); return r; },
     // первая клетка и все вокруг неё всегда без мин
@@ -371,6 +378,8 @@
       if (this.battle) { this.add(-Math.min(50, this.score), x, y, 'Мина! −50', '#FF6B81'); this.ice = 1800; this.ui(); return; }
       this.gone = this.t; var k = 0; this.f.forEach(function (q, j) { if (q.m && j !== i && !q.g) { q.o = 1; q.at = me.t + 250 + (k++) * 45; q.bm = 1; } else if (q.g && !q.m) q.bad = 1; }); this.end({ win: false, lv: this.lv, time: Math.round(this.sec), wait: 1500 });
     },
+    // рванувшая мина становится флажком, остальные снова спрятаны
+    again: function () { this.f.forEach(function (c) { if (c.hit) { c.o = 0; c.hit = 0; c.g = 1; } else if (c.bm) { c.o = 0; c.bm = 0; } c.bad = 0; c.at = -999; }); this.ice = 0; },
     check: function () { if (this.over || this.f.some(function (c) { return !c.m && !c.o; })) { this.ui(); if (!this.over) this.keep(); return; } var me = this; this.f.forEach(function (c) { if (c.m && !c.o) c.g = 1; }); this.ui(); snd('big'); buzz('success'); this.f.forEach(function (c, i) { if (c.m) me.burst(me.X(i % me.cw) + me.s / 2, me.Y(Math.floor(i / me.cw)) + me.s / 2, me.s, PAL[KEYS[i % 7]], 6); }); if (this.battle) { this.add(300, this.w / 2, this.h * .4, 'Поле чистое! +300', PAL.y); this.fresh(); this.ui(); return; } this.won = this.t; this.say('Чисто!', PAL.t); this.end({ win: true, lv: this.lv, time: Math.max(1, Math.round(this.sec)), wait: 1300 }); },
     mark: function (i) { var c = this.f[i]; if (c.o || !this.laid) return; c.g = c.g ? 0 : 1; c.at = this.t; snd('flag', c.g ? 1 : .8); buzz('medium'); this.ui(); this.keep(); },
     X: function (x) { return this.bx + x * this.s; }, Y: function (y) { return this.by + y * this.s; },

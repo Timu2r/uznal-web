@@ -11,13 +11,17 @@
     var nft = function (n) { return '<b><img class="fu" src="' + W.UZ.C.nftImg(n) + '" alt=""' + bad + '></b>'; }, pz = function (n, c) { return '<b style="background:' + c + '"><img src="./pz/' + n + '.webp" alt=""></b>'; };
     return '<span class="prl"><span>' + twice(pz('star', '#2E2408') + nft('plushpepe-11') + pz('hint3', '#2A2510') + pz('uz3', '#0B2C29') + nft('astralshard-222') + pz('ice1', '#10263A') + pz('prem', '#231847')) + '</span></span><span class="prm"></span>';
   }
-  // логотип площадки Тимур загружает сам в админке: он крупно стоит на фоне, больше на карточке ничего нет
-  function logo(k) { var U = W.UZ, L = (U.adminCfg && U.adminCfg().links) || {}, p = L[k + 'Img']; return p ? '<img class="plg" src="./' + p + '" alt="" onerror="this.remove()">' : ''; }
+  // логотип площадки Тимур загружает в админке, рядом всегда стоит наш. Первые две загрузки были нашим же логотипом, их пропускаем
+  function pair(k) {
+    var U = W.UZ, L = (U.adminCfg && U.adminCfg().links) || {}, p = L[k + 'Img']; if (/my9624to8l6|my962a4dfw2/.test(p || '')) p = '';
+    return '<span class="plg">' + (p ? '<img src="./' + p + '" alt="" onerror="this.nextSibling.remove();this.remove()"><s>×</s>' : '') + '<b>У<u>?</u></b></span>';
+  }
+  function nick(k, d) { var U = W.UZ, L = (U.adminCfg && U.adminCfg().links) || {}, m = /(?:tiktok\.com\/@|t\.me\/)([\w.]{2,40})/i.exec(L[k] || ''); return m ? '@' + m[1] : d; }
   var ring = function (n, s, x, y, d) { return '<i class="pfr" style="width:' + s + 'px;height:' + s + 'px;font-size:' + Math.round(s * .42) + 'px;right:' + x + 'px;top:' + y + ';--d:' + d + 's;background-image:url(./deco/' + n + '.svg)"><u>?</u></i>'; };
   function list() {
     var A = [{ a: '#0E2A2D', b: '#0A1416', t: 'Рулетка', s: 'Звёзды, NFT, подсказки', h: reel(), go: GO('Prizes') }];
-    A.push({ a: '#000000', b: '#000000', t: 'ТикТок', s: '', h: logo('tt'), go: link('tt') });
-    A.push({ a: '#2A9FE0', b: '#1470AE', t: 'Телеграм-канал', s: '', go: link('tg'), h: logo('tg') });
+    A.push({ a: '#000000', b: '#000000', t: 'ТикТок', s: nick('tt', 'Наши видео'), big: 1, h: pair('tt'), go: link('tt') });
+    A.push({ a: '#2A9FE0', b: '#1470AE', t: 'Телеграм', s: nick('tg', 'Наш канал'), big: 1, go: link('tg'), h: pair('tg') });
     if (!W.UzNative) A.push({ a: '#1E5B2B', b: '#07180B', t: 'Приложение', s: 'Android, работает без сети', go: function () { open('https://t.me/uznal_game?start=app'); }, h: '<span class="pp" style="right:98px;transform:rotate(-8deg)"><img src="./pr/s1.webp" alt=""></span><span class="pp" style="right:20px;transform:rotate(7deg)"><img src="./pr/s2.webp" alt=""></span>' });
     A.push({ a: '#3B1D66', b: '#120820', t: 'Магазин', s: 'Новые рамки и баннеры', go: GO('Shop'), h: '<i class="pbn" style="background-image:url(./deco/b-koi.svg)"></i>' + ring('f-lime', 46, 22, '12px', 0) + ring('f-cubes', 40, 84, '20px', -1.4) + ring('f-gems', 34, 138, '10px', -.7) });
     return A;
@@ -25,7 +29,7 @@
   // el живёт отдельно от разметки экрана, поэтому перерисовка главной его не трогает
   function make() {
     var S = list(), el = D.createElement('div'), n = S.length, i = 0, tm = 0, held = false; el.className = 'uz-pr';
-    var card = function (s, k) { return '<button class="prc' + (s.s ? '' : ' prb') + '" data-k="' + k + '" style="--a:' + s.a + ';--b:' + s.b + '"' + (k >= n ? ' tabindex="-1" aria-hidden="true"' : '') + '><span class="pra" aria-hidden="true">' + s.h + '</span><strong>' + s.t + '</strong>' + (s.s ? '<em>' + s.s + '</em>' : '') + '</button>'; };
+    var card = function (s, k) { return '<button class="prc' + (s.big ? ' prb' : '') + '" data-k="' + k + '" style="--a:' + s.a + ';--b:' + s.b + '"' + (k >= n ? ' tabindex="-1" aria-hidden="true"' : '') + '><span class="pra" aria-hidden="true">' + s.h + '</span><strong>' + s.t + '</strong>' + (s.s ? '<em>' + s.s + '</em>' : '') + '</button>'; };
     el.innerHTML = '<div class="prs">' + S.concat(n > 1 ? [S[0]] : []).map(card).join('') + '</div><div class="prd" aria-hidden="true">' + S.map(function () { return '<i></i>'; }).join('') + '</div>';
     var sc = el.firstChild, dots = el.lastChild.children, w = function () { return sc.clientWidth + 8; };
     var mark = function () { for (var q = 0; q < n; q++) dots[q].className = q === i % n ? 'on' : ''; };
@@ -45,7 +49,7 @@
     '.prc.prb{justify-content:center;padding-bottom:0}.prb strong{font-size:26px}' +
     '.pra{position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}.pra img{-webkit-user-drag:none}' +
     '.prl{position:absolute;right:0;top:0;bottom:0;width:66%;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}.prl>span{display:flex;animation:prl 26s linear infinite;will-change:transform}@keyframes prl{to{transform:translateX(-50%)}}.prl b{position:relative;flex:none;width:52px;height:52px;margin-right:6px;border-radius:13px;overflow:hidden;background:#1C1C1E}.prl img{position:absolute;left:-10%;top:-4%;width:120%;height:auto}.prl .fu{left:0;top:0;width:100%;height:100%;object-fit:cover}' +
-    '.prm{position:absolute;right:30%;top:0;bottom:0;width:2px;background:#2DD4BF}.prm:before{content:"";position:absolute;left:-5px;top:0;border:6px solid transparent;border-bottom:0;border-top:7px solid #2DD4BF}.plg{position:absolute;right:14px;top:50%;width:104px;height:104px;object-fit:contain;transform:translateY(-50%) rotate(-8deg)}' +
+    '.prm{position:absolute;right:30%;top:0;bottom:0;width:2px;background:#2DD4BF}.prm:before{content:"";position:absolute;left:-5px;top:0;border:6px solid transparent;border-bottom:0;border-top:7px solid #2DD4BF}.plg{position:absolute;right:12px;top:0;bottom:0;display:flex;align-items:center;gap:8px}.plg img,.plg b{width:54px;height:54px;border-radius:16px;box-sizing:border-box}.plg img{object-fit:cover}.plg s{text-decoration:none;font:italic 900 20px/1 "Exo 2",sans-serif;color:rgba(255,255,255,.7)}.plg b{background:#07090A;box-shadow:0 0 0 1.5px rgba(255,255,255,.2),0 6px 16px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font:italic 900 32px/1 "Exo 2",sans-serif;letter-spacing:-1.5px;color:#fff}.plg u{color:#2DD4BF;text-decoration:none}.prb em{font-size:14px;color:rgba(255,255,255,.82);text-shadow:none;margin-top:3px}' +
     '.pp{position:absolute;top:9px;width:62px;height:126px;padding:3px;box-sizing:border-box;border-radius:12px;background:#0B0C0F;box-shadow:0 0 0 1.5px #4A4E55,0 8px 20px rgba(0,0,0,.5)}.pp img{display:block;width:100%;border-radius:9px}.pbn{position:absolute;right:0;top:0;bottom:0;width:62%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}.pfr{position:absolute;background-size:cover;border-radius:50%;animation:uzFloat 3.8s ease-in-out infinite alternate var(--d,0s)}.pfr u{position:absolute;inset:9%;border-radius:50%;background:#0F2E2A;color:#5EEAD4;font-family:"Exo 2",sans-serif;font-weight:900;font-style:italic;text-decoration:none;display:flex;align-items:center;justify-content:center}' +
     '.prd{position:absolute;left:0;right:0;bottom:-10px;justify-content:center;display:flex;gap:4px;pointer-events:none}.prd i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);transition:width .25s,background .25s}.prd .on{width:14px;background:#fff}html.uz-weak .pra *,html.uz-hide .pra *{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.pra *{animation:none!important}}';
   D.head.appendChild(css);
