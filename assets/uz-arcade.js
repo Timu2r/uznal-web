@@ -85,7 +85,7 @@
       if (n !== this.lt) { this.lt = n; if (n <= 5 && n > 0) { snd('tick', 1 + (5 - n) * .06); buzz('light'); } } if (b.live) b.live(this.score); if (left <= 0) this.stop();
     },
     stop: function () { if (this.over) return; this.over = true; this.say('Время!', '#FFFFFF'); snd('big'); buzz('success'); this.o.done && this.o.done(this.score); },
-    set: function (k, v) { var e = this.host.querySelector('[data-s="' + k + '"]'); if (e && e.textContent !== String(v)) e.textContent = v; },
+    set: function (k, v) { var e = this.host.querySelector('[data-s="' + k + '"]'); if (e && e.textContent !== String(v)) { e.textContent = v; e.style.fontSize = String(v).length > 7 ? '16px' : ''; } },
     add: function (n, x, y, t, col) { this.score = Math.max(0, this.score + n); if (x !== undefined) this.fl.push({ x: x, y: y, t: 0, s: t || (n > 0 ? '+' + n : '−' + -n), c: col || '#FFFFFF' }); },
     say: function (t, col) { this.fl.push({ x: this.w / 2, y: this.h * .42, t: 0, s: t, c: col || '#FFFFFF', big: 1 }); },
     burst: function (x, y, s, col, n) { for (var i = 0; i < (n || 5) && this.fx.length < 260; i++) { var a = Math.random() * 6.28, v = (.08 + Math.random() * .3) * s / 10; this.fx.push({ x: x + (Math.random() - .5) * s * .7, y: y + (Math.random() - .5) * s * .7, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .1 * s / 10, r: s * (.1 + Math.random() * .16), c: col, t: 0, m: 380 + Math.random() * 380, a: a }); } },
@@ -110,7 +110,7 @@
     if (id === 'mines') { r.t = r.t || [0, 0, 0]; if (x.win) { r.w = (r.w || 0) + 1; was = r.t[x.lv]; if (!was || x.time < was) { isRec = true; r.t[x.lv] = x.time; } } }
     else if (score > r.best) { isRec = score > 0 && r.best > 0; r.best = score; }
     var a = store(), d = new Date().toISOString().slice(0, 10); if (a.day !== d) { a.day = d; a.got = 0; }
-    var want = id === 'tetris' ? score / 400 : id === 'blocks' ? score / 120 : id === 'g2048' ? score / 500 : x.win ? [4, 8, 14][x.lv] : 0, p = Math.max(0, Math.min(20, Math.floor(want), DAY_MAX - (a.got || 0)));
+    var want = id === 'tetris' ? score / 400 : id === 'blocks' ? score / 1200 : id === 'g2048' ? score / 500 : x.win ? [4, 8, 14][x.lv] : 0, p = Math.max(0, Math.min(20, Math.floor(want), DAY_MAX - (a.got || 0)));
     a.got = (a.got || 0) + p; if (score > 0 || x.win) Z.touchStreak && Z.touchStreak(); if (p) Z.addPoints(p, 'Аркады', GAMES[id].name); else Z.save && Z.save();
     return Object.assign({ id: id, score: score, best: r.best, was: was, rec: isRec, pts: p, full: !p && Math.floor(want) > 0 }, x);
   }
@@ -208,15 +208,47 @@
     var L = [], put = function (w, rows) { L.push({ w: w, m: rows.map(function (r) { return r.split('').map(function (x) { return x === '1' ? 1 : 0; }); }) }); }, turn = function (w, rows, n) { var m = rows; for (var i = 0; i < n; i++) { put(w, m); var q = m; m = q[0].split('').map(function (_, a) { return q.map(function (r) { return r[a]; }).reverse().join(''); }); } };
     put(2, ['1']); turn(3, ['11'], 2); turn(4, ['111'], 2); turn(4, ['1111'], 2); turn(3, ['11111'], 2); put(7, ['11', '11']); put(4, ['111', '111', '111']); turn(4, ['111', '111'], 2); turn(2, ['10', '11'], 4); turn(2, ['100', '100', '111'], 4); turn(2, ['10', '10', '11'], 4); turn(2, ['01', '01', '11'], 4); turn(2, ['010', '111'], 4); turn(2, ['011', '110'], 2); turn(2, ['110', '011'], 2); return L;
   })(), BW = BS.reduce(function (a, x) { return a + x.w; }, 0), BN = 8;
-  var Blocks = make(function (o) { Game.call(this, o); this.f = this.zero(); this.combo = 0; this.idle = 0; this.tray = []; this.an = []; if (!this.load()) this.deal(); }, {
+  // до этого счёта (или до своего рекорда, если он выше) игра на стороне игрока
+  var PR0 = 12000;
+  // ---- раздача фигур для Блоков. Поле хранится строками по 8 бит, поэтому перебор быстрый
+  // p от 0 до 1: 0 помогаем как можем, 1 почти не помогаем. Тройка собирается прямо на текущем поле,
+  // поэтому её можно поставить целиком. Потом её «проигрывает» невнимательный игрок: чем легче должно быть, тем чаще он обязан выжить
+  var PC = (function () { var a = [], i; for (i = 0; i < 256; i++) { var n = 0, v = i; while (v) { n += v & 1; v >>= 1; } a.push(n); } return a; })();
+  var BP = BS.map(function (s) { var h = s.m.length, w = s.m[0].length, r = s.m.map(function (q) { return q.reduce(function (a, v, x) { return a | (v << x); }, 0); }), P = [], x, y; for (y = 0; y + h <= 8; y++) for (x = 0; x + w <= 8; x++) P.push([y, r.map(function (v) { return v << x; })]); return { P: P, n: r.reduce(function (a, v) { return a + PC[v]; }, 0), w: s.w, h: h }; });
+  function bFit(b, q) { for (var i = 0, y = q[0], r = q[1]; i < r.length; i++) if (b[y + i] & r[i]) return false; return true; }
+  function bPut(b, q) { var o = b.slice(), i, n = 0, c = 255, m = 0; for (i = 0; i < q[1].length; i++) o[q[0] + i] |= q[1][i]; for (i = 0; i < 8; i++) c &= o[i]; for (i = 0; i < 8; i++) if (o[i] === 255) m |= 1 << i; n = PC[c] + PC[m]; if (n) for (i = 0; i < 8; i++) o[i] = m & (1 << i) ? 0 : o[i] & ~c; o.n = n; return o; }
+  // насколько поле удобное: меньше рваных краёв и занятых клеток
+  function bVal(b) { var i, s = 0, f = 0; for (i = 0; i < 8; i++) { s += PC[(b[i] ^ (b[i] >> 1)) & 127]; f += PC[b[i]]; if (i) s += PC[b[i] ^ b[i - 1]]; } return -s - f * .55; }
+  function bBest(b, i, R, noise) { var P = BP[i].P, k, r = null, rs = -1e9; for (k = 0; k < P.length; k++) if (bFit(b, P[k])) { var o = bPut(b, P[k]), s = bVal(o) + o.n * 9 + (noise ? R() * noise : 0); if (s > rs) { rs = s; r = o; } } return r; }
+  function bWays(b, i) { var P = BP[i].P, k, n = 0, c = 0; for (k = 0; k < P.length; k++) if (bFit(b, P[k])) { n++; if (bPut(b, P[k]).n) c = 1; } return [n, c]; }
+  function dealFor(b0, p, R) {
+    var best = null, bs = 1e9, want = 1 - .5 * p, T = 12, t, q, k, i;
+    for (t = 0; t < T; t++) {
+      var b = b0, L = [], ok = true;
+      for (q = 0; q < 3 && ok; q++) {
+        var fill = 0, W = [], sum = 0; for (i = 0; i < 8; i++) fill += PC[b[i]]; fill /= 64;
+        for (i = 0; i < BP.length; i++) {
+          var a = bWays(b, i), w = 0, n = BP[i].n;
+          if (a[0]) { w = BP[i].w * Math.pow(Math.min(1, a[0] / 8), 1.4 * (1 - p)); if (a[1]) w *= 1 + 5 * (1 - p); w *= n === 1 ? .12 + 2.2 * Math.max(0, fill - .55) * (1 - p) : n < 4 ? .8 + fill * (1 - p) : n > 4 ? .75 + .9 * p + .5 * (1 - fill) : 1; if (L.indexOf(i) >= 0) w *= .35; }
+          W.push(w); sum += w;
+        }
+        if (!sum) { ok = false; break; } k = R() * sum; i = 0; while ((k -= W[i]) > 0 && i < W.length - 1) i++; L.push(i); b = bBest(b, i, R, 0); }
+      if (!ok) continue;
+      // невнимательный игрок: ставит в случайном порядке и не всегда в лучшее место
+      var N = 16, live = 0; for (k = 0; k < N; k++) { var g = b0, o = L.slice(), z = true; while (o.length && z) { var j = Math.floor(R() * o.length), h = null, c; for (c = 0; c < o.length && !h; c++) h = bBest(g, o[(j + c) % o.length], R, 20); if (!h) z = false; else { o.splice((j + c - 1) % o.length, 1); g = h; } } if (z) live++; }
+      var d = Math.abs(live / N - want) + (live ? 0 : .5); if (d < bs) { bs = d; best = L; } if (d < .02) break;
+    }
+    if (!best) return null; for (k = 2; k > 0; k--) { i = Math.floor(R() * (k + 1)); t = best[k]; best[k] = best[i]; best[i] = t; } return best;
+  }
+  // нажим растёт: до своего рекорда почти не мешаем, после него всё труднее, но волнами, с передышками
+  function pressure(score, best, n) { var x = score / Math.max(PR0, best), p = x < 1 ? .10 * x : .10 + .62 * (1 - 1 / x); return clamp(p + .06 * Math.sin(n / 5), 0, .9); }
+  var Blocks = make(function (o) { Game.call(this, o); this.dn = 0; this.sv = 0; this.f = this.zero(); this.combo = 0; this.idle = 0; this.tray = []; this.an = []; if (!this.load()) this.deal(); }, {
     zero: function () { return Array.from({ length: BN }, function () { return new Array(BN).fill(''); }); },
     stats: function () { this.best = rec('blocks').best; return this.battle ? [['score', 'Очки'], ['cmb', 'Комбо', '×1']] : [['score', 'Очки'], ['best', 'Рекорд', fmt(this.best)], ['cmb', 'Комбо', '×1']]; },
     pickOne: function () { var k = this.rnd.n() * BW, i = 0; while ((k -= BS[i].w) > 0) i++; return { i: i, c: KEYS[this.rnd.i(7)] }; },
-    // в одиночной игре раздаём тройку, которую хотя бы в каком-то порядке можно поставить целиком
-    deal: function () {
-      var t, n = 0, me = this; do { t = [this.pickOne(), this.pickOne(), this.pickOne()]; n++; } while (!this.battle && n < 40 && !me.fits(t)); this.tray = t; this.dealt = this.t; if (this.battle && !this.any()) this.jam();
-    },
-    fits: function (t) { var me = this, f = this.f.map(function (r) { return r.slice(); }), ord = t.slice().sort(function (a, b) { return me.cells(b.i) - me.cells(a.i); }); for (var q = 0; q < 3; q++) { var b = me.bestAt(f, ord[q].i); if (!b) return false; me.lay1(f, ord[q].i, b[0], b[1], 'x'); var L = me.full(f); me.wipeOf(f, L); } return true; },
+    // в батле у обоих одно и то же, поэтому там раздаём просто по зерну; в одиночной игре тройка подстраивается под поле
+    deal: function () { var L = this.battle ? null : this.smart(pressure(this.score, rec('blocks').best, this.dn)); this.tray = L || [this.pickOne(), this.pickOne(), this.pickOne()]; this.dealt = this.t; this.dn++; },
+    smart: function (p) { var me = this, L = dealFor(this.f.map(function (r) { return r.reduce(function (a, v, x) { return v ? a | (1 << x) : a; }, 0); }), p, function () { return me.rnd.n(); }); return L && L.map(function (i) { return { i: i, c: KEYS[me.rnd.i(7)] }; }); },
     cells: function (i) { return BS[i].m.reduce(function (a, r) { return a + r.reduce(function (x, y) { return x + y; }, 0); }, 0); },
     can: function (f, i, x, y) { var m = BS[i].m, a, b; for (b = 0; b < m.length; b++) for (a = 0; a < m[0].length; a++) if (m[b][a] && (x + a < 0 || y + b < 0 || x + a >= BN || y + b >= BN || f[y + b][x + a])) return false; return true; },
     lay1: function (f, i, x, y, c) { BS[i].m.forEach(function (r, b) { r.forEach(function (v, a) { if (v) f[y + b][x + a] = c; }); }); },
@@ -242,14 +274,18 @@
         var clean = this.f.every(function (r) { return !r.some(Boolean); }); if (clean) v += 300; this.add(v, this.bx + (x + BS[t.i].m[0].length / 2) * s, this.by + y * s); this.shake = 3 + k * 3; snd(k > 2 ? 'big' : 'clear', 1 + Math.min(8, this.combo - 1) * .07); buzz(k > 1 ? 'success' : 'medium');
         if (clean) this.say('Чистое поле!', PAL.y); else if (k > 2) this.say('Мощно!', PAL.p); else if (this.combo > 1) this.say('Комбо ×' + this.combo, PAL.o);
       } else { snd('pop', .9); buzz('light'); if (++this.idle > 2) this.combo = 0; }
-      this.set('cmb', '×' + Math.max(1, this.combo)); if (this.tray.every(function (q) { return !q; })) this.deal(); if (!this.any()) { if (this.battle) { this.jam(); return; } this.lose(); } else this.keep();
+      this.set('cmb', '×' + Math.max(1, this.combo)); if (this.tray.every(function (q) { return !q; })) this.deal(); this.keep();
     },
     step: function (dt) {
       var me = this; this.an = this.an.filter(function (a) { return me.t - a.t < 260; });
-      // ставить нечего, а игра почему-то идёт (например, открыли старую партию): через секунду заканчиваем
-      if (this.battle || this.over || this.g || this.any()) { this.stuck = 0; return; } this.stuck = (this.stuck || 0) + dt; if (this.stuck > 900) this.lose();
+      // ходов нет: сначала показываем, какие фигуры выпали, и только потом решаем, что дальше
+      if (this.over || this.any()) { this.stuck = 0; return; } this.stuck = (this.stuck || 0) + dt; if (this.stuck < 1100) return; this.g = null;
+      if (this.battle) { this.stuck = 0; this.jam(); return; }
+      // пока рекорд не побит, два раза за игру выручаем новыми фигурами
+      if (this.sv < 2 && this.score < Math.max(PR0, rec('blocks').best)) { var L = this.smart(0); if (L) { this.sv++; this.stuck = 0; this.tray = L; this.dealt = this.t; this.dn++; this.say('Новые фигуры!', PAL.t); snd('big'); buzz('success'); this.keep(); return; } }
+      if (this.stuck > 1700) this.lose();
     },
-    lose: function () { if (this.over) return; this.gone = this.t; this.shake = 10; snd('boom'); this.end({ wait: 1500 }); },
+    lose: function () { if (this.over) return; this.gone = this.t; this.shake = 10; snd('boom'); this.end({ wait: 1300 }); },
     draw: function (c) {
       var s = this.s, x0 = this.bx, y0 = this.by, d = this.dpr, me = this, x, y; rr(c, x0 - 4 * d, y0 - 4 * d, s * BN + 8 * d, s * BN + 8 * d, 16 * d); c.fillStyle = '#141416'; c.fill(); c.fillStyle = '#1F1F23'; for (y = 0; y < BN; y++) for (x = 0; x < BN; x++) hole(c, x0 + x * s, y0 + y * s, s);
       var g = this.g, L = g && g.at && g.L, gc = g && PAL[this.tray[g.n].c], dk = this.gone ? (this.t - this.gone) / 900 : -1;
@@ -266,8 +302,8 @@
       }
     },
     canAny: function (i) { var k = i + '|' + this.f.map(function (r) { return r.map(function (x) { return x ? 1 : 0; }).join(''); }).join(''); this.cc = this.cc || {}; if (k in this.cc) return this.cc[k]; if (Object.keys(this.cc).length > 60) this.cc = {}; for (var y = 0; y < BN; y++) for (var x = 0; x < BN; x++) if (this.can(this.f, i, x, y)) return (this.cc[k] = true); return (this.cc[k] = false); },
-    dump: function () { return this.score ? { f: this.f.map(function (r) { return r.map(function (x) { return x || '.'; }).join(''); }), tr: this.tray, cb: this.combo, id: this.idle } : null; },
-    restore: function (d) { this.f = d.f.map(function (r) { return r.split('').map(function (x) { return x === '.' ? '' : x; }); }); this.tray = d.tr; this.combo = d.cb; this.idle = d.id; },
+    dump: function () { return this.score ? { f: this.f.map(function (r) { return r.map(function (x) { return x || '.'; }).join(''); }), tr: this.tray, cb: this.combo, id: this.idle, dn: this.dn, sv: this.sv } : null; },
+    restore: function (d) { this.f = d.f.map(function (r) { return r.split('').map(function (x) { return x === '.' ? '' : x; }); }); this.tray = d.tr; this.combo = d.cb; this.idle = d.id; this.dn = d.dn | 0; this.sv = d.sv | 0; },
     ui: function () { Game.prototype.ui.call(this); this.set('cmb', '×' + Math.max(1, this.combo)); }
   });
 
