@@ -7,5 +7,5 @@ timeout 180 adb wait-for-device || { tail -20 /tmp/emulator.txt; exit 1; }; for 
 adb shell settings put global window_animation_scale 0; adb shell settings put system screen_off_timeout 1800000
 echo "WebView:"; adb shell dumpsys webviewupdate | grep -i "Current WebView" 
 adb install -r apk/dbg.apk; adb logcat -c
-node emu/t.mjs $API; adb logcat -d | grep -E "AndroidRuntime|FATAL|uznal|chromium.*(ERROR|Uncaught)" | tail -40
+node emu/t.mjs $API; adb logcat -d | grep -E "AndroidRuntime|FATAL|uznal|chromium.*(ERROR|Uncaught)" | grep -v "audit\|SurfaceFlinger" | tail -90
 adb emu kill >/dev/null 2>&1; adb kill-server
