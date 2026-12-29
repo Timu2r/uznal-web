@@ -73,6 +73,7 @@
     return Math.max(.6, Math.min(1.5, .96 + d + gauss() * .13));
   }
   BX.res = (b, s) => {
+    if (s === 'ArcadeGame') { const A = window.UZA, g = (b.pack && b.pack[0] && b.pack[0].f.g) || String(b.mode || '').split('-')[1] || 'tetris', T = A.TIME[b.level || 0]; return { p: A.rival(g, b.level || 0), ok: 1, t: T }; }
     const B = BASE[s] || BASE.Round, f = b.bm || (b.bm = form()), k = skill(s, b.level), ok = Math.random() < Math.max(.12, Math.min(.97, 1 - (1 - k.h) / Math.pow(f, 1.6)));
     const top = s === 'MemeSound' ? 3 : B[3], p = ok ? Math.max(1, Math.min(top, Math.round(k.p * Math.pow(f, .6) + gauss() * .8))) : 0;
     let t = Math.max(B[4], k.t / Math.pow(f, .5) * rnd(.72, 1.35));

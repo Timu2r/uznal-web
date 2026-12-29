@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Аркады</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arh{transition:transform .15s}.arh:active{transform:scale(.97)}
+.uz-tl.arh>.ar{-webkit-mask-image:linear-gradient(200deg,#000 40%,rgba(0,0,0,.55) 64%,transparent 86%);mask-image:linear-gradient(200deg,#000 40%,rgba(0,0,0,.55) 64%,transparent 86%)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<div style="display:flex;align-items:center;justify-content:space-between;flex:none">
+<a href="Main.dc.html" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="background:#0F2E2A;color:#5EEAD4;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600">Работает без интернета</div>
+</div>
+<div style="flex:none;margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:36px;line-height:1">Аркады</div>
+<div style="flex:none;margin-top:6px;font-size:15px;color:#98989F">Побей рекорд или позови друга</div>
+<div style="flex:1;min-height:0;max-height:520px;margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="4">
+<button onClick="{{g.go}}" class="uz-tl arh" style="--a:{{g.a}};--b:{{g.b}};border:0;border-radius:24px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;color:#FFFFFF;text-align:left">
+<span class="ar" aria-hidden="true"><span style="position:absolute;right:-34px;top:-30px;width:214px;height:214px;transform:rotate(-10deg);background:{{g.art}} center/contain no-repeat"></span></span>
+<span style="min-height:24px"><sc-if value="{{g.cont}}" hint-placeholder-val="{{false}}"><span style="display:inline-block;padding:5px 10px;border-radius:12px;background:#FFFFFF;color:#000000;font-size:12px;font-weight:700">Продолжить</span></sc-if></span>
+<span style="display:block;width:100%">
+<span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;line-height:1">{{g.name}}</span>
+<span style="display:block;margin-top:4px;font-size:13px;line-height:1.3;color:#D1D6D8">{{g.sub}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{battle}}" class="uz-tl arh" style="flex:none;--a:#5A1620;--b:#16080B;margin-top:8px;height:72px;border-radius:24px;border:0;display:flex;align-items:center;padding:0 18px;color:#FFFFFF;text-align:left">
+<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;line-height:1.05">Батл в аркадах</span><span style="display:block;margin-top:3px;font-size:13px;color:#D6C3C6">Кто больше наберёт за время</span></span>
+<span aria-hidden="true" style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;color:#FF6B81;padding-right:4px">VS</span>
+</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidMount() { if (document.fonts && document.fonts.load) document.fonts.load('italic 900 20px "Exo 2"').then(() => { if (!this.gone) this.forceUpdate(); }).catch(() => {}); }
+componentWillUnmount() { this.gone = true; }
+renderVals() {
+const A = window.UZA;
+return {
+games: A.ORDER.map((k) => { const g = A.GAMES[k], r = A.rec(k), t = (r.t || []).filter(Boolean); const best = k === 'mines' ? (r.w ? 'Побед: ' + r.w + ', лучшее ' + A.mmss(Math.min(...t)) : '') : r.best ? 'Рекорд ' + A.fmt(r.best) : ''; return { name: g.name, sub: best || g.sub, a: g.a, b: g.b, art: "url('" + A.art(k) + "')", cont: !!A.saved(k), go: () => { UZ.vibrate(); A.audio(); A.open('ArcadeGame', { game: k }); } }; }),
+battle: () => { UZ.vibrate(); if (String(UZ.s.bMode).split('-')[0] !== 'arcade') UZ.s.bMode = 'arcade'; UZ.go('Main', { battle: 1 }); }
+};
+}
+}
+</script>
+</body>
+</html>

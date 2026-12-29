@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Аркады</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<sc-if value="{{solo}}" hint-placeholder-val="{{true}}">
+<div style="flex:none;display:flex;align-items:center;gap:8px;margin-bottom:12px">
+<a href="Arcade.dc.html" aria-label="Назад" style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1">{{name}}</div>
+<button onClick="{{pause}}" aria-label="Пауза и правила" style="width:40px;height:40px;border:0;padding:0;border-radius:50%;background:#1C1C1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+</sc-if>
+<div data-arc class="arc"></div>
+<sc-if value="{{paused}}" hint-placeholder-val="{{false}}">
+<div onClick="{{resume}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.6)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="Пауза" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;background:#1C1C1E;border-radius:34px;padding:22px 16px 16px">
+<div style="padding:0 6px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:28px;line-height:1">Пауза</div>
+<div style="margin-top:14px;padding:0 6px;display:flex;flex-direction:column;gap:9px"><sc-for list="{{rules}}" as="r" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.35;color:#D1D1D6"><b style="color:#FFFFFF;font-weight:600">{{r.k}}</b> {{r.v}}</div></sc-for></div>
+<button onClick="{{resume}}" style="margin-top:20px;width:100%;height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Играть дальше</button>
+<button onClick="{{again}}" style="margin-top:8px;width:100%;height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Начать заново</button>
+</div>
+</sc-if>
+<sc-if value="{{over}}" hint-placeholder-val="{{false}}">
+<div onClick="{{menu}}" style="position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.6)"></div>
+<div data-uz-modal role="dialog" aria-modal="true" aria-label="Итог" style="position:absolute;left:16px;right:16px;top:50%;z-index:41;box-sizing:border-box;background:#1C1C1E;border-radius:34px;padding:22px 16px 16px;text-align:center">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1;color:{{oColor}}">{{oTitle}}</div>
+<div style="margin-top:12px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:60px;line-height:1">{{oBig}}</div>
+<div style="margin-top:6px;font-size:15px;color:#98989F">{{oSub}}</div>
+<sc-if value="{{oPts}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;display:inline-block;background:#0F2E2A;color:#5EEAD4;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600">{{oPts}}</div></sc-if>
+<button onClick="{{again}}" style="margin-top:20px;width:100%;height:56px;border-radius:28px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">Ещё раз</button>
+<div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button onClick="{{menu}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Все аркады</button>
+<button onClick="{{share}}" style="height:50px;border-radius:25px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px">Похвастаться</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); const p = UZ.params || {}; this.fix = p.fix || null; this.id = this.fix ? this.fix.g : window.UZA.GAMES[p.game] ? p.game : 'tetris'; this.lvl = p.level || 0; this.state = { paused: false, over: null }; }
+componentDidMount() { this.run(); }
+// поле игры живёт отдельно от разметки экрана: после перерисовки возвращаем его на место
+componentDidRender() { this.hold(); }
+hold() { const h = document.querySelector('[data-arc]'); if (h && this.el && !this.gone && this.el.parentNode !== h) h.appendChild(this.el); }
+componentWillUnmount() { this.gone = true; clearInterval(this.bt); window.UZA.kill(this.g); }
+run() {
+const A = window.UZA; if (this.gone) return; A.kill(this.g);
+const host = this.el || (this.el = Object.assign(document.createElement('div'), { className: 'arc' })); this.hold();
+const o = { host, id: this.id }, b = this.fix && UZ.B.cur;
+if (b) {
+const T = A.TIME[b.level] || 60;
+o.seed = this.fix.sd; o.battle = { t0: b.t0, T, live: (n) => UZ.B.setLive(String(n)) };
+o.done = (n) => { if (UZ.B.cur === b && b.phase === 'play') UZ.B.done(1, n); };
+// у соперника без живого человека счёт растёт по ходу раунда
+if (b.opp && b.opp.bot) { this.bt = setInterval(() => { const g = b.opp.goal; if (g === undefined || b.phase !== 'play') return; b.opp.live = String(A.climb(g, (Date.now() - b.t0) / 1000 / T, this.id)); }, 400); }
+} else {
+o.pause = () => { if (!this.gone && !this.state.over) this.setP(true); };
+o.over = (r) => { if (!this.gone) this.setState({ over: r, paused: false }); };
+o.reset = () => { if (!this.gone) this.setState({ over: null }); };
+}
+this.g = A.start(o);
+}
+setP(v) { if (!this.g || (v && this.g.over)) return; this.g.paused = v; if (v) this.g.keep(); this.setState({ paused: v }); }
+renderVals() {
+const A = window.UZA, s = this.state, r = s.over, G = A.GAMES[this.id], M = this.id === 'mines';
+const R = {
+tetris: [['Веди пальцем', 'вбок, чтобы двигать фигуру'], ['Нажми на поле,', 'и она повернётся'], ['Смахни вниз,', 'и она упадёт сразу'], ['Запас', 'придержит фигуру на потом']],
+blocks: [['Перетащи фигуру', 'снизу на поле'], ['Заполни ряд или столбец,', 'и он исчезнет'], ['Несколько сразу и подряд', 'дают больше очков'], ['Игра кончится,', 'когда ни одна фигура не влезет']],
+g2048: [['Смахивай', 'в любую сторону, все плитки поедут туда'], ['Две одинаковые', 'сложатся в одну'], ['Собери 2048', 'и иди дальше'], ['Ход можно отменить', 'три раза за игру']],
+mines: [['Цифра', 'показывает, сколько мин рядом'], ['Нажми на клетку,', 'чтобы открыть, подержи, чтобы поставить флажок'], ['Нажми на цифру,', 'когда все мины рядом отмечены: откроются остальные'], ['Первый ход', 'всегда безопасный']]
+}[this.id];
+return {
+accent: this.props.accent ?? '#2DD4BF', solo: !this.fix, name: G.name, paused: s.paused, over: !!r, rules: R.map((x) => ({ k: x[0], v: x[1] })),
+pause: () => { UZ.vibrate(); this.setP(true); }, resume: () => { UZ.vibrate('light'); this.setP(false); },
+again: () => { UZ.vibrate(); A.audio(); this.setState({ paused: false, over: null }); if (M && this.g) { this.g.paused = false; A.forget('mines'); this.g.reset(); return; } if (this.g) this.g.over = true; A.forget(this.id); this.run(); },
+menu: () => { UZ.vibrate(); UZ._dir = 'pop'; A.open('Arcade'); },
+share: () => { const t = M ? (r && r.win ? 'Разминировал поле за ' + A.mmss(r.time) + ' в «Узнал?». Быстрее сможешь?' : 'Подорвался в сапёре в «Узнал?». Попробуй ты') : 'Набрал ' + A.fmt(r ? r.score : 0) + ' в игре «' + G.name + '» в «Узнал?». Побьёшь?', u = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/uznal_game?startapp=Arcade') + '&text=' + encodeURIComponent(t), W = window.Telegram && window.Telegram.WebApp; if (W && W.openTelegramLink) W.openTelegramLink(u); else window.open(u, '_blank'); },
+oTitle: !r ? '' : r.rec ? 'Новый рекорд!' : M ? (r.win ? 'Поле чистое!' : 'Бабах!') : 'Игра окончена', oColor: r && (r.rec || r.win) ? '#FFD60A' : '#FFFFFF',
+oBig: !r ? '' : M ? A.mmss(r.time) : A.fmt(r.score),
+oSub: !r ? '' : M ? (r.win ? ['Лёгкий', 'Средний', 'Сложный'][r.lv] + ' уровень' + (r.was ? ', прошлый рекорд ' + A.mmss(r.was) : '') : 'Мина рванула на этой секунде') : r.rec ? 'Прошлый рекорд: ' + A.fmt(r.was) : (this.id === 'tetris' ? A.word(r.lines, 'ряд', 'ряда', 'рядов') + ', ' : this.id === 'g2048' ? 'Лучшая плитка ' + r.max + ', ' : '') + 'рекорд ' + A.fmt(r.best),
+oPts: !r ? '' : r.pts ? '+' + A.word(r.pts, 'очко', 'очка', 'очков') + ' в рейтинг' : r.full ? 'Очки за аркады на сегодня собраны' : ''
+};
+}
+}
+</script>
+</body>
+</html>

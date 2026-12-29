@@ -59,7 +59,7 @@ componentWillUnmount() { this.gone = true; this.off && this.off(); }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF', B = UZ.B, L = B.recs().filter((r) => r.my.length >= r.n || r.out), cur = this.state.k && L.find((r) => r.k === this.state.k);
 const mode = (r) => B.mName(r.mode);
-const NAMES = { Round: 'Картинка', MemeSound: 'Звук', RoundMusic: 'Трек по звуку', Wordle: 'Слово', Places: 'Место' };
+const NAMES = { Round: 'Картинка', MemeSound: 'Звук', RoundMusic: 'Трек по звуку', Wordle: 'Слово', Places: 'Место', ArcadeGame: 'Счёт' };
 const O = { win: ['Победа', accent], lose: ['Поражение', '#FF453A'], draw: ['Ничья', '#D1D1D6'], void: ['Не засчитан', '#8E8E93'], '': ['Ещё идёт', '#FF9F0A'] };
 const D0 = new Date(); D0.setHours(0, 0, 0, 0);
 const day = (t) => t >= D0.getTime() ? 'Сегодня' : t >= D0.getTime() - 86400000 ? 'Вчера' : new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
@@ -81,7 +81,7 @@ name: r.opp.name, info: mode(r) + (r.out ? ', ' + time(r.ts) : ', ' + prog(r)) +
 open: !!cur, close: () => this.setState({ k: '' }),
 d: cur ? {
 title: cur.out ? O[cur.out][0] : 'Игра ещё идёт', oc: cur.out === 'win' ? accent : cur.out === '' ? '#FF9F0A' : '#FFFFFF', name: cur.opp.name, sc: sc(cur),
-text: cur.out === '' ? (cur.opp.bot || B.base ? cur.opp.name + ': ' + prog(cur) + '. Подожди, итог появится здесь' : 'Сервер сейчас спит. Итог появится, когда он проснётся') : cur.out === 'void' ? 'Связь с сервером прервалась, очки никому не засчитаны' : (cur.my.length < cur.n && cur.out === 'lose' ? 'Ты вышел раньше времени. ' : cur.out === 'win' && B.shownOp(cur).length < cur.n ? 'Соперник вышел раньше времени. ' : (cur.out === 'win' || cur.out === 'lose') && B.score(cur.my) === B.score(cur.op) ? 'Очков поровну, но ' + (cur.out === 'win' ? 'ты быстрее. ' : 'соперник быстрее. ') : '') + mode(cur) + ', ' + B.LEVELS[cur.level].toLowerCase() + ', ' + day(cur.ts).toLowerCase() + ' в ' + time(cur.ts),
+text: cur.out === '' ? (cur.opp.bot || B.base ? cur.opp.name + ': ' + prog(cur) + '. Подожди, итог появится здесь' : 'Сервер сейчас спит. Итог появится, когда он проснётся') : cur.out === 'void' ? 'Связь с сервером прервалась, очки никому не засчитаны' : (cur.my.length < cur.n && cur.out === 'lose' ? 'Ты вышел раньше времени. ' : cur.out === 'win' && B.shownOp(cur).length < cur.n ? 'Соперник вышел раньше времени. ' : (cur.out === 'win' || cur.out === 'lose') && B.score(cur.my) === B.score(cur.op) ? 'Очков поровну, но ' + (cur.out === 'win' ? 'ты быстрее. ' : 'соперник быстрее. ') : '') + mode(cur) + ', ' + (/^arcade/.test(cur.mode) ? window.UZA.TNAME[cur.level] : B.LEVELS[cur.level].toLowerCase()) + ', ' + day(cur.ts).toLowerCase() + ' в ' + time(cur.ts),
 rounds: cur.s.map((s, i) => { const x = cur.my[i], y = B.shownOp(cur)[i], q = (z) => (z ? (z.ok ? '+' + z.p : '0') : cur.out ? '' : '…'); return { name: NAMES[s] || '', a: q(x), b: q(y), ac: x && x.ok ? accent : '#8E8E93', bc: y && y.ok ? '#FF9F0A' : '#8E8E93', line: i ? 'rgba(84,84,88,.6)' : 'transparent' }; }),
 lbl: fr ? 'Позвать ещё раз' : 'Ещё батл', again: () => { if (fr) UZ.F.play(fr, 'b', cur.mode, cur.level); else B.start(cur.mode, cur.level, 'find'); }
 } : { title: '', oc: '', text: '', name: '', sc: '', rounds: [], lbl: '', again: () => {} }
