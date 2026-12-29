@@ -285,8 +285,8 @@
       // ходов нет: сначала показываем, какие фигуры выпали, и только потом решаем, что дальше
       if (this.over || this.any()) { this.stuck = 0; return; } this.stuck = (this.stuck || 0) + dt; if (this.stuck < 1100) return; this.g = null;
       if (this.battle) { this.stuck = 0; this.jam(); return; }
-      // пока рекорд не побит, два раза за игру выручаем новыми фигурами
-      if (this.sv < 2 && this.score < Math.max(PR0, rec('blocks').best)) { var L = this.smart(0); if (L) { this.sv++; this.stuck = 0; this.tray = L; this.dealt = this.t; this.dn++; this.say('Новые фигуры!', PAL.t); snd('big'); buzz('success'); this.keep(); return; } }
+      // пока рекорд не побит, три раза за игру выручаем новыми фигурами
+      if (this.sv < 3 && this.score < Math.max(PR0, rec('blocks').best)) { var L = this.smart(0); if (L) { this.sv++; this.stuck = 0; this.tray = L; this.dealt = this.t; this.dn++; this.say('Новые фигуры!', PAL.t); snd('big'); buzz('success'); this.keep(); return; } }
       if (this.stuck > 1700) this.lose();
     },
     again: function () { var me = this; this.f.forEach(function (r, y) { r.forEach(function (c, x) { if (c) me.burst(me.bx + (x + .5) * me.s, me.by + (y + .5) * me.s, me.s, PAL[c], 3); }); }); this.f = this.zero(); this.combo = 0; this.idle = 0; this.stuck = 0; this.g = null; this.deal(); },
