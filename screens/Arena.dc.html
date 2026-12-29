@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Батлы</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ar-m{transition:transform .15s,opacity .25s}.ar-m:active{transform:scale(.97)}
+.ar-c{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;animation:arIn .28s cubic-bezier(.2,.9,.3,1) both}.ar-c::-webkit-scrollbar{display:none}
+.ar-c button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:0;white-space:nowrap;font:italic 900 14px 'Exo 2',sans-serif;text-transform:uppercase}
+@keyframes arIn{0%{transform:translateY(-8px);opacity:0}}
+@keyframes arL{0%{transform:translateX(-60%) skewX(-12deg)}100%{transform:skewX(-12deg)}}
+@keyframes arR{0%{transform:translateX(60%) skewX(-12deg)}100%{transform:skewX(-12deg)}}
+@keyframes arV{0%,45%{transform:scale(2.4);opacity:0}80%{transform:scale(.92);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ar-p,.ar-v,.ar-c{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 20px;position:relative;overflow:hidden">
+<div style="flex:none;position:relative;margin:-16px -20px 0;height:clamp(136px,21vh,176px);overflow:hidden;background:#000000">
+<div class="ar-p" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:-40px;right:calc(50% + 3px);background:linear-gradient(160deg,#1FA596,#0B3B36 78%);transform:skewX(-12deg);animation:arL .45s cubic-bezier(.2,.9,.3,1) both"></div>
+<div class="ar-p" aria-hidden="true" style="position:absolute;top:0;bottom:0;right:-40px;left:calc(50% + 3px);background:linear-gradient(200deg,#E23D50,#5A101B 78%);transform:skewX(-12deg);animation:arR .45s cubic-bezier(.2,.9,.3,1) both"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px;box-sizing:border-box"><div style="width:62px;height:62px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.92);background:{{me.bg}};display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:28px;color:#C9FFF6">{{me.ch}}</div><div style="margin-top:9px;max-width:130px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{me.name}}</div><div style="margin-top:2px;font-size:12px;color:#CFF5EE">{{me.sub}}</div></div>
+<div style="position:absolute;right:0;top:0;bottom:0;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px;box-sizing:border-box"><div aria-hidden="true" style="width:62px;height:62px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.92);background:#3A0A12;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:32px;color:#FFD9DE">?</div><div style="margin-top:9px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px;line-height:1.1">Соперник</div><div style="margin-top:2px;font-size:12px;color:#FFD9DE">{{opSub}}</div></div>
+<div class="ar-v" aria-hidden="true" style="position:absolute;left:calc(50% - 40px);top:calc(50% - 24px);width:80px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:42px;line-height:48px;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px #000000;animation:arV .6s cubic-bezier(.2,.9,.3,1) both">VS</div>
+<a href="Main.dc.html" aria-label="Назад" style="position:absolute;left:16px;top:14px;width:40px;height:40px;border:0;padding:0;border-radius:50%;background:rgba(0,0,0,.42);color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<button onClick="{{hist}}" aria-label="История батлов" style="position:absolute;right:16px;top:14px;width:40px;height:40px;border:0;padding:0;border-radius:50%;background:rgba(0,0,0,.42);color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><sc-if value="{{live}}" hint-placeholder-val="{{false}}"><span style="position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:#FF9F0A;color:#2A1600;font-size:12px;font-weight:700;line-height:20px">{{live}}</span></sc-if></button>
+</div>
+<div data-ar-list style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:14px 20px 12px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{modes}}" as="g" hint-placeholder-count="7">
+<button onClick="{{g.pick}}" aria-pressed="{{g.sel}}" class="uz-tl ar-m" style="--a:{{g.a}};--b:{{g.b}};grid-column:{{g.span}};height:{{g.h}};box-sizing:border-box;border:0;border-radius:20px;box-shadow:{{g.ring}};padding:11px 14px;display:flex;flex-direction:column;justify-content:flex-end;color:#FFFFFF;text-align:left;opacity:{{g.op}}">
+<span class="ar" aria-hidden="true">
+<sc-for list="{{g.sl}}" as="x" hint-placeholder-count="3"><span class="sl" style="left:{{x.l}};width:{{x.w}}"><i style="background-image:{{x.i}};background-position:{{x.p}};background-size:{{x.z}}"></i></span></sc-for>
+<sc-if value="{{g.vin}}" hint-placeholder-val="{{false}}"><span class="vn" style="--cv:{{g.lab}};width:84px;height:84px;right:-34px;top:4px"></span><span class="cv" style="width:74px;height:74px;right:26px;top:8px;background-image:{{g.cov}}"></span></sc-if>
+<sc-if value="{{g.wd}}" hint-placeholder-val="{{false}}"><span class="wd" style="background-image:{{g.wdi}}"></span></sc-if>
+</span>
+<sc-if value="{{g.on}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;background:{{accent}};color:#062B26;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></sc-if>
+<span style="display:block;font:italic 900 19px/1.05 'Exo 2',sans-serif;text-transform:uppercase">{{g.name}}</span>
+<span style="display:block;margin-top:2px;font-size:12px;color:#D1D6D8;white-space:nowrap">{{g.sub}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{isG}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px"><div class="ar-c"><sc-for list="{{subs}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="background:{{c.bg}};color:{{c.c}}">{{c.name}}</button></sc-for></div></div></sc-if>
+<sc-if value="{{isP}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px"><div class="ar-c"><sc-for list="{{gl}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="background:{{c.bg}};color:{{c.c}}">{{c.name}}</button></sc-for></div></div></sc-if>
+</div>
+<div style="flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:26px;background:rgba(120,120,128,.24)">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button onClick="{{l.pick}}" aria-pressed="{{l.sel}}" style="height:48px;border-radius:24px;border:0;background:{{l.bg}};color:#FFFFFF;padding:0;transition:background .2s"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px">{{l.name}}</span><span style="display:block;font-size:12px;font-weight:500;color:#D1D1D6">{{l.sub}}</span></button>
+</sc-for>
+</div>
+<div style="flex:none;margin-top:10px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px">
+<button onClick="{{find}}" style="height:56px;border-radius:28px;border:0;padding:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;white-space:nowrap">Найти соперника</button>
+<button onClick="{{friend}}" style="height:56px;border-radius:28px;border:0;padding:0;background:rgba(120,120,128,.32);color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 8v6M22 11h-6"/></svg>С другом</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); const P = UZ.params || {}; if (P.mode) { UZ.s.bMode = P.mode; } this.state = { ma: UZ.C.mainArtNow(), m: UZ.s.bMode || 'random', l: UZ.s.bLevel ?? 1 }; }
+componentDidMount() {
+UZ.C.mainArt().then((m) => { if (m && !this.gone && !this.state.ma) this.setState({ ma: m }); });
+this.offH = UZ.B.onHist(() => { const k = UZ.B.waiting().map((r) => r.k + UZ.B.shownOp(r).length).join(); if (k !== this.hk) { this.hk = k; this.forceUpdate(); } });
+}
+componentWillUnmount() { this.gone = true; this.offH && this.offH(); }
+// открылась строка с выбором: показываем её целиком, если экран маленький
+set(m) { UZ.vibrate(); this.setState({ m }); setTimeout(() => { const l = document.querySelector('[data-ar-list]'), c = l && l.querySelectorAll('.ar-c'); if (c && c.length) l.scrollTo({ top: l.scrollHeight, behavior: 'smooth' }); }, 60); }
+renderVals() {
+const gSub = (cur, set, ac) => { const p = String(cur || '').split('-'), chip = (name, sel, v) => ({ name, sel: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : '#1C1C1E', c: sel ? '#000000' : '#FFFFFF', pick: () => set(v) }); const L = { games: [['Вперемешку', ''], ['Угадай место', 'place'], ['По признакам', 'signs'], ['Кадр', 'frame'], ['Саундтрек', 'sound']], music: [['Вперемешку', ''], ['Угадай трек', 'cover'], ['Трек по звуку', 'sound']], memes: [['Вперемешку', ''], ['Картинка', 'image'], ['Картинка + звук', 'sound']], arcade: [['Любая', ''], ['Тетро', 'tetris'], ['Блоки', 'blocks'], ['2048', 'g2048'], ['Сапёр', 'mines']] }[p[0]]; return { isG: !!L, isP: p[0] === 'games' && (p[1] === 'place' || p[1] === 'signs'), subs: (L || []).map(([n, k]) => ({ ...chip(n, (p[1] || '') === k, k ? p[0] + '-' + k : p[0]), sp: p[0] === 'arcade' && !k ? '1/-1' : 'auto' })), games: [['Все', '']].concat((p[1] === 'signs' ? ['cs2', 'valorant', 'dota2', 'gta5', 'genshin', 'pubg', 'freefire', 'standoff2', 'fortnite', 'rust', 'f1'] : ['pubg', 'cs2', 'valorant', 'standoff2', 'gta5', 'genshin', 'fortnite']).map((k) => [UZ.gname[k], k])).map(([n, k]) => chip(n, (p[2] || '') === k, 'games-' + p[1] + (k ? '-' + k : ''))) }; };
+const accent = this.props.accent ?? '#2DD4BF', s = this.state, V = UZ.view(), w = UZ.s.battle || { w: 0, l: 0, d: 0 }, ar = /^arcade/.test(s.m), cur = String(s.m).split('-')[0], g = gSub(s.m, (v) => this.set(v), accent);
+const MA = s.ma || {}, cu = (u) => (u ? "url('" + u + "')" : 'none');
+// у мемов в адресе записано, где лицо: #p=x,y,увеличение
+const pos = (u) => { const m = /#p=(\d+),(\d+),(\d+)$/.exec(u || ''); return { i: cu((u || '').replace(/#p=.*$/, '')), p: m ? m[1] + '% ' + m[2] + '%' : 'center 28%', z: m && Number(m[3]) > 100 ? 'auto ' + m[3] + '%' : 'cover' }; };
+const cut = (l, from) => { const w = (100 - from) / l.length; return l.map((u, i) => ({ l: from + i * w + '%', w: 'calc(' + (w + (i === l.length - 1 ? 12 : 0)) + '% - 2.5px)', ...pos(u) })); };
+const c0 = MA.c || [], e0 = MA.e || [], g0 = MA.g || [], SG = UZ.C.SIGHTS;
+const TL = {
+random: { a: '#0E5A50', b: '#06201D', sl: cut([c0[1], e0[3], g0[3], SG[1]], 32) },
+music: { a: '#4A2478', b: '#160B26', sl: [], vin: true, cov: cu(c0[0]), lab: c0[1] ? cu(c0[1]) : '#A855F7' },
+memes: { a: '#6B530A', b: '#1F1804', sl: cut([e0[0], e0[1], e0[2]], 36) },
+games: { a: '#6B1833', b: '#20070F', sl: cut([g0[0], g0[1], g0[2]], 36) },
+places: { a: '#124C80', b: '#06182A', sl: cut(SG, 36) },
+wordle: { a: '#0F4F43', b: '#051A17', sl: [], wd: true, wdi: cu(UZ.C.wordArt()) },
+arcade: { a: '#40257A', b: '#130A26', sl: [], wd: true, wdi: cu(window.UZA.art('main')) }
+};
+const H = 'clamp(62px,calc((var(--uz-h,100vh) - var(--uz-st,0px) - 21vh - 214px)/4),92px)';
+const L = [['random', 'Рандом', 'Всё вперемешку, режимы выберет рулетка'], ['music', 'Музыка', 'Песни и обложки'], ['memes', 'Мемы', 'Картинки и звуки'], ['games', 'Игры', 'Места и кадры'], ['places', 'Где ты?', 'Улицы мира'], ['wordle', 'Вордли', 'Слово из 5 букв'], ['arcade', 'Аркады', 'Тетро, 2048, сапёр']];
+return {
+accent, isG: g.isG, isP: g.isP, subs: g.subs, gl: g.games,
+me: { name: V.name, ch: V.photo ? '' : V.initial, bg: V.photo ? "url('" + String(V.photo).replace(/['\\)\s]/g, '') + "') center/cover #0F2E2A" : '#0F2E2A', sub: w.w + w.l + w.d ? 'Побед: ' + w.w + ' из ' + (w.w + w.l + w.d) : 'Первый батл' },
+opSub: UZ.B.waiting().length ? 'Ещё идёт ' + UZ.B.waiting().length : 'Случайный игрок или друг', live: UZ.B.waiting().length ? String(UZ.B.waiting().length) : '',
+modes: L.map(([k, name, sub]) => { const on = cur === k; return { vin: false, wd: false, ...TL[k], name, sub, on, sel: on ? 'true' : 'false', span: k === 'random' ? '1/-1' : 'auto', h: H, op: on ? 1 : .62, ring: on ? 'inset 0 0 0 3px ' + accent : 'none', pick: () => { if (!on) this.set(k); } }; }),
+levels: UZ.B.LEVELS.map((name, i) => { const on = s.l === i; return { name: ar ? ['Блиц', 'Обычный', 'Долгий'][i] : name, sub: ar ? window.UZA.TNAME[i] : UZ.B.ROUNDS[i] + (i ? ' раундов' : ' раунда'), sel: on ? 'true' : 'false', bg: on ? '#636366' : 'transparent', pick: () => { UZ.vibrate(); this.setState({ l: i }); } }; }),
+hist: () => { UZ.vibrate(); UZ.go('BattleHist'); }, find: () => this.go('find'), friend: () => this.go('friend')
+};
+}
+go(how) { const s = this.state; UZ.vibrate(); UZ.s.bMode = s.m; UZ.s.bLevel = s.l; UZ.save(); if (window.UZA) window.UZA.audio(); UZ.B.start(s.m, s.l, how); }
+}
+</script>
+</body>
+</html>

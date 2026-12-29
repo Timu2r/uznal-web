@@ -22,8 +22,8 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 <div style="background:#0F2E2A;color:#5EEAD4;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600">Работает без интернета</div>
 </div>
 <div style="flex:none;margin-top:16px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:36px;line-height:1">Аркады</div>
-<div style="flex:none;margin-top:6px;font-size:15px;color:#98989F">Побей рекорд или позови друга</div>
-<div style="flex:1;min-height:0;max-height:520px;margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px">
+<div style="flex:none;margin-top:6px;font-size:15px;color:#98989F">Побей свой рекорд</div>
+<div style="flex:1;min-height:0;max-height:600px;margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px">
 <sc-for list="{{games}}" as="g" hint-placeholder-count="4">
 <button onClick="{{g.go}}" class="uz-tl arh" style="--a:{{g.a}};--b:{{g.b}};border:0;border-radius:24px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;color:#FFFFFF;text-align:left">
 <span class="ar" aria-hidden="true"><span style="position:absolute;right:-34px;top:-30px;width:214px;height:214px;transform:rotate(-10deg);background:{{g.art}} center/contain no-repeat"></span></span>
@@ -35,10 +35,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 </button>
 </sc-for>
 </div>
-<button onClick="{{battle}}" class="uz-tl arh" style="flex:none;--a:#5A1620;--b:#16080B;margin-top:8px;height:72px;border-radius:24px;border:0;display:flex;align-items:center;padding:0 18px;color:#FFFFFF;text-align:left">
-<span style="flex:1"><span style="display:block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;line-height:1.05">Батл в аркадах</span><span style="display:block;margin-top:3px;font-size:13px;color:#D6C3C6">Кто больше наберёт за время</span></span>
-<span aria-hidden="true" style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;color:#FF6B81;padding-right:4px">VS</span>
-</button>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF"]},"$preview":{"width":390,"height":844}}'>
@@ -48,8 +44,7 @@ componentWillUnmount() { this.gone = true; }
 renderVals() {
 const A = window.UZA;
 return {
-games: A.ORDER.map((k) => { const g = A.GAMES[k], r = A.rec(k), t = (r.t || []).filter(Boolean); const best = k === 'mines' ? (r.w ? 'Побед: ' + r.w + ', лучшее ' + A.mmss(Math.min(...t)) : '') : r.best ? 'Рекорд ' + A.fmt(r.best) : ''; return { name: g.name, sub: best || g.sub, a: g.a, b: g.b, art: "url('" + A.art(k) + "')", cont: !!A.saved(k), go: () => { UZ.vibrate(); A.audio(); A.open('ArcadeGame', { game: k }); } }; }),
-battle: () => { UZ.vibrate(); if (String(UZ.s.bMode).split('-')[0] !== 'arcade') UZ.s.bMode = 'arcade'; UZ.go('Main', { battle: 1 }); }
+games: A.ORDER.map((k) => { const g = A.GAMES[k], r = A.rec(k), t = (r.t || []).filter(Boolean); const best = k === 'mines' ? (r.w ? 'Побед: ' + r.w + ', лучшее ' + A.mmss(Math.min(...t)) : '') : r.best ? 'Рекорд ' + A.fmt(r.best) : ''; return { name: g.name, sub: best || g.sub, a: g.a, b: g.b, art: "url('" + A.art(k) + "')", cont: !!A.saved(k), go: () => { UZ.vibrate(); A.audio(); A.open('ArcadeGame', { game: k }); } }; })
 };
 }
 }

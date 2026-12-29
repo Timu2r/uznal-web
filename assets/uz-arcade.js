@@ -65,7 +65,7 @@
       this.fit(); this.ro = W.ResizeObserver ? new ResizeObserver(function () { me.fit(); }) : null; if (this.ro) this.ro.observe(this.box);
       this.L = []; this.on(c, 'pointerdown', function (e) { audio(); if (me.live()) { try { c.setPointerCapture(e.pointerId); } catch (x) { /* палец уже поднят */ } me.down && me.down(me.pt(e), e); } e.preventDefault(); });
       this.on(c, 'pointermove', function (e) { me.move && me.move(me.pt(e), e); }); var up = function (e) { me.up && me.up(me.pt(e), e); }; this.on(c, 'pointerup', up); this.on(c, 'pointercancel', function (e) { me.drop0 ? me.drop0() : up(e); });
-      this.on(c, 'contextmenu', function (e) { e.preventDefault(); }); this.on(W, 'keydown', function (e) { if (me.live() && me.key && me.key(e.code)) { audio(); e.preventDefault(); } });
+      this.on(c, 'contextmenu', function (e) { e.preventDefault(); }); this.on(W, 'keydown', function (e) { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (me.live() && me.key && me.key(e.code, e.repeat)) { audio(); e.preventDefault(); } }); this.on(W, 'keyup', function (e) { me.keyup && me.keyup(e.code); });
       this.on(D, 'visibilitychange', function () { if (D.hidden && !me.battle && !me.over) { me.keep(); if (me.pausable && me.score) me.o.pause && me.o.pause(); } me.last = 0; });
       this.last = 0; this.dead = false; var loop = function (n) { if (me.dead) return; me.raf = requestAnimationFrame(loop); var dt = me.last ? Math.min(60, n - me.last) : 16; me.last = n; me.frame(dt); }; this.raf = requestAnimationFrame(loop); this.ui();
     },
@@ -120,20 +120,25 @@
   var ROT = {}; Object.keys(SH).forEach(function (k) { var m = SH[k].map(function (r) { return r.split('').map(function (x) { return x === '1' ? 1 : 0; }); }); ROT[k] = [0, 1, 2, 3].map(function () { var q = m; m = m[0].map(function (_, i) { return m.map(function (r) { return r[i]; }).reverse(); }); return q; }); });
   var KJ = { 0: [[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]], 1: [[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]], 2: [[0, 0], [1, 0], [1, 1], [0, -2], [1, -2]], 3: [[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]] }, KI = { 0: [[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2]], 1: [[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1]], 2: [[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2]], 3: [[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1]] };
   var CW = 10, CH = 20, HID = 2;
+  // кнопки под полем: на телефоне сначала включены, на компьютере выключены, дальше как решит игрок
+  var finger = function () { try { return W.matchMedia('(pointer: coarse)').matches; } catch (e) { return true; } }, keysOn = function () { var k = store().kb; return k === undefined ? finger() : !!k; };
   var Tetris = make(function (o) { Game.call(this, o); this.pausable = true; this.f = this.empty(); this.q = []; this.hold = ''; this.held = false; this.lines = 0; this.combo = -1; this.wipe = null; this.fall = []; if (!this.load()) this.next(); }, {
     empty: function () { var a = []; for (var i = 0; i < CH + HID; i++) a.push(new Array(CW).fill('')); return a; },
     stats: function () { this.best = rec('tetris').best; return this.battle ? [['score', 'Очки'], ['lines', 'Ряды']] : [['score', 'Очки'], ['best', 'Рекорд', fmt(this.best)], ['lines', 'Ряды'], ['lvl', 'Уровень', 1]]; },
     ctrl: function () { var B = function (k, l, d) { return '<button data-b="' + k + '" aria-label="' + l + '"' + (k === 'turn' ? ' class="m"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg></button>'; }; return '<div class="arc-bt">' + B('left', 'Влево', 'M15 5l-7 7 7 7') + B('right', 'Вправо', 'M9 5l7 7-7 7') + B('soft', 'Быстрее вниз', 'M5 9l7 7 7-7') + B('hard', 'Бросить', 'M5 5l7 7 7-7M5 12l7 7 7-7') + B('turn', 'Повернуть', 'M20 4v6h-6M20 10a8 8 0 1 0 .3 5') + '</div>'; },
     mount: function () {
-      Game.prototype.mount.call(this); var me = this;
+      Game.prototype.mount.call(this); var me = this; this.btns();
       this.host.querySelectorAll('[data-b]').forEach(function (b) {
         var k = b.dataset.b, off = function () { clearTimeout(me.dl); clearInterval(me.rep); if (k === 'soft') me.fast = false; };
         me.on(b, 'pointerdown', function (e) { e.preventDefault(); audio(); off(); if (!me.live()) return; try { b.setPointerCapture(e.pointerId); } catch (x) { /* */ } if (k === 'soft') { me.fast = true; return; } me.act(k); if (k === 'left' || k === 'right') me.dl = setTimeout(function () { me.rep = setInterval(function () { me.act(k); }, 42); }, 170); });
         me.on(b, 'pointerup', off); me.on(b, 'pointercancel', off); me.on(b, 'contextmenu', function (e) { e.preventDefault(); });
       });
     },
-    key: function (c) { var k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'turn', Space: 'hard', KeyC: 'hold' }[c]; if (k) { this.act(k); return true; } if (c === 'ArrowDown') { this.shift(0, 1) && this.add(1); return true; } },
-    act: function (k) { if (!this.live() || !this.p || this.wipe) return; if (k === 'left' || k === 'right') { if (this.shift(k === 'left' ? -1 : 1, 0)) { snd('move'); } } else if (k === 'turn') this.turn(); else if (k === 'hard') this.hard(); else if (k === 'hold') this.swap(); },
+    btns: function (v) { if (v !== undefined) { store().kb = v ? 1 : 0; U().save && U().save(); } var c = this.host.querySelector('.arc-ct'); if (c) c.style.display = keysOn() ? '' : 'none'; },
+    // клавиатура: стрелки, вверх или X по часовой, Z против, пробел бросает, C или Shift кладёт в запас
+    key: function (c, rep) { var me = this, k = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'turn', KeyW: 'turn', KeyX: 'turn', KeyZ: 'back', Space: 'hard', KeyC: 'hold', ShiftLeft: 'hold', ShiftRight: 'hold' }[c]; if (c === 'ArrowDown' || c === 'KeyS') { this.fast = true; return true; } if (!k) return false; if (rep) return true; this.act(k); if (k === 'left' || k === 'right') { clearTimeout(this.dl); clearInterval(this.rep); this.kd = c; this.dl = setTimeout(function () { me.rep = setInterval(function () { me.act(k); }, 40); }, 160); } return true; },
+    keyup: function (c) { if (c === 'ArrowDown' || c === 'KeyS') this.fast = false; if (c === this.kd) { clearTimeout(this.dl); clearInterval(this.rep); this.kd = ''; } },
+    act: function (k) { if (!this.live() || !this.p || this.wipe) return; if (k === 'left' || k === 'right') { if (this.shift(k === 'left' ? -1 : 1, 0)) { snd('move'); } } else if (k === 'turn') this.turn(1); else if (k === 'back') this.turn(-1); else if (k === 'hard') this.hard(); else if (k === 'hold') this.swap(); },
     bag: function () { while (this.q.length < 6) { var b = Object.keys(SH), i, j, t; for (i = b.length - 1; i > 0; i--) { j = this.rnd.i(i + 1); t = b[i]; b[i] = b[j]; b[j] = t; } this.q = this.q.concat(b); } },
     next: function (k) {
       this.bag(); var n = k || this.q.shift(); this.bag(); this.p = { k: n, r: 0, x: n === 'O' ? 4 : 3, y: n === 'I' ? 0 : HID - 2, dy: 0 }; if (!k) this.held = false; this.g = 0; this.lk = 0; this.lr = 0;
@@ -147,7 +152,7 @@
     ok: function (x, y, r, k) { var m = ROT[k || this.p.k][r], i, j; for (j = 0; j < m.length; j++) for (i = 0; i < m.length; i++) if (m[j][i]) { var X = x + i, Y = y + j; if (X < 0 || X >= CW || Y >= CH + HID || (Y >= 0 && this.f[Y][X])) return false; } return true; },
     shift: function (dx, dy) { var p = this.p; if (!p || this.wipe || !this.ok(p.x + dx, p.y + dy, p.r)) return false; p.x += dx; p.y += dy; if (dx) { p.ax = -dx; p.at = this.t; } this.touch(); return true; },
     touch: function () { if (this.lk && this.lr < 14) { this.lk = 0; this.lr++; } },
-    turn: function () { var p = this.p; if (p.k === 'O') { snd('turn'); return; } var r = (p.r + 1) % 4, K = (p.k === 'I' ? KI : KJ)[p.r], i; for (i = 0; i < 5; i++) if (this.ok(p.x + K[i][0], p.y - K[i][1], r)) { p.x += K[i][0]; p.y -= K[i][1]; p.r = r; p.rt = this.t; this.touch(); snd('turn'); buzz('light'); return; } },
+    turn: function (dir) { var p = this.p; if (p.k === 'O') { snd('turn'); return; } var r = (p.r + dir + 4) % 4, K = (p.k === 'I' ? KI : KJ)[dir > 0 ? p.r : r], i; if (dir < 0) K = K.map(function (q) { return [-q[0], -q[1]]; }); for (i = 0; i < 5; i++) if (this.ok(p.x + K[i][0], p.y - K[i][1], r)) { p.x += K[i][0]; p.y -= K[i][1]; p.r = r; p.rt = this.t; this.touch(); snd('turn'); buzz('light'); return; } },
     ghost: function () { var y = this.p.y; while (this.ok(this.p.x, y + 1, this.p.r)) y++; return y; },
     hard: function () { var y = this.ghost(), n = y - this.p.y; this.trail = { x: this.p.x, y0: this.p.y, y1: y, k: this.p.k, r: this.p.r, t: this.t }; this.p.y = y; this.score += n * 2; this.shake = Math.max(this.shake, 3 + n * .2); snd('drop'); buzz('medium'); this.lock(); },
     lock: function () {
@@ -180,9 +185,13 @@
       // справа: запас и что выпадет дальше
       var bh = 74 * d, bx = this.sx, u = 14.5 * d, card = function (yy, hh, t) { rr(c, bx, yy, me.sw, hh, 14 * d); c.fillStyle = '#1C1C1E'; c.fill(); c.font = '600 ' + 11 * d + 'px -apple-system,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#98989F'; c.fillText(t, bx + me.sw / 2, yy + 17 * d); }, mini = function (k, cx, cy, a) { var m = ROT[k][0], ys = m.map(function (r, q) { return r.some(Boolean) ? q : -1; }).filter(function (q) { return q >= 0; }), w = m.length * u, hh = ys.length * u; ys.forEach(function (q, n) { m[q].forEach(function (v, z) { if (v) cube(c, PAL[SC[k]], cx - w / 2 + z * u, cy - hh / 2 + n * u, u, a); }); }); };
       card(y0 - 4 * d, bh, 'Запас'); this.hb = { x: bx, y: y0 - 4 * d, w: this.sw, h: bh }; if (this.hold) mini(this.hold, bx + this.sw / 2, y0 + 41 * d, this.held ? .35 : 1); else { c.fillStyle = '#48484A'; c.font = '500 ' + 11 * d + 'px -apple-system,Inter,sans-serif'; c.fillText('нажми', bx + this.sw / 2, y0 + 44 * d); }
-      card(y0 + bh + 4 * d, 168 * d, 'Дальше'); for (i = 0; i < 3; i++) if (this.q[i]) mini(this.q[i], bx + this.sw / 2, y0 + bh + (47 + i * 47) * d, i ? .75 : 1);
+      card(y0 + bh + 4 * d, 122 * d, 'Дальше'); for (i = 0; i < 2; i++) if (this.q[i]) mini(this.q[i], bx + this.sw / 2, y0 + bh + (47 + i * 46) * d, i ? .75 : 1);
+      // тумблер: играть с кнопками или только пальцем
+      var ky = y0 + bh + 134 * d, on = keysOn(), kw = 42 * d, kx = bx + (this.sw - kw) / 2; card(ky, 62 * d, 'Кнопки'); this.kb = { x: bx, y: ky, w: this.sw, h: 62 * d }; this.kn = lerp(this.kn === undefined ? +on : this.kn, +on, .3); rr(c, kx, ky + 26 * d, kw, 24 * d, 12 * d); c.fillStyle = on ? '#2DD4BF' : '#48484A'; c.fill(); c.beginPath(); c.arc(kx + (12 + 18 * this.kn) * d, ky + 38 * d, 9.5 * d, 0, 7); c.fillStyle = '#FFFFFF'; c.fill();
+      // первые игры: коротко, как управлять
+      if (!this.battle && !this.over && rec('tetris').n < 3 && !this.lines && this.sec < 9) { var ha = Math.min(1, (9 - this.sec) / 1.5, this.sec * 2), hh = finger() ? ['Веди вбок: двигать', 'Тап: повернуть', 'Смахни вниз: бросить'] : ['Стрелки: двигать', 'Вверх: повернуть', 'Пробел: бросить']; c.globalAlpha = ha; hh.forEach(function (q, n) { text(c, q, x0 + s * 5, y0 + s * (9 + n * 1.35), s * .72, n ? '#D1D1D6' : '#FFFFFF'); }); c.globalAlpha = 1; }
     },
-    down: function (p) { var h = this.hb; if (h && p.x > h.x - 6 && p.y < h.y + h.h + 8) { this.act('hold'); this.z = null; return; } this.z = { x: p.x, y: p.y, cx: p.x, cy: p.y, t: performance.now(), mv: false, id: this.p, vy: 0, ly: p.y, lt: performance.now() }; },
+    down: function (p) { var h = this.hb; var q = this.kb; if (h && p.x > h.x - 6 && p.y < h.y + h.h + 8) { this.act('hold'); this.z = null; return; } if (q && p.x > q.x - 6 && p.y > q.y - 6 && p.y < q.y + q.h + 10) { this.z = null; this.btns(!keysOn()); snd('flag'); buzz('light'); return; } this.z = { x: p.x, y: p.y, cx: p.x, cy: p.y, t: performance.now(), mv: false, id: this.p, vy: 0, ly: p.y, lt: performance.now() }; },
     move: function (p) {
       var z = this.z; if (!z || !this.live() || !this.p) return; if (z.id !== this.p) { z.id = this.p; z.cx = p.x; z.cy = p.y; z.y = p.y; z.mv = true; } var st = this.s * .92, n = performance.now(); z.vy = lerp(z.vy, (p.y - z.ly) / Math.max(1, n - z.lt), .5); z.ly = p.y; z.lt = n;
       while (p.x - z.cx > st && !z.dn) { z.cx += st; z.mv = true; if (!this.shift(1, 0)) break; snd('move'); } while (z.cx - p.x > st && !z.dn) { z.cx -= st; z.mv = true; if (!this.shift(-1, 0)) break; snd('move'); }
@@ -372,7 +381,7 @@
   function climb(goal, k, g) { if (k >= 1) return goal; var n = 9, i = Math.floor(k * n), f = 0, r = new Rnd(goal + 7), S = [], j; for (j = 0; j < n; j++) S.push(.3 + r.n()); var sum = S.reduce(function (a, b) { return a + b; }, 0); for (j = 0; j < i; j++) f += S[j]; var v = goal * f / sum; return g === 'g2048' ? Math.round(v / 4) * 4 : g === 'mines' ? Math.round(v / 10) * 10 : Math.round(v); }
 
   W.UZA = {
-    GAMES: GAMES, ORDER: ORDER, TIME: TIME, TNAME: ['1 минута', '1,5 минуты', '2 минуты'], art: art, saved: saved, forget: forget, rec: rec, fmt: fmt, mmss: mmss, word: word, rival: rival, climb: climb, audio: audio, snd: snd,
+    GAMES: GAMES, ORDER: ORDER, TIME: TIME, finger: finger, TNAME: ['1 минута', '1,5 минуты', '2 минуты'], art: art, saved: saved, forget: forget, rec: rec, fmt: fmt, mmss: mmss, word: word, rival: rival, climb: climb, audio: audio, snd: snd,
     // раунд батла: одна игра, у обоих одинаковое зерно
     pack: function (mode) { var g = String(mode).split('-')[1]; if (!CLS[g]) g = ORDER[Math.floor(Math.random() * 4)]; return [{ s: 'ArcadeGame', f: { k: 'arcade', g: g, n: GAMES[g].name, sd: seed() } }]; },
     okPack: function (b) { return !!b && !!CLS[b.g] && Number.isInteger(b.sd) && b.sd > 0 && b.sd < 4294967297; },

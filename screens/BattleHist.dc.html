@@ -71,7 +71,7 @@ const grp = all.map((r) => (r.out ? day(r.ts) : 'Ещё идут'));
 const w = UZ.s.battle || { w: 0, l: 0, d: 0 };
 const fr = cur && !cur.opp.bot && UZ.F.data.friends.find((f) => f.id === cur.opp.uid);
 return {
-accent, back: () => UZ.go('Main', { battle: 1 }),
+accent, back: () => UZ.go('Arena'),
 sub: 'Побед ' + w.w + ', поражений ' + w.l + (w.d ? ', ничьих ' + w.d : ''),
 empty: !all.length,
 rows: all.map((r, i) => { const first = grp[i] !== grp[i - 1], last = grp[i] !== grp[i + 1]; return {

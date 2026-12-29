@@ -40,7 +40,7 @@
   }, { capture: true, passive: true });
 
   // экраны грузим заранее по одному, когда телефон свободен, чтобы панели открывались сразу
-  const list = ['Arcade', 'ArcadeGame', 'Profile', 'Shop', 'Top', 'Prizes', 'Wordle', 'MusicHub', 'Settings', 'Achievements', 'ProfileEdit', 'Round', 'RoundMusic', 'RoundVideo', 'MemeSound', 'Rebus', 'Emoji', 'Spin', 'Result', 'PlacesSetup', 'Places', 'Author', 'MusicBattle'];
+  const list = ['Arena', 'Arcade', 'ArcadeGame', 'Profile', 'Shop', 'Top', 'Prizes', 'Wordle', 'MusicHub', 'Settings', 'Achievements', 'ProfileEdit', 'Round', 'RoundMusic', 'RoundVideo', 'MemeSound', 'Rebus', 'Emoji', 'Spin', 'Result', 'PlacesSetup', 'Places', 'Author', 'MusicBattle'];
   const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 400));
   const next = () => {
     const UZ = window.UZ;
