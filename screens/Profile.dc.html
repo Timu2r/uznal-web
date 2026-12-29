@@ -114,6 +114,7 @@ button{font-family:inherit}
 <span style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;justify-items:center"><sc-for list="{{emoL}}" as="e" hint-placeholder-count="10"><i class="uz-em-i" style="width:44px;height:44px;{{e.s}}"></i></sc-for></span>
 <span style="display:block;margin-top:12px;height:40px;line-height:40px;border-radius:20px;background:#2C2C2E;font-size:14px;font-weight:600">Изменить набор</span>
 </button>
+<sc-if value="{{authorOn}}" hint-placeholder-val="{{false}}">
 <div style="margin:22px 20px 0;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:18px;text-transform:uppercase">Стать автором</div>
 <div style="margin:10px 20px 0;border-radius:22px;background:#1C1C1E;border:0;padding:14px">
 <div style="display:flex;gap:12px;align-items:flex-start">
@@ -127,6 +128,7 @@ button{font-family:inherit}
 </div>
 <div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:12px;color:#98989F"><span style="display:flex;color:#98989F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Каждую заявку проверяем вручную</div>
 </div>
+</sc-if>
 <sc-if value="{{isAdmin}}" hint-placeholder-val="{{false}}">
 <button onClick="{{openAdmin}}" style="margin:14px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;border:1.5px dashed #3A2E12;background:rgba(255,214,10,.1);color:#FFFFFF;text-align:left;cursor:pointer">
 <span class="uz-ic" style="--c:#FFD60A;width:40px;height:40px;flex:none;border-radius:12px;color:#FFD60A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
@@ -199,7 +201,8 @@ v.profileHref = ny ? 'NYProfile.dc.html' : 'Profile.dc.html';
 v.addPlaylist = () => UZ.go('Author', { tab: 'playlist' });
 v.addMeme = () => UZ.go('Author', { tab: 'meme' });
 v.addGame = () => UZ.go('Author', { tab: 'game' });
-v.isAdmin = UZ.isAdmin();
+v.authorOn = false; // «Стать автором» пока спрятано у всех: true вернёт блок
+v.isAdmin = UZ.isAdmin() && !document.documentElement.classList.contains('uz-apk'); // в приложении админки нет, только в Telegram
 v.openAdmin = () => UZ.go('Admin');
 // друзья
 const FD = UZ.F.data, fN = FD.friends.length, fOn = UZ.F.online();
