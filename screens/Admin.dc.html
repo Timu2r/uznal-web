@@ -157,6 +157,15 @@
 </div>
 </sc-if>
 
+<sc-if value="{{tPromo}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:10px;border-radius:22px;background:#1C1C1E;padding:16px 14px">
+<label style="display:block;font-size:15px;font-weight:600">ТикТок<input type="text" autocapitalize="off" autocorrect="off" spellcheck="false" value="{{prmTt}}" onChange="{{onPrmTt}}" placeholder="tiktok.com/@имя" style="box-sizing:border-box;width:100%;height:48px;margin-top:8px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:16px;font-family:inherit;outline:none"></label>
+<label style="display:block;margin-top:18px;font-size:15px;font-weight:600">Телеграм-канал<input type="text" autocapitalize="off" autocorrect="off" spellcheck="false" value="{{prmTg}}" onChange="{{onPrmTg}}" placeholder="t.me/имя" style="box-sizing:border-box;width:100%;height:48px;margin-top:8px;border-radius:14px;border:0;background:rgba(120,120,128,.24);color:#FFFFFF;padding:0 14px;font-size:16px;font-family:inherit;outline:none"></label>
+</div>
+<div style="margin-top:10px;font-size:13px;color:#98989F;line-height:1.4">Эти карточки крутятся в карусели на главной. Можно вставить ссылку целиком или просто имя. Новые адреса появятся у игроков, когда они откроют игру.</div>
+<button onClick="{{prmSave}}" style="margin-top:14px;width:100%;height:52px;border-radius:26px;border:0;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;cursor:pointer">Сохранить</button>
+</sc-if>
+
 <sc-if value="{{tPl}}" hint-placeholder-val="{{false}}">
 <div style="margin-top:10px;border-radius:22px;background:#1C1C1E;border:0;padding:14px">
 <div style="font-size:15px;font-weight:600">Новый плейлист</div>
@@ -310,7 +319,7 @@
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { prs: null, prBase: '', prErr: '', prCat: 0, ro: null, roBase: '', roErr: '', re: null, toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], lnk: '', lnkMsg: '', tab: 0, q: '', found: [], mPicked: [], pPicked: [], stats2: null, showMe: false, log: [], pq: '', pOnly: '', players: [], pTotal: 0, pBusy: false, pErr: '', db: {}, content: null, dbSec: 'memes', dbG: 'pubg', dbQ: '', dbN: 40, dbEd: null, achEd: null, conf: null, view: null };
+this.state = { prs: null, prBase: '', prErr: '', prCat: 0, ro: null, roBase: '', roErr: '', re: null, toast: '', info: {}, busy: false, ed: null, edMsg: '', odds: Object.assign({ common: 1, rare: 1, epic: 1, legend: 1 }, (UZ.oddsNow ? UZ.oddsNow() : UZ.adminCfg && UZ.adminCfg().odds) || {}), plTitle: '', plLink: '', plSongs: '', pls: [], lnk: '', lnkMsg: '', tab: (UZ.params || {}).tab === 9 ? 9 : 0, prm: null, q: '', found: [], mPicked: [], pPicked: [], stats2: null, showMe: false, log: [], pq: '', pOnly: '', players: [], pTotal: 0, pBusy: false, pErr: '', db: {}, content: null, dbSec: 'memes', dbG: 'pubg', dbQ: '', dbN: 40, dbEd: null, achEd: null, conf: null, view: null };
 if (!UZ.isAdmin()) setTimeout(() => UZ.go('Profile'), 0);
 }
 componentWillUnmount() { this.gone = true; clearTimeout(this.tq); clearTimeout(this.tpq); clearInterval(this.ivs); if (this.rngOff) this.rngOff(); }
@@ -929,12 +938,15 @@ toggle: () => this.setState({ [pk]: has ? pList.filter((x) => x.artist + '|' + x
 const picked = pList.map((t, i) => ({ label: t.artist + ' - ' + t.title, remove: () => this.setState({ [pk]: pList.filter((_, j) => j !== i) }) }));
 const nSongs = st.mPicked.length + this.tracksOf(st.plSongs).length;
 const me = (st.stats2 || {}).me || { main: !(UZ.adm && !UZ.adm.main), p: (UZ.adm && UZ.adm.p) || [] };
-const need = [0, 0, 'db', 'cfg', 'cfg', 'cfg', 'db', 'db', 'cfg'];
-const tabs = ['Обзор', 'Игроки', 'База', 'Достижения', 'Украшения', 'Рулетка', 'Музыка', 'Плейлисты', 'Цены'].map((label, i) => ({ label, bg: st.tab === i ? '#636366' : 'transparent', color: st.tab === i ? '#FFFFFF' : '#98989F', pick: () => { this.setState({ tab: i, q: '', found: [], lnk: '', lnkMsg: '' }); if (i === 0) { this.loadStats(); this.loadLog(); } if (i === 1) this.loadPlayers(); if (i === 5 && !st.ro) this.loadRo(); if (i === 8) this.loadPr(); } })).filter((t, i) => !need[i] || me.main || me.p.includes(need[i]));
+const need = [0, 0, 'db', 'cfg', 'cfg', 'cfg', 'db', 'db', 'cfg', 'cfg'], prm = st.prm || (UZ.adminCfg && UZ.adminCfg().links) || {};
+const tabs = ['Обзор', 'Игроки', 'База', 'Достижения', 'Украшения', 'Рулетка', 'Музыка', 'Плейлисты', 'Цены', 'Карусель'].map((label, i) => ({ label, bg: st.tab === i ? '#636366' : 'transparent', color: st.tab === i ? '#FFFFFF' : '#98989F', pick: () => { this.setState({ tab: i, q: '', found: [], lnk: '', lnkMsg: '' }); if (i === 0) { this.loadStats(); this.loadLog(); } if (i === 1) this.loadPlayers(); if (i === 5 && !st.ro) this.loadRo(); if (i === 8) this.loadPr(); } })).filter((t, i) => !need[i] || me.main || me.p.includes(need[i]));
+{ const k = tabs.findIndex((t) => t.label === 'Карусель'); if (k > 2) tabs.splice(2, 0, tabs.splice(k, 1)[0]); }
 return {
 accent,
 ...this.extraVals(accent),
-build: window.UZ_BUILD || 'старая', tabs, tOdds: st.tab === 5, tDeco: st.tab === 4, tMusic: st.tab === 6, tPl: st.tab === 7, tPrices: st.tab === 8,
+build: window.UZ_BUILD || 'старая', tabs, tOdds: st.tab === 5, tDeco: st.tab === 4, tMusic: st.tab === 6, tPl: st.tab === 7, tPrices: st.tab === 8, tPromo: st.tab === 9,
+prmTt: prm.tt || '', prmTg: prm.tg || '', onPrmTt: (e) => this.setState({ prm: { ...prm, tt: e.target.value } }), onPrmTg: (e) => this.setState({ prm: { ...prm, tg: e.target.value } }),
+prmSave: () => this.run(async () => { const c = this.cfgCopy(); c.links = { tt: (prm.tt || '').trim(), tg: (prm.tg || '').trim() }; const r = await UZ.adminSaveCfg(c); if (!r.cfg || !r.cfg.links) throw new Error('Сервер ещё не обновился, попробуй через пару минут'); this.setState({ prm: null }); }, 'Ссылки сохранены'),
 q: st.q, onQ: (e) => this.onQ(e.target.value), lnk: st.lnk, onLnk: (e) => this.setState({ lnk: e.target.value }), addLnk: () => this.addLink(), addFiles: () => this.pickFiles(), lnkMsg: st.lnkMsg, lnkMsgD: st.lnkMsg ? 'block' : 'none', found, picked, hasPicked: picked.length > 0,
 pickedLabel: st.tab === 7 ? 'В плейлисте: ' + picked.length + (picked.length < 5 ? ' из 5 минимум' : '') : 'Выбрано: ' + picked.length,
 addSongsLabel: nSongs ? 'Добавить ' + nSongs + ' ' + (nSongs % 10 === 1 && nSongs % 100 !== 11 ? 'песню' : nSongs % 10 >= 2 && nSongs % 10 <= 4 && (nSongs % 100 < 10 || nSongs % 100 >= 20) ? 'песни' : 'песен') : 'Добавить песни',

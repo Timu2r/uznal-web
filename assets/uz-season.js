@@ -19,6 +19,7 @@
   // значок узов: вопросительный знак, как в названии «Узнал?»
   const ICON = (s = 16, c = '#2DD4BF') => '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:' + s + 'px;height:' + s + 'px;border-radius:' + Math.round(s * 0.32) + 'px;background:' + c + ';color:#062B26;font-family:\'Exo 2\',sans-serif;font-style:italic;font-weight:900;font-size:' + Math.round(s * 0.78) + 'px;line-height:1;flex:none">?</span>';
 
+  window.uzToast = (t) => toast(t);
   function toast(text) {
     const el = document.createElement('div');
     el.setAttribute('role', 'status');
