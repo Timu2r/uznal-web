@@ -231,7 +231,9 @@ open: () => pickIt(it)
 };
 const GRID = (n, top) => 'margin-top:' + (top || 0) + 'px;display:grid;grid-template-columns:repeat(' + n + ',minmax(0,1fr));gap:8px';
 const G = [['frames', 'Рамки'], ['banners', 'Баннеры'], ['emo', 'Смайлики'], ['bonus', 'Бонусы']];
-const of = (g) => ITEMS.filter((i) => i.g === g);
+// последняя партия идёт первой
+const NW = {}; [...UZ.C.FRAMES, ...UZ.C.BANNERS, ...(UZ.BX ? UZ.BX.packs : [])].forEach((x) => { if (x.nw) NW[x.id] = 1; });
+const of = (g) => { const l = ITEMS.filter((i) => i.g === g); return [...l.filter((i) => NW[i.id]), ...l.filter((i) => !NW[i.id])]; };
 const sorts = [['Новые', null], ['Дешевле', (a, b) => (a.price || 0) - (b.price || 0)], ['Дороже', (a, b) => (b.price || 0) - (a.price || 0)]];
 let groups = [];
 if (finding) {
