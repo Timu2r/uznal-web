@@ -277,9 +277,9 @@ i = bPick(b, p, R, L); if (i < 0) { ok = false; break; } L.push(i); b = bBest(b,
       var b = this.bits(), q = BP[i].P.filter(function (o) { return o[0] === y && o[1].every(function (v, k) { return v === BS[i].m[k].reduce(function (a, c, z) { return a | (c << (z + x)); }, 0); }); })[0]; if (!q) return;
       var z = bPut(b, q), t = bBest(b, i, Math.random, 0); this.er += (Math.min(40, Math.max(0, bVal(t) + t.n * 9 - bVal(z) - z.n * 9)) - this.er) * .06;
     },
-    // после каждого хода: если оставшиеся фигуры уже не поставить, меняем их на те, что влезут
+    // пока ход есть, лишние большие фигуры меняем на те, что влезут. Хода нет совсем: ничего не меняем, будет окно с выбором
     fitUp: function () {
-      if (this.battle || this.over) return; var me = this, h = sloppy(this.er); if (h && this.rnd.n() < h) return;
+      if (this.battle || this.over || !this.any()) return; var me = this, h = sloppy(this.er); if (h && this.rnd.n() < h) return;
       var a = adapt(this.bits(), this.tray.map(function (t) { return t ? t.i : -1; }), pressure(this.score, this.er, this.dn), function () { return me.rnd.n(); }); if (!a) return;
       this.sw = this.sw || {}; a.ch.forEach(function (n) { me.tray[n] = { i: a.L[n], c: me.tray[n].c }; me.sw[n] = me.t; });
     },
@@ -317,10 +317,10 @@ i = bPick(b, p, R, L); if (i < 0) { ok = false; break; } L.push(i); b = bBest(b,
       // ходов нет: сначала показываем, какие фигуры выпали, и только потом решаем, что дальше
       if (this.over || this.any()) { this.stuck = 0; return; } this.stuck = (this.stuck || 0) + dt; if (this.stuck < 1100) return; this.g = null;
       if (this.battle) { this.stuck = 0; this.jam(); return; }
-      if (this.stuck > 1700) this.lose();
+      if (this.stuck > 1200) this.lose();
     },
     again: function () { var me = this; this.f.forEach(function (r, y) { r.forEach(function (c, x) { if (c) me.burst(me.bx + (x + .5) * me.s, me.by + (y + .5) * me.s, me.s, PAL[c], 3); }); }); this.f = this.zero(); this.combo = 0; this.idle = 0; this.stuck = 0; this.g = null; this.deal(); },
-    lose: function () { if (this.over) return; this.gone = this.t; this.shake = 10; snd('boom'); this.end({ wait: 1300 }); },
+    lose: function () { if (this.over) return; this.gone = this.t; this.shake = 10; snd('boom'); this.end({ wait: 900 }); },
     draw: function (c) {
       var s = this.s, x0 = this.bx, y0 = this.by, d = this.dpr, me = this, x, y; rr(c, x0 - 4 * d, y0 - 4 * d, s * BN + 8 * d, s * BN + 8 * d, 16 * d); c.fillStyle = '#141416'; c.fill(); c.fillStyle = '#1F1F23'; for (y = 0; y < BN; y++) for (x = 0; x < BN; x++) hole(c, x0 + x * s, y0 + y * s, s);
       var g = this.g, L = g && g.at && g.L, gc = g && PAL[this.tray[g.n].c], dk = this.gone ? (this.t - this.gone) / 900 : -1;
