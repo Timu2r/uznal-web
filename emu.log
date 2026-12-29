@@ -1,0 +1,112 @@
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Available Android Virtual Devices:
+    Name: t
+  Device: pixel_5 (Google)
+    Path: /home/runner/avd/t.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 9.0 ("Pie") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
+WebView:
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+Performing Streamed Install
+Success
+   2 Starting: Intent { cmp=space.carvia.uznal/.MainActivity }
+Status: ok
+Activity: space.carvia.uznal/.MainActivity
+ThisTime: 2110
+TotalTime: 2110
+WaitTime: 2128
+Complete
+  42 НЕТ страница открылась страница не найдена
+  42 ok  память TOTAL:   124250       TOTAL SWAP PSS:        0
+  42 НЕТ вход: число Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ назад закрывает окно Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ без входа Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ музыка Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ трек по звуку Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ где ты: окно Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ где ты: онлайн Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ наборы Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ скачать gp-cs2 Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ скачать panos-1 Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ скачать memes Cannot read properties of undefined (reading 'evaluate')
+  43 НЕТ скачать shots Cannot read properties of undefined (reading 'evaluate')
+  44 НЕТ связь пропала Cannot read properties of undefined (reading 'evaluate')
+  47 Starting: Intent { cmp=space.carvia.uznal/.MainActivity }
+Status: ok
+Activity: space.carvia.uznal/.MainActivity
+ThisTime: 1088
+TotalTime: 1088
+WaitTime: 1174
+Complete
+  87 НЕТ холодный старт без сети страница не найдена
+  87 НЕТ список офлайн Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн wordle Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн guess Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн gplace Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн gplace-cs2 Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн meme Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн memesnd Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн shot Cannot read properties of undefined (reading 'evaluate')
+  87 НЕТ офлайн pano Cannot read properties of undefined (reading 'evaluate')
+  89 ok  крутим панораму 
+  89 НЕТ очки офлайн Cannot read properties of undefined (reading 'evaluate')
+  89 НЕТ рейтинг офлайн Cannot read properties of undefined (reading 'evaluate')
+  89 НЕТ связь вернулась Cannot read properties of undefined (reading 'evaluate')
+  90 ok  назад с главной сворачивает mResumedActivity: ActivityRecord{c44df32 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}
+  91 ok  память в конце TOTAL:    99309       TOTAL SWAP PSS:        0
+12-29 14:46:07.625  2186  2186 D ImsResolver: maybeAddedImsService, packageName: space.carvia.uznal
+12-29 14:46:07.654  2108  3322 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 14:46:07.654  2108  4688 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 14:46:07.667  2488  2654 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-29 14:46:07.668  2488  4046 I FontLog : Package space.carvia.uznal has no metadata [CONTEXT service_id=132 ]
+12-29 14:46:07.742  2488  2654 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://ZSCgBTICmhP4hhDFMSsb4vzgNjiVUgMmzUYMIH7xXcDHUDuX-dMrAEHBRsyduDo74ALpx7IT58ga3dE1Or2XJg==@space.carvia.uznal/ was not found. Marking affiliation data as stale...
+12-29 14:46:07.959  1946  3425 I ActivityManager: START u0 {flg=0x10000000 cmp=space.carvia.uznal/.MainActivity} from uid 2000
+12-29 14:46:07.979  1946  1963 I ActivityManager: Start proc 4806:space.carvia.uznal/u0a86 for activity space.carvia.uznal/.MainActivity
+12-29 14:46:08.681  4806  4836 E cr_VariationsUtils: Failed reading seed file "/data/user/0/space.carvia.uznal/app_webview/variations_seed_new": /data/user/0/space.carvia.uznal/app_webview/variations_seed_new (No such file or directory)
+12-29 14:46:08.681  4806  4836 E cr_VariationsUtils: Failed reading seed file "/data/user/0/space.carvia.uznal/app_webview/variations_seed": /data/user/0/space.carvia.uznal/app_webview/variations_seed (No such file or directory)
+12-29 14:46:08.754  1946  1963 I ActivityManager: Start proc 4846:com.android.chrome:sandboxed_process0/u0i0 for webview_service space.carvia.uznal/org.chromium.content.app.SandboxedProcessService0
+12-29 14:46:10.086  1946  1969 I ActivityManager: Displayed space.carvia.uznal/.MainActivity: +2s110ms
+12-29 14:46:10.219  4806  4831 W cr_CrashFileManager: /data/user/0/space.carvia.uznal/cache/WebView/Crash Reports does not exist or is not a directory
+12-29 14:46:10.920  4806  4806 I chromium: [INFO:CONSOLE(5)] "Uncaught SyntaxError: Unexpected token ?", source: https://timu2r.github.io/uznal-web/assets/index-r0TOZ2KB.js (5)
+12-29 14:46:10.920  4806  4806 I chromium: [INFO:CONSOLE(9)] "Uncaught SyntaxError: Unexpected token ?", source: https://timu2r.github.io/uznal-web/assets/uz-tabbar.js?v=202612290132 (9)
+12-29 14:46:10.920  4806  4806 I chromium: [INFO:CONSOLE(12)] "Uncaught SyntaxError: Unexpected token ?", source: https://timu2r.github.io/uznal-web/assets/uz-sync.js?v=202612290132 (12)
+12-29 14:46:10.920  4806  4806 I chromium: [INFO:CONSOLE(82)] "Uncaught ReferenceError: UZ is not defined", source: https://timu2r.github.io/uznal-web/assets/uz-season.js?v=202612290132 (82)
+12-29 14:46:21.606  1946  4753 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-29 14:46:21.606  1946  1961 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 14:46:21.606  1946  1961 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-29 14:46:21.606  1946  1961 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 14:46:21.606  1946  1961 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-29 14:46:21.606  1946  1961 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:space.carvia.uznal flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-29 14:46:46.907  1946  5405 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/space.carvia.uznal-RYDyc4wfdX8PbHax3BG90g==/base.apk pkg=space.carvia.uznal isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/space.carvia.uznal-RYDyc4wfdX8PbHax3BG90g==/oat classLoaderContext=PCL[]
+12-29 14:46:46.907  1726  2022 V installed: DexInv: --- BEGIN '/data/app/space.carvia.uznal-RYDyc4wfdX8PbHax3BG90g==/base.apk' ---
+12-29 14:46:46.914  5423  5423 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=verify --debuggable --classpath-dir=/data/app/space.carvia.uznal-RYDyc4wfdX8PbHax3BG90g== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-29 14:46:46.938  1726  2022 V installed: DexInv: --- END '/data/app/space.carvia.uznal-RYDyc4wfdX8PbHax3BG90g==/base.apk' (success) ---
+12-29 14:46:46.946  1946  5405 I BackgroundDexOptService: Pinning optimized code {com.google.android.gms, space.carvia.uznal}
+12-29 14:46:50.184  5437  5437 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 14:46:50.217  5437  5437 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 14:46:50.220  5437  5437 D AndroidRuntime: Shutting down VM
+12-29 14:46:50.221  1946  4314 I ActivityManager: moveTaskToBack: TaskRecord{d4ca7af #6 A=space.carvia.uznal U=0 StackId=1 sz=1}
+12-29 14:46:52.122  1946  5066 I ActivityManager: Force stopping space.carvia.uznal appid=10086 user=0: from pid 5464
+12-29 14:46:52.122  1946  5066 I ActivityManager: Killing 4806:space.carvia.uznal/u0a86 (adj 700): stop space.carvia.uznal
+12-29 14:46:52.125  1946  5066 I ActivityManager:   Force finishing activity ActivityRecord{56cb9b1 u0 space.carvia.uznal/.MainActivity t6}
+12-29 14:46:53.688  1946  4319 I ActivityManager: START u0 {flg=0x10000000 cmp=space.carvia.uznal/.MainActivity} from uid 2000
+12-29 14:46:53.778  1946  4805 I ActivityManager: Start proc 5472:space.carvia.uznal/u0a86 for activity space.carvia.uznal/.MainActivity
+12-29 14:46:53.943  5472  5492 E cr_VariationsUtils: Failed reading seed file "/data/user/0/space.carvia.uznal/app_webview/variations_seed": /data/user/0/space.carvia.uznal/app_webview/variations_seed (No such file or directory)
+12-29 14:46:53.963  1946  1963 I ActivityManager: Start proc 5494:com.android.chrome:sandboxed_process0/u0i1 for webview_service space.carvia.uznal/org.chromium.content.app.SandboxedProcessService0
+12-29 14:46:54.823  5472  5490 W cr_CrashFileManager: /data/user/0/space.carvia.uznal/cache/WebView/Crash Reports does not exist or is not a directory
+12-29 14:46:54.849  1946  1969 I ActivityManager: Displayed space.carvia.uznal/.MainActivity: +1s88ms
+12-29 14:46:55.554  5472  5472 I chromium: [INFO:CONSOLE(5)] "Uncaught SyntaxError: Unexpected token ?", source: https://timu2r.github.io/uznal-web/assets/index-r0TOZ2KB.js (5)
+12-29 14:46:55.559  5472  5472 I chromium: [INFO:CONSOLE(9)] "Uncaught SyntaxError: Unexpected token ?", source: https://timu2r.github.io/uznal-web/assets/uz-tabbar.js?v=202612290132 (9)
+12-29 14:46:55.560  5472  5472 I chromium: [INFO:CONSOLE(12)] "Uncaught SyntaxError: Unexpected token ?", source: https://timu2r.github.io/uznal-web/assets/uz-sync.js?v=202612290132 (12)
+12-29 14:46:55.561  5472  5472 I chromium: [INFO:CONSOLE(82)] "Uncaught ReferenceError: UZ is not defined", source: https://timu2r.github.io/uznal-web/assets/uz-season.js?v=202612290132 (82)
+12-29 14:47:34.660  5719  5719 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 14:47:34.692  5719  5719 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 14:47:34.999  5719  5719 D AndroidRuntime: Shutting down VM
+12-29 14:47:36.713  5736  5736 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 14:47:36.745  5736  5736 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 14:47:36.750  5736  5736 D AndroidRuntime: Shutting down VM
+12-29 14:47:36.750  1946  2006 I ActivityManager: moveTaskToBack: TaskRecord{2aebcb4 #7 A=space.carvia.uznal U=0 StackId=2 sz=1}
