@@ -59,6 +59,7 @@
 .gzgrid.f1 .gzti img.h{height:76px;bottom:16px;right:6px}
 .gzgrid.f1 .gzti img.w{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
 img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
+.gzinf{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px 12px;text-align:left}.gzinf .w{grid-column:1/-1}.gzinf i{display:block;font-style:normal;font-size:12px;line-height:1.25;color:#98989F}.gzinf b{display:block;margin-top:1px;font-size:14px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
 .gzbig[src*="f1w-"]{border-radius:24px}
 .gzc.tp{position:relative;cursor:pointer}
 .gzc .gzmore{position:absolute;top:3px;right:3px;min-width:18px;height:15px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:rgba(0,0,0,.34);font:italic 900 9.5px/15px 'Exo 2',sans-serif;color:#FFFFFF}
@@ -153,6 +154,7 @@ img[src*="f1w-"]{object-fit:cover!important;object-position:50% 22%}
 <div style="margin-top:10px;font-size:13px;color:#98989F">{{verdict}}</div>
 <div style="margin-top:4px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1.1;text-transform:uppercase">{{ans.n}}</div>
 <div style="margin-top:6px;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;color:{{ptsColor}}"><span class="gzpts">+{{gained}}</span></div>
+<div class="gzinf"><sc-for list="{{ansInf}}" as="f" hint-placeholder-count="4"><div class="{{f.w}}"><i>{{f.l}}</i><b>{{f.t}}</b></div></sc-for></div>
 <div style="margin-top:16px;display:flex;gap:8px">
 <a href="{{homeHref}}" style="height:56px;flex:1;box-sizing:border-box;border-radius:34px;background:#2C2C2E;display:flex;align-items:center;justify-content:center;color:#FFFFFF;text-decoration:none;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase">Меню</a>
 <button onClick="{{next}}" style="flex:1;height:56px;border-radius:34px;border:none;background:{{accent}};color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;cursor:pointer">Дальше</button>
@@ -285,6 +287,8 @@ rows, pkH: this.pkH, chips, teamsOn: !!s.teams, teamsN: s.teams ? s.teams.n : ''
 query: s.query, ph: 'Поиск', canGive: !this.coop, ...(() => { const k = this.coop && UZ.K.cur, m = k && k.mate; if (!k || !m || s.over) return { tipOn: false, tipText: '', tipCan: false, tipSt: '', tipRole: 'note', tipGo: () => {} }; const my = UZ.K.myTurn(); const o = my && m.draft && !k.say && !s.tried.includes(m.draft) && set && set.items.find((x) => x.n === m.draft); return { tipOn: true, tipCan: !!o, tipRole: o ? 'button' : 'note', tipSt: o ? 'cursor:pointer;display:flex;align-items:center;justify-content:center;padding:7px 8px 7px 12px' : '', tipGo: () => { if (!o || !UZ.BX) return; UZ.vibrate('light'); UZ.BX.ask(o.n, m.name, this.pic(o.img, 160), () => this.try(o)); }, tipText: my ? (m.draft ? m.name + ' советует: ' + m.draft : 'Твой ход') : k.draft && !k.say ? 'Ты советуешь: ' + k.draft : 'Ходит ' + m.name + '. Нажми на вариант, чтобы посоветовать' }; })(),
 onInput: (e) => this.setState({ query: e.target.value }),
 giveUp: () => { if (!s.over && this.ans) this.end(false, s.tried); },
+// признаки ответа на карточке в конце: длинное и лишнее нечётное занимает всю ширину
+ansInf: s.over && set && this.ans ? ((l) => { const n = l.filter((x) => !x.w); if (n.length % 2) n[n.length - 1].w = 'w'; return l; })(set.cols.map(([l], i) => { const t = [].concat(this.ans.v[i]).filter((x) => x !== '' && x != null).join(', '); return { l, t: t || 'нет', w: t.length > 22 ? 'w' : '' }; })) : [],
 over: s.over, ans: this.ans ? { n: this.ans.n, img: this.pic(this.ans.img, 160) } : { n: '', img: '' },
 verdict: s.won ? 'Угадал за ' + pl(s.tried.length, 'попытку', 'попытки', 'попыток') : 'Правильный ответ', gained: s.gained, ptsColor: s.gained ? accent : '#8E8E93',
 exit: () => UZ.back(),
