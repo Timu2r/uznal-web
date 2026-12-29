@@ -95,7 +95,7 @@ if (what === 'guess') {
     // команда в каждой гонке по порядку
     const rs = await page(`drivers/${id}/results`, (m) => m.RaceTable.Races.map((z) => ({ y: Number(z.season), t: TN(z.Results[0].Constructor.name) })).filter((z) => !NOW || z.y < year || NOW.has(id))); await sleep(1100);
     const sp = new Map(); for (const z of rs) { const q = sp.get(z.t); if (q) q[2] = z.y; else sp.set(z.t, [z.t, z.y, z.y]); }
-    const ty = [...sp.values()], tm = rs.length ? rs[rs.length - 1].t : '', tt = ty.slice().sort((p, q) => q[2] - p[2] || q[1] - p[1]).map((x) => x[0]);
+    const ty = [...sp.values()], tm = ({ michael_schumacher: 'Ferrari' })[id] || (rs.length ? rs[rs.length - 1].t : ''), tt = ty.slice().sort((p, q) => q[2] - p[2] || q[1] - p[1]).map((x) => x[0]);
     if (!tt.length) { console.log('нет гонок F1', id); continue; }
     const [dir, cols] = [c[1][0], c[1].slice(1).split(',')], f = 'gi/f1h-' + id.replace(/[^a-z0-9_]/gi, '') + '.svg', num = r.d.permanentNumber || '', hh = [...id].reduce((q, z) => (q * 31 + z.charCodeAt(0)) >>> 0, 7), sw = hh % 3;
     // свой рисунок на случай, если фото нет: шлем в цветах флага
