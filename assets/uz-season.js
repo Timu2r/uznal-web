@@ -141,6 +141,8 @@
     },
     // подарки Телеграма: покупает и отправляет сервер, cancel убирает подарок из очереди
     gift(k, t) { return call('/gift', { k, t: t || '' }); },
+    // задания: go=true, когда открыл канал; без него сервер проверяет и даёт узы
+    task(k, go) { return call('/task', go ? { k, go: 1 } : { k }); },
     giftCancel(i) { return call('/gift', { cancel: i }); },
     price(id) { const t = this.w && this.w.shop && this.w.shop[id]; return t ? { c: t[0], p: t[1] } : null; },
     // пополнение звёзд: счёт Telegram прямо в игре

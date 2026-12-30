@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Узнал? Задания</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scr::-webkit-scrollbar{display:none}
+.tkb{transition:transform .15s}.tkb:active{transform:scale(.97)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 0 0;position:relative;overflow:hidden">
+<div style="display:flex;align-items:center;justify-content:space-between;flex:none;padding:0 20px">
+<button onClick="{{back}}" aria-label="Назад" style="width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="margin-left:auto;display:flex;align-items:center;gap:7px;height:38px;border-radius:19px;background:#1C1C1E;padding:0 14px 0 11px"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:14px;line-height:1;flex:none">?</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">{{uz}}</span><span style="font-size:13px;color:#98989F">уз</span></div>
+</div>
+<div style="flex:none;padding:16px 20px 0;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:36px;line-height:1">Задания</div>
+<div style="flex:none;padding:6px 20px 0;font-size:15px;color:#98989F">{{sub}}</div>
+<div class="scr" style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:18px 20px 40px">
+<sc-for list="{{once}}" as="t" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px;border-radius:24px;background:{{t.bg}};padding:14px;margin-bottom:8px">
+<span style="flex:none;width:48px;height:48px;border-radius:16px;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.ic}}"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600;line-height:1.2">{{t.name}}</span><span style="display:block;margin-top:3px;font-size:13px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.nick}}</span></span>
+<button onClick="{{t.act}}" class="tkb" aria-label="{{t.aria}}" style="flex:none;min-width:96px;height:44px;border:0;border-radius:22px;padding:0 14px;background:{{t.btn}};color:{{t.btc}};font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px">{{t.lbl}}<sc-if value="{{t.pay}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;background:#0E9F8E;color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:13px;line-height:1;flex:none">?</span></sc-if></button>
+</div>
+</sc-for>
+<div style="min-height:18px;margin:2px 4px 0;font-size:13px;line-height:1.4;color:{{msgC}}">{{msg}}</div>
+<div style="margin-top:10px;border-radius:28px;background:linear-gradient(160deg,#0F5C52,#0B211E 70%);padding:18px 16px 16px">
+<div style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:26px;line-height:1">Зови друзей</div>
+<div style="margin-top:7px;font-size:14px;line-height:1.4;color:#C6DEDA">{{refT}}</div>
+<div style="margin-top:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="10"><div aria-label="{{s.aria}}" style="height:62px;box-sizing:border-box;border-radius:18px;background:{{s.bg}};border:2px solid {{s.bd}};color:{{s.c}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px"><span style="font-size:11px;font-weight:600;line-height:1;opacity:.75">{{s.n}}</span><span style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;line-height:1">{{s.v}}</span></div></sc-for>
+</div>
+<button onClick="{{share}}" class="tkb" style="margin-top:14px;width:100%;height:56px;border:0;border-radius:28px;background:#2DD4BF;color:#062B26;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px">{{shareT}}</button>
+<div style="margin-top:12px;font-size:13px;line-height:1.45;color:#9FBDB8">{{rule}}</div>
+</div>
+<button onClick="{{spin}}" class="tkb" style="margin-top:10px;width:100%;height:56px;border:0;border-radius:28px;background:#1C1C1E;color:#FFFFFF;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px">{{spinT}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { busy: '', msg: '', good: true, went: {} }; }
+componentDidMount() {
+if (UZ.eco) { this.unsub = UZ.eco.on(() => { if (!this.gone) this.forceUpdate(); }); UZ.eco.refresh(); }
+// вернулся из канала: сразу проверяем, вдруг уже подписался
+this.vis = () => { if (document.hidden || this.gone) return; const k = this.wait; this.wait = ''; if (k) setTimeout(() => this.claim(k, true), 700); }; document.addEventListener('visibilitychange', this.vis);
+if (UZ.F && UZ.F.load) UZ.F.load();
+}
+componentWillUnmount() { this.gone = true; if (this.unsub) this.unsub(); document.removeEventListener('visibilitychange', this.vis); }
+async go(k, url) {
+UZ.vibrate('light'); this.setState({ went: { ...this.state.went, [k]: Date.now() }, msg: k === 'tg' ? 'Подпишись, вернись сюда и нажми «Проверить»' : 'Подпишись, вернись сюда и нажми «Забрать»', good: true });
+this.wait = k === 'tg' ? k : ''; UZ.eco.task(k, true); UZP.open(url);
+}
+async claim(k, quiet) {
+const s = this.state; if (s.busy || !UZ.eco) return;
+this.setState({ busy: k }); const j = await UZ.eco.task(k); if (this.gone) return;
+if (!j.ok) { if (!quiet) UZ.vibrate('error'); this.setState({ busy: '', msg: quiet ? s.msg : j.error || 'Не получилось', good: !!quiet }); return; }
+UZ.vibrate('success'); this.setState({ busy: '', msg: j.got ? '+' + j.got + ' уз, как раз на одну крутку' : '', good: true });
+}
+renderVals() {
+const s = this.state, E = UZ.eco, W = (E && E.w) || {}, T = W.tasks, uz = E ? E.uz : 0, price = W.price || 35;
+const nick = (u) => { const m = /(?:tiktok\.com\/@|t\.me\/)([\w.]{2,40})/i.exec(u || ''); return m ? '@' + m[1] : ''; };
+const row = (k, name, bg, ic, url, done) => { const went = !!s.went[k], busy = s.busy === k; return { name, nick: done ? 'Готово, узы у тебя' : nick(url), bg: done ? '#1C1C1E' : bg, ic, dis: done || busy, lbl: done ? 'Есть' : busy ? 'Смотрю…' : went ? (k === 'tg' ? 'Проверить' : 'Забрать') : '+' + T.uz, pay: !done && !busy && !went, btn: done ? 'transparent' : '#FFFFFF', btc: done ? '#5EEAD4' : '#000000', aria: name + (done ? ', выполнено' : ', награда ' + T.uz + ' уз'), act: () => { if (done || busy) return; if (went) this.claim(k); else this.go(k, url); } }; };
+const once = T ? [T.tg ? row('tg', 'Подпишись на канал', '#1C7FBF', 'M3 11v3a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 9a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 13', T.tg, T.tgOk) : null, T.tt ? row('tt', 'Подпишись на ТикТок', '#8C1D4F', 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM10 9l5 3-5 3z', T.tt, T.ttOk) : null].filter(Boolean) : [];
+const R = T ? T.ref : [], n = T ? T.n : 0, next = R[n];
+return {
+back: () => UZ.back(), uz: uz.toLocaleString('ru-RU'), sub: 'Узы нужны для рулетки, одна крутка ' + price, once,
+msg: s.msg || (T ? '' : (E && E.ok ? 'Сервер обновляется, задания появятся через минуту' : E && E.w === null ? 'Загружаю задания…' : 'Задания работают в Telegram')), msgC: s.good ? '#98989F' : '#FF9F0A',
+refT: !T ? '' : next ? 'За ' + (n ? 'следующего' : 'первого') + ' друга тебе ' + next + ' уз, и другу ' + T.uz + '. Чем больше друзей, тем больше награда.' : 'Все 10 друзей пришли, ты забрал максимум. Красавчик!',
+steps: R.map((v, i) => ({ v, n: i < n ? '✓' : (i + 1) + '-й', aria: (i + 1) + '-й друг, ' + v + ' уз' + (i < n ? ', получено' : ''), bg: i < n ? '#2DD4BF' : 'rgba(0,0,0,.30)', bd: i === n ? '#FFD60A' : 'transparent', c: i < n ? '#062B26' : i === n ? '#FFD60A' : '#FFFFFF' })),
+rule: T ? 'Друг должен быть новым игроком и открыть игру по твоей ссылке. Узы придут вам обоим, когда он наберёт ' + T.pts + ' очков.' + (T.wait ? ' Сейчас ждём очков: ' + T.wait + '.' : '') : '',
+shareT: 'Позвать друга', share: () => { UZ.vibrate(); if (!(UZ.F && UZ.F.share())) this.setState({ msg: 'Ссылка появится, когда сервер ответит. Попробуй через пару секунд', good: false }); },
+spinT: uz >= price ? 'Крутить рулетку' : 'К рулетке', spin: () => { UZ.vibrate('light'); UZ.go('Prizes'); }
+};
+}
+}
+</script>
+</body>
+</html>

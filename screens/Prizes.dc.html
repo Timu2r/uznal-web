@@ -211,7 +211,7 @@ async spin() {
 const s = this.state;
 if (s.spinning || s.wait) return;
 if (!UZ.eco) return;
-if (s.balance < (UZ.eco.w ? UZ.eco.w.price : 35)) { UZ.vibrate('error'); return; }
+if (s.balance < (UZ.eco.w ? UZ.eco.w.price : 35)) { if (UZ.eco.w && UZ.eco.w.tasks) { UZ.vibrate('light'); UZ.go('Tasks'); } else UZ.vibrate('error'); return; }
 this.setState({ wait: true, err: '' });
 const j = await UZ.eco.spin();
 if (!j.ok || !j.win) { UZ.vibrate('error'); this.setState({ wait: false, err: j.error || 'Не получилось', balance: UZ.eco.uz }); return; }
@@ -284,12 +284,12 @@ const tw = list.reduce((a, p) => a + p.w, 0) || 1;
 const pc = (r) => { const v = list.filter((p) => p.rarity === r).reduce((a, p) => a + p.w, 0) / tw * 100; return (v >= 10 || v === 0 ? Math.round(v) : v >= 1 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100) + '%'; };
 const odds = [['Обычные', 'Обычный', '#94A3B8'], ['Редкие', 'Редкий', '#0A84FF'], ['Эпические', 'Эпический', '#BF5AF2'], ['Легендарные', 'Легендарный', '#FFD60A']].map((o) => ({ name: o[0], pct: pc(o[1]), color: o[2] }));
 const price = UZ.eco && UZ.eco.w ? UZ.eco.w.price : 35, rate = UZ.eco && UZ.eco.w ? UZ.eco.w.rate : 10;
-const can = !s.spinning && !s.wait && s.balance >= price;
+const can = !s.spinning && !s.wait && (s.balance >= price || !!(UZ.eco && UZ.eco.w && UZ.eco.w.tasks));
 return {
 accent, reel, odds, big: (() => { const S1 = list.filter((p) => p.stars).map((p) => p.fix ? parseInt(p.name, 10) : 50), any = list.some((p) => p.k === 'stars'), P1 = list.filter((p) => /^prem/.test(p.k)).map((p) => Number(p.k.slice(4))).sort((a, b) => a - b), N = list.some((p) => p.nft), SN = !!(UZ.eco && UZ.eco.w && UZ.eco.w.soon), LK = !!(UZ.eco && UZ.eco.w && UZ.eco.w.luck && UZ.eco.w.luck.on), hi = S1.length ? Math.max(...S1) : 0, lo = any ? 5 : S1.length ? Math.min(...S1) : 0; return { soon: SN, starS: LK ? 'Новый год: выпадают чаще' : 'Сразу на баланс в игре', nftT: SN ? 'Появятся в рулетке' : 'Редкие подарки, выпадают в рулетке', any: hi || P1.length || N || SN ? 'block' : 'none', row: hi || P1.length || SN ? 'grid' : 'none', cols: hi && (P1.length || SN) ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)', star: hi ? 'flex' : 'none', prem: P1.length || SN ? 'flex' : 'none', nft: N || SN ? 'flex' : 'none', starT: (lo < hi ? Math.min(lo, ...S1) + '–' + hi : hi) + ' Stars', premT: SN ? 'Появится в рулетке' : 'Подарком на ' + [...new Set(P1)].join(', ').replace(/, (\d+)$/, ' или $1') + ' мес' }; })(), balance: s.balance.toLocaleString('ru-RU'),
 x: Math.round(this.pos), transition: 'none',
-btnLabel: s.spinning || s.wait ? 'Крутится…' : (s.balance >= price ? 'Крутить за ' + price + ' уз' : 'Нужно ' + price + ' уз'),
-sub: 'Узы дают в конце сезона: ' + rate + ' очков = 1 уз. Купить их нельзя.',
+btnLabel: s.spinning || s.wait ? 'Крутится…' : (s.balance >= price ? 'Крутить за ' + price + ' уз' : (UZ.eco && UZ.eco.w && UZ.eco.w.tasks ? 'Получить узы' : 'Нужно ' + price + ' уз')),
+sub: 'Узы дают в конце сезона: ' + rate + ' очков = 1 уз. Ещё их дают за задания, а купить нельзя.',
 freeText: s.err ? s.err : (UZ.eco && UZ.eco.w ? UZ.eco.till() + ', очки станут узами' : (UZ.eco && !UZ.eco.ok ? 'Загружаю баланс…' : 'Рулетка работает в Telegram')),
 btnBg: can ? accent : '#2C2C2E', btnColor: can ? '#062B26' : '#8E8E93',
 showWin: s.done, win: (() => { const p = list[s.pick]; const plain = (p.rarity || 'Обычный') === 'Обычный'; const d = Object.assign(deco(p, s.nft || 0, true), { panel: plain ? '#1C1C1E' : 'radial-gradient(120% 80% at 50% 0%,' + rgba(p.color, 0.38) + ',rgba(18,22,24,0) 70%),#1C1C1E', pillBg: plain ? '#3A3A3C' : p.color, pillColor: plain ? '#D1D1D6' : p.rarity === 'Легендарный' ? '#1C1600' : '#FFFFFF' }); return p.stars && !p.fix ? { ...d, name: (s.amt || 5) + ' Stars' } : p.nft ? { ...d, name: 'NFT-подарок' } : d; })(),
