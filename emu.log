@@ -1,0 +1,68 @@
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Available Android Virtual Devices:
+    Name: t
+  Device: pixel_5 (Google)
+    Path: /home/runner/avd/t.avd
+  Target: Default Android System Image
+          Based on: Android 14.0 ("UpsideDownCake") Tag/ABI: default/x86_64
+  Sdcard: 512 MB
+WebView:
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 113.0.5672.136)
+Performing Streamed Install
+Success
+   1 Starting: Intent { cmp=space.carvia.uznal/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: space.carvia.uznal/.MainActivity
+TotalTime: 997
+WaitTime: 1000
+Complete
+ 313 НЕТ страница открылась нет ответа 300 с
+ 314 ok  память TOTAL PSS:   155194            TOTAL RSS:   306512      TOTAL SWAP (KB):        0
+ 314 НЕТ вход: число Cannot read properties of undefined (reading 'evaluate')
+ 315 НЕТ назад закрывает окно Cannot read properties of undefined (reading 'evaluate')
+ 315 НЕТ без входа Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ запомнил рейтинг Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ экран Tasks Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ экран Prizes Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ экран Shop Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ экран Arcade Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ музыка Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ трек по звуку Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ где ты: окно Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ где ты: онлайн Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ наборы Cannot read properties of undefined (reading 'evaluate')
+ 324 НЕТ скачать memes Cannot read properties of undefined (reading 'evaluate')
+ 325 НЕТ связь пропала Cannot read properties of undefined (reading 'evaluate')
+ 327 Starting: Intent { cmp=space.carvia.uznal/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: space.carvia.uznal/.MainActivity
+TotalTime: 1027
+WaitTime: 1032
+Complete
+ 625 НЕТ холодный старт без сети нет ответа 300 с
+ 625 НЕТ список офлайн Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн wordle Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн guess Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн gplace Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн gplace-cs2 Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн meme Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн memesnd Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн shot Cannot read properties of undefined (reading 'evaluate')
+ 625 НЕТ офлайн pano Cannot read properties of undefined (reading 'evaluate')
+ 627 ok  крутим панораму 
+ 627 НЕТ очки офлайн Cannot read properties of undefined (reading 'evaluate')
+ 627 НЕТ рейтинг офлайн Cannot read properties of undefined (reading 'evaluate')
+ 627 НЕТ связь вернулась Cannot read properties of undefined (reading 'evaluate')
+ 629 ok  назад с главной сворачивает topResumedActivity=ActivityRecord{992ee6d u0 com.android.launcher3/.uioverrides.QuickstepLauncher t7}
+ 629 ok  память в конце TOTAL PSS:   154485            TOTAL RSS:   307092      TOTAL SWAP (KB):        0
+ 630 Performing Streamed Install
+Success
+ 660 ok  обычная сборка topResumedActivity=ActivityRecord{69ab566 u0 org.chromium.webview_shell/.WebViewBrowserActivity t10}
+12-30 15:48:17.376   508   573 I ActivityManager: Killing 2321:space.carvia.uznal/u0a141 (adj 700): stop space.carvia.uznal due to from pid 2588
+12-30 15:53:21.730   508   535 I ActivityManager: Killing 2598:space.carvia.uznal/u0a141 (adj 700): stop space.carvia.uznal due to deletePackageX
+12-30 15:53:44.158  2887  2887 I uznal   : tg fallback
