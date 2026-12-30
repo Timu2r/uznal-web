@@ -18,7 +18,7 @@
   }
   function nick(k, d) { var U = W.UZ, L = (U.adminCfg && U.adminCfg().links) || {}, m = /(?:tiktok\.com\/@|t\.me\/)([\w.]{2,40})/i.exec(L[k] || ''); return m ? '@' + m[1] : d; }
   var ring = function (n, s, x, y, d) { return '<i class="pfr" style="width:' + s + 'px;height:' + s + 'px;font-size:' + Math.round(s * .42) + 'px;right:' + x + 'px;top:' + y + ';--d:' + d + 's;background-image:url(./deco/' + n + '.svg)"><u>?</u></i>'; };
-  // Новый год: 1 января в 00:00 по Москве новый сезон, 31 декабря и 1 января звёзды выпадают чаще (economy.ts, LUCK)
+  // Новый год: 1 января в 00:00 по Москве новый сезон, про звёзды пишем, только когда админ поднял их шанс (economy.ts, starsUp)
   var NY = Date.UTC(2026, 11, 31, 21), DAY = 86400000;
   function clock() { var s = Math.max(0, Math.floor((NY - Date.now()) / 1000)), z = function (n) { return (n < 10 ? '0' : '') + n; }; return s ? [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function (v) { return '<b>' + z(v) + '</b>'; }).join('<i>:</i>') : '<b>2027</b>'; }
   setInterval(function () { if (D.hidden) return; D.querySelectorAll('.pny').forEach(function (e) { var h = clock(); if (e.innerHTML !== h) e.innerHTML = h; }); }, 1000);
@@ -28,7 +28,7 @@
   function list() {
     var A = [{ a: '#0E2A2D', b: '#0A1416', t: 'Рулетка', s: 'Звёзды, рамки, подсказки', h: reel(), go: GO('Prizes') }];
     var now = Date.now();
-    if (now < NY + DAY) A.unshift({ a: '#173C86', b: '#070F2B', t: now < NY ? 'Новый год' : 'С Новым годом', s: now < NY - DAY ? 'С 31 декабря звёзды выпадают чаще' : 'Звёзды в рулетке выпадают чаще', h: '<span class="psn">' + snow + '</span><span class="pny">' + clock() + '</span>', go: GO('Prizes') });
+    if (now < NY + DAY) A.unshift({ a: '#173C86', b: '#070F2B', t: now < NY ? 'Новый год' : 'С Новым годом', s: W.UZ.eco && W.UZ.eco.w && W.UZ.eco.w.luck && W.UZ.eco.w.luck.on ? 'Звёзды в рулетке выпадают чаще' : now < NY ? 'Новый сезон, очки станут узами' : 'Новый сезон уже идёт', h: '<span class="psn">' + snow + '</span><span class="pny">' + clock() + '</span>', go: GO('Prizes') });
     var E = W.UZ.eco, K = E && E.w && E.w.tasks; if (!W.UzNative || K) A.push({ a: '#0B6257', b: '#03231F', t: 'Задания', s: 'Выполняй задания, получай узы', h: rain(34, 76, 1), go: GO('Tasks') });
     // новый мишка: показываем, когда он есть в магазине
     var ST = E && E.w && (E.w.gifts || []).find(function (x) { return x[0] === 'nybear'; }); if (ST && now < NY + 7 * DAY) A.splice(now < NY + DAY ? 1 : 0, 0, { a: '#C81E3A', b: '#4A0716', t: 'Мишка Санта', s: 'Новый подарок, ' + ST[3] + ' ⭐', h: '<span class="psn">' + snow + '</span><img class="pgf" src="./gifts/nybear.webp" alt="" style="right:16px;top:-2px;width:82px;height:82px">', go: function () { W.UZ.go('Shop', { sel: 'g-nybear' }); } });

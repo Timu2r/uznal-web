@@ -17,9 +17,9 @@
   function run(o) {
     var N = o.rows.length, box = D.createElement('div'), alive = true, anims = [], timers = [], left = N, shown = false;
     box.id = 'uz-multi'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Крутим ' + N + ' раз');
-    var full = innerHeight, vw = Math.min(innerWidth, 430), safe = 118, gap = N > 5 ? 6 : 10, h = Math.min(116, Math.floor((full - safe - 96 - gap * (N - 1)) / N)), w = Math.round(Math.max(76, Math.min(104, h * 1.25))), st = w + 8, weak = !!(W.UZ.weakDevice && W.UZ.weakDevice()), K = weak ? 13 : N > 5 ? 20 : 26, at = K - 4;
+    var full = innerHeight, vw = Math.min(innerWidth, 430), safe = 118, gap = N > 5 ? 6 : 10, h = Math.min(116, Math.floor((full - safe - 96 - gap * (N - 1)) / N)), w = Math.round(Math.max(76, Math.min(104, h * 1.25))), st = w + 8, weak = !!(W.UZ.weakDevice && W.UZ.weakDevice()), K = weak ? 26 : N > 5 ? 38 : 46, at = K - 4;
     box.innerHTML = '<div class="uzm-r" style="gap:' + gap + 'px;padding-top:' + (safe - 14) + 'px">' + o.rows.map(function (r) {
-      var L = r.fill.slice(0, K); L[at] = r.win;
+      var L = Array.from({ length: K }, function (_, i) { return r.fill[i % r.fill.length]; }); L[at] = r.win;
       return '<div class="uzm-l" style="height:' + h + 'px"><div>' + L.map(function (d, i) { return tile(d, w, h, 0, i === at ? 'win' : ''); }).join('') + '</div></div>';
     }).join('') + '<span class="uzm-m"></span></div><button class="uzm-s">Пропустить</button>';
     D.body.append(box); D.documentElement.classList.add('uz-lock');
@@ -38,9 +38,9 @@
     box.querySelector('.uzm-s').addEventListener('click', summary);
     var mid = innerWidth / 2;
     box.querySelectorAll('.uzm-l').forEach(function (row, i) {
-      var t = row.firstChild, x0 = mid - w / 2 - 2.4 * st, x1 = mid - w / 2 - at * st + Math.round((Math.random() - .5) * w * .5), dur = 2300 + i * (N > 5 ? 330 : 520);
+      var t = row.firstChild, x0 = mid - w / 2 - 2.4 * st, x1 = mid - w / 2 - at * st + Math.round((Math.random() - .5) * w * .5), dur = 5000 + i * (N > 5 ? 450 : 900);
       t.style.transform = 'translate3d(' + x0 + 'px,0,0)';
-      var a = t.animate([{ transform: 'translate3d(' + x0 + 'px,0,0)' }, { transform: 'translate3d(' + x1 + 'px,0,0)' }], { duration: dur, easing: 'cubic-bezier(.16,.62,.12,1)', fill: 'forwards' }); anims.push(a);
+      var a = t.animate([{ transform: 'translate3d(' + x0 + 'px,0,0)' }, { transform: 'translate3d(' + x1 + 'px,0,0)' }], { duration: dur, easing: 'cubic-bezier(.2,.55,.12,1)', fill: 'forwards' }); anims.push(a);
       // шаг ленты к концу почти стоит, поэтому приз показываем чуть раньше полной остановки
       timers.push(setTimeout(function () { if (shown || !alive) return; row.classList.add('ok'); var r = RK[o.rows[i].win.rarity] || 1; if (r > 2) row.classList.add('r' + r); if (W.UZ.vibrate) W.UZ.vibrate(r === 4 ? 'success' : r === 3 ? 'heavy' : 'light'); if (!--left) timers.push(setTimeout(summary, 1100)); }, dur * .9));
     });
