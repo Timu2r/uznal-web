@@ -58,6 +58,9 @@
     for (const b of w.buys || []) {
       if (done.includes(b.id)) continue;
       done.unshift(b.id); ch = true;
+      const dg = /^d([hf])(\d)$/.exec(b.k || '');
+      if (dg && dg[1] === 'h') s.bonusHints = num(s.bonusHints) + Number(dg[2]);
+      if (dg && dg[1] === 'f') s.streak.freeze = num(s.streak.freeze) + Number(dg[2]);
       if (b.k === 'h1') s.bonusHints = num(s.bonusHints) + 5;
       if (b.k === 'h2') s.streak.freeze = num(s.streak.freeze) + 1;
       if (b.k === 'h3') s.noAds = Math.max(num(s.noAds), Date.now()) + 30 * 86400000;
@@ -143,6 +146,8 @@
     gift(k, t) { return call('/gift', { k, t: t || '' }); },
     // задания: go=true, когда открыл канал; без него сервер проверяет и даёт узы
     task(k, go) { return call('/task', go ? { k, go: 1 } : { k }); },
+    // подарок дня: что и когда, решает сервер
+    daily() { return call('/daily', { own: Object.keys(UZ.s.owned || {}) }); },
     giftCancel(i) { return call('/gift', { cancel: i }); },
     price(id) { const t = this.w && this.w.shop && this.w.shop[id]; return t ? { c: t[0], p: t[1] } : null; },
     // пополнение звёзд: счёт Telegram прямо в игре
