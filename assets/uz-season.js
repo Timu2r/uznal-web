@@ -99,7 +99,7 @@
     till() { const w = this.w; return (w && w.season && w.season.n < 2 ? 'До Нового года ' : 'Сезон закончится через ') + this.left(); },
     on(f) { this.subs.add(f); return () => this.subs.delete(f); },
     refresh() { return call('/wallet', { pts: num(UZ.s.points) }); },
-    spin() { return call('/spin', { own: Object.keys(UZ.s.owned || {}), price: UZ.eco.w ? UZ.eco.w.price : 0 }); },
+    spin(n) { return call('/spin', { n: n || 1, own: Object.keys(UZ.s.owned || {}), price: UZ.eco.w ? UZ.eco.w.price : 0 }); },
     buy(id, cur) { return call('/buy', { id, cur: cur || 'uz' }); },
     // окно пополнения: пакеты звёзд, оплата Telegram
     topupSheet(need) {
