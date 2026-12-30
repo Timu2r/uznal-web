@@ -30,6 +30,8 @@
     var now = Date.now();
     if (now < NY + DAY) A.unshift({ a: '#173C86', b: '#070F2B', t: now < NY ? 'Новый год' : 'С Новым годом', s: now < NY - DAY ? 'С 31 декабря звёзды выпадают чаще' : 'Звёзды в рулетке выпадают чаще', h: '<span class="psn">' + snow + '</span><span class="pny">' + clock() + '</span>', go: GO('Prizes') });
     var E = W.UZ.eco, K = E && E.w && E.w.tasks; if (!W.UzNative || K) A.push({ a: '#0B6257', b: '#03231F', t: 'Задания', s: 'Выполняй задания, получай узы', h: rain(34, 76, 1), go: GO('Tasks') });
+    // ночь с мишкой за узы: карточка сразу после новогодней
+    var OF = E && E.w && E.w.offer; if (OF && OF.left > 0) A.splice(now < NY + DAY ? 1 : 0, 0, { a: '#C81E3A', b: '#4A0716', t: 'Мишка за узы', s: OF.on ? 'Только до 06:00, осталось ' + OF.left : 'В ночь на 1 января, с 22:00', h: '<span class="psn">' + snow + '</span><img class="pgf" src="./gifts/nybear.webp" alt="" style="right:16px;top:-2px;width:82px;height:82px">', go: function () { W.UZ.go('Shop', { sel: 'g-nybear' }); } });
     A.push({ a: '#000000', b: '#000000', t: 'ТикТок', s: nick('tt', 'Наши видео'), big: 1, h: pair('tt'), go: link('tt') });
     A.push({ a: '#2A9FE0', b: '#1470AE', t: 'Телеграм', s: nick('tg', 'Наш канал'), big: 1, go: link('tg'), h: pair('tg') });
     if (!W.UzNative) A.push({ a: '#1E5B2B', b: '#07180B', t: 'Приложение', s: 'Android, работает без сети', go: function () { open('https://t.me/uznal_game?start=app'); }, h: '<span class="pp" style="right:98px;transform:rotate(-8deg)"><img src="./pr/s1.webp" alt=""></span><span class="pp" style="right:20px;transform:rotate(7deg)"><img src="./pr/s2.webp" alt=""></span>' });
