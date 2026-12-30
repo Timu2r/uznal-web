@@ -234,7 +234,7 @@ button{font-family:inherit}
 <script type="text/x-dc" data-dc-script data-props='{"newYear":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#2DD4BF","options":["#2DD4BF","#C6FF3D","#22D3EE","#BF5AF2"]},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(props) { super(props); this.navPos = UZ.navFrom(0); if (this.navPos !== 0) setTimeout(() => { this.navPos = 0; this.navMoved = true; this.forceUpdate(); }, 50); this.state = { ma: UZ.C.mainArtNow(), step: 0, sheet: null, panel: null, remind: UZ.s.remindBattle }; if ((UZ.params || {}).sheet) this.state.sheet = UZ.params.sheet; if ((UZ.params || {}).wordle) { const lg = UZ.s.wordleLang || 'ru'; Object.assign(this.state, { wordle: true, wLang: lg, wLevel: UZ.s.wordleLevel ?? 1, wMore: !['ru', 'en'].includes(lg) }); } }
-componentDidMount() { if (UZ.eco) this.offE = UZ.eco.on(() => { const O = UZ.eco.w && UZ.eco.w.offer; if (!this.gone && (O ? O.on + '.' + (O.left > 0) : '') !== this.prK) this.forceUpdate(); });
+componentDidMount() { if (UZ.eco) this.offE = UZ.eco.on(() => { if (!this.gone && String(!!(UZ.eco.w && (UZ.eco.w.gifts || []).some((x) => x[0] === 'nybear'))) !== this.prK) this.forceUpdate(); });
 UZ.C.mainArt().then((m) => { if (m && !this.gone && !this.state.ma) this.setState({ ma: m }); });
 this.offH = UZ.B.onHist(() => { const k = UZ.B.waiting().map((r) => r.k + UZ.B.shownOp(r).length).join(); if (k !== this.hk) { this.hk = k; this.forceUpdate(); } });
 // плитки «?» открываются без перерисовки всего экрана: меняем только их прозрачность
@@ -248,7 +248,7 @@ document.querySelectorAll('[data-tile]').forEach((el) => { el.style.opacity = sh
 }
 shownTiles() { const order = [5, 6, 9, 1, 10, 2, 13, 0, 14, 4, 7, 8, 3, 11, 12, 15]; return new Set(order.slice(0, Math.min((this.step || 0) + 3, 16))); }
 // карусель живёт отдельно от разметки: после перерисовки возвращаем её на место
-componentDidRender() { const h = document.querySelector('[data-promo]'); if (!h || this.gone || !window.UZP) return; const O = UZ.eco && UZ.eco.w && UZ.eco.w.offer, k = O ? O.on + '.' + (O.left > 0) : ''; if (this.pr && this.prK !== k) { this.pr.stop(); this.pr.remove(); this.pr = null; } this.prK = k; if (!this.pr) this.pr = window.UZP.make(); if (this.pr.parentNode !== h) { h.appendChild(this.pr); this.pr.back(); } }
+componentDidRender() { const h = document.querySelector('[data-promo]'); if (!h || this.gone || !window.UZP) return; const k = String(!!(UZ.eco && UZ.eco.w && (UZ.eco.w.gifts || []).some((x) => x[0] === 'nybear'))); if (this.pr && this.prK !== k) { this.pr.stop(); this.pr.remove(); this.pr = null; } this.prK = k; if (!this.pr) this.pr = window.UZP.make(); if (this.pr.parentNode !== h) { h.appendChild(this.pr); this.pr.back(); } }
 componentWillUnmount() { this.gone = true; if (this.offE) this.offE(); if (this.pr) this.pr.stop(); clearInterval(this.timer); this.offArt && this.offArt(); this.offH && this.offH(); }
 renderVals() {
 const accent = this.props.accent ?? '#2DD4BF';
