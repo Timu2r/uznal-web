@@ -1,0 +1,70 @@
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Available Android Virtual Devices:
+    Name: t
+  Device: pixel_5 (Google)
+    Path: /home/runner/avd/t.avd
+  Target: Default Android System Image
+          Based on: Android 13.0 ("Tiramisu") Tag/ABI: default/x86_64
+  Sdcard: 512 MB
+WebView:
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 101.0.4951.61)
+Performing Streamed Install
+Success
+   1 Starting: Intent { cmp=space.carvia.uznal/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: space.carvia.uznal/.MainActivity
+TotalTime: 1156
+WaitTime: 1158
+Complete
+  14 ok  страница открылась {"scr":"Main","off":false,"on":true,"ver":"202612301839"}
+  15 ok  память TOTAL PSS:    90100            TOTAL RSS:   237632      TOTAL SWAP (KB):        0
+  21 ok  вход: число 70
+  23 ok  назад закрывает окно true
+  30 ok  без входа {"scr":"Main","off":false,"on":true,"ver":"202612301839"}
+  39 ok  запомнил рейтинг [[200,15996],"uz-keep/top uz-content uznal-api uznal-admin-cfg uznal-main-art2 uz-app-guest","{\"all\":[{\"id\":\"6946049973\",\"name\":\"Фосин\",\"pts\":1428,\"photo\":1,\"fr\":1},{\"id\":\"c1\",\"name\":\"dead inside\",\"pts\":1305,\"photo\":0,\"av\":1,\"fr\":\"f-glitch\"},{\"id\":\"c3\",\"name\":\"енот_полоскун\",\"pts\":1178,\"photo\""]
+  44 ok  экран Tasks {"scr":"Tasks","off":false,"on":true,"ver":"202612301839"}
+  49 ok  экран Prizes {"scr":"Prizes","off":false,"on":true,"ver":"202612301839"}
+  54 ok  экран Shop {"scr":"Shop","off":false,"on":true,"ver":"202612301839"}
+  59 ok  экран Arcade {"scr":"Arcade","off":false,"on":true,"ver":"202612301839"}
+  66 ok  музыка 0 / МУЗЫКА? Выбери, из чего угадывать треки 08:15 ЕЖЕДНЕВНЫЙ 5 треков из чартов, один набор для всех 4д 08:15 ТОП-16 Турнир 
+  75 ok  трек по звуку ["blob:https://timu2r.github.io/5e08fbe5-5193-4414-b8fd-19456d",true,null]
+  80 ok  где ты: окно {"scr":"Main","off":false,"on":true,"modal":"Панорамы много весят","ver":"202612301839"}
+ 103 ok  где ты: онлайн {"scr":"Places","off":false,"on":true,"ver":"202612301839"}
+ 107 ok  наборы Скачанное работает без интернета. Сейчас занято 13 МБ, свободно 5556 МБ.
+ 117 ok  скачать memes готово за 7.5 с
+ 128 ok  связь пропала {"scr":"Main","off":false,"on":false,"modal":"Связь пропала","ver":"202612301839"}
+ 130 Starting: Intent { cmp=space.carvia.uznal/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: space.carvia.uznal/.MainActivity
+TotalTime: 911
+WaitTime: 916
+Complete
+ 141 ok  холодный старт без сети {"scr":"Main","off":true,"on":false,"modal":"Нет интернета","ver":"202612301839"}
+ 144 ok  список офлайн Аркады Тетро, Блоки, 2048 и Сапёр Играть Вордли Все языки и уровни Играть Угадай по признакам PUBG, Genshin, Dota 2, Формула-1 и другие Играть Угадай место в играх Снимок из игры и метка на карте Играть Мемы: картинка Четыре варианта ответа Играть Мемы: звук Звук и четыре картинки Играть Можно скачать, когда будет интернет Где ты? Не скачано Видео-мемы Не скачано Кадр из игры Не скачано Трассы Фор
+ 149 ok  офлайн wordle {"scr":"Wordle","off":true,"on":false,"ver":"202612301839"}
+ 154 ok  офлайн guess {"scr":"Guess","off":true,"on":false,"ver":"202612301839"}
+ 160 ok  офлайн gplace {"scr":"GamePlaces","off":true,"on":false,"ver":"202612301839"}
+ 166 ok  офлайн gplace-cs2 {"scr":"GamePlaces","off":true,"on":false,"modal":"Это ещё не скачано","ver":"202612301839"}
+ 171 ok  офлайн meme {"scr":"Round","off":true,"on":false,"ver":"202612301839"}
+ 177 ok  офлайн memesnd {"scr":"MemeSound","off":true,"on":false,"ver":"202612301839"}
+ 183 ok  офлайн shot {"scr":"MemeSound","off":true,"on":false,"modal":"Это ещё не скачано","ver":"202612301839"}
+ 193 ok  офлайн pano {"scr":"MemeSound","off":true,"on":false,"modal":"Это ещё не скачано","ver":"202612301839"}
+ 195 ok  крутим панораму 
+ 195 ok  очки офлайн [5,2,true]
+ 199 ok  рейтинг офлайн {"scr":"Top","off":true,"on":false,"modal":"Это ещё не скачано","ver":"202612301839"}
+ 221 ok  связь вернулась {"scr":"Main","off":true,"on":true,"modal":"Это ещё не скачано","ver":"202612301839","pts":5,"played":2}
+ 223 ok  назад с главной сворачивает topResumedActivity=ActivityRecord{7f044df u0 space.carvia.uznal/.MainActivity} t10}
+ 223 ok  память в конце TOTAL PSS:   108257            TOTAL RSS:   258640      TOTAL SWAP (KB):        0
+ 224 Performing Streamed Install
+Success
+ 254 ok  обычная сборка topResumedActivity=ActivityRecord{a791453 u0 org.chromium.webview_shell/.WebViewBrowserActivity} t11}
+12-30 15:44:10.402  2297  2297 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://timu2r.github.io/uznal-web/index.html (0)
+12-30 15:45:28.517   556  2680 I ActivityManager: Killing 2297:space.carvia.uznal/u0a126 (adj 0): stop space.carvia.uznal due to from pid 2693
+12-30 15:46:36.274  2707  2707 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://timu2r.github.io/uznal-web/index.html (0)
+12-30 15:47:03.714   556   584 I ActivityManager: Killing 2707:space.carvia.uznal/u0a126 (adj 0): stop space.carvia.uznal due to deletePackageX
+12-30 15:47:26.548  3024  3024 I uznal   : tg fallback
